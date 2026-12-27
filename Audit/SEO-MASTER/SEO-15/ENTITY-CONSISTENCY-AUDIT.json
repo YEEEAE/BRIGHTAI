@@ -1,0 +1,35 @@
+{
+  "brandName": "BRIGHT AI (visual BRIGHTAI / الأصلي عن BRIGHTAI)",
+  "legalName": "NOT VERIFIED / لا تخترع",
+  "products": [
+    "AIGAS Firewall",
+    "AIGAS Risk Engine",
+    "AIGAS Human Gate",
+    "AIGAS Ledger",
+    "AIGAS Secure Chat"
+  ],
+  "platform": "AIGAS Suite",
+  "kernel": {
+    "name": "AIGAS Kernel",
+    "role": "طبقة حوكمة مشتركة؛ ليست منتجًا سادسًا"
+  },
+  "schemaIds": [
+    "Organization",
+    "WebSite",
+    "WebPage"
+  ],
+  "source": [
+    "src/data/organization.ts",
+    "src/data/product-entities.ts",
+    "src/data/knowledge-hubs.ts"
+  ],
+  "sameAs": "لا روابط غير مثبتة",
+  "gscCaveat": "لا استنتاج إشارة العلامة من كل الاستعلامات؛ علامة عربية قد لا تحتوي BRIGHTAI",
+  "gapsForSEO16": [
+    "الاسم القانوني وبيانات الجهة المثبتة",
+    "مصادر ثقة خارجية ذات صلة",
+    "اعتمادات وشهادات موثقة بنطاق",
+    "إدراج Author/Reviewer فعلي إن وجد لا اختلاقه"
+  ],
+  "externalMentions": "NOT MEASURED"
+}

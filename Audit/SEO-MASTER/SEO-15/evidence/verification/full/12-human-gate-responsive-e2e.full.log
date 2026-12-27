@@ -1,0 +1,14 @@
+command: node tests/seo12-human-gate-responsive.e2e.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:16:17.642Z
+finishedAt: 2026-12-27T21:16:22.508Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+human-gate 320px: no horizontal overflow; authority section visible; checklist link present
+human-gate 390px: no horizontal overflow; authority section visible; checklist link present
+human-gate 768px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1024px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1440px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1920px: no horizontal overflow; authority section visible; checklist link present
+decision demo interaction and browser console errors: PASS

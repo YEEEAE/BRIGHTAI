@@ -1,0 +1,107 @@
+{
+  "phase": "SEO-15",
+  "section": 4,
+  "status": "PASS_LOCAL",
+  "scope": "Evidence framework, historical snapshot verification and count reconciliation; not a release or production verification.",
+  "historicalSnapshot": {
+    "phase": "SEO-14",
+    "status": "PASS",
+    "archiveCommit": "4796412d719709050bf5091aeefa9c90dc7a9002",
+    "recordedTestedHead": "4e42315c08c7edeb6c57b3739e00373c35ec49a5",
+    "originalIndexSchema": 2,
+    "originalIndexSha256": "a82d7986619ab183339f9c6fda52bba07ee09618144e0a1525a6a26e67868303",
+    "verification": "Require byte-for-byte equality with the committed index, verify all indexed artifact sizes and digests, and resolve all source digests against the archived Git tree, not the SEO-15 working tree.",
+    "verifiedArtifactFiles": 90,
+    "deliverables": 49,
+    "evidenceFiles": 41,
+    "verifiedSourceDigests": 39,
+    "recordedHistoricalMissingRows": 309,
+    "historicalFilesRewritten": false
+  },
+  "recoveredLogReconciliation": {
+    "status": "PASS",
+    "registeredPaths": 6,
+    "addedAuditLogsOutsideSeo14": 16,
+    "scopeDifferencePaths": 10,
+    "gitBasis": "Files added between the recorded SEO-14 tested HEAD and the archive commit, below Audit/, ending in .log and excluding the new SEO-14 directory; all six recovery-register logs are a subset.",
+    "registerPaths": [
+      "Audit/SEO-MASTER/SEO-03/evidence/final-gate.log",
+      "Audit/SEO-MASTER/SEO-03/evidence/seo-verify-after.log",
+      "Audit/SEO-MASTER/SEO-04/evidence/test-seo.log",
+      "Audit/SEO-MASTER/SEO-04/evidence/seo-verify-after.log",
+      "Audit/SEO-MASTER/SEO-11/evidence/test-seo.log",
+      "Audit/SEO-MASTER/SEO-11/evidence/test-links.log"
+    ],
+    "additionalAuditLogPaths": [
+      "Audit/R12.8.2-G/evidence/gd17-closure/post-coverage-guard/browser-summary.log",
+      "Audit/R12.8.2-G/evidence/gd17-closure/post-coverage-guard/contrast-fix/browser-summary.log",
+      "Audit/R12.8.2-G/evidence/gd17-closure/post-coverage-guard/regression-summary.log",
+      "Audit/R12.8.2-G/evidence/gd17-closure/post-coverage-guard/separate-db-checks.log",
+      "Audit/SEO-MASTER/SEO-03/evidence/human-gate/round-1.log",
+      "Audit/SEO-MASTER/SEO-03/evidence/human-gate/round-2.log",
+      "Audit/SEO-MASTER/SEO-03/evidence/human-gate/round-3.log",
+      "Audit/SEO-MASTER/SEO-11/evidence/seo-verify-loopback.log",
+      "Audit/SEO-MASTER/SEO-11/evidence/seo-verify.log",
+      "Audit/SEO-MASTER/SEO-11/evidence/sitemap-loopback.log"
+    ],
+    "freshSecretShapeScan": { "files": 16, "findings": 0 },
+    "limitation": "The saved SEO-14 report does not enumerate the 16 original scanner inputs; the Git-derived population matches the count and was scanned again. The 16 were not counted as newly generated SEO-15 evidence."
+  },
+  "missingEvidenceReconciliation": {
+    "status": "HISTORICAL_MISSING",
+    "rawRegisterRows": 309,
+    "normalizedUniqueRegisterFilePaths": 307,
+    "directoryMarkersExcluded": 2,
+    "falseMissingRepositoryRelativeRefsExcluded": 13,
+    "absentUniqueFilesFromRegister": 294,
+    "additionalAbsentFilesExplicitlyNamedBySeo12Index": 12,
+    "correctedUniqueAbsentFileCount": 306,
+    "perPhase": { "SEO-01": 7, "SEO-08": 56, "SEO-09": 184, "SEO-11.1": 11, "SEO-12": 12, "SEO-13": 36 },
+    "method": "Resolve evidence paths relative to their phase except explicit repository-relative entries in the SEO-11.1 index. Deduplicate repository-relative file paths, exclude aggregate directory markers, check file existence, and enumerate the explicit before/after file values in the SEO-12 index. SEO-04's four evidenceFiles strings resolve under its evidence directory and all exist. The 13 false-missing references also exist in the older Git tree; they are not 13 later recoveries.",
+    "clarification": "Eleven SEO-11.1 entries outside Audit are source/download/test references, not missing evidence artifacts; all are present, with six changed SHA-256 digests in the reference tree. The original register did not discover the twelve named SEO-12 files. This recount is scoped to the original register and these identified index-shape omissions, not a claim about unreferenced artifacts or all Git history.",
+    "additionalSeo12EvidencePaths": [
+      "evidence/baseline-build.log",
+      "evidence/human-gate-before.html",
+      "evidence/html-before.tar.gz",
+      "evidence/onpage-before.json",
+      "evidence/authority-before.json",
+      "evidence/build.log",
+      "evidence/typecheck.log",
+      "evidence/seo-tests-local.log",
+      "evidence/seo-verify-local.log",
+      "evidence/human-measurement-local.log",
+      "evidence/authority-after.json",
+      "evidence/onpage-after.json"
+    ],
+    "recreatedFiles": 0
+  },
+  "framework": {
+    "manifestDirectory": "scripts/seo-evidence-manifests/",
+    "currentIndexSchema": 3,
+    "checks": [
+      "Explicit phase identity and mode, required inventory and exact source coverage.",
+      "Read-only historical mode; current mode checks the manifest, HEAD, source and file hashes against the current tree.",
+      "Required artifact existence, exact coverage and classification, and symlink and path-traversal rejection.",
+      "Shell-free command capture without raw argv metadata; known credential values and common secret shapes redacted before persistence; existing logs cannot be clobbered.",
+      "Nonzero and spawn-failure status reach both the caller and log. Common credential patterns are checked on all UTF-8 artifacts, and undecodable known text fails indexing."
+    ],
+    "limitations": "Shape-based redaction does not establish that arbitrary input is nonsensitive; use trusted local commands and do not intentionally emit sensitive content. Index hashes bind collected bytes to the source state at index generation and do not independently establish the truth of prose claims or the content of binary images or archives."
+  },
+  "verification": {
+    "frameworkTests": {
+      "status": "PASS",
+      "command": "node --test tests/evidence-index-integrity.test.mjs",
+      "passed": 9,
+      "failed": 0,
+      "log": "evidence/evidence-framework-verified.log",
+      "reviewRegression": "The intermediate run in evidence/evidence-framework-final-tests.log failed the new Authorization-header regression; the verified log is the rerun after correction."
+    },
+    "historicalCheck": { "status": "PASS", "command": "npm run evidence:check" },
+    "packageAliases": "Unchanged by scope. npm run evidence:check remains the historical SEO-14 check. npm run evidence:index targets SEO-14 and now refuses safely; use the explicit current-phase CLI commands below.",
+    "currentWriteAndRead": "PASS in isolated fixture; final SEO-15 index is intentionally deferred until all phase artifacts are ready.",
+    "finalCommands": [
+      "node scripts/seo-evidence-index.mjs --phase SEO-15 --write",
+      "node scripts/seo-evidence-index.mjs --phase SEO-15 --check"
+    ]
+  }
+}

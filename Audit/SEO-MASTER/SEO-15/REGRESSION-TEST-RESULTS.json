@@ -1,0 +1,255 @@
+{
+  "phase": "SEO-15",
+  "head": "4796412d719709050bf5091aeefa9c90dc7a9002",
+  "generatedAt": "2026-12-28T00:20:00+03:00",
+  "agent": "local verification on built dist; no production, no commit/push/deploy",
+  "summary": {
+    "PASS": 29,
+    "PARTIAL": 1,
+    "NOT_RUN": 3,
+    "EXTERNAL_CONTEXT": 2,
+    "FAIL": 0
+  },
+  "results": [
+    {
+      "gate": "build",
+      "status": "PASS",
+      "evidence": "evidence/baseline-test-seo.log; evidence/baseline-verify.log; build ran on clean HEAD and final tree",
+      "detail": "84 public indexable pages; sitemap 84; 0 build error"
+    },
+    {
+      "gate": "typecheck",
+      "status": "PASS",
+      "exitCode": 0,
+      "detail": "astro check after content changes"
+    },
+    {
+      "gate": "test:seo",
+      "status": "PASS",
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "evidence/verification/13-seo-unit-tests-no-build.log"
+    },
+    {
+      "gate": "seo:verify",
+      "status": "PASS",
+      "routes": 84,
+      "served200": 84,
+      "sitemap": 84,
+      "links": 1212,
+      "redirects": 511,
+      "gone": 7,
+      "blocking": 0,
+      "evidence": "evidence/baseline-verify.log; evidence/verification/full/qa-verify-full.log"
+    },
+    {
+      "gate": "test:links",
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "evidence": "evidence/verification/01-test-links.log"
+    },
+    {
+      "gate": "on-page Quality Gate",
+      "status": "PASS",
+      "pages": 84,
+      "blocking": 0,
+      "warnings": 2,
+      "warningsDetail": [
+        "primary-keyword H1 on /",
+        "primary-keyword H1 on /compliance/ — pre-existing and not modified"
+      ],
+      "evidence": "evidence/verification/02-seo-onpage-audit-check.log"
+    },
+    {
+      "gate": "Internal Link Quality Gate",
+      "status": "PASS",
+      "detail": "qualitative main links, outbound/redirect chain and depth pass; test:links 20/20",
+      "evidence": "evidence/verification/01-test-links.log"
+    },
+    {
+      "gate": "Ranking Protection",
+      "status": "PASS",
+      "protectedKeywords": 29,
+      "metadataChanges": 0,
+      "evidence": "RANKING-PROTECTION.json; HIGH-PERFORMING-CONTENT-PROTECTION.json"
+    },
+    {
+      "gate": "Product Marketing Acceptance",
+      "status": "PASS",
+      "detail": "5/5 products × 390/1440; 5118/5476/5049/6878/6485 Arabic guide words; 51 hrefs; 5 lab gates",
+      "evidence": "evidence/verification/05-product-marketing-acceptance.log"
+    },
+    {
+      "gate": "Evidence Integrity Gate",
+      "status": "PASS",
+      "detail": "historical SEO-14 90 files unchanged; 306 corrected missing; current SEO-15 index verified",
+      "evidence": "EVIDENCE-FRAMEWORK-VALIDATION.json; EVIDENCE-INDEX.json"
+    },
+    {
+      "gate": "Secure Chat Route Security E2E",
+      "status": "PASS",
+      "detail": "LB-01 three runs × 2 cases; refused legacy payload before provider; authorized local trial reviewed scenario only. Fixtures/test-only env.",
+      "evidence": "SEO-14-LOCAL-VERIFICATION-CLOSURE.json; evidence/lb01-run-{1,2,3}.log"
+    },
+    {
+      "gate": "Secure Chat Browser E2E",
+      "status": "PASS",
+      "detail": "LB-02 three runs; anon 302/authenticated 200/legacy 301 in actual Chrome; CSP no-store/noindex; zero external or telemetry requests; no canary in storage; review then send confirmed; one local provider fixture dispatch.",
+      "evidence": "SEO-14-LOCAL-VERIFICATION-CLOSURE.json; evidence/lb02-run-{1,2,3}.log"
+    },
+    {
+      "gate": "Product Search Journey",
+      "status": "PASS",
+      "detail": "4 products × 6 widths current and baseline; overflow 0; first-screen RGB delta 0; events once; stop event holds",
+      "evidence": "evidence/verification/06-product-search-journey-before-baseline.log; 07-product-search-journey.log"
+    },
+    {
+      "gate": "Analytics Privacy",
+      "status": "PASS",
+      "passed": 72,
+      "skipped": 1,
+      "failed": 0,
+      "detail": "7 test files; deployed MEASUREMENT_STATUS_LIVE_URL not configured so skip not pass",
+      "evidence": "evidence/verification/08-measurement-privacy-tests.log"
+    },
+    {
+      "gate": "Human Gate Regression",
+      "status": "PASS",
+      "passed": 89,
+      "failed": 0,
+      "detail": "Human Gate unit + SEO-12 content; responsive e2e six widths PASS",
+      "evidence": "evidence/verification/09-human-gate-unit.log; 12-human-gate-responsive-e2e.log"
+    },
+    {
+      "gate": "Ledger Regression",
+      "status": "PASS",
+      "passed": 16,
+      "failed": 0,
+      "evidence": "evidence/verification/10-ledger-unit.log"
+    },
+    {
+      "gate": "Security Smoke",
+      "status": "PASS",
+      "detail": "88 built docs, auth/app/X-Robots/api/CSP responses, GA4 fixture policy",
+      "evidence": "evidence/verification/03-test-security-smoke.log"
+    },
+    {
+      "gate": "Security Relevant Unit",
+      "status": "PASS",
+      "passed": 61,
+      "failed": 0,
+      "evidence": "evidence/verification/11-security-relevant-unit.log"
+    },
+    {
+      "gate": "Accessibility Smoke",
+      "status": "PASS",
+      "failures": 0,
+      "detail": "axe/landmarks/headings/keyboard/reduced-motion; static reports not full WCAG certification",
+      "evidence": "evidence/verification/04-test-accessibility-smoke.log"
+    },
+    {
+      "gate": "Performance Budget / Lab",
+      "status": "PARTIAL",
+      "detail": "No new library/asset; product acceptance and responsive pass; no dedicated post-change Lighthouse score or full Core Web Vitals lab batch; field CWV NOT RUN/BLOCKED",
+      "evidence": "evidence/verification/05-product-marketing-acceptance.log; LOCAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "gate": "Responsive E2E / Design Protection",
+      "status": "PASS",
+      "detail": "Current design system and RTL unchanged; 6 widths for Human Gate; 4 products × 6 widths; 5 products × 390/1440; no new heavy imports",
+      "evidence": "evidence/verification/12-human-gate-responsive-e2e.log; 06/07 logs"
+    },
+    {
+      "gate": "Visual Regression",
+      "status": "PASS",
+      "detail": "4 product first screen pixels unchanged at all 6 widths (320×200 downsample RGB average delta threshold >15); content growth not pixel-regressed; not human visual review",
+      "evidence": "evidence/verification/06-product-search-journey-before-baseline.log; 07; VISUAL-REGRESSION.json"
+    },
+    {
+      "gate": "Sitemap Validation",
+      "status": "PASS",
+      "detail": "84 public URLs, 0 private/gone/redirect entry, self canonical; 0 GSC sitemap errors in last submitted sitemap",
+      "evidence": "seo:verify; SITEWIDE-GSC-BASELINE.json"
+    },
+    {
+      "gate": "Canonical Validation",
+      "status": "PASS",
+      "detail": "84/84 self-canonical, query variants canonicalized cleanly",
+      "evidence": "BASELINE-FREEZE.json; INDEXABILITY-REGISTER.csv"
+    },
+    {
+      "gate": "Redirect Validation",
+      "status": "PASS",
+      "detail": "511 cases checked, 7 gone; canonical routes preserved; 0 chains/loops in SEO build verification",
+      "evidence": "evidence/verification/full/qa-verify-full.log"
+    },
+    {
+      "gate": "Content Ownership Validation",
+      "status": "PASS",
+      "detail": "1 owner per pillar/intent; 18 clusters present; product pages retain commercial ownership; protected guide unchanged",
+      "evidence": "TOPICAL-QUALITY-GATE-RESULTS.json; content registry"
+    },
+    {
+      "gate": "Topical Quality Gate",
+      "status": "PASS",
+      "blockers": 0,
+      "editorialWarnings": 5,
+      "passedUnitTests": 4,
+      "evidence": "TOPICAL-QUALITY-GATE-RESULTS.json; tests/seo-topical-quality.test.mjs"
+    },
+    {
+      "gate": "Schema / Structured Data",
+      "status": "PASS",
+      "detail": "0 blocking, regressions 61 test:seo; visible FAQ parity for added FAQ; no fabricated Product offers or ratings",
+      "evidence": "STRUCTURED-DATA-VALIDATION.json; evidence/verification/13-seo-unit-tests-no-build.log"
+    },
+    {
+      "gate": "Package Evidence Unit",
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "evidence": "EVIDENCE-FRAMEWORK-VALIDATION.json; evidence/evidence-framework-verified.log"
+    },
+    {
+      "gate": "Index Build/Run",
+      "status": "PASS",
+      "detail": "Evidence index reads all SEO-15 required artifacts and hashes; not a ranking check",
+      "evidence": "EVIDENCE-INDEX.json"
+    }
+  ],
+  "notRunOrExternalBlocked": [
+    {
+      "gate": "Field Core Web Vitals",
+      "status": "BLOCKED_EXTERNAL",
+      "detail": "Field CWV not measured; no CrUX/PageSpeed authorization/API verified"
+    },
+    {
+      "gate": "GA4 Conversion",
+      "status": "BLOCKED_EXTERNAL",
+      "detail": "GA4 not verified in this run; no claim of trial/lead conversion"
+    },
+    {
+      "gate": "Search Volumes and Keyword Difficulty",
+      "status": "NOT_RUN",
+      "detail": "OpenSEO project list empty; no paid credits; UNKNOWN not zero"
+    },
+    {
+      "gate": "Live Ollama synthetic",
+      "status": "NOT_RUN",
+      "detail": "No loopback model configured; remains NOT VERIFIED"
+    },
+    {
+      "gate": "Post-deploy indexing and ranking",
+      "status": "NOT_RUN",
+      "detail": "No deployment authorized; local before/after measurements only"
+    }
+  ],
+  "notes": [
+    "do not infer PASS for untested external tools or production",
+    "PASS ≠ RELEASED",
+    "dist rebuilt after final content fix; final SEO tests and related static gates refreshed",
+    "all tests use loopback and synthetic fixtures"
+  ]
+}

@@ -1,0 +1,167 @@
+command: node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/seo-url-governance.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs tests/seo-onpage-quality.test.mjs tests/internal-link-quality.test.mjs tests/evidence-index-integrity.test.mjs tests/seo-topical-quality.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:16:25.552Z
+finishedAt: 2026-12-27T21:16:26.884Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+ok 38 - legacy search and GSC sector URLs resolve to their current equivalents
+  ---
+  duration_ms: 0.188917
+  type: 'test'
+  ...
+# Subtest: the reported aliases match in raw and encoded URL path forms
+ok 39 - the reported aliases match in raw and encoded URL path forms
+  ---
+  duration_ms: 3.688583
+  type: 'test'
+  ...
+# Subtest: unsupported methods and unknown paths do not receive public redirects
+ok 40 - unsupported methods and unknown paths do not receive public redirects
+  ---
+  duration_ms: 0.118458
+  type: 'test'
+  ...
+# Subtest: known case variants use the official public URL without losing context
+ok 41 - known case variants use the official public URL without losing context
+  ---
+  duration_ms: 0.477292
+  type: 'test'
+  ...
+# Subtest: lab aliases normalize in one hop and discard unrelated parameters
+ok 42 - lab aliases normalize in one hop and discard unrelated parameters
+  ---
+  duration_ms: 0.08975
+  type: 'test'
+  ...
+# Subtest: workspace selectors survive canonical navigation without entering analytics
+ok 43 - workspace selectors survive canonical navigation without entering analytics
+  ---
+  duration_ms: 1.114291
+  type: 'test'
+  ...
+# Subtest: lab redirects retain valid resource context for the destination product only
+ok 44 - lab redirects retain valid resource context for the destination product only
+  ---
+  duration_ms: 0.158583
+  type: 'test'
+  ...
+# Subtest: topical gate accepts routable registered owners with stable fragment and product sources
+ok 45 - topical gate accepts routable registered owners with stable fragment and product sources
+  ---
+  duration_ms: 1.502208
+  type: 'test'
+  ...
+# Subtest: missing owner and repeated ownership fail; uncertain linking is editorial only
+ok 46 - missing owner and repeated ownership fail; uncertain linking is editorial only
+  ---
+  duration_ms: 0.539834
+  type: 'test'
+  ...
+# Subtest: rejects private/redirect sitemap URLs and protected losses
+ok 47 - rejects private/redirect sitemap URLs and protected losses
+  ---
+  duration_ms: 0.167375
+  type: 'test'
+  ...
+# Subtest: historical protection resolves to its owner, and depth must be finite
+ok 48 - historical protection resolves to its owner, and depth must be finite
+  ---
+  duration_ms: 0.255375
+  type: 'test'
+  ...
+# Subtest: the real redirect manifest is an acyclic one-hop graph with safe internal targets
+ok 49 - the real redirect manifest is an acyclic one-hop graph with safe internal targets
+  ---
+  duration_ms: 3.166375
+  type: 'test'
+  ...
+# Subtest: every redirect source and gone path stays out of the sitemap and the canonical registry
+ok 50 - every redirect source and gone path stays out of the sitemap and the canonical registry
+  ---
+  duration_ms: 0.819417
+  type: 'test'
+  ...
+# Subtest: the five official product URLs are commercial canonical owners and Kernel stays shared
+ok 51 - the five official product URLs are commercial canonical owners and Kernel stays shared
+  ---
+  duration_ms: 0.254083
+  type: 'test'
+  ...
+# Subtest: redirect graph validation rejects loops, chains, self redirects, missing targets, sitemap leaks and unbounded gone entries
+ok 52 - redirect graph validation rejects loops, chains, self redirects, missing targets, sitemap leaks and unbounded gone entries
+  ---
+  duration_ms: 0.183958
+  type: 'test'
+  ...
+# Subtest: legacy content recovery redirects stay one hop and preserve campaign queries for GET and HEAD
+ok 53 - legacy content recovery redirects stay one hop and preserve campaign queries for GET and HEAD
+  ---
+  duration_ms: 0.973
+  type: 'test'
+  ...
+# Subtest: permanently removed pages return 410 for GET and HEAD and never redirect
+ok 54 - permanently removed pages return 410 for GET and HEAD and never redirect
+  ---
+  duration_ms: 0.103459
+  type: 'test'
+  ...
+# Subtest: parameter policy covers every functional and tracking parameter and bounds selectors
+ok 55 - parameter policy covers every functional and tracking parameter and bounds selectors
+  ---
+  duration_ms: 0.309667
+  type: 'test'
+  ...
+# Subtest: redirect resolution blocks external, protocol-relative and malformed paths
+ok 56 - redirect resolution blocks external, protocol-relative and malformed paths
+  ---
+  duration_ms: 0.185292
+  type: 'test'
+  ...
+# Subtest: published sitemap contract on the production Node entry point
+    # Subtest: robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+    ok 1 - robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+      ---
+      duration_ms: 181.899542
+      type: 'test'
+      ...
+    # Subtest: legacy aliases return one permanent hop and preserve the query for GET and HEAD
+    ok 2 - legacy aliases return one permanent hop and preserve the query for GET and HEAD
+      ---
+      duration_ms: 342.052791
+      type: 'test'
+      ...
+    # Subtest: public lab guides link to the authorized sign-in destination for each product
+    ok 3 - public lab guides link to the authorized sign-in destination for each product
+      ---
+      duration_ms: 6.220584
+      type: 'test'
+      ...
+    # Subtest: all lab entries require authentication and preserve the destination
+    ok 4 - all lab entries require authentication and preserve the destination
+      ---
+      duration_ms: 14.26725
+      type: 'test'
+      ...
+    # Subtest: explicit and unknown error URLs give a real 404 with custom, noindex HTML
+    ok 5 - explicit and unknown error URLs give a real 404 with custom, noindex HTML
+      ---
+      duration_ms: 14.39675
+      type: 'test'
+      ...
+    1..5
+ok 57 - published sitemap contract on the production Node entry point
+  ---
+  duration_ms: 917.246625
+  type: 'suite'
+  ...
+1..57
+# tests 61
+# suites 1
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1253.421583
+

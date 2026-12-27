@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "pages": 84,
+  "protectedKeywords": 29,
+  "blockers": [],
+  "warnings": [
+    "no direct editorial pillar relationship: T03",
+    "no direct editorial pillar relationship: T06",
+    "no direct editorial pillar relationship: T10",
+    "no direct editorial pillar relationship: T14",
+    "no direct editorial pillar relationship: T15"
+  ],
+  "scope": "Local technical checks; editorial warnings are not removal decisions. Product minimum also requires product-marketing acceptance selector."
+}

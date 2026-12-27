@@ -1,0 +1,4 @@
+pillarId,topic,canonicalOwner,intent,hasCommercialOwnership,verified,numberOfClusters,uniqueness,notes
+"governance","حوكمة الذكاء الاصطناعي والرقابة البشرية","/docs/topics/ai-governance/","informational","false","true","8","One registered owner per pillar","مراجعة الصفحات الموجودة فقط"
+"risk","تقييم مخاطر الذكاء الاصطناعي","/docs/topics/ai-risk/","informational","false","true","4","One registered owner per pillar","مراجعة الصفحات الموجودة فقط"
+"data-security","أمن استخدام الذكاء الاصطناعي وحماية البيانات","/docs/topics/ai-data-security/","informational","false","true","6","One registered owner per pillar","مراجعة الصفحات الموجودة فقط"

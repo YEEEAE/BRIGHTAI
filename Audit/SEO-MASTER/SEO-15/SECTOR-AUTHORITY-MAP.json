@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "sectors": [
+    {
+      "id": "government",
+      "owner": "/solutions/government/",
+      "topicIds": [
+        "T04",
+        "T05",
+        "T08",
+        "T10"
+      ],
+      "productIds": [
+        "human-gate",
+        "risk-engine",
+        "ledger"
+      ],
+      "references": [
+        "PDPL",
+        "SDAIA-GENAI",
+        "NCA-ECC"
+      ],
+      "scenario": "اختبار توصية مساندة في خدمة عامة، مع فصلها عن قرار يؤثر في المستفيد.",
+      "boundary": "يُحدد نطاق صلاحيات الجهة والمتطلبات؛ لا تفويض لقرار آلي."
+    },
+    {
+      "id": "finance",
+      "owner": "/solutions/finance/",
+      "support": [
+        "/knowledge/ai-governance-financial-sector/"
+      ],
+      "topicIds": [
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "productIds": [
+        "risk-engine",
+        "human-gate",
+        "ledger"
+      ],
+      "references": [
+        "PDPL",
+        "SAMA-CF"
+      ],
+      "scenario": "مراجعة مختص لتوصية قد تؤثر في عميل أو كشف احتيال ضمن نطاق موثق.",
+      "boundary": "قسم مكافحة الاحتيال لا يعمم على كل نشاط مالي أو التأمين."
+    },
+    {
+      "id": "healthcare",
+      "owner": "/solutions/healthcare/",
+      "support": [
+        "/knowledge/ai-governance-healthcare/"
+      ],
+      "topicIds": [
+        "T05",
+        "T10",
+        "T13",
+        "T16"
+      ],
+      "productIds": [
+        "human-gate",
+        "firewall",
+        "risk-engine"
+      ],
+      "references": [
+        "PDPL",
+        "SFDA-MDS-G010"
+      ],
+      "scenario": "تقييم مهمة إدارية اصطناعية وفصلها عن مخرج قد يؤثر في قرار سريري.",
+      "boundary": "لا ادعاء جهاز طبي أو ترخيص أو توصية علاجية."
+    },
+    {
+      "id": "enterprise",
+      "owner": "/solutions/enterprise/",
+      "topicIds": [
+        "T03",
+        "T07",
+        "T13",
+        "T15",
+        "T18"
+      ],
+      "productIds": [
+        "firewall",
+        "secure-chat",
+        "risk-engine"
+      ],
+      "references": [
+        "PDPL",
+        "SDAIA-ADOPT",
+        "NIST-RMF"
+      ],
+      "scenario": "ضبط قناة مساعد معتمدة وتوثيق الاستثناء وإتاحة بديل لاستخدام غير معتمد.",
+      "boundary": "لا رقابة عامة على الحسابات الخاصة ولا إثبات كشف كل Shadow AI."
+    },
+    {
+      "id": "manufacturing",
+      "owner": "/solutions/manufacturing/",
+      "topicIds": [
+        "T05",
+        "T09",
+        "T10",
+        "T13"
+      ],
+      "productIds": [
+        "risk-engine",
+        "human-gate",
+        "ledger"
+      ],
+      "references": [
+        "PDPL",
+        "NIST-RMF"
+      ],
+      "scenario": "توصية صيانة على خط واحد تخضع لمالك قرار وخطوات أمان مثبتة.",
+      "boundary": "لا اعتماد سلامة صناعية، ولا اتصال مزعوم بأنظمة تشغيل أو تنفيذ ذاتي على الخط."
+    }
+  ],
+  "coverage": "5 قطاعات حالية؛ لا صفحات مدن آلية ولا عملاء أو تكاملات مُختلقة",
+  "mapBy": "each existing sector page has distinct business problem, data sensitivity, decisions, requirements candidates and product limitations",
+  "trustBoundary": "application includes data as instructions or example only"
+}

@@ -1,0 +1,18 @@
+command: env PRODUCT_ACCEPTANCE_EVIDENCE=Audit/SEO-MASTER/SEO-15/evidence/verification/product-marketing node tests/product-marketing-acceptance.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:14:25.553Z
+finishedAt: 2026-12-27T21:14:32.474Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+firewall 390px: 5118 Arabic words, route, layout, links and interaction PASS
+firewall 1440px: 5118 Arabic words, route, layout, links and interaction PASS
+risk-engine 390px: 5476 Arabic words, route, layout, links and interaction PASS
+risk-engine 1440px: 5476 Arabic words, route, layout, links and interaction PASS
+human-gate 390px: 5049 Arabic words, route, layout, links and interaction PASS
+human-gate 1440px: 5049 Arabic words, route, layout, links and interaction PASS
+ledger 390px: 6878 Arabic words, route, layout, links and interaction PASS
+ledger 1440px: 6878 Arabic words, route, layout, links and interaction PASS
+secure-chat 390px: 6485 Arabic words, route, layout, links and interaction PASS
+secure-chat 1440px: 6485 Arabic words, route, layout, links and interaction PASS
+51 internal hrefs collected, public destinations checked, and all five lab gates verified.

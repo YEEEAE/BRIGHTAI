@@ -1,0 +1,21 @@
+{
+  "methods": [
+    "Direct answer opening defined in guide data",
+    "Stable H2 and fragment IDs",
+    "Tables/matrices",
+    "Official source list and explicit limits",
+    "Synthetic examples marked as hypothetical",
+    "HTML-first content 84 pages"
+  ],
+  "verifiedLocally": [
+    "Definitions, scoping, tables, anchors, citations in source metadata and visible limitations present"
+  ],
+  "notMeasured": [
+    "AI Overview citations",
+    "ChatGPT/Perplexity/Claude answer citation results",
+    "External authority and domain rating"
+  ],
+  "distinguish": "جاهزية الاستشهاد ≠ حدوث الاستشهاد؛ القياس الشامل SEO-21/22",
+  "questionCoverage": "302 historical candidates: 10 exact same-route matches + 1 other-route review + 1 new FAQ; free paragraphs not exhaustively evaluated",
+  "externalTools": "No purchases; OpenSEO project list empty; free crawler snippet not a quality benchmark"
+}

@@ -1,0 +1,17 @@
+{
+  "phase":"SEO-15",
+  "localBlockers":[],
+  "closedFromSeo14":[
+    {"id":"LB-01","status":"CLOSED","evidence":"SEO-14-LOCAL-VERIFICATION-CLOSURE.json / evidence/lb01-run-1..3.log"},
+    {"id":"LB-02","status":"CLOSED","evidence":"SEO-14-LOCAL-VERIFICATION-CLOSURE.json / evidence/lb02-run-1..3.log"}
+  ],
+  "limitationsNotCountedAsPass":[
+    {"id":"EX-01","item":"Search volumes, CPC, keyword difficulty, competitor SERP breadth","status":"BLOCKED_EXTERNAL","detail":"OpenSEO list_projects empty for brightai.live; no purchase; no paid API balance used. UNKNOWN is not zero."},
+    {"id":"EX-02","item":"Backlink authority","status":"BLOCKED_EXTERNAL","detail":"No connected backlink provider project; static PageRank is only simulation."},
+    {"id":"EX-03","item":"GA4 analytics and field CWV","status":"BLOCKED_EXTERNAL","detail":"No verified measurement for this run; lab accessibility performance exists only."},
+    {"id":"EX-04","item":"AI engine citation measurement","status":"NOT RUN","detail":"Readiness audited; actual AI Overview/ChatGPT/Perplexity citation not measured."},
+    {"id":"EX-05","item":"Regulatory counsel and all official source retrieval","status":"PARTIAL","detail":"Official references recorded including direct HTTP status/reset exceptions; not legal opinion or exhaustive source review."},
+    {"id":"EX-06","item":"Live synthetic Ollama","status":"NOT RUN","detail":"Unchanged from SEO-14; no loopback model configured."},
+    {"id":"EX-07","item":"Post-deployment behavior and indexing effect","status":"NOT RUN","detail":"No authorization for commit/push/deploy; local build verified against the reference HEAD."}
+  ]
+}

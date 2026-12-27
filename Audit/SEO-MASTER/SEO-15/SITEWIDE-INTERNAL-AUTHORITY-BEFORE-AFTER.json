@@ -1,0 +1,17 @@
+{
+  "method": "SEO-09 PageRank, damping .85; contextual excludes repeated/template links; static HTML only",
+  "baseline": {
+    "pages": 84,
+    "edges": 3286,
+    "contextual": 672
+  },
+  "after": {
+    "pages": 84,
+    "edges": 3309,
+    "contextual": 676
+  },
+  "evidence": [
+    "evidence/baseline-graph.json",
+    "evidence/current-graph.json"
+  ]
+}

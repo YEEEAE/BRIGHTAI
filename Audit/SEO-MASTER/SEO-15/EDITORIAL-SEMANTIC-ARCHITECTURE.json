@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "topicMap": "MASTER-TOPICAL-AUTHORITY-MAP.json",
+  "regulatoryMap": "REGULATORY-CROSS-FRAMEWORK-MAP.json",
+  "entities": [
+    {"id":"brightai","name":"BRIGHTAI","type":"Organization","schemaId":"https://brightai.live/#organization","owner":"/about/"},
+    {"id":"aigas","name":"AIGAS Suite","type":"SoftwareApplication","schemaId":"https://brightai.live/#aigas","owner":"/products/"},
+    {"id":"kernel","name":"AIGAS Kernel","type":"shared_governance_layer","owner":"/kernel/","boundary":"طبقة هوية وسياسات وتدقيق أساسي، وليست منتجًا سادسًا."},
+    {"id":"firewall","name":"AIGAS Firewall","type":"SoftwareApplication","schemaId":"https://brightai.live/products/firewall/#software","owner":"/products/firewall/"},
+    {"id":"risk-engine","name":"AIGAS Risk Engine","type":"SoftwareApplication","schemaId":"https://brightai.live/products/risk-engine/#software","owner":"/products/risk-engine/"},
+    {"id":"human-gate","name":"AIGAS Human Gate","type":"SoftwareApplication","schemaId":"https://brightai.live/products/human-gate/#software","owner":"/products/human-gate/"},
+    {"id":"ledger","name":"AIGAS Ledger","type":"SoftwareApplication","schemaId":"https://brightai.live/products/ledger/#software","owner":"/products/ledger/"},
+    {"id":"secure-chat","name":"AIGAS Secure Chat","type":"SoftwareApplication","schemaId":"https://brightai.live/products/secure-chat/#software","owner":"/products/secure-chat/"}
+  ],
+  "relationships": [
+    {"subject":"aigas","predicate":"provider","objects":["brightai"],"kind":"schema","source":"src/data/product-entities.ts"},
+    {"subject":"brightai","predicate":"hasPart","objects":["firewall","risk-engine","human-gate","ledger","secure-chat"],"kind":"schema","source":"src/data/organization.ts"},
+    {"subjects":["firewall","risk-engine","human-gate","ledger","secure-chat"],"predicate":"isPartOf","object":"aigas","kind":"schema","source":"src/data/product-entities.ts"},
+    {"subjects":["firewall","risk-engine","human-gate","ledger","secure-chat"],"predicate":"provider","object":"brightai","kind":"schema","source":"src/data/product-entities.ts"},
+    {"subject":"kernel","predicate":"sharedLayerOf","object":"aigas","kind":"editorial_not_schema","source":"/kernel/"},
+    {"subject":"firewall","predicate":"optionalTenantRulesFor","object":"secure-chat","kind":"conditional_capability","source":"src/content/product-marketing/secure-chat.md","boundary":"قواعد المؤسسة تعتمد على الشروط والاستحقاق؛ الفحص الأساسي في Secure Chat ليس مرادفًا لكل قدرات Firewall."},
+    {"subject":"secure-chat","predicate":"isNotEventSourceOf","object":"ledger","kind":"negative_boundary","source":"Audit/SEO-MASTER/SEO-14/SECURE-CHAT-LEDGER-INTEGRATION-BOUNDARY.json","boundary":"أحداث Kernel الوصفية عند اشتراطها ليست نص المحادثة ولا حدثًا من نوع Secure Chat، ولا تمكّن من تصدير المحادثة."}
+  ],
+  "productMapping": [
+    {"id":"firewall","topicIds":["T13","T14"],"signals":["قرار سياسة للطلب والمخرج","نطاق قناة التكامل","نسخة السياسة وأثر التنقيح"],"evidenceRoutes":["/products/firewall/#inspection","/governance-lab/input-policy/","/governance-lab/output-review/"],"avoid":"لا منع تسرب شامل، ولا ضمان اكتشاف حقن التعليمات أو صحة المخرج."},
+    {"id":"risk-engine","topicIds":["T09","T10","T11","T12"],"signals":["أصل محدد","مبررات الاحتمال والأثر","العلاج والخطر المتبقي"],"evidenceRoutes":["/products/risk-engine/#assessment","/resources/ai-risk-register/"],"avoid":"لا قبول آلي للخطر ولا اعتماد تنظيمي."},
+    {"id":"human-gate","topicIds":["T04","T05"],"signals":["صاحب صلاحية","حالة الطلب وسبب القرار","الصلاحية قبل التنفيذ"],"evidenceRoutes":["/products/human-gate/#decision-workspace","/resources/responsibility-evidence-matrix/"],"avoid":"لا ادعاء أن كل إجراء خارجي محمي أو أن المراجعة تضمن قرارًا صحيحًا."},
+    {"id":"ledger","topicIds":["T03","T05","T06"],"signals":["مرجع ارتباط الحدث","فاعل ونسخة سياسة","فحص وتصدير ضمن الصلاحية"],"evidenceRoutes":["/products/ledger/#evidence-lifecycle","/products/ledger/#capability-boundaries"],"avoid":"لا سلسلة كتل، ولا بحث بلغة طبيعية، ولا حجية قانونية تلقائية، ولا حفظ عام للنصوص الخام."},
+    {"id":"secure-chat","topicIds":["T11","T13","T15","T17"],"signals":["قواعد فحص الطلب والرد","فصل بيانات الطلب الوصفية عن النصوص","حدود المعالجة ومزوّد النموذج"],"evidenceRoutes":["/products/secure-chat/#boundaries","/resources/secure-chat-evaluation/","/data-handling/"],"avoid":"لا رفع ملفات أو RAG أو ذاكرة دائمة أو تصدير أو بث في المسار الحالي؛ لا ادعاء إقامة سعودية أو اعتماد إنتاجي."}
+  ],
+  "buyerJourney": [
+    {"id":"discover","intent":"informational","roles":["قيادة التحول","مالك الخدمة","فريق الحوكمة"],"question":"ما الاستخدامات التي تستحق الحوكمة أولًا؟","routes":["/docs/","/knowledge/ai-governance-saudi/","/knowledge/sdaia-ai-adoption-framework/"],"nextEvidence":"سجل أولي لحالة استخدام وغرض ومالك."},
+    {"id":"scope","intent":"implementation","roles":["الأمن السيبراني","الخصوصية","المخاطر","مالك البيانات"],"question":"ما البيانات والأثر والمتطلبات المنطبقة؟","routes":["/docs/topics/ai-risk/","/docs/topics/ai-data-security/","/knowledge/saudi-ai-law-binding-vs-guidance/","/solutions/"],"nextEvidence":"خريطة نطاق وتصنيف وضوابط قابلة للاختبار."},
+    {"id":"compare","intent":"commercial","roles":["المشتريات","معماري الحل","الامتثال"],"question":"أي أداة أو مسار يناسب النطاق والميزانية؟","routes":["/knowledge/choose-ai-governance-platform/","/knowledge/ai-vendor-assessment/","/products/","/trust/"],"nextEvidence":"معايير مقارنة لا تتضمن ادعاءات منافسين غير مثبتة."},
+    {"id":"evaluate","intent":"implementation","roles":["فريق التقييم","المراجع المخول","التدقيق الداخلي"],"question":"هل يمكن التحقق من الضابط وحدود الفشل؟","routes":["/governance-lab/","/resources/","/resources/secure-chat-evaluation/","/data-handling/"],"nextEvidence":"سيناريو اصطناعي ومخرجات قبول وفجوات؛ المختبر ليس تفعيلًا إنتاجيًا."},
+    {"id":"inquire","intent":"transactional","roles":["المشتريات","راعي المشروع","الشؤون القانونية"],"question":"ما النطاق والقبول التجاري والتشغيلي؟","routes":["/services/","/pricing/","/contact/"],"conversionOnlyNoindex":["/request-access/"],"nextEvidence":"طلب نطاق أو عرض مكتوب وقبول مستقل؛ لا يفترض سعرًا أو SLA أو شراءً أو تفعيلًا مثبتًا."}
+  ],
+  "sectors": [
+    {"id":"government","owner":"/solutions/government/","topicIds":["T04","T05","T08","T10"],"productIds":["human-gate","risk-engine","ledger"],"references":["PDPL","SDAIA-GENAI","NCA-ECC"],"scenario":"اختبار توصية مساندة في خدمة عامة، مع فصلها عن قرار يؤثر في المستفيد.","boundary":"يُحدد نطاق صلاحيات الجهة والمتطلبات؛ لا تفويض لقرار آلي."},
+    {"id":"finance","owner":"/solutions/finance/","support":["/knowledge/ai-governance-financial-sector/"],"topicIds":["T08","T09","T10","T11"],"productIds":["risk-engine","human-gate","ledger"],"references":["PDPL","SAMA-CF"],"scenario":"مراجعة مختص لتوصية قد تؤثر في عميل أو كشف احتيال ضمن نطاق موثق.","boundary":"قسم مكافحة الاحتيال لا يعمم على كل نشاط مالي أو التأمين."},
+    {"id":"healthcare","owner":"/solutions/healthcare/","support":["/knowledge/ai-governance-healthcare/"],"topicIds":["T05","T10","T13","T16"],"productIds":["human-gate","firewall","risk-engine"],"references":["PDPL","SFDA-MDS-G010"],"scenario":"تقييم مهمة إدارية اصطناعية وفصلها عن مخرج قد يؤثر في قرار سريري.","boundary":"لا ادعاء جهاز طبي أو ترخيص أو توصية علاجية."},
+    {"id":"enterprise","owner":"/solutions/enterprise/","topicIds":["T03","T07","T13","T15","T18"],"productIds":["firewall","secure-chat","risk-engine"],"references":["PDPL","SDAIA-ADOPT","NIST-RMF"],"scenario":"ضبط قناة مساعد معتمدة وتوثيق الاستثناء وإتاحة بديل لاستخدام غير معتمد.","boundary":"لا رقابة عامة على الحسابات الخاصة ولا إثبات كشف كل Shadow AI."},
+    {"id":"manufacturing","owner":"/solutions/manufacturing/","topicIds":["T05","T09","T10","T13"],"productIds":["risk-engine","human-gate","ledger"],"references":["PDPL","NIST-RMF"],"scenario":"توصية صيانة على خط واحد تخضع لمالك قرار وخطوات أمان مثبتة.","boundary":"لا اعتماد سلامة صناعية، ولا اتصال مزعوم بأنظمة تشغيل أو تنفيذ ذاتي على الخط."}
+  ],
+  "opportunities": [
+    {"id":"O01","priority":"P0","topics":["T15"],"action":"حماية دليل ChatGPT؛ استعمله للتوعية ولا تعِد استهداف سؤال الخصوصية بصفحة تجارية.","evidence":"SEO-14: 9 نقرات و44 ظهورًا خلال 28 يومًا حتى 2026-12-24؛ التاريخي منفصل.","success":"لا تغيير في المسار أو عنوانه أو H1؛ تُراجع الإشارات بعد نشر معتمد."},
+    {"id":"O02","priority":"P1","topics":["T02","T03","T13","T18"],"action":"ربط التبني بالحصر وسياسة الموظفين ومسار Shadow AI على الصفحات القائمة؛ تقديم مورد يناسب الخطوة التالية.","evidence":"دليل التبني ودليل Shadow AI والقالب العام موجودون في المصدر؛ لا قياس حجم طلب.","success":"روابط سياقية وتمايز النوايا قبل التفكير في صفحات مستقلة."},
+    {"id":"O03","priority":"P1","topics":["T07","T11","T17"],"action":"التدرج من معايير اختيار المنصة إلى تقييم المورد ولوحة أسئلة الاستضافة والنقل، دون ادعاءات منافسين.","evidence":"أدلة الاختيار والمورد والإقامة ومورد تقييم Secure Chat قائمة.","success":"مرجع قابل للمراجعة لكل ادعاء، وتشير الأسئلة التجارية إلى قنوات الاستفسار."},
+    {"id":"O04","priority":"P2","topics":["T04","T05","T06","T10"],"action":"توسيع الأمثلة القطاعية بعد تحديد الجهة والنطاق وفصل الاصطناعي عن حالات العملاء.","evidence":"صفحات حلول لخمسة قطاعات؛ حالات عملاء مثبتة غير واردة في التسليم.","success":"مراجعة قطاعية ونص رسمي وإذن نشر قبل الادعاء بنتيجة."}
+  ],
+  "limitations": [
+    "هذا توصيف تحريري من المصدر المحلي. لا يثبت الترتيب أو الاستشهاد لدى محركات الإجابات أو أن التوصيات نُفذت في الصفحة.",
+    "سجل SEO-14 لا يثبت أحجام البحث أو CPC أو KD أو الروابط الخلفية أو GEO أو GA4 أو CWV الميداني؛ تعامل معها كمجهولة لا صفر.",
+    "النوايا تحريرية، لا تعميم لصلاحية كل منتج ولا تحقق من إتاحته في الإنتاج. لا نشر جديد أو صفحات مدن أو مسار خاص في هذه المخرجات."
+  ]
+}

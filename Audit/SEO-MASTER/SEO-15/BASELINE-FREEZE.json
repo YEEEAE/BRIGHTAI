@@ -1,0 +1,83 @@
+{
+  "head": "4796412d719709050bf5091aeefa9c90dc7a9002",
+  "method": "Clean HEAD marketing build; seo:verify with loopback and Chromium; public registry HTML archive; SEO-09 graph simulation; product acceptance guide selector; SEO tests rerun in separate clean git archive.",
+  "seoVerify": {
+    "routes": 84,
+    "served200": 84,
+    "sitemap": 84,
+    "robots": 12,
+    "links": 1212,
+    "redirects": 511,
+    "gone": 7,
+    "rendered": 84,
+    "products": 5,
+    "blocking": 0,
+    "issueTypes": {}
+  },
+  "seoTests": {
+    "tests": 51,
+    "pass": 51,
+    "fail": 0,
+    "skipped": 0
+  },
+  "protectedKeywords": 29,
+  "products": [
+    {
+      "path": "/products/firewall/",
+      "arabicGuideWords": 5118,
+      "historicalWords": 5350,
+      "editorialSources": 25,
+      "uniqueAnchors": 18,
+      "contextualPct": 3.1632,
+      "clickDepth": 1
+    },
+    {
+      "path": "/products/risk-engine/",
+      "arabicGuideWords": 5476,
+      "historicalWords": 5476,
+      "editorialSources": 27,
+      "uniqueAnchors": 14,
+      "contextualPct": 3.591,
+      "clickDepth": 1
+    },
+    {
+      "path": "/products/human-gate/",
+      "arabicGuideWords": 5049,
+      "historicalWords": 5049,
+      "editorialSources": 23,
+      "uniqueAnchors": 21,
+      "contextualPct": 4.0563,
+      "clickDepth": 1
+    },
+    {
+      "path": "/products/ledger/",
+      "arabicGuideWords": 6878,
+      "historicalWords": 6878,
+      "editorialSources": 27,
+      "uniqueAnchors": 19,
+      "contextualPct": 5.172,
+      "clickDepth": 1
+    },
+    {
+      "path": "/products/secure-chat/",
+      "arabicGuideWords": 6485,
+      "historicalWords": 6485,
+      "editorialSources": 22,
+      "uniqueAnchors": 19,
+      "contextualPct": 4.4403,
+      "clickDepth": 1
+    }
+  ],
+  "notes": [
+    "Firewall: recorded 5,350 vs measured 5,118 with current acceptance selector. No changes to baseline source; historical measurement was not substituted.",
+    "Static contextual proportion is not external authority."
+  ],
+  "evidence": [
+    "evidence/baseline-public-html.tgz",
+    "evidence/baseline-inventory.json",
+    "evidence/baseline-graph.json",
+    "evidence/baseline-product.log",
+    "evidence/baseline-test-seo.log",
+    "evidence/baseline-verify.log"
+  ]
+}

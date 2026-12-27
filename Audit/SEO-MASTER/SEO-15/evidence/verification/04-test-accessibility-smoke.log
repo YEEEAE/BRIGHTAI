@@ -1,0 +1,167 @@
+command: npm run test:accessibility:smoke
+cwd: <repo>
+startedAt: 2026-12-27T21:13:47.454Z
+finishedAt: 2026-12-27T21:14:06.894Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+                },
+                "current": {
+                  "x": 731.171875,
+                  "y": 125,
+                  "width": 424.3125,
+                  "height": 77,
+                  "top": 125,
+                  "right": 1155.484375,
+                  "bottom": 202,
+                  "left": 731.171875
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00012518506579928926,
+            "atMs": 106,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 80.53125,
+                  "y": 800.015625,
+                  "width": 448.890625,
+                  "height": 24,
+                  "top": 800.015625,
+                  "right": 529.421875,
+                  "bottom": 824.015625,
+                  "left": 80.53125
+                },
+                "current": {
+                  "x": 80.53125,
+                  "y": 797.015625,
+                  "width": 448,
+                  "height": 24,
+                  "top": 797.015625,
+                  "right": 528.53125,
+                  "bottom": 821.015625,
+                  "left": 80.53125
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 731.171875,
+                  "y": 234.4375,
+                  "width": 421.109375,
+                  "height": 24,
+                  "top": 234.4375,
+                  "right": 1152.28125,
+                  "bottom": 258.4375,
+                  "left": 731.171875
+                },
+                "current": {
+                  "x": 731.171875,
+                  "y": 231.4375,
+                  "width": 421,
+                  "height": 24,
+                  "top": 231.4375,
+                  "right": 1152.171875,
+                  "bottom": 255.4375,
+                  "left": 731.171875
+                }
+              },
+              {
+                "node": "A",
+                "previous": {
+                  "x": 875.515625,
+                  "y": 277.625,
+                  "width": 62,
+                  "height": 44,
+                  "top": 277.625,
+                  "right": 937.515625,
+                  "bottom": 321.625,
+                  "left": 875.515625
+                },
+                "current": {
+                  "x": 884.03125,
+                  "y": 277.625,
+                  "width": 58.828125,
+                  "height": 44,
+                  "top": 277.625,
+                  "right": 942.859375,
+                  "bottom": 321.625,
+                  "left": 884.03125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": null,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "none",
+        "heavyResources": [
+          {
+            "name": "/_astro/workspace-context.BwFpDIZ5.js",
+            "transferSize": 162658,
+            "duration": 2.099999999627471
+          }
+        ],
+        "resourceCount": 10
+      },
+      "cssCoverage": {
+        "allRuleBytes": 13931,
+        "usedRuleBytes": 6683,
+        "estimatedUnusedPercent": 52,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/sign-up.CSeUQOm_.css",
+            "totalBytes": 9578,
+            "usedBytes": 3099,
+            "unusedPercent": 67.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3385,
+            "unusedPercent": 14.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BrandLogo.SBMmlBMi.css",
+            "totalBytes": 396,
+            "usedBytes": 199,
+            "unusedPercent": 49.7
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/auth/sign-up/ (mobile target-size)",
+      "violations": [],
+      "unavailableLinks": 3
+    },
+    {
+      "path": "/docs/design-system/ (error association)",
+      "errorAssociation": {
+        "invalid": true,
+        "errorReferenced": true,
+        "errorVisible": true
+      }
+    },
+    {
+      "path": "/docs/design-system/ (dialog interaction)",
+      "focusTrap": {
+        "wrapsForward": true,
+        "wrapsBackward": true,
+        "activeAfterForward": {
+          "tag": "button",
+          "id": "",
+          "insideDialog": true
+        },
+        "focusRemainsTrapped": true
+      }
+    }
+  ],
+  "failures": []
+}
+

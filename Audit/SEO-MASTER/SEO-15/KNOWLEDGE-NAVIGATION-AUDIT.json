@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "phase": "SEO-15",
+  "existingComponents": [
+    "knowledgeHubs in src/data/knowledge-hubs.ts",
+    "docs topic hub CollectionPage",
+    "ArticleContext",
+    "ProductJourneyLinks",
+    "PageShell breadcrumbs",
+    "resources index",
+    "sector index"
+  ],
+  "changes": [
+    {
+      "target": "/docs/topics/ai-governance/",
+      "change": "Expose 5 existing guides in hub guides list; retain 4 prior list entries",
+      "outcome": "Guide grouping for adoption/inventory/training/platform/guidance"
+    },
+    {
+      "target": "/docs/topics/ai-data-security/",
+      "change": "Expose residency and Shadow AI existing guides",
+      "outcome": "Data-security grouping includes operational security and residency"
+    },
+    {
+      "target": "/knowledge/sdaia-ai-adoption-framework/",
+      "change": "Add conditional Shadow AI step as link to existing guide",
+      "outcome": "Cross-link without implying mandatory extension of SDAIA framework"
+    },
+    {
+      "target": "guide related links",
+      "change": "Add 3 related references and FAQ procurement answer",
+      "outcome": "Contextual authority and answer coverage without competing sales page"
+    }
+  ],
+  "measurements": {
+    "sitemapPages": 84,
+    "internalLinks": 4,
+    "linkPublishers": 6,
+    "newPages": 0,
+    "missingHubs": 0,
+    "discoveredByCrawl": "awaiting deploy"
+  },
+  "limitations": [
+    "No search UI created",
+    "Topic discovery uses static HTML links and native HTML content, not JS-only navigation",
+    "Navigation appearance and click-through are not measured"
+  ],
+  "evidence": [
+    "evidence/current-inventory.json",
+    "CONTEXTUAL-LINK-REGISTER.csv",
+    "evidence/verification/02-seo-onpage-audit-check.log"
+  ],
+  "structure": "Pillar → Cluster → Articles / Labs / Resources; guide → product route with existing contextual links; hub links remain editorial and not reciprocal boilerplate."
+}

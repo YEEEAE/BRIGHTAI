@@ -1,18 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, generateKeyPairSync, randomUUID } from 'node:crypto';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import pg from 'pg';
-import { grantProduct, installSchema, localDatabaseUrl } from './helpers/database.mjs';
+import { grantProduct, installSchema } from './helpers/database.mjs';
+import { provisionChatAssessment, seo15Database, startSecureChatLab } from './helpers/secure-chat-lab-fixture.mjs';
+import { useEnv } from './helpers/security-env.mjs';
 import { syntheticChatModel } from './helpers/secure-chat-model.mjs';
+import { buildSyntheticRequest } from '../src/server/governance/synthetic-scenarios.mjs';
 import * as models from '../src/server/secure-chat/models.mjs';
+import './helpers/no-egress.mjs';
 
-test('Secure Chat routes with real local auth verification, Postgres and captured transports', async t => {
-  const connectionString = localDatabaseUrl('CHAT_SECURITY_TEST_DATABASE_URL');
-  assert.ok(connectionString, 'A fresh local PostgreSQL database is required');
+test('LB-01: unapproved legacy payload is refused before provider transport', async t => {
+  const connectionString = seo15Database('CHAT_SECURITY_TEST_DATABASE_URL').href;
   const db = new pg.Client({ connectionString });
   await db.connect();
   t.after(() => db.end());
@@ -53,8 +56,21 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   const jwk = { ...await exportJWK(publicKey), kid: 'fixture', alg: 'EdDSA' };
   const runtimeUrl = new URL(connectionString);
   runtimeUrl.username = 'aigas_app_login';
-  Object.assign(process.env, {
+  runtimeUrl.password = '';
+  const origin = 'https://app.example.invalid';
+  const ledgerKey = generateKeyPairSync('ed25519').privateKey.export({ type: 'pkcs8', format: 'pem' });
+  useEnv(t, {
     DATABASE_URL: runtimeUrl.href, AIGAS_DB_RUNTIME_ROLE: 'aigas_runtime',
+    AIGAS_API_ORIGINS: origin, AIGAS_GOVERNANCE_GATEWAY: undefined,
+    AIGAS_GOVERNANCE_POLICY: JSON.stringify({
+      version: 'seo15-synthetic-governance', rules: [{
+        id: randomUUID(), name: 'Synthetic input', match_type: 'CONTAINS', pattern: 'SYNTHETIC',
+        action: 'ALLOW', priority: 1, version: 1, enabled: true,
+      }],
+    }),
+    AIGAS_LEDGER_KEYRING: JSON.stringify({ keys: [
+      { key_id: 'seo15-fixture-event', role: 'EVENT', status: 'ACTIVE', private_key: ledgerKey },
+    ] }),
     NEON_AUTH_BASE_URL: issuer, NEON_AUTH_JWKS_URL: issuer + '/jwks',
     GROQ_MODEL: model.providerModel, GROQ_API_KEY: 'synthetic-provider-key',
     AIGAS_GROQ_BUDGET_FILE: budget, AIGAS_GROQ_DAILY_BUDGET_USD: '1', AIGAS_GROQ_MONTHLY_BUDGET_USD: '1',
@@ -69,31 +85,20 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   });
 
   const input = 'SYNTHETIC CHATINPUTCANARY dev@example.invalid';
-  const output = 'SYNTHETIC CHATOUTPUTCANARY ١٢٣٤٥٦٧٨٩٠';
-  const errorText = 'UPSTREAMERRORCANARY';
   const canaries = /CHATINPUTCANARY|CHATOUTPUTCANARY|UPSTREAMERRORCANARY|dev@example\.invalid|1234567890|١٢٣٤٥٦٧٨٩٠/;
   const providerCalls = [], telemetry = [], logs = [];
   for (const method of ['log', 'info', 'debug', 'warn', 'error']) t.mock.method(console, method, (...args) => logs.push(args));
-  let mode = 'success', notifyProvider;
   t.mock.method(globalThis, 'fetch', async (url, init) => {
-    const host = new URL(url).hostname;
-    if (host === 'auth.example.invalid') return Response.json({ keys: [jwk] });
-    if (host === 'analytics.example.invalid' || host === 'sentry.example.invalid') {
-      telemetry.push({ host, body: init.body });
+    const target = new URL(url);
+    if (target.href === `${issuer}/jwks`) return Response.json({ keys: [jwk] });
+    if (['analytics.example.invalid', 'sentry.example.invalid'].includes(target.hostname)) {
+      telemetry.push(init.body);
       return new Response(null, { status: 204 });
     }
-    assert.equal(host, 'api.groq.com');
-    providerCalls.push(JSON.parse(init.body));
-    notifyProvider?.();
-    if (mode === 'wait') return new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(Error(errorText)), { once: true }));
-    if (mode === 'unavailable') return new Response(errorText, { status: 503 });
-    if (mode === 'rate') return new Response(errorText, { status: 429 });
-    if (mode === 'tool') return Response.json({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: output, tool_calls: [{}] } }],
-      usage: { prompt_tokens: 30, completion_tokens: 10, total_tokens: 40 } });
-    return Response.json({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: output } }],
-      usage: { prompt_tokens: 30, completion_tokens: 10, total_tokens: 40 } });
+    if (target.hostname === 'api.groq.com' && target.pathname === '/openai/v1/models') return Response.json({ data: [] });
+    providerCalls.push('unexpected transport invocation');
+    throw new Error('Unexpected outbound request in a refusal-only fixture');
   });
-  const origin = 'https://app.example.invalid';
   const request = (route, method, data, signal) => ({
     request: new Request(`${origin}/app/api/secure-chat/${route}/?workspace=${tenant}`, {
       method, signal, headers: { origin, authorization: `Bearer ${token}`, 'content-type': 'application/json' },
@@ -114,14 +119,13 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
 
   const list = async () => (await GET(request('models', 'GET'))).json();
   assert.equal((await list()).available, true);
-  const success = await send();
-  const data = await success.json();
-  assert.equal(success.status, 200, JSON.stringify(data));
-  assert.match(data.reply, /CHATOUTPUTCANARY.*\[بيانات منقحة\]/);
-  assert.match(data.submittedText, /CHATINPUTCANARY.*\[بيانات منقحة\]/);
-  assert.deepEqual(Object.keys(providerCalls[0].messages[0]).sort(), ['content', 'role']);
-  assert.equal(providerCalls[0].stream, false);
-  assert.doesNotMatch(JSON.stringify(providerCalls[0]), /dev@example\.invalid|CHATOUTPUTCANARY/);
+  const refusedId = randomUUID();
+  await refused(send({ requestId: refusedId }), 'PROCESSING_ENVELOPE_NOT_APPROVED', 403);
+  const rejected = (await db.query('SELECT state,total_tokens FROM aigas_sc_requests WHERE id=$1', [refusedId])).rows[0];
+  assert.ok(rejected && rejected.state !== 'SUCCEEDED' && rejected.total_tokens === null);
+  const untrusted = request('messages', 'POST', {});
+  await refused(POST({ request: new Request(untrusted.request, { headers: { Origin: 'https://untrusted.example.invalid' } }) }),
+    'ORIGIN_REJECTED', 403);
   for (const [fields, code, status] of [
     [{ systemPrompt: 'SYNTHETIC free-form field' }, 'INVALID_BODY', 400],
     // The API body schema allows only user/assistant history, so an injected
@@ -129,12 +133,8 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
     [{ history: [{ role: 'system', content: 'SYNTHETIC role fixture' }, { role: 'assistant', content: input }] }, 'INVALID_BODY', 400],
     [{ message: 'SYNTHETIC password: synthetic-secret-value' }, 'SENSITIVE_CONTENT_BLOCKED', 422],
     [{ message: 'SYNTHETIC ' + 'ع'.repeat(1800) }, 'CONTEXT_LIMIT', 413],
-    [{ requestId: data.requestId }, 'REQUEST_ALREADY_SEEN', 409],
+    [{ requestId: refusedId }, 'REQUEST_ALREADY_SEEN', 409],
   ]) await refused(send(fields), code, status);
-  assert.equal(providerCalls.length, 1);
-  process.env.AIGAS_SC_TENANT_REQUESTS_PER_DAY = '1';
-  await refused(send(), 'USAGE_LIMIT_REACHED', 429);
-  process.env.AIGAS_SC_TENANT_REQUESTS_PER_DAY = '100';
   await db.query('REVOKE UPDATE ON aigas_sc_requests FROM aigas_runtime');
   try {
     assert.equal((await list()).availabilityCode, 'USAGE_POLICY_NOT_READY');
@@ -149,28 +149,12 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
   assert.equal((await list()).available, false);
   await refused(send(), 'BUDGET_STORE_UNAVAILABLE', 503);
   await restoreBudget();
-  assert.equal(providerCalls.length, 1);
-
-  mode = 'rate';
-  await refused(send(), 'GROQ_RATE_LIMIT', 429);
-  assert.equal(providerCalls.length, 2, 'the body is submitted once at most');
-  mode = 'tool';
-  await refused(send(), 'INVALID_PROVIDER_REPLY', 502);
-  mode = 'unavailable';
-  await refused(send(), 'PROVIDER_REJECTED', 502);
-  mode = 'wait';
-  await refused(send(), 'PROVIDER_TIMEOUT', 504);
-  const controller = new AbortController();
   const requestId = randomUUID();
-  const started = new Promise(resolve => { notifyProvider = resolve; });
-  const pending = send({ requestId }, controller.signal);
-  await started;
   const cancellation = await DELETE(request('messages', 'DELETE', { requestId }));
+  assert.equal(cancellation.status, 200);
   assert.equal((await cancellation.json()).state, 'CANCEL_PENDING');
-  controller.abort();
-  await refused(pending, 'REQUEST_CANCELLED', 409);
-  const cancelled = (await db.query('SELECT state,total_tokens FROM aigas_sc_requests WHERE id=$1', [requestId])).rows[0];
-  assert.deepEqual(cancelled, { state: 'CANCELLED', total_tokens: null });
+  await refused(send({ requestId }), 'REQUEST_CANCELLED', 409);
+  assert.equal((await db.query('SELECT 1 FROM aigas_sc_requests WHERE id=$1', [requestId])).rowCount, 0);
 
   const evidence = (await db.query(`SELECT row_to_json(x) AS evidence FROM aigas_kernel_policy_decisions x
     UNION ALL SELECT row_to_json(x) FROM aigas_audit_events x
@@ -179,8 +163,68 @@ test('Secure Chat routes with real local auth verification, Postgres and capture
     UNION ALL SELECT row_to_json(x) FROM aigas_ld_events x`)).rows;
   assert.ok(evidence.some(row => row.evidence.event_type === 'kernel.audit.recorded'));
   assert.doesNotMatch(JSON.stringify(evidence), canaries);
-  assert.ok(telemetry.some(event => event.host === 'sentry.example.invalid'));
-  assert.ok(telemetry.some(event => event.host === 'analytics.example.invalid'));
-  assert.doesNotMatch(JSON.stringify(telemetry), canaries);
-  assert.doesNotMatch(JSON.stringify(logs), canaries);
+  assert.equal(providerCalls.length, 0);
+  assert.ok(!canaries.test(JSON.stringify(telemetry)), 'No content in telemetry');
+  assert.ok(!canaries.test(JSON.stringify(logs)), 'No content in logs');
+  t.diagnostic(JSON.stringify({
+    regression: 'LB-01', case: 'legacy-refusal', postgresMajor: 18, status: 403,
+    code: 'PROCESSING_ENVELOPE_NOT_APPROVED', fixtureDispatches: 0, contentInEvidence: false,
+  }));
+});
+
+test('LB-01: the real trial API authorizes only the reviewed registered scenario', { timeout: 30000 }, async t => {
+  const fixture = await startSecureChatLab(t);
+  const { request } = await import(process.env.BRIGHTAI_PLAYWRIGHT_MODULE ?? 'playwright');
+  const context = await request.newContext({ ignoreHTTPSErrors: true });
+  t.after(() => context.dispose());
+  const { assessment, post } = await provisionChatAssessment(context, fixture);
+  const scenario = buildSyntheticRequest({
+    product: 'secure-chat', operation: 'trial-completion', parameters: { topic: 'governance', detail: 'standard' },
+  });
+  const payload = {
+    text: scenario.messages[1].content, mode: 'live', phase: 'send',
+    operation_id: randomUUID(), conversation_id: randomUUID(), assessment_id: assessment.id,
+    synthetic: { scenario_id: scenario.scenarioId, parameters: scenario.parameters },
+  };
+  const submit = async data => {
+    const response = await post('secure-chat', data);
+    assert.match(response.headers()['cache-control'], /no-store/);
+    return { status: response.status(), result: await response.json() };
+  };
+  const unreviewed = await submit(payload);
+  assert.equal(unreviewed.status, 409);
+  assert.equal(unreviewed.result.code, 'CHAT_REVIEW_REQUIRED');
+  const custom = { ...payload, operation_id: randomUUID(), text: 'طلب اختبار اصطناعي خارج السيناريو المسجل.' };
+  const customReview = await submit({ ...custom, phase: 'review' });
+  assert.equal(customReview.status, 200, customReview.result.code);
+  assert.equal(customReview.result.mode, 'PREFLIGHT');
+  const customSend = await submit(custom);
+  assert.equal(customSend.status, 403);
+  assert.equal(customSend.result.code, 'PROCESSING_ENVELOPE_NOT_APPROVED');
+  const review = await submit({ ...payload, phase: 'review' });
+  assert.equal(review.status, 200, review.result.code);
+  assert.equal(review.result.mode, 'PREFLIGHT');
+  assert.equal((await fixture.providerCalls()).length, 0);
+  const completion = await submit(payload);
+  assert.equal(completion.status, 200, completion.result.code);
+  assert.equal(completion.result.intelligence.authority, 'ADVISORY_ONLY');
+  assert.equal(completion.result.generative_ui.contract, 'aigas-generative-ui-v1');
+  assert.ok(completion.result.reply.includes('SEO15OUTPUTCANARY'));
+  const dispatches = await fixture.providerCalls();
+  assert.equal(dispatches.length, 1);
+  assert.equal(dispatches[0].operation, 'secure-chat/trial-completion');
+  const replay = await submit(payload);
+  assert.equal(replay.status, 409);
+  assert.equal(replay.result.code, 'CHAT_ALREADY_DISPATCHED');
+  assert.equal((await fixture.providerCalls()).length, 1);
+  const events = (await fixture.db.query(`SELECT event_type,payload FROM aigas_trial_ledger
+    WHERE payload->>'correlation_id'=$1 ORDER BY sequence_no`, [payload.operation_id])).rows;
+  assert.deepEqual(events.map(event => event.event_type).filter(event => event.startsWith('secure_chat.')),
+    ['secure_chat.preflight', 'secure_chat.dispatched', 'secure_chat.completion']);
+  assert.ok(!JSON.stringify(events).includes('SEO15OUTPUTCANARY'), 'No content in matched audit events');
+  t.diagnostic(JSON.stringify({
+    regression: 'LB-01', case: 'authorized-synthetic-trial', postgresMajor: 18,
+    unreviewed: 409, unregistered: 403, review: 200, completion: 200, replay: 409,
+    fixtureDispatches: 1, contentInEvidence: false,
+  }));
 });

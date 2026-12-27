@@ -1,0 +1,9 @@
+id,opportunity,intentWeight20,demand15,rankingOpportunity15,productFit15,conversion10,topicAuthority10,citationReadiness10,ease5,total100,evidenceConfidence,decision,limitation
+OP15-01,Sector government canonical query and distinct page evidence,20,15,15,15,10,10,10,5,100,HIGH,EXPAND EXISTING EVIDENCE,Numeric demand is not search volume; weight reflects weighting rubric not a measured score. GSC visibility data present; no title change was made in this stage.
+OP15-02,Finance canonical banking governance guide linkage,20,15,15,15,10,10,10,5,100,HIGH,KEEP OWNER AND MONITOR,No competitor/volume data; existing page is canonical owner visible on page 2. Weighting qualitative.
+OP15-03,Healthcare administrative vs clinical decision boundary,20,15,15,15,10,10,10,5,100,HIGH,KEEP OWNER AND MONITOR,Do not add clinical claims; query page rows visible.
+OP15-04,Governance hub adoption and regulatory implementation navigation,10,15,15,15,10,10,10,5,90,MEDIUM-HIGH,IMPLEMENTED: add existing guide links,UNKNOWN keyword difficulty and hidden queries.
+OP15-05,Data security hub data residency and Shadow AI navigation,10,15,15,15,10,10,10,5,90,MEDIUM-HIGH,IMPLEMENTED: add existing guide links,UNKNOWN query volume; no new pages.
+OP15-06,AI vendor procurement FAQ,20,10,10,15,10,5,10,5,85,MEDIUM,IMPLEMENTED: add precise FAQ,Numeric demand is qualitative; not claimed measured.
+OP15-07,Saudi talent and employment AI guidance,10,10,5,15,10,5,5,5,65,LOW,REFER to /docs/topics/ai-governance and human oversight,No content page created; independent intent/evidence not proven.
+OP15-08,Vendor product comparisons and sector case studies,20,10,5,15,10,10,10,5,85,UNKNOWN,DEFER UNTIL EVIDENCE,Do not invent competitor claims or customer results.

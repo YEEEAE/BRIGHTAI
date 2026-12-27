@@ -1,0 +1,7 @@
+asset,verified,integratedFrom,decision,topics,notes
+"/resources/ai-use-policy/","true","/knowledge/data-classification-for-ai/","USE_EXISTING","governance | security | risk","لا أصل جديد هذه المرحلة؛ مكتبة الأصول الكاملة في SEO-19"
+"/resources/ai-risk-register/","true","/knowledge/ai-risk-assessment/","USE_EXISTING","governance | security | risk","لا أصل جديد هذه المرحلة؛ مكتبة الأصول الكاملة في SEO-19"
+"/resources/responsibility-evidence-matrix/","true","/knowledge/ai-inventory-register/","USE_EXISTING","governance | security | risk","لا أصل جديد هذه المرحلة؛ مكتبة الأصول الكاملة في SEO-19"
+"/resources/secure-chat-evaluation/","true","/knowledge/protect-company-data-chatgpt/","USE_EXISTING","governance | security | risk","لا أصل جديد هذه المرحلة؛ مكتبة الأصول الكاملة في SEO-19"
+"/resources/human-review-checklist.md","true","/knowledge/ai-governance-committee-raci/ | /knowledge/ai-audit-trail/","USE_EXISTING","human oversight | audit","أصل ثابت مسجل في الكتالوج"
+"/resources/ai-evidence-register-checklist.md","true","/knowledge/ai-governance-committee-raci/ | /knowledge/ai-audit-trail/","USE_EXISTING","human oversight | audit","أصل ثابت مسجل في الكتالوج"

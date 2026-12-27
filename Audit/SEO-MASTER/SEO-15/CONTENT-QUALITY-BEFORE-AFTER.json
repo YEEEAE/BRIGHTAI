@@ -1,0 +1,136 @@
+{
+  "rubric": {
+    "scale": "0–4",
+    "criteria": [
+      "originality",
+      "technicalAccuracy",
+      "informationGain",
+      "practicalUtility",
+      "searchIntentSatisfaction",
+      "evidenceQuality",
+      "sourceFreshness",
+      "readability",
+      "semanticCompleteness",
+      "commercialRelevance",
+      "citationReadiness"
+    ],
+    "note": "تقييم داخلي تحريري محلي على أساس وجود تغطية ومصادر وحدود؛ ليس تقييم خبراء خارجيين ولا إشارة ترتيب."
+  },
+  "pages": [
+    {
+      "path": "/docs/topics/ai-governance/",
+      "priority": "P1",
+      "gap": "أدلة التبني والحصر والاختيار والتنظيم موجودة في المخزون وقد اختفت من مداخل مركز الحوكمة",
+      "gain": "ربط 4 أدلة مكتوبة إلى مركز الحوكمة بالإضافة إلى رابطن سابقين بها",
+      "scoreBefore": {
+        "informationGain": 2,
+        "commercialRelevance": 2,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "scoreAfter": {
+        "informationGain": 3,
+        "commercialRelevance": 3,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "sourceChange": "المحتوى أُضيف إلى المصدر وله بناء HTML وحقيقة GSC مصدر للطلب موجود بالفعل",
+      "supportingUrls": [
+        "/docs/"
+      ]
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "priority": "P1",
+      "gap": "إقامة البيانات وShadow AI بلا مدخل مباشر في المحور رغم وجودهما",
+      "gain": "إضافة 2 رابط دليلي إلى تحقيق عملي وخطوته في التصنيف والتقييم",
+      "scoreBefore": {
+        "informationGain": 2,
+        "commercialRelevance": 2,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "scoreAfter": {
+        "informationGain": 3,
+        "commercialRelevance": 3,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "sourceChange": "المحتوى أُضيف إلى المصدر وله بناء HTML وحقيقة GSC مصدر للطلب موجود بالفعل",
+      "supportingUrls": [
+        "/docs/"
+      ]
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "priority": "P2",
+      "gap": "سلسلة التنفيذ غطّت الجرد والسياسة والمخاطر وتركت الظهور غير المعتمد بلا مسار",
+      "gain": "إضافة خطوة مشروطة للكشف والتحقق مع تنبيه الصلة لـNCA ECC/أمنها",
+      "scoreBefore": {
+        "informationGain": 2,
+        "commercialRelevance": 2,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "scoreAfter": {
+        "informationGain": 3,
+        "commercialRelevance": 3,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "sourceChange": "المحتوى أُضيف إلى المصدر وله بناء HTML وحقيقة GSC مصدر للطلب موجود بالفعل",
+      "supportingUrls": [
+        "/knowledge/shadow-ai-detection/"
+      ]
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "priority": "P2",
+      "gap": "سؤال المشتريات الخاص بحوكمة الذكاء الاصطناعي لم يكن مفصّلًا في دليل تقييم المورد",
+      "gain": "إجابة شراء صريحة في دليل المورد تربط المتطلبات المنطبقة بالاختبار والأدلة وكلفة الدخول والخروج دون ادعاء قائمة نظامية موحدة",
+      "scoreBefore": {
+        "informationGain": 2,
+        "commercialRelevance": 2,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "scoreAfter": {
+        "informationGain": 3,
+        "commercialRelevance": 3,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "sourceChange": "المحتوى أُضيف إلى المصدر وله بناء HTML وحقيقة GSC مصدر للطلب موجود بالفعل",
+      "supportingUrls": [
+        "/knowledge/choose-ai-governance-platform/",
+        "/products/risk-engine/"
+      ]
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "priority": "P2",
+      "gap": "نقل البيانات مفهوم دون سؤال صاحب الشراء",
+      "gain": "دليل السؤال الشرائي يوصّل تفاصيل الإقامة ومقارنة الخطط إلى دليل المورد السياقي",
+      "scoreBefore": {
+        "informationGain": 2,
+        "commercialRelevance": 2,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "scoreAfter": {
+        "informationGain": 3,
+        "commercialRelevance": 3,
+        "citationReadiness": 3,
+        "evidenceQuality": 3
+      },
+      "sourceChange": "المحتوى أُضيف إلى المصدر وله بناء HTML وحقيقة GSC مصدر للطلب موجود بالفعل",
+      "supportingUrls": [
+        "/knowledge/ai-vendor-assessment/",
+        "/knowledge/pdpl-and-ai/"
+      ]
+    }
+  ],
+  "mappedGapRows": 4,
+  "otherPages": "لم تغير التوثيق/العنوان لأي منتج أو الأدلة المحمية",
+  "sourceNote": "الأدلة مصدرها onpage-current.json وcurrent-inventory.json; القيمة 3 من 4 تقدير وجود عناصر لا معدل أداء"
+}

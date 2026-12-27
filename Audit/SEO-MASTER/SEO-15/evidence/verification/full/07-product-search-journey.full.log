@@ -1,0 +1,11 @@
+command: node tests/product-search-journey.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:15:24.754Z
+finishedAt: 2026-12-27T21:15:44.978Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+{"product":"firewall","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"risk-engine","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"ledger","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"secure-chat","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}

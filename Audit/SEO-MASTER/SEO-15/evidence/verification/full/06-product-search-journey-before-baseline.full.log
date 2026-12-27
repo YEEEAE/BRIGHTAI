@@ -1,0 +1,35 @@
+command: env BEFORE_DIST=/private/var/folders/md/ply6x_qd1k3gzt5vvg5ksnrr0000gn/T/seo15.szYQgD/baseline node tests/product-search-journey.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:14:48.019Z
+finishedAt: 2026-12-27T21:15:19.741Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+{"product":"firewall","width":320,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","width":390,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","width":768,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","width":1024,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","width":1440,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","width":1920,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"firewall","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"risk-engine","width":320,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","width":390,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","width":768,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","width":1024,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","width":1440,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","width":1920,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"risk-engine","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"ledger","width":320,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","width":390,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","width":768,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","width":1024,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","width":1440,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","width":1920,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"ledger","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"secure-chat","width":320,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","width":390,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","width":768,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","width":1024,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","width":1440,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","width":1920,"overflow":0,"firstScreenRGBDelta":0}
+{"product":"secure-chat","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}

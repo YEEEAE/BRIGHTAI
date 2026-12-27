@@ -1,0 +1,383 @@
+command: node --test tests/security-headers-edge.test.mjs tests/security-t19-auth.test.mjs tests/security-t19-boundary.test.mjs tests/security-t19-egress.test.mjs tests/security-t19-secrets.test.mjs tests/supply-chain-t19.test.mjs tests/product-navigation.test.mjs tests/product-readiness.test.mjs tests/seo-page-registry.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:16:11.241Z
+finishedAt: 2026-12-27T21:16:11.843Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+TAP version 13
+# Subtest: all five product entry paths preserve only canonical allowlisted destinations
+ok 1 - all five product entry paths preserve only canonical allowlisted destinations
+  ---
+  duration_ms: 1.445209
+  type: 'test'
+  ...
+# Subtest: external, encoded, recursive and non-product return paths cannot redirect
+ok 2 - external, encoded, recursive and non-product return paths cannot redirect
+  ---
+  duration_ms: 0.243459
+  type: 'test'
+  ...
+# Subtest: only a server-authorized product and canonical tenant selector produce a destination
+ok 3 - only a server-authorized product and canonical tenant selector produce a destination
+  ---
+  duration_ms: 0.329083
+  type: 'test'
+  ...
+# Subtest: all product claims are traceable and only synthetic demonstrations are evidenced
+ok 4 - all product claims are traceable and only synthetic demonstrations are evidenced
+  ---
+  duration_ms: 1.432375
+  type: 'test'
+  ...
+# Subtest: pilot and production require independent, scoped, unexpired owner decisions
+ok 5 - pilot and production require independent, scoped, unexpired owner decisions
+  ---
+  duration_ms: 0.148917
+  type: 'test'
+  ...
+# Subtest: edge and Node emit the identical header set for every surface
+ok 6 - edge and Node emit the identical header set for every surface
+  ---
+  duration_ms: 24.262667
+  type: 'test'
+  ...
+# Subtest: the edge CSP hash covers the exact snippet the Worker injects
+ok 7 - the edge CSP hash covers the exact snippet the Worker injects
+  ---
+  duration_ms: 0.307875
+  type: 'test'
+  ...
+# Subtest: hardenEdgeResponse puts all six on HTML and leaves non-HTML untouched
+ok 8 - hardenEdgeResponse puts all six on HTML and leaves non-HTML untouched
+  ---
+  duration_ms: 1.559916
+  type: 'test'
+  ...
+# Subtest: public pages allow the built page assets and no unsafe inline scripts
+ok 9 - public pages allow the built page assets and no unsafe inline scripts
+  ---
+  duration_ms: 0.396333
+  type: 'test'
+  ...
+# Subtest: a well-formed EdDSA token yields only the user id and issue time
+ok 10 - a well-formed EdDSA token yields only the user id and issue time
+  ---
+  duration_ms: 5.311292
+  type: 'test'
+  ...
+# Subtest: alg none, HS256 and an unknown algorithm are refused
+ok 11 - alg none, HS256 and an unknown algorithm are refused
+  ---
+  duration_ms: 2.556333
+  type: 'test'
+  ...
+# Subtest: expired, over-age, wrong-issuer and wrong-audience tokens are refused
+ok 12 - expired, over-age, wrong-issuer and wrong-audience tokens are refused
+  ---
+  duration_ms: 3.354625
+  type: 'test'
+  ...
+# Subtest: non-uuid, anonymous and impersonated subjects are refused
+ok 13 - non-uuid, anonymous and impersonated subjects are refused
+  ---
+  duration_ms: 1.648125
+  type: 'test'
+  ...
+# Subtest: a token signed by a foreign key is refused
+ok 14 - a token signed by a foreign key is refused
+  ---
+  duration_ms: 1.597583
+  type: 'test'
+  ...
+# Subtest: sign-out revocation rejects malformed subjects before using the database
+ok 15 - sign-out revocation rejects malformed subjects before using the database
+  ---
+  duration_ms: 0.098542
+  type: 'test'
+  ...
+# Subtest: auth configuration refuses non-https, credential-bearing and cross-origin pairs
+ok 16 - auth configuration refuses non-https, credential-bearing and cross-origin pairs
+  ---
+  duration_ms: 1.256125
+  type: 'test'
+  ...
+# Subtest: origin trust never follows a forwarded host and refuses foreign origins
+ok 17 - origin trust never follows a forwarded host and refuses foreign origins
+  ---
+  duration_ms: 10.305625
+  type: 'test'
+  ...
+# Subtest: production loopback is trusted only on the configured bind and port
+ok 18 - production loopback is trusted only on the configured bind and port
+  ---
+  duration_ms: 0.618875
+  type: 'test'
+  ...
+# Subtest: encoded separators and traversal cannot reach an API or private surface
+ok 19 - encoded separators and traversal cannot reach an API or private surface
+  ---
+  duration_ms: 0.337125
+  type: 'test'
+  ...
+# Subtest: unknown routes and unsupported methods are refused with the API contract
+ok 20 - unknown routes and unsupported methods are refused with the API contract
+  ---
+  duration_ms: 21.417042
+  type: 'test'
+  ...
+# Subtest: unknown, repeated or malformed query parameters are refused
+ok 21 - unknown, repeated or malformed query parameters are refused
+  ---
+  duration_ms: 2.33125
+  type: 'test'
+  ...
+# Subtest: an idempotency key is accepted only on the routes that define one
+ok 22 - an idempotency key is accepted only on the routes that define one
+  ---
+  duration_ms: 0.557875
+  type: 'test'
+  ...
+# Subtest: handler responses cannot open CORS or skip no-store caching
+ok 23 - handler responses cannot open CORS or skip no-store caching
+  ---
+  duration_ms: 0.910334
+  type: 'test'
+  ...
+# Subtest: an application error body cannot leak an internal message or stack
+ok 24 - an application error body cannot leak an internal message or stack
+  ---
+  duration_ms: 2.854791
+  type: 'test'
+  ...
+# Subtest: a thrown handler error is a generic 500, never the thrown value
+ok 25 - a thrown handler error is a generic 500, never the thrown value
+  ---
+  duration_ms: 0.55725
+  type: 'test'
+  ...
+# Subtest: cross-tenant references are a conflict, never a replay
+ok 26 - cross-tenant references are a conflict, never a replay
+  ---
+  duration_ms: 1.167875
+  type: 'test'
+  ...
+# Subtest: identifier lookups bind parameters and never interpolate request values
+ok 27 - identifier lookups bind parameters and never interpolate request values
+  ---
+  duration_ms: 0.442292
+  type: 'test'
+  ...
+# Subtest: security headers keep script-src free of unsafe-eval and inline scripts
+ok 28 - security headers keep script-src free of unsafe-eval and inline scripts
+  ---
+  duration_ms: 0.724666
+  type: 'test'
+  ...
+# Subtest: CSRF: a trusted origin is required and a foreign one is refused for form posts
+ok 29 - CSRF: a trusted origin is required and a foreign one is refused for form posts
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  ...
+# Subtest: only the approved Groq origin and path may be reached
+ok 30 - only the approved Groq origin and path may be reached
+  ---
+  duration_ms: 0.957541
+  type: 'test'
+  ...
+# Subtest: cloud metadata and internal IP literals are refused
+ok 31 - cloud metadata and internal IP literals are refused
+  ---
+  duration_ms: 0.094667
+  type: 'test'
+  ...
+# Subtest: loopback is allowed only where the purpose and the environment permit it
+ok 32 - loopback is allowed only where the purpose and the environment permit it
+  ---
+  duration_ms: 0.116792
+  type: 'test'
+  ...
+# Subtest: a deployment allowlist fails closed and binds the private endpoint
+ok 33 - a deployment allowlist fails closed and binds the private endpoint
+  ---
+  duration_ms: 1.207416
+  type: 'test'
+  ...
+# Subtest: a refused destination never opens a socket
+ok 34 - a refused destination never opens a socket
+  ---
+  duration_ms: 12.675958
+  type: 'test'
+  ...
+# Subtest: tool schemas reject duplicates, permissive shapes and unbounded sets
+ok 35 - tool schemas reject duplicates, permissive shapes and unbounded sets
+  ---
+  duration_ms: 2.403458
+  type: 'test'
+  ...
+# Subtest: tool messages cannot smuggle roles, keys or orphan results
+ok 36 - tool messages cannot smuggle roles, keys or orphan results
+  ---
+  duration_ms: 5.25975
+  type: 'test'
+  ...
+# Subtest: tool output is data: instruction-shaped and hidden-reasoning text is replaced
+ok 37 - tool output is data: instruction-shaped and hidden-reasoning text is replaced
+  ---
+  duration_ms: 1.178416
+  type: 'test'
+  ...
+# Subtest: credentials never leave as text, plain or encoded
+ok 38 - credentials never leave as text, plain or encoded
+  ---
+  duration_ms: 5.349333
+  type: 'test'
+  ...
+# Subtest: quota gates are closed by default and never become unlimited
+ok 39 - quota gates are closed by default and never become unlimited
+  ---
+  duration_ms: 1.79425
+  type: 'test'
+  ...
+# Subtest: the public sandbox is disabled and says so without a provider call
+ok 40 - the public sandbox is disabled and says so without a provider call
+  ---
+  duration_ms: 0.415125
+  type: 'test'
+  ...
+# Subtest: a missing or unreadable budget store closes provider egress
+ok 41 - a missing or unreadable budget store closes provider egress
+  ---
+  duration_ms: 0.689041
+  type: 'test'
+  ...
+# Subtest: assertEgress returns a URL object and never a caller-supplied string
+ok 42 - assertEgress returns a URL object and never a caller-supplied string
+  ---
+  duration_ms: 0.31125
+  type: 'test'
+  ...
+# Subtest: no credential-shaped string is tracked in the application surface
+ok 43 - no credential-shaped string is tracked in the application surface
+  ---
+  duration_ms: 0.586958
+  type: 'test'
+  ...
+# Subtest: local environment files are ignored and never tracked
+ok 44 - local environment files are ignored and never tracked
+  ---
+  duration_ms: 15.308375
+  type: 'test'
+  ...
+# Subtest: the scan itself cannot echo a matched value
+ok 45 - the scan itself cannot echo a matched value
+  ---
+  duration_ms: 0.091791
+  type: 'test'
+  ...
+# Subtest: the private-key rule still detects synthetic PEM markers
+ok 46 - the private-key rule still detects synthetic PEM markers
+  ---
+  duration_ms: 0.128084
+  type: 'test'
+  ...
+# Subtest: a registered page must be indexable, or it must not be listed at all
+ok 47 - a registered page must be indexable, or it must not be listed at all
+  ---
+  duration_ms: 0.540166
+  type: 'test'
+  ...
+# Subtest: every registry entry declares a known intent, type, cluster and goal
+ok 48 - every registry entry declares a known intent, type, cluster and goal
+  ---
+  duration_ms: 0.227583
+  type: 'test'
+  ...
+# Subtest: no two indexable pages claim the same primary keyword
+ok 49 - no two indexable pages claim the same primary keyword
+  ---
+  duration_ms: 0.226625
+  type: 'test'
+  ...
+# Subtest: unregistered paths fail closed and recorded exclusions are explicit
+ok 50 - unregistered paths fail closed and recorded exclusions are explicit
+  ---
+  duration_ms: 0.096875
+  type: 'test'
+  ...
+# Subtest: all lab surfaces stay out of discovery
+ok 51 - all lab surfaces stay out of discovery
+  ---
+  duration_ms: 0.23975
+  type: 'test'
+  ...
+# Subtest: the legacy simulation is retired by redirect, not kept as a second lab
+ok 52 - the legacy simulation is retired by redirect, not kept as a second lab
+  ---
+  duration_ms: 0.094208
+  type: 'test'
+  ...
+# Subtest: built pages and the registry agree in both directions
+ok 53 - built pages and the registry agree in both directions
+  ---
+  duration_ms: 0.440791
+  type: 'test'
+  ...
+# Subtest: every indexable page actually renders the keyword it claims
+ok 54 - every indexable page actually renders the keyword it claims
+  ---
+  duration_ms: 1.439416
+  type: 'test'
+  ...
+# Subtest: every public page renders one contextual link to a different indexable page
+ok 55 - every public page renders one contextual link to a different indexable page
+  ---
+  duration_ms: 19.552333
+  type: 'test'
+  ...
+# Subtest: the sitemap lists exactly the registered sitemap paths
+ok 56 - the sitemap lists exactly the registered sitemap paths
+  ---
+  duration_ms: 1.457375
+  type: 'test'
+  ...
+# Subtest: the committed lockfile passes the policy check
+ok 57 - the committed lockfile passes the policy check
+  ---
+  duration_ms: 3.7535
+  type: 'test'
+  ...
+# Subtest: the SBOM is deterministic, complete and duplicate-free
+ok 58 - the SBOM is deterministic, complete and duplicate-free
+  ---
+  duration_ms: 23.262667
+  type: 'test'
+  ...
+# Subtest: the SBOM never carries a secret, token or environment value
+ok 59 - the SBOM never carries a secret, token or environment value
+  ---
+  duration_ms: 3.54425
+  type: 'test'
+  ...
+# Subtest: a tampered lockfile is refused: insecure protocol, foreign host, weak integrity
+ok 60 - a tampered lockfile is refused: insecure protocol, foreign host, weak integrity
+  ---
+  duration_ms: 0.196625
+  type: 'test'
+  ...
+# Subtest: an unreadable lockfile is a policy failure, not an empty SBOM
+ok 61 - an unreadable lockfile is a policy failure, not an empty SBOM
+  ---
+  duration_ms: 0.206583
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 573.213

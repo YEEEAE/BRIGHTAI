@@ -1,0 +1,23 @@
+{
+  "path": "/knowledge/protect-company-data-chatgpt/",
+  "before": {
+    "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+    "description": "هل البيانات آمنة مع ChatGPT؟ استخدم قائمة قرار للموظف تفحص فئة البيانات وإعدادات الأداة والحاجة إلى التنقيح قبل مشاركة معلومات الشركة.",
+    "h1": "حماية بيانات المنشأة عند استخدام ChatGPT",
+    "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+    "robots": "index, follow",
+    "primaryIntent": "informational",
+    "indexable": true
+  },
+  "after": {
+    "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+    "description": "هل البيانات آمنة مع ChatGPT؟ استخدم قائمة قرار للموظف تفحص فئة البيانات وإعدادات الأداة والحاجة إلى التنقيح قبل مشاركة معلومات الشركة.",
+    "h1": "حماية بيانات المنشأة عند استخدام ChatGPT",
+    "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+    "robots": "index, follow",
+    "primaryIntent": "informational",
+    "indexable": true
+  },
+  "gsc": "SITEWIDE-GSC-BASELINE.json",
+  "monitoring": "Check protected URL + query families; inspect canonical/ranking only if movement persists."
+}

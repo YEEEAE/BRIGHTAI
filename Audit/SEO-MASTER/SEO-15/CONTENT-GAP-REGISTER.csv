@@ -1,0 +1,7 @@
+gapId,category,topic,url,evidence,impact,action,result,priority,status
+"G15-01","INSUFFICIENT DEPTH","Governance hub discovery","/docs/topics/ai-governance/","أدلة التبني والحصر والسياسة والاختيار قائمة لكن مدخل المحور ضعيف","اكتشاف معرفي","EXPAND","أربعة مداخل وتحسين وصف الدليل","P1","CLOSED"
+"G15-02","INSUFFICIENT DEPTH","Data-security hub discovery","/docs/topics/ai-data-security/","إقامة البيانات وShadow AI موجودان خارج مدخل المحور","ربط النوايا الموضوعية","EXPAND","مدخلان مع سياق","P1","CLOSED"
+"G15-03","MISSING SEARCH INTENT","Procurement inquiry","/knowledge/ai-vendor-assessment/","لا سؤال مباشر عن متطلبات شراء منصة حوكمة","نية تجارية معلومة من دليل الاختيار","EXPAND","FAQ تأكيد المشتريات في دليل المورد","P2","CLOSED"
+"G15-04","MISSING TECHNICAL EXPLANATION","Shadow AI in adoption journey","/knowledge/sdaia-ai-adoption-framework/","الخطة انتهت بالجرد والسياسة والمخاطر","خطوة انتقال مع الخطر","EXPAND","إجراء إضافي عند الحاجة مع تنبيه لإرشاد سدايا ليس إلزامًا","P2","CLOSED"
+"G15-05","MISSING EVIDENCE","Regulatory applicability","/knowledge/pdpl-and-ai/","أحكام انطباق PDPL وNCA تقتضي واقعة وجهة مختصة","صحة الاستشهاد","DEFER","حدود معلنة ولا رأي قانوني","P1","OPEN"
+"G15-06","MISSING COMMERCIAL PATH","Trial funnel beyond AIGAS","/knowledge/ai-governance-saudi/","المقال تعليمي ولا يبيع؛ المنتج يملك طريقه","فصل نية مفيد","KEEP","لا CTA بيع مفروض","P2","GUARDED"

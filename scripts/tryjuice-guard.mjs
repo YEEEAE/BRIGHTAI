@@ -28,8 +28,8 @@ function isSafePlaceholder(value) {
 
 function isPlaceholderDatabaseUrl(value) {
   if (/(?:DEMO_|REDACTED|placeholder|example|changeme)/iu.test(value)) return true;
-  // Local development fixtures such as postgres://user:pass@localhost:5432/db
-  // or passwordless fixtures such as postgres://postgres@127.0.0.1:55444/db.
+  // Local fixtures with explicit benign credentials or passwordless loopback.
+  // A password-looking loopback literal remains reportable.
   if (
     /@(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/iu.test(value)
     && /:\/{2}[^:@/]+(?::(?:pass|password|postgres|user|dev))?@/iu.test(value)

@@ -1,0 +1,10 @@
+id,dependency,providerOrSource,available,status,impact,nextCheck
+EX-01,Search volume CPC difficulty and broad SERP data,OpenSEO/Ahrefs/Semrush/Google Trends,no accessible project or unknown paid balance,PARTIAL,volume and competition unmeasured not zero,verify project and available credits before a bounded query in post deploy
+EX-02,Backlink authority and independent mentions,OpenSEO/Ahrefs/Semrush,no connected project,BLOCKED,domain authority and backlinks unknown,use verified connected provider post deployment
+EX-03,GA4 organic conversion and landing-page analytics,GA4 connector,not verified this run,BLOCKED,no organic conversion causation,read landing page analytics in authorized reporting window
+EX-04,Field Core Web Vitals,CrUX/PageSpeed API,not verified,BLOCKED,laboratory ≠ field; measure production URLs after deploy
+EX-05,AI Overview ChatGPT Perplexity citations,AI answer interfaces,not run,NOT RUN,no citation counts or ranking claim,run defined prompts after deployment in SEO-21/22
+EX-06,Legal applicability review,Qualified Saudi counsel,not available,BLOCKED,no legal advice or organization-specific compliance determination,counsel verifies facts scope version and dates
+EX-07,Production indexing and ranking,Google Search Console post-deploy crawler,not deployed,NOT RUN,only pre-deployment baseline available,compare equal windows 7/14/28/60/90d post deploy
+EX-08,Historical missing evidence,previous phase Audit folders already absent in reference archive,not recoverable,HISTORICAL_MISSING,306 unique absent paths not recreated,preserve historical snapshot and create current phase manifest
+EX-09,Live synthetic model,loopback Ollama completion,not configured,NOT RUN,not local pass,run when local provider is configured

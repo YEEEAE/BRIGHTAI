@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "status": "MEASURED",
+  "cutoffDate": "2026-12-24",
+  "scope": {
+    "property": "sc-domain:brightai.live",
+    "access": "siteOwner verified using gsc_list_sites; used read-only",
+    "connector": "google-seo",
+    "tool": "gsc_search_analytics",
+    "searchType": "web",
+    "dataState": "final",
+    "datesInclusive": true,
+    "cutoffBasis": "2026-12-27 collection date minus three days; fixed across all slices for comparison",
+    "timezone": "Search Console dates (Pacific Time)",
+    "snapshot": "خط أساس سابق لتغييرات SEO-15؛ ليس تحققًا من الأثر بعد النشر."
+  },
+  "metricOrder": [
+    "clicks",
+    "impressions",
+    "ctrFraction",
+    "averagePosition"
+  ],
+  "periods": {
+    "7d": {
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-24",
+      "site": [
+        2,
+        274,
+        0.0073,
+        14.54
+      ],
+      "protectedGuide": [
+        0,
+        1,
+        0,
+        34
+      ]
+    },
+    "28d": {
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-24",
+      "site": [
+        18,
+        1136,
+        0.0158,
+        14.64
+      ],
+      "protectedGuide": [
+        9,
+        44,
+        0.2045,
+        12.82
+      ]
+    },
+    "90d": {
+      "startDate": "2026-09-26",
+      "endDate": "2026-12-24",
+      "site": [
+        42,
+        3096,
+        0.0136,
+        15.11
+      ],
+      "protectedGuide": [
+        9,
+        45,
+        0.2,
+        12.78
+      ]
+    },
+    "180d": {
+      "startDate": "2026-06-28",
+      "endDate": "2026-12-24",
+      "site": [
+        42,
+        3195,
+        0.0131,
+        15.07
+      ],
+      "protectedGuide": [
+        9,
+        45,
+        0.2,
+        12.78
+      ]
+    },
+    "365d": {
+      "startDate": "2025-12-25",
+      "endDate": "2026-12-24",
+      "site": [
+        42,
+        3195,
+        0.0131,
+        15.07
+      ],
+      "protectedGuide": [
+        9,
+        45,
+        0.2,
+        12.78
+      ]
+    }
+  },
+  "aggregation": {
+    "site": "byProperty, no dimension, no filter",
+    "protectedGuide": "byPage, no dimension, exact page filter",
+    "dimensions": "auto; one dimension per request; rowLimit=25000, startRow=0; previews below are excerpts, not full row exports",
+    "siteRowSummaryOrder": [
+      "rowCount",
+      "returnedClicks",
+      "returnedImpressions"
+    ],
+    "siteRowSummary": {
+      "7d": {
+        "page": [
+          73,
+          2,
+          344
+        ],
+        "query": [
+          19,
+          0,
+          109
+        ],
+        "country": [
+          36,
+          2,
+          274
+        ],
+        "device": [
+          3,
+          2,
+          274
+        ],
+        "searchAppearance": [
+          0,
+          0,
+          0
+        ]
+      },
+      "28d": {
+        "page": [
+          145,
+          18,
+          1242
+        ],
+        "query": [
+          53,
+          5,
+          564
+        ],
+        "country": [
+          59,
+          18,
+          1136
+        ],
+        "device": [
+          3,
+          18,
+          1136
+        ],
+        "searchAppearance": [
+          0,
+          0,
+          0
+        ]
+      },
+      "90d": {
+        "page": [
+          212,
+          42,
+          3461
+        ],
+        "query": [
+          94,
+          7,
+          1494
+        ],
+        "country": [
+          92,
+          42,
+          3096
+        ],
+        "device": [
+          3,
+          42,
+          3096
+        ],
+        "searchAppearance": [
+          0,
+          0,
+          0
+        ]
+      },
+      "180d": {
+        "page": [
+          233,
+          42,
+          3743
+        ],
+        "query": [
+          100,
+          7,
+          1505
+        ],
+        "country": [
+          92,
+          42,
+          3195
+        ],
+        "device": [
+          3,
+          42,
+          3195
+        ],
+        "searchAppearance": [
+          0,
+          0,
+          0
+        ]
+      },
+      "365d": {
+        "page": [
+          233,
+          42,
+          3743
+        ],
+        "query": [
+          100,
+          7,
+          1505
+        ],
+        "country": [
+          92,
+          42,
+          3195
+        ],
+        "device": [
+          3,
+          42,
+          3195
+        ],
+        "searchAppearance": [
+          0,
+          0,
+          0
+        ],
+        "date": [
+          121,
+          42,
+          3195
+        ]
+      }
+    },
+    "warnings": [
+      "تجميع الموقع يحتسب الظهور على مستوى الخاصية، وقد تُحسب عدة صفحات للبحث نفسه في تجميع page؛ لا تقسم مجموع ظهور الصفحات أو التداخلات على ظهور الموقع على أنه حصة متجانسة.",
+      "صفوف query مرئية جزئيًا؛ قد تُحجب استعلامات لحماية الخصوصية وتقتصر API على الصفوف المرجعية المتاحة؛ لا تستنتج صفر طلب أو حصة كاملة من الصفوف المعادة.",
+      "صفر صفوف searchAppearance يعني عدم إرجاع صفوف بهذا التقسيم؛ لا يثبت غياب أي نوع نتيجة أو استشهاد AI Overview.",
+      "متوسط الموضع يعتمد على الظهور وليس ترتيبًا حاليًا ثابتًا؛ رقما CTR والموضع كما قرّبهما الموصّل.",
+      "النوافذ متداخلة وليست فترات نمو مستقلة؛ نافذتا 180 و365 تتساويان في القياسات المعادة. تقسيم date أعاد 121 صفًا فقط من 26 أغسطس إلى 24 ديسمبر، بما في ذلك صفوف بصفر؛ لا يُملأ الباقي ببيانات مفترضة."
+    ]
+  },
+  "saudiArabiaByCountryDimension": {
+    "7d": [
+      2,
+      159,
+      0.0126,
+      17.35
+    ],
+    "28d": [
+      4,
+      637,
+      0.0063,
+      15.99
+    ],
+    "90d": [
+      15,
+      1834,
+      0.0082,
+      17.4
+    ],
+    "180d": [
+      15,
+      1861,
+      0.0081,
+      17.69
+    ],
+    "365d": [
+      15,
+      1861,
+      0.0081,
+      17.69
+    ]
+  },
+  "siteByDevice": {
+    "7d": {
+      "MOBILE": [
+        2,
+        144,
+        0.0139,
+        12.35
+      ],
+      "DESKTOP": [
+        0,
+        125,
+        0,
+        17.43
+      ],
+      "TABLET": [
+        0,
+        5,
+        0,
+        5
+      ]
+    },
+    "28d": {
+      "MOBILE": [
+        12,
+        584,
+        0.0205,
+        13.33
+      ],
+      "DESKTOP": [
+        6,
+        516,
+        0.0116,
+        16.72
+      ],
+      "TABLET": [
+        0,
+        36,
+        0,
+        5.94
+      ]
+    },
+    "90d": {
+      "MOBILE": [
+        24,
+        1316,
+        0.0182,
+        14.49
+      ],
+      "DESKTOP": [
+        18,
+        1725,
+        0.0104,
+        15.88
+      ],
+      "TABLET": [
+        0,
+        55,
+        0,
+        6.05
+      ]
+    },
+    "180d": {
+      "MOBILE": [
+        24,
+        1319,
+        0.0182,
+        14.48
+      ],
+      "DESKTOP": [
+        18,
+        1821,
+        0.0099,
+        15.78
+      ],
+      "TABLET": [
+        0,
+        55,
+        0,
+        6.05
+      ]
+    },
+    "365d": {
+      "MOBILE": [
+        24,
+        1319,
+        0.0182,
+        14.48
+      ],
+      "DESKTOP": [
+        18,
+        1821,
+        0.0099,
+        15.78
+      ],
+      "TABLET": [
+        0,
+        55,
+        0,
+        6.05
+      ]
+    }
+  },
+  "topCountries90dExcerpt": {
+    "sau": [
+      15,
+      1834,
+      0.0082,
+      17.4
+    ],
+    "usa": [
+      3,
+      324,
+      0.0093,
+      11.2
+    ],
+    "egy": [
+      1,
+      182,
+      0.0055,
+      12.54
+    ],
+    "are": [
+      0,
+      112,
+      0,
+      7.48
+    ],
+    "jor": [
+      0,
+      50,
+      0,
+      5.94
+    ],
+    "yem": [
+      4,
+      43,
+      0.093,
+      10.63
+    ]
+  },
+  "topPages90dByImpressionsExcerpt": {
+    "https://brightai.live/solutions/government-ai-governance/": [
+      2,
+      371,
+      0.0054,
+      20.01
+    ],
+    "https://brightai.live/hub/ai-governance/": [
+      1,
+      281,
+      0.0036,
+      23.62
+    ],
+    "https://brightai.live/solutions/banking-ai-governance/riyadh/": [
+      0,
+      188,
+      0,
+      17.76
+    ],
+    "https://brightai.live/en/": [
+      2,
+      142,
+      0.0141,
+      15.77
+    ],
+    "https://brightai.live/solutions/healthcare-ai-governance/": [
+      3,
+      141,
+      0.0213,
+      15.3
+    ],
+    "https://brightai.live/solutions/manufacturing-ai-governance/": [
+      0,
+      129,
+      0,
+      26.71
+    ]
+  },
+  "topQueries90dByImpressionsExcerpt": {
+    "حوكمة الذكاء الاصطناعي للحكومات": [
+      0,
+      201,
+      0,
+      17.14
+    ],
+    "حوكمة الذكاء الاصطناعي في المصارف": [
+      0,
+      178,
+      0,
+      14.76
+    ],
+    "حوكمة الذكاء الاصطناعي للرعاية الصحية": [
+      0,
+      164,
+      0,
+      17.42
+    ],
+    "تنفيذ حوكمة الذكاء الاصطناعي": [
+      0,
+      100,
+      0,
+      22.53
+    ],
+    "استشارات حوكمة الذكاء الاصطناعي": [
+      0,
+      92,
+      0,
+      24.73
+    ],
+    "حوكمة الذكاء الاصطناعي": [
+      0,
+      89,
+      0,
+      37.4
+    ],
+    "حوكمة البيانات في المصارف": [
+      0,
+      50,
+      0,
+      25.48
+    ],
+    "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟": [
+      0,
+      49,
+      0,
+      2.86
+    ]
+  },
+  "fiveProductPages": {
+    "source": "page dimension, regex limited to five exact canonical product URLs; exact labels below are route suffixes",
+    "7d": {
+      "firewall": [
+        0,
+        4,
+        0,
+        7
+      ],
+      "human-gate": [
+        0,
+        2,
+        0,
+        14
+      ],
+      "ledger": [
+        0,
+        9,
+        0,
+        16.33
+      ],
+      "risk-engine": [
+        0,
+        4,
+        0,
+        25.75
+      ],
+      "secure-chat": [
+        0,
+        3,
+        0,
+        15
+      ]
+    },
+    "28d": {
+      "firewall": [
+        0,
+        7,
+        0,
+        11.86
+      ],
+      "human-gate": [
+        0,
+        2,
+        0,
+        14
+      ],
+      "ledger": [
+        0,
+        14,
+        0,
+        13.29
+      ],
+      "risk-engine": [
+        0,
+        6,
+        0,
+        19.5
+      ],
+      "secure-chat": [
+        0,
+        8,
+        0,
+        15.75
+      ]
+    },
+    "identicalTo28d": [
+      "90d",
+      "180d",
+      "365d"
+    ]
+  },
+  "protectedGuide": {
+    "page": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+    "shareOfSiteClicksFraction": {
+      "7d": 0,
+      "28d": 0.5,
+      "90d": 0.2142857143,
+      "180d": 0.2142857143,
+      "365d": 0.2142857143
+    },
+    "query365d": {
+      "هل البيانات آمنة مع chatgpt": [
+        4,
+        16,
+        0.25,
+        16.13
+      ],
+      "الخصوصية": [
+        0,
+        1,
+        0,
+        13
+      ],
+      "عمل": [
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    "country365d": {
+      "tur": [
+        2,
+        4,
+        0.5,
+        10.25
+      ],
+      "bel": [
+        1,
+        2,
+        0.5,
+        34.5
+      ],
+      "bra": [
+        1,
+        1,
+        1,
+        8
+      ],
+      "are": [
+        0,
+        1,
+        0,
+        8
+      ],
+      "bgd": [
+        0,
+        1,
+        0,
+        20
+      ],
+      "esp": [
+        0,
+        2,
+        0,
+        20
+      ],
+      "gbr": [
+        0,
+        2,
+        0,
+        13
+      ],
+      "pol": [
+        0,
+        1,
+        0,
+        20
+      ],
+      "sau": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "syr": [
+        0,
+        1,
+        0,
+        13
+      ],
+      "usa": [
+        0,
+        2,
+        0,
+        13
+      ]
+    },
+    "device365d": {
+      "MOBILE": [
+        3,
+        11,
+        0.2727,
+        15.09
+      ],
+      "DESKTOP": [
+        1,
+        8,
+        0.125,
+        13.38
+      ]
+    },
+    "searchAppearance365dRowCount": 0,
+    "segmentWarning": "كل من query وcountry وdevice أعاد 4 نقرات/19 ظهورًا من 9/45 إجمالًا؛ لا تعمم مساهمة أي بلد أو جهاز على الجزء الذي لم تفصله API.",
+    "exactQueryPage365d": {
+      "query": "هل البيانات آمنة مع chatgpt",
+      "returnedPageCount": 1,
+      "onlyReturnedPage": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "metrics": [
+        4,
+        16,
+        0.25,
+        16.13
+      ],
+      "finding": "لا تداخل مرصود مع Secure Chat في الصفوف المعادة لهذا الاستعلام؛ لا ادعاء باستحالة تداخل استعلامات محجوبة أو نادرة."
+    },
+    "urlInspection": {
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "robotsTxtState": "ALLOWED",
+      "lastCrawlTime": "2026-12-27T00:41:41Z",
+      "pageFetchState": "SUCCESSFUL",
+      "crawledAs": "MOBILE",
+      "userCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "googleCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=vO7s-oxEXVw_WGzSCdh1MQ&utm_medium=link&utm_source=api",
+      "scope": "آخر نسخة معروفة لـGoogle وليست تحققًا من نشر SEO-15."
+    },
+    "decision": "KEEP: حافظ على URL وcanonical والعنوان وH1 والجواب المباشر والنية التعليمية؛ Secure Chat يملك النية التجارية. راقب الاستعلام نفسه بعد النشر بإعادة نافذة متساوية ومقارنة query × page."
+  },
+  "sitemapIndex": {
+    "tool": "gsc_list_sitemaps",
+    "url": "https://brightai.live/sitemap-index.xml",
+    "lastDownloaded": "2026-12-23T12:36:12.855Z",
+    "submittedWebUrls": 83,
+    "errors": 0,
+    "warnings": 0,
+    "caveat": "حقل indexed في هذه الاستجابة ليس دليل تغطية الفهرسة؛ الفحص المباشر أثبت إدراج الدليل."
+  },
+  "rankingOverlap": {
+    "tool": "gsc_cannibalization",
+    "minImpressionsPerPage": 2,
+    "minimumPagesPerQuery": 2,
+    "top": 70,
+    "visibleQueryCounts": {
+      "7d": 3,
+      "28d": 14,
+      "90d": 21,
+      "180d": 21,
+      "365d": 21
+    },
+    "saudiArabia90d": {
+      "filter": {
+        "dimension": "country",
+        "operator": "equals",
+        "expression": "sau"
+      },
+      "visibleQueryCount": 17,
+      "topPageImpressionSums": {
+        "حوكمة الذكاء الاصطناعي للحكومات": 232,
+        "حوكمة الذكاء الاصطناعي في المصارف": 181,
+        "حوكمة الذكاء الاصطناعي للرعاية الصحية": 171,
+        "تنفيذ حوكمة الذكاء الاصطناعي": 111,
+        "حوكمة الذكاء الاصطناعي": 105,
+        "استشارات حوكمة الذكاء الاصطناعي": 96
+      }
+    },
+    "registerMethod": "CANNIBALIZATION-REGISTER.csv يضم جميع استعلامات 90 و28 يومًا المؤهلة ضمن الصفوف المعادة، مع مسار:ظهور@متوسط_الموضع، وصفًا لحالة العناوين وملكية نية مقترحة. الحقول الفارغة في نافذة 28 يومًا تعني عدم بلوغ شرط إرجاع صف التداخل لا صفرًا في Google. صف حماية الدليل يتبع استعلامًا مطابقًا منفصلاً على 365 يومًا.",
+    "limitations": "الموصل لم يعلن اقتطاع النتائج ضمن الحد المطلوب، لكن Google لا يضمن استكمال صفوف الاستعلام والصفحة. مجموع الظهور حسب الصفحة لا يساوي إجمالي الاستعلام للموقع. لا يثبت التداخل أن صفحتين ظهرتا في SERP واحد أو أنه سبب فقدًا لترتيب أو نقرات. فرّق بين مسارات تاريخية تتحول الآن، ومعلمات canonical، وصفحات مختلفة تخدم نوايا مشروعة."
+  },
+  "opportunityTools90d": {
+    "strikingDistance": {
+      "criteria": {
+        "minImpressions": 10,
+        "positionMin": 8,
+        "positionMax": 20
+      },
+      "resultCount": 10,
+      "notes": "أعلى الصفوف الحكومية والمصرفية والصحية تتضمن عناوين قديمة تحوّل الآن؛ استخدم سجل التداخل قبل اختيار الهدف. استعلام الدليل المحمي ليس دعوة لتعديل العنوان.",
+      "examples": [
+        [
+          "حوكمة الذكاء الاصطناعي للحكومات",
+          "/solutions/government-ai-governance/",
+          0,
+          124,
+          16.28
+        ],
+        [
+          "حوكمة الذكاء الاصطناعي في المصارف",
+          "/solutions/banking-ai-governance/riyadh/",
+          0,
+          120,
+          15.98
+        ],
+        [
+          "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+          "/solutions/healthcare-ai-governance/",
+          0,
+          105,
+          17.93
+        ],
+        [
+          "تنفيذ حوكمة الذكاء الاصطناعي",
+          "/docs/ai-governance-saudi-arabia/",
+          0,
+          17,
+          19
+        ]
+      ],
+      "exampleOrder": [
+        "query",
+        "page",
+        "clicks",
+        "impressions",
+        "averagePosition"
+      ]
+    },
+    "lowCtr": {
+      "criteria": {
+        "minImpressions": 20,
+        "positionMax": 10,
+        "dimension": "query"
+      },
+      "resultCount": 4,
+      "results": [
+        [
+          "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+          "/solutions/enterprise/",
+          0,
+          45,
+          2.84
+        ],
+        [
+          "سجل ai",
+          "/solutions/ai-audit-trail/",
+          0,
+          41,
+          6.24
+        ],
+        [
+          "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+          "/solutions/enterprise/",
+          0,
+          29,
+          3.66
+        ],
+        [
+          "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+          "/solutions/finance/",
+          0,
+          22,
+          4.82
+        ]
+      ],
+      "resultOrder": [
+        "query",
+        "page",
+        "clicks",
+        "impressions",
+        "averagePosition"
+      ],
+      "notes": "قياسات مباشرة لصفوف الموصل؛ توقعات النقرات الافتراضية غير معتمدة. حل سجل التدقيق القديم يحوّل 301 إلى Ledger، ولا ينقل القياس السابق إلى صفحة Ledger."
+    }
+  },
+  "relatedEvidence": [
+    "CANNIBALIZATION-REGISTER.csv",
+    "EXTERNAL-DEPENDENCIES.csv"
+  ]
+}

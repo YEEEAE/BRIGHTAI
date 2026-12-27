@@ -1,0 +1,167 @@
+command: node --test tests/security-headers-edge.test.mjs tests/security-t19-auth.test.mjs tests/security-t19-boundary.test.mjs tests/security-t19-egress.test.mjs tests/security-t19-secrets.test.mjs tests/supply-chain-t19.test.mjs tests/product-navigation.test.mjs tests/product-readiness.test.mjs tests/seo-page-registry.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:16:11.241Z
+finishedAt: 2026-12-27T21:16:11.843Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+# Subtest: tool output is data: instruction-shaped and hidden-reasoning text is replaced
+ok 37 - tool output is data: instruction-shaped and hidden-reasoning text is replaced
+  ---
+  duration_ms: 1.178416
+  type: 'test'
+  ...
+# Subtest: credentials never leave as text, plain or encoded
+ok 38 - credentials never leave as text, plain or encoded
+  ---
+  duration_ms: 5.349333
+  type: 'test'
+  ...
+# Subtest: quota gates are closed by default and never become unlimited
+ok 39 - quota gates are closed by default and never become unlimited
+  ---
+  duration_ms: 1.79425
+  type: 'test'
+  ...
+# Subtest: the public sandbox is disabled and says so without a provider call
+ok 40 - the public sandbox is disabled and says so without a provider call
+  ---
+  duration_ms: 0.415125
+  type: 'test'
+  ...
+# Subtest: a missing or unreadable budget store closes provider egress
+ok 41 - a missing or unreadable budget store closes provider egress
+  ---
+  duration_ms: 0.689041
+  type: 'test'
+  ...
+# Subtest: assertEgress returns a URL object and never a caller-supplied string
+ok 42 - assertEgress returns a URL object and never a caller-supplied string
+  ---
+  duration_ms: 0.31125
+  type: 'test'
+  ...
+# Subtest: no credential-shaped string is tracked in the application surface
+ok 43 - no credential-shaped string is tracked in the application surface
+  ---
+  duration_ms: 0.586958
+  type: 'test'
+  ...
+# Subtest: local environment files are ignored and never tracked
+ok 44 - local environment files are ignored and never tracked
+  ---
+  duration_ms: 15.308375
+  type: 'test'
+  ...
+# Subtest: the scan itself cannot echo a matched value
+ok 45 - the scan itself cannot echo a matched value
+  ---
+  duration_ms: 0.091791
+  type: 'test'
+  ...
+# Subtest: the private-key rule still detects synthetic PEM markers
+ok 46 - the private-key rule still detects synthetic PEM markers
+  ---
+  duration_ms: 0.128084
+  type: 'test'
+  ...
+# Subtest: a registered page must be indexable, or it must not be listed at all
+ok 47 - a registered page must be indexable, or it must not be listed at all
+  ---
+  duration_ms: 0.540166
+  type: 'test'
+  ...
+# Subtest: every registry entry declares a known intent, type, cluster and goal
+ok 48 - every registry entry declares a known intent, type, cluster and goal
+  ---
+  duration_ms: 0.227583
+  type: 'test'
+  ...
+# Subtest: no two indexable pages claim the same primary keyword
+ok 49 - no two indexable pages claim the same primary keyword
+  ---
+  duration_ms: 0.226625
+  type: 'test'
+  ...
+# Subtest: unregistered paths fail closed and recorded exclusions are explicit
+ok 50 - unregistered paths fail closed and recorded exclusions are explicit
+  ---
+  duration_ms: 0.096875
+  type: 'test'
+  ...
+# Subtest: all lab surfaces stay out of discovery
+ok 51 - all lab surfaces stay out of discovery
+  ---
+  duration_ms: 0.23975
+  type: 'test'
+  ...
+# Subtest: the legacy simulation is retired by redirect, not kept as a second lab
+ok 52 - the legacy simulation is retired by redirect, not kept as a second lab
+  ---
+  duration_ms: 0.094208
+  type: 'test'
+  ...
+# Subtest: built pages and the registry agree in both directions
+ok 53 - built pages and the registry agree in both directions
+  ---
+  duration_ms: 0.440791
+  type: 'test'
+  ...
+# Subtest: every indexable page actually renders the keyword it claims
+ok 54 - every indexable page actually renders the keyword it claims
+  ---
+  duration_ms: 1.439416
+  type: 'test'
+  ...
+# Subtest: every public page renders one contextual link to a different indexable page
+ok 55 - every public page renders one contextual link to a different indexable page
+  ---
+  duration_ms: 19.552333
+  type: 'test'
+  ...
+# Subtest: the sitemap lists exactly the registered sitemap paths
+ok 56 - the sitemap lists exactly the registered sitemap paths
+  ---
+  duration_ms: 1.457375
+  type: 'test'
+  ...
+# Subtest: the committed lockfile passes the policy check
+ok 57 - the committed lockfile passes the policy check
+  ---
+  duration_ms: 3.7535
+  type: 'test'
+  ...
+# Subtest: the SBOM is deterministic, complete and duplicate-free
+ok 58 - the SBOM is deterministic, complete and duplicate-free
+  ---
+  duration_ms: 23.262667
+  type: 'test'
+  ...
+# Subtest: the SBOM never carries a secret, token or environment value
+ok 59 - the SBOM never carries a secret, token or environment value
+  ---
+  duration_ms: 3.54425
+  type: 'test'
+  ...
+# Subtest: a tampered lockfile is refused: insecure protocol, foreign host, weak integrity
+ok 60 - a tampered lockfile is refused: insecure protocol, foreign host, weak integrity
+  ---
+  duration_ms: 0.196625
+  type: 'test'
+  ...
+# Subtest: an unreadable lockfile is a policy failure, not an empty SBOM
+ok 61 - an unreadable lockfile is a policy failure, not an empty SBOM
+  ---
+  duration_ms: 0.206583
+  type: 'test'
+  ...
+1..61
+# tests 61
+# suites 0
+# pass 61
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 573.213
+

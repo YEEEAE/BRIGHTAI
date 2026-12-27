@@ -1,0 +1,498 @@
+{
+  "phase": "SEO-15",
+  "revision": "1.0",
+  "head": "4796412d719709050bf5091aeefa9c90dc7a9002",
+  "gates": {
+    "LOCAL_EXECUTION_GATE": "PASS",
+    "LOCAL_VERIFICATION_STATUS": "PASS",
+    "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+    "EVIDENCE_INTEGRITY_STATUS": "COMPLETE",
+    "TOPICAL_ARCHITECTURE_STATUS": "IMPLEMENTED_AND_VERIFIED_LOCALLY",
+    "TOPICAL_QUALITY_GATE": "PASS (5 editorial warnings)"
+  },
+  "criteriaSummary": {
+    "PASS": 43,
+    "PARTIAL": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0
+  },
+  "criteria": [
+    {
+      "id": "S15-01",
+      "status": "PASS",
+      "label": "مراجعة SEO-14",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEO-15-ACCEPTANCE.json",
+        "BASELINE-FREEZE.json"
+      ]
+    },
+    {
+      "id": "S15-02",
+      "status": "PASS",
+      "label": "إغلاق Secure Chat Route Security E2E",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEO-14-LOCAL-VERIFICATION-CLOSURE.json",
+        "evidence/lb01-run-1.log",
+        "evidence/lb01-run-2.log",
+        "evidence/lb01-run-3.log"
+      ]
+    },
+    {
+      "id": "S15-03",
+      "status": "PASS",
+      "label": "إغلاق Secure Chat Browser E2E",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEO-14-LOCAL-VERIFICATION-CLOSURE.json",
+        "evidence/lb02-run-1.log",
+        "evidence/lb02-run-2.log",
+        "evidence/lb02-run-3.log"
+      ]
+    },
+    {
+      "id": "S15-04",
+      "status": "PASS",
+      "label": "سلامة الأدلة وإعادة استخدام إطار الفهرسة",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "EVIDENCE-FRAMEWORK-VALIDATION.json"
+      ]
+    },
+    {
+      "id": "S15-05",
+      "status": "PASS",
+      "label": "خط أساس جديد",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "BASELINE-FREEZE.json"
+      ]
+    },
+    {
+      "id": "S15-06",
+      "status": "PASS",
+      "label": "جرد جميع الصفحات العامة",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SITEWIDE-CONTENT-INVENTORY.csv"
+      ]
+    },
+    {
+      "id": "S15-07",
+      "status": "PARTIAL",
+      "label": "تحديث بيانات البحث السعودي",
+      "note": "GSC مقيس؛ OpenSEO list_projects فارغ؛ أحجام البحث CPC وKD وSERP المتقدمة UNKNOWN؛ لم يُشتر رصيد.",
+      "evidence": [
+        "SITEWIDE-GSC-BASELINE.json",
+        "EXTERNAL-DEPENDENCIES.csv"
+      ]
+    },
+    {
+      "id": "S15-08",
+      "status": "PASS",
+      "label": "GSC Sitewide Intelligence",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SITEWIDE-GSC-BASELINE.json",
+        "CANNIBALIZATION-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-09",
+      "status": "PASS",
+      "label": "حماية المحتوى عالي الأداء",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "HIGH-PERFORMING-CONTENT-PROTECTION.json"
+      ]
+    },
+    {
+      "id": "S15-10",
+      "status": "PASS",
+      "label": "Master Topical Universe",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "MASTER-TOPICAL-UNIVERSE.csv"
+      ]
+    },
+    {
+      "id": "S15-11",
+      "status": "PASS",
+      "label": "Semantic Entity Architecture",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEMANTIC-ENTITY-GRAPH.json"
+      ]
+    },
+    {
+      "id": "S15-12",
+      "status": "PASS",
+      "label": "Pillar Architecture",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "PILLAR-OWNERSHIP-REGISTER.csv",
+        "MASTER-TOPICAL-AUTHORITY-MAP.json"
+      ]
+    },
+    {
+      "id": "S15-13",
+      "status": "PASS",
+      "label": "Cluster Architecture",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CLUSTER-OWNERSHIP-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-14",
+      "status": "PASS",
+      "label": "Buyer Journey Coverage",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "BUYER-JOURNEY-CONTENT-MAP.csv"
+      ]
+    },
+    {
+      "id": "S15-15",
+      "status": "PASS",
+      "label": "Search Intent Ownership",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEARCH-INTENT-OWNERSHIP.csv",
+        "SITEWIDE-KEYWORD-OWNERSHIP.csv"
+      ]
+    },
+    {
+      "id": "S15-16",
+      "status": "PASS",
+      "label": "Cannibalization Intelligence",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CANNIBALIZATION-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-17",
+      "status": "PASS",
+      "label": "Ranking Protection",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "RANKING-PROTECTION.json"
+      ]
+    },
+    {
+      "id": "S15-18",
+      "status": "PASS",
+      "label": "Content Gap Intelligence",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTENT-GAP-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-19",
+      "status": "PASS",
+      "label": "إغلاق فجوات ذات أولوية",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTENT-QUALITY-BEFORE-AFTER.json",
+        "evidence/current-onpage.json"
+      ]
+    },
+    {
+      "id": "S15-20",
+      "status": "PARTIAL",
+      "label": "Saudi Regulatory Knowledge",
+      "note": "18 مرجعًا رسمي/طوعي بالتصنيف والحدود؛ بعض PDF/RFC وصلتها تعذرت مباشرة وتحتاج تحققًا ومراجعة مختص سعودي؛ ليست استشارة قانونية.",
+      "evidence": [
+        "SAUDI-REGULATORY-KNOWLEDGE-MAP.json"
+      ]
+    },
+    {
+      "id": "S15-21",
+      "status": "PASS",
+      "label": "Cross-framework Mapping",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CROSS-FRAMEWORK-MAPPING.csv"
+      ]
+    },
+    {
+      "id": "S15-22",
+      "status": "PASS",
+      "label": "Sector Authority",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SECTOR-AUTHORITY-MAP.json"
+      ]
+    },
+    {
+      "id": "S15-23",
+      "status": "PASS",
+      "label": "Product-to-Topic Mapping",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "PRODUCT-TOPIC-MATRIX.csv"
+      ]
+    },
+    {
+      "id": "S15-24",
+      "status": "PASS",
+      "label": "حماية حدود القدرات",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "PRODUCT-CLAIM-PROTECTION.json"
+      ]
+    },
+    {
+      "id": "S15-25",
+      "status": "PASS",
+      "label": "Semantic Content Quality",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTENT-QUALITY-BEFORE-AFTER.json"
+      ]
+    },
+    {
+      "id": "S15-26",
+      "status": "PASS",
+      "label": "Information Gain",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTENT-QUALITY-BEFORE-AFTER.json",
+        "evidence/current-onpage.json"
+      ]
+    },
+    {
+      "id": "S15-27",
+      "status": "PARTIAL",
+      "label": "Content Lifecycle",
+      "note": "سجل الصفحات والpublished/modified تواجد حيث كان في المصدر؛ مالك فردي وتاريخ مراجعة قادمة غير موثقين ولم يُختلقا.",
+      "evidence": [
+        "CONTENT-LIFECYCLE-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-28",
+      "status": "PASS",
+      "label": "Internal Authority Architecture",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SITEWIDE-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+        "ALL-PRODUCT-AUTHORITY-IMPACT.json"
+      ]
+    },
+    {
+      "id": "S15-29",
+      "status": "PASS",
+      "label": "حماية سلطة المنتجات الخمسة",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "ALL-PRODUCT-AUTHORITY-IMPACT.json",
+        "evidence/current-graph.json"
+      ]
+    },
+    {
+      "id": "S15-30",
+      "status": "PASS",
+      "label": "Knowledge Navigation",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTEXTUAL-LINK-REGISTER.csv",
+        "evidence/current-onpage.json"
+      ]
+    },
+    {
+      "id": "S15-31",
+      "status": "PASS",
+      "label": "Linkable Asset Integration",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "LINKABLE-ASSET-INTEGRATION.csv"
+      ]
+    },
+    {
+      "id": "S15-32",
+      "status": "PASS",
+      "label": "Master AEO Question Bank",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "MASTER-AEO-QUESTION-BANK.csv",
+        "AEO-COVERAGE-MATRIX.csv"
+      ]
+    },
+    {
+      "id": "S15-33",
+      "status": "PARTIAL",
+      "label": "Actual AEO Coverage",
+      "note": "302 سؤال في سجل قديم: 10 تطابق حرفي على نفس المسار + 1 مرشح على مسار مختلف + 1 FAQ جديدة لشراء المنصة؛ لا يعني غياب التطابق نفي وجود جواب مكافئ.",
+      "evidence": [
+        "AEO-COVERAGE.json",
+        "AEO-COVERAGE-MATRIX.csv"
+      ]
+    },
+    {
+      "id": "S15-34",
+      "status": "PARTIAL",
+      "label": "GEO and Citation Readiness",
+      "note": "أجوبة مباشرة وأقسام وأمثلة ومصادر جاهزة للاستشهاد؛ الاستشهاد الفعلي في AI غير مقيس (SEO-21/22).",
+      "evidence": [
+        "GEO-CITATION-READINESS.json"
+      ]
+    },
+    {
+      "id": "S15-35",
+      "status": "PARTIAL",
+      "label": "Entity SEO Preparation",
+      "note": "تسميات BRIGHT AI وAIGAS وKernel موحدة. الاسم القانوني وsameAs غير المثبت لا يُضافان؛ فجوات SEO-16 معلنة.",
+      "evidence": [
+        "ENTITY-CONSISTENCY-AUDIT.json"
+      ]
+    },
+    {
+      "id": "S15-36",
+      "status": "PASS",
+      "label": "Structured Data Architecture",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "STRUCTURED-DATA-VALIDATION.json"
+      ]
+    },
+    {
+      "id": "S15-37",
+      "status": "PASS",
+      "label": "Organic Conversion Paths",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "ORGANIC-CONVERSION-PATHS.json"
+      ]
+    },
+    {
+      "id": "S15-38",
+      "status": "PASS",
+      "label": "Technical SEO",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "evidence/current-onpage.json",
+        "BASELINE-FREEZE.json"
+      ]
+    },
+    {
+      "id": "S15-39",
+      "status": "PASS",
+      "label": "Indexability",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "INDEXABILITY-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-40",
+      "status": "PASS",
+      "label": "Content Expansion Decisions",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CONTENT-EXPANSION-DECISIONS.csv"
+      ]
+    },
+    {
+      "id": "S15-41",
+      "status": "PASS",
+      "label": "Opportunity Prioritization",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "OPPORTUNITY-PRIORITIES.csv"
+      ]
+    },
+    {
+      "id": "S15-42",
+      "status": "PASS",
+      "label": "Topical Authority Scorecard",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "TOPICAL-AUTHORITY-SCORECARD.json"
+      ]
+    },
+    {
+      "id": "S15-43",
+      "status": "PASS",
+      "label": "التنفيذ الفعلي",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "CHANGED-FILES.md",
+        "EXECUTION-REGISTER.csv"
+      ]
+    },
+    {
+      "id": "S15-44",
+      "status": "PASS",
+      "label": "Design Protection",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json",
+        "evidence/verification/12-human-gate-responsive-e2e.log"
+      ]
+    },
+    {
+      "id": "S15-45",
+      "status": "PARTIAL",
+      "label": "Performance Protection",
+      "note": "الفحوص المحلية بلا زيادة مكتبة؛ CWV الميداني غير مقيس؛ يجري التمييز عن أدلة المختبر.",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json",
+        "evidence/verification/05-product-marketing-acceptance.log"
+      ]
+    },
+    {
+      "id": "S15-46",
+      "status": "PASS",
+      "label": "Automated Topical Quality Gate",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "TOPICAL-QUALITY-GATE-RESULTS.json"
+      ],
+      "line": ""
+    },
+    {
+      "id": "S15-47",
+      "status": "PASS",
+      "label": "اختبارات الانحدار",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json"
+      ]
+    },
+    {
+      "id": "S15-48",
+      "status": "PASS",
+      "label": "اكتمال المخرجات وسلامة الأدلة",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEO-15-ACCEPTANCE.json"
+      ]
+    },
+    {
+      "id": "S15-49",
+      "status": "PASS",
+      "label": "حماية البيانات والمسارات الخاصة",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "INDEXABILITY-REGISTER.csv",
+        "PRODUCT-CLAIM-PROTECTION.json"
+      ]
+    },
+    {
+      "id": "S15-50",
+      "status": "PASS",
+      "label": "التسليم إلى SEO-16",
+      "note": "مُنجز ومُتحقق وفق الأدلة المذكورة؛ حدود الاختبار منفصلة.",
+      "evidence": [
+        "SEO-16-EXECUTION-HANDOFF.md"
+      ]
+    }
+  ],
+  "evidenceIndex": "EVIDENCE-INDEX.json (SHA-256 current phase manifest)",
+  "constraints": "local only; no commit, no push, no deployment, no production data, no purchase, no change to product runtime, pricing, trial policy or CSP"
+}

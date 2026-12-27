@@ -1,0 +1,167 @@
+command: node --test tests/measurement.test.mjs tests/privacy-measurement.test.mjs tests/measurement-status-contract.test.mjs tests/ga4-attribution.test.mjs tests/ga4-edge-worker.test.mjs tests/privacy-envelope.test.mjs tests/access-journey.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:15:47.055Z
+finishedAt: 2026-12-27T21:15:47.620Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+  ---
+  duration_ms: 2.100541
+  type: 'test'
+  ...
+# Subtest: a repeated logical event is sent once, separate actions remain countable, kill drops without replay
+ok 50 - a repeated logical event is sent once, separate actions remain countable, kill drops without replay
+  ---
+  duration_ms: 0.932166
+  type: 'test'
+  ...
+# Subtest: a 404 status API never turns an unmarked static control file into a state claim
+ok 51 - a 404 status API never turns an unmarked static control file into a state claim
+  ---
+  duration_ms: 8.461042
+  type: 'test'
+  ...
+# Subtest: the marked static contract opts a static deployment in, and disagreement stays a pause
+ok 52 - the marked static contract opts a static deployment in, and disagreement stays a pause
+  ---
+  duration_ms: 1.9605
+  type: 'test'
+  ...
+# Subtest: a status document that contradicts itself is dropped instead of shown
+ok 53 - a status document that contradicts itself is dropped instead of shown
+  ---
+  duration_ms: 3.152125
+  type: 'test'
+  ...
+# Subtest: interaction controls cannot disable or reload the GA4 page-view transport
+ok 54 - interaction controls cannot disable or reload the GA4 page-view transport
+  ---
+  duration_ms: 4.255375
+  type: 'test'
+  ...
+# Subtest: link measurement ignores the second double-click and only reads fixed attributes
+ok 55 - link measurement ignores the second double-click and only reads fixed attributes
+  ---
+  duration_ms: 2.842208
+  type: 'test'
+  ...
+# (node:92313) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public clicks count nested, keyboard and middle-button activation without sending link content
+ok 56 - public clicks count nested, keyboard and middle-button activation without sending link content
+  ---
+  duration_ms: 2.871042
+  type: 'test'
+  ...
+# Subtest: lab attempts complete once, reset creates a new attempt, and an unmeasured start cannot become an orphan completion
+ok 57 - lab attempts complete once, reset creates a new attempt, and an unmeasured start cannot become an orphan completion
+  ---
+  duration_ms: 37.818417
+  type: 'test'
+  ...
+# Subtest: the registry covers every declared class and fails closed by default
+ok 58 - the registry covers every declared class and fails closed by default
+  ---
+  duration_ms: 1.443792
+  type: 'test'
+  ...
+# Subtest: assertProcessingAllowed throws a policy error instead of warning
+ok 59 - assertProcessingAllowed throws a policy error instead of warning
+  ---
+  duration_ms: 1.503375
+  type: 'test'
+  ...
+# Subtest: an approved synthetic entry passes only when every obligation has evidence
+ok 60 - an approved synthetic entry passes only when every obligation has evidence
+  ---
+  duration_ms: 1.33125
+  type: 'test'
+  ...
+# Subtest: residency and no-training stay unclaimed without a documented decision
+ok 61 - residency and no-training stay unclaimed without a documented decision
+  ---
+  duration_ms: 0.430042
+  type: 'test'
+  ...
+# Subtest: public claims render "not established" for every unapproved class
+ok 62 - public claims render "not established" for every unapproved class
+  ---
+  duration_ms: 0.431208
+  type: 'test'
+  ...
+# Subtest: minimization keeps the allowlist, drops unreviewed fields and rejects non-objects
+ok 63 - minimization keeps the allowlist, drops unreviewed fields and rejects non-objects
+  ---
+  duration_ms: 0.736417
+  type: 'test'
+  ...
+# Subtest: retention never guesses: missing rule, legal hold and explicit periods differ
+ok 64 - retention never guesses: missing rule, legal hold and explicit periods differ
+  ---
+  duration_ms: 1.95075
+  type: 'test'
+  ...
+# Subtest: DSR require verified identity and never cross a tenant boundary
+ok 65 - DSR require verified identity and never cross a tenant boundary
+  ---
+  duration_ms: 1.579791
+  type: 'test'
+  ...
+# Subtest: DSR export reports backups as a gap instead of implying completeness
+ok 66 - DSR export reports backups as a gap instead of implying completeness
+  ---
+  duration_ms: 0.750292
+  type: 'test'
+  ...
+# Subtest: DSR erasure respects legal hold and reports retained classes
+ok 67 - DSR erasure respects legal hold and reports retained classes
+  ---
+  duration_ms: 0.945083
+  type: 'test'
+  ...
+# Subtest: runtime configuration rejects residency and no-training claims without documents
+ok 68 - runtime configuration rejects residency and no-training claims without documents
+  ---
+  duration_ms: 1.749667
+  type: 'test'
+  ...
+# Subtest: public pages and the sign-off record consume the registry, not free-text claims
+ok 69 - public pages and the sign-off record consume the registry, not free-text claims
+  ---
+  duration_ms: 3.050166
+  type: 'test'
+  ...
+# Subtest: synthetic authorization has a start, expiry and revocation and grants no customer claims
+ok 70 - synthetic authorization has a start, expiry and revocation and grants no customer claims
+  ---
+  duration_ms: 1.520584
+  type: 'test'
+  ...
+# Subtest: privacy disclosure names exactly the page-location campaign keys accepted by code
+ok 71 - privacy disclosure names exactly the page-location campaign keys accepted by code
+  ---
+  duration_ms: 0.975417
+  type: 'test'
+  ...
+# Subtest: privacy disclosure matches loader fallback and both runtime GA4 kill switches
+ok 72 - privacy disclosure matches loader fallback and both runtime GA4 kill switches
+  ---
+  duration_ms: 0.088875
+  type: 'test'
+  ...
+# Subtest: privacy copy remains a draft and does not claim legal approval or full compliance
+ok 73 - privacy copy remains a draft and does not claim legal approval or full compliance
+  ---
+  duration_ms: 0.081583
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 524.581667
+

@@ -1,0 +1,13 @@
+command: node scripts/seo-onpage-audit.mjs --check
+cwd: <repo>
+startedAt: 2026-12-27T21:13:33.030Z
+finishedAt: 2026-12-27T21:13:33.180Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+on-page quality gate: 84 indexable pages, 0 blocking, 2 warnings
+
+[stderr]
+WARNING [primary-keyword-h1] /: "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية" absent from H1
+WARNING [primary-keyword-h1] /compliance/: "حوكمة ومتطلبات الذكاء الاصطناعي" absent from H1
+

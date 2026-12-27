@@ -1,0 +1,761 @@
+{
+  "source": "onpage-current.json",
+  "rows": [
+    {
+      "path": "/",
+      "title": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI",
+      "description": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية عبر AIGAS. تعرّف على المنتجات الخمسة وقيّم ضوابطها في المختبر ببيانات اصطناعية بعد تسجيل الدخول.",
+      "words": 617,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/about/",
+      "title": "عن BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي",
+      "description": "BRIGHTAI مؤسسة عربية متخصصة في حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية. اقرأ نطاق عملها وعلاقة أدلتها العربية بتجربة AIGAS.",
+      "words": 416,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/authors/",
+      "title": "الناشر والمساهمون والمراجعة التخصصية | BRIGHTAI",
+      "description": "ناشر أدلة BRIGHTAI مؤسسة مُشرقة، وتوضح الصفحات نسبة التأليف والمراجعة التخصصية وما تثبته ملفات المساهمين المنشورة وحدود ذلك.",
+      "words": 127,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "title": "حالة ملف فريق التحرير القديم | BRIGHTAI",
+      "description": "بيان حالة ملف فريق التحرير القديم في BRIGHTAI، وحدود استخدامه لإسناد تأليف دليل أو مراجعة تخصصية حالية، وما يلزم لإثبات النسبة.",
+      "words": 134,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "title": "حالة ملف المؤلف الشخصي القديم | BRIGHTAI",
+      "description": "بيان BRIGHTAI عن ملف المؤلف الشخصي القديم: حدود إثبات الهوية والمؤهلات ونسبة التأليف أو المراجعة، وما لا يثبته اسم المسار.",
+      "words": 141,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/compliance/",
+      "title": "حوكمة ومتطلبات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "ابدأ مراجعة حوكمة ومتطلبات الذكاء الاصطناعي في السعودية من نوع البيانات وأثر القرار والقطاع، ثم افصل المتطلب المنطبق عن الدليل المطلوب لإثباته.",
+      "words": 510,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/contact/",
+      "title": "تواصل مع BRIGHTAI | استفسار عن حوكمة الذكاء الاصطناعي",
+      "description": "تواصل مع BRIGHTAI لمناقشة منتج AIGAS أو ورشة أو عرض سعر. جهّز وصف الاستخدام والقطاع ونطاق التقييم ليسهل توجيه استفسارك إلى المسار المناسب.",
+      "words": 354,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/data-handling/",
+      "title": "معالجة بيانات التجربة | BRIGHTAI",
+      "description": "راجع معالجة بيانات التجربة في AIGAS قبل البدء. تعرّف على نوع العينات المستخدمة وما يُحفظ وما توضحه الصفحة عن الاحتفاظ والمعالجين.",
+      "words": 288,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/docs/",
+      "title": "أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "description": "تصفّح أدلة حوكمة الذكاء الاصطناعي في السعودية بحسب مهمتك، من بناء السياسة وتحديد المسؤوليات إلى تقييم المخاطر وحماية بيانات المنشأة.",
+      "words": 1787,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "title": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI",
+      "description": "اتبع مسار أمان الذكاء الاصطناعي وحماية بيانات المنشأة. ابدأ بتصنيف المدخلات، ثم قارن ضوابط المشاركة والتعامل مع النص غير الموثوق.",
+      "words": 559,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI",
+      "description": "مسار حوكمة الذكاء الاصطناعي من النضج والسياسة إلى الرقابة البشرية ودليل القرار. اختر دليلًا يناسب دور فريقك في المنشأة السعودية.",
+      "words": 911,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/docs/topics/ai-risk/",
+      "title": "مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "description": "اتبع مسار تقييم مخاطر الذكاء الاصطناعي من وصف حالة الاستخدام وتقييم الأثر إلى فحص فعالية الضوابط ومراجعة أدلة المورد قبل الاعتماد.",
+      "words": 255,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/",
+      "title": "مختبر حوكمة الذكاء الاصطناعي | أدلة تجربة AIGAS — BRIGHTAI",
+      "description": "أدلة مختبر حوكمة الذكاء الاصطناعي AIGAS. اختر تمرينًا لصلاحيات النواة أو فحص الطلبات أو المخاطر أو الموافقات أو الأدلة أو المحادثة.",
+      "words": 439,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/approval-information/",
+      "title": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق طلب الاستكمال في Human Gate عندما تنقص المراجع معلومة محددة. راجع أثر الاستفسار على حالة الطلب قبل قرار الموافقة أو الرفض.",
+      "words": 417,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/approval-review/",
+      "title": "فصل المهام في الموافقة على الذكاء الاصطناعي | BRIGHTAI",
+      "description": "اختبر فصل المهام في الموافقة على الذكاء الاصطناعي داخل Human Gate. حدّد صاحب الطلب والمعتمد وراجع الأثر الذي يربط القرار بالإجراء.",
+      "words": 394,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/chat-request-review/",
+      "title": "مراجعة طلب المحادثة قبل الإرسال للنموذج | BRIGHTAI",
+      "description": "راجع طلب المحادثة قبل الإرسال للنموذج في Secure Chat. قارن عينتين اصطناعيتين وسجّل سبب قرار السياسة عندما تتغير فئة المدخلات.",
+      "words": 413,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/chat-response-review/",
+      "title": "مراجعة إجابة النموذج في المحادثة المؤسسية | BRIGHTAI",
+      "description": "قيّم إجابة اصطناعية في Secure Chat بمقارنتها بمرجع موثوق. حدّد الادعاءات التي تحتاج تحققًا ومتى تتطلب الإجابة مراجعة قبل مشاركتها.",
+      "words": 389,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/evidence-export/",
+      "title": "تصدير أدلة تدقيق الذكاء الاصطناعي | BRIGHTAI",
+      "description": "قيّم تصدير أدلة تدقيق الذكاء الاصطناعي من Ledger. اختر حدثًا اصطناعيًا وافحص حقول الدليل وحدود الصلاحية قبل تحديد جهة التسليم.",
+      "words": 370,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/evidence-verification/",
+      "title": "التحقق من سجل قرارات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "نفّذ تمرين التحقق من سجل قرارات الذكاء الاصطناعي في Ledger. اربط الحدث بقراره واقرأ نتيجة التحقق وحدود النطاق الذي يغطيه الدليل.",
+      "words": 372,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/input-policy/",
+      "title": "اختبار سياسة مدخلات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "اختبر سياسة مدخلات الذكاء الاصطناعي في Firewall بطلبين اصطناعيين. قارن قرار الحجب أو التنقيح، وحدد البيانات اللازمة لإنجاز المهمة.",
+      "words": 485,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/output-review/",
+      "title": "تنقيح مخرجات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "استخدم Firewall في تمرين تنقيح مخرجات الذكاء الاصطناعي. قارن عيّنتين وحدد ما إذا كان المخرج المنقح ما زال كافيًا للغرض المطلوب.",
+      "words": 408,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/policy-versioning/",
+      "title": "إدارة إصدارات سياسات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "راجع إصدارات سياسات الذكاء الاصطناعي في Kernel. حدّد مرجع السياسة السارية وحالتها وأثر تغير النسخة على دليل القرار الذي تراجعه.",
+      "words": 368,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/risk-matrix/",
+      "title": "مصفوفة مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق مصفوفة مخاطر الذكاء الاصطناعي على أصل اصطناعي في Risk Engine. وثّق الاحتمال والأثر وغيّر أحدهما لفهم سبب تغير التصنيف.",
+      "words": 377,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/risk-treatment/",
+      "title": "تقييم الخطر المتبقي للذكاء الاصطناعي | BRIGHTAI",
+      "description": "قيّم الخطر المتبقي للذكاء الاصطناعي في Risk Engine. اختر ضابطًا ومالكًا وحدد الدليل الذي يبرر تغيير التقييم بعد المعالجة.",
+      "words": 391,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/governance-lab/workspace-access/",
+      "title": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "راجع صلاحيات مساحة عمل AIGAS في Kernel: ابدأ بقائمة مهام لكل دور، واختبر حدود العضوية والوصول، وسجّل نتيجة الاختبار قبل اعتماد خطة القبول.",
+      "words": 373,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/kernel/",
+      "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+      "description": "AIGAS Kernel هي طبقة الحوكمة المشتركة بين منتجات AIGAS: تتبّع الأدوار والسياسات والأدلة في مختبر ببيانات اصطناعية بعد تسجيل الدخول.",
+      "words": 512,
+      "htmlFirst": true,
+      "faqQuestions": 1,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "title": "سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟ | BRIGHTAI",
+      "description": "صمّم سجل تدقيق الذكاء الاصطناعي حول الحدث وصاحب القرار ونسخة السياسة. اختر ما يُحفظ وكيف يُراجع دون نسخ بيانات تزيد على حاجة التدقيق.",
+      "words": 1112,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "title": "العدالة والتحيز في أنظمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "افحص التحيز والعدالة في أنظمة الذكاء الاصطناعي عبر تحديد الفئات المتأثرة ومقارنة أخطاء القرار وتوثيق حدود القياس والمراجعة.",
+      "words": 836,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "title": "بنود عقود الذكاء الاصطناعي: قائمة مراجعة | BRIGHTAI",
+      "description": "راجع بنود عقود الذكاء الاصطناعي قبل التوقيع، من الغرض والتدريب والمعالجين إلى الحوادث والخروج، وحدد الدليل الذي يثبت تنفيذ كل شرط.",
+      "words": 835,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "title": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC | BRIGHTAI",
+      "description": "ابدأ ربط حوكمة الذكاء الاصطناعي بضوابط NCA ECC عبر تحديد الأصل والنطاق والوصول والمورد، ثم عيّن الدليل المناسب لما ينطبق على حالتك.",
+      "words": 821,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "title": "إقامة بيانات الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "description": "افحص إقامة بيانات الذكاء الاصطناعي في السعودية عبر تتبع مواضع المعالجة والسجلات والدعم والنسخ، ثم ميّز الاستضافة عن نقل البيانات.",
+      "words": 961,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "title": "تدريب الموظفين على الذكاء الاصطناعي | BRIGHTAI",
+      "description": "حوّل تدريب الموظفين على الذكاء الاصطناعي إلى تمارين حسب الدور. قيّم اختيار البيانات والتحقق من الإجابات ومعرفة قناة التصعيد والإبلاغ.",
+      "words": 842,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "title": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI | BRIGHTAI",
+      "description": "وزّع مسؤوليات لجنة حوكمة الذكاء الاصطناعي بمصفوفة RACI. افصل مالك الاستخدام عن المعتمد وحدد صلاحيات قبول الخطر والإيقاف.",
+      "words": 1166,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "title": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي | BRIGHTAI",
+      "description": "راجع حوكمة الذكاء الاصطناعي في القطاع المالي السعودي من منظور أثر التوصية على العميل. حدّد مسار الاعتماد والتفويض والاعتراض قبل التشغيل.",
+      "words": 1024,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI",
+      "description": "ابدأ حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية بتحديد غرض الاستخدام وفئة البيانات والمراجعة المهنية قبل أي أثر على قرار المريض.",
+      "words": 991,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "title": "تنفيذ حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "description": "نفّذ حوكمة الذكاء الاصطناعي في السعودية عبر ست خطوات تبدأ بحصر الاستخدامات وتحديد المسؤوليات وتصل إلى اختبار الضوابط وتوثيق الموافقات.",
+      "words": 2008,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "title": "هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات | BRIGHTAI",
+      "description": "تعامل مع هلوسة الذكاء الاصطناعي عبر تتبع الادعاءات إلى مصادرها واختبار الإجابات وتحديد الحالات التي تحتاج رفضًا أو مراجعة بشرية.",
+      "words": 984,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "title": "تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات | BRIGHTAI",
+      "description": "أنجز تقييم أثر الذكاء الاصطناعي بتحديد من يتأثر بالقرار، وما البدائل، وكيف يُختبر الضابط ويُوثق القرار، مع تمييزه عن تقييم أثر الخصوصية.",
+      "words": 847,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "title": "سجل جرد استخدامات الذكاء الاصطناعي | BRIGHTAI",
+      "description": "ابنِ سجل جرد استخدامات الذكاء الاصطناعي حول الغرض والمالك والبيانات والمورد وحالة الموافقة. استخدم المثال لتحديث السجل عند تغير الاستخدام.",
+      "words": 872,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "title": "تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "description": "نفّذ تقييم مخاطر الذكاء الاصطناعي باستخدام ورقة عمل تربط سيناريو الضرر بضابط ومالك واختبار وقرار. فرّق بين التقييم العام وأثر الخصوصية.",
+      "words": 1344,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "title": "سياسة استخدام الذكاء الاصطناعي للموظفين | BRIGHTAI",
+      "description": "صغ سياسة استخدام الذكاء الاصطناعي للموظفين عبر جدول للبيانات والأدوات والموافقات والاستثناءات والإبلاغ. ابدأ بمثال اصطناعي وقالب عربي.",
+      "words": 1378,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "title": "تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل | BRIGHTAI",
+      "description": "قيّم مورد الذكاء الاصطناعي قبل التعاقد عبر أسئلة المورد عن المعالجة والصلاحيات والاختبار والخروج. سجّل جواب المورد والدليل الذي تحتاجه للتحقق منه.",
+      "words": 901,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "title": "كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟ | BRIGHTAI",
+      "description": "قارن منصات حوكمة الذكاء الاصطناعي على نفس سيناريو الاختبار. افحص إنفاذ السياسة والمراجعة والأدلة والعزل والخروج قبل قبول عرض المنصة.",
+      "words": 1056,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "title": "تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟ | BRIGHTAI",
+      "description": "راجع متى قد تنطبق مهلة 72 ساعة عند تسرب البيانات الشخصية عبر AI في السعودية، وما يوثّق عند الاشتباه أو العلم وأثناء الاحتواء.",
+      "words": 868,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "title": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق تصنيف البيانات قبل إدخالها في الذكاء الاصطناعي وفق الغرض والقناة والصلاحية. قارن أمثلة للبيانات العامة والداخلية والشخصية.",
+      "words": 897,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "title": "حوكمة البيانات وحوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "قارن بين حوكمة البيانات وحوكمة الذكاء الاصطناعي بحسب الملكية والجودة والقرار والدليل، ثم حدّد متى تتكامل المسؤوليات في إجراء واحد.",
+      "words": 1120,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "title": "سياسة التزييف العميق للمنشآت | BRIGHTAI",
+      "description": "ابنِ سياسة للتزييف العميق في المنشأة تشمل التحقق من طلبات الصوت والصورة والإفصاح والموافقات والاستجابة عند الاشتباه بالانتحال.",
+      "words": 833,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "title": "ISO/IEC 42001 للمنشآت السعودية: دليل AIMS | BRIGHTAI",
+      "description": "افهم ISO/IEC 42001 للمنشآت السعودية، من نظام إدارة الذكاء الاصطناعي وضوابط Annex A إلى مراحل الشهادة ومقارنته بأطر الأمن والمخاطر.",
+      "words": 3559,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "title": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق وظائف NIST AI RMF الأربع على حالة استخدام واحدة في منشأة سعودية. اربط الحوكمة وتوصيف السياق والقياس والمعالجة بأدلة القبول.",
+      "words": 1394,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI",
+      "description": "دليل عملي: متى ينطبق نظام حماية البيانات الشخصية PDPL على إدخال البيانات في أدوات الذكاء الاصطناعي؟ حدّد دورك بين المتحكم والمعالج، والأسئلة الست قبل الإدخال.",
+      "words": 2278,
+      "htmlFirst": true,
+      "faqQuestions": 4,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "title": "Prompt Injection وطبقات الحماية | BRIGHTAI",
+      "description": "حقن التعليمات Prompt Injection يوجّه النموذج عبر مدخلات غير موثوقة. راجع طبقات الحماية ومواضع فحص المدخل والمخرج وحدودها العملية.",
+      "words": 981,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+      "description": "هل البيانات آمنة مع ChatGPT؟ استخدم قائمة قرار للموظف تفحص فئة البيانات وإعدادات الأداة والحاجة إلى التنقيح قبل مشاركة معلومات الشركة.",
+      "words": 1288,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "title": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "description": "حوّل مبادئ أخلاقيات الذكاء الاصطناعي السبعة في السعودية إلى أسئلة تحقق وأدلة ومالكين. ابدأ بحالة استخدام وحدد مستوى المخاطر والمراجعة.",
+      "words": 3564,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "title": "قانون الذكاء الاصطناعي في السعودية: الملزم والإرشادي",
+      "description": "هل يوجد قانون للذكاء الاصطناعي في السعودية؟ تعلّم كيف تفرز الأنظمة الملزمة والإرشادات والمسودات وتحدد الوثائق التي تحتاج مراجعة مختصة.",
+      "words": 3580,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "title": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+      "description": "حدّد الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية. فرّز الجهات التنظيمية بحسب البيانات والأمن والقطاع، ورتّب أدلة النظام والإرشاد والعقد.",
+      "words": 865,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI",
+      "description": "افهم محاور إطار تبني الذكاء الاصطناعي من سدايا ومستويات النضج، وحدد أين تبدأ منشأتك بخطة 90 يومًا تربط الجاهزية بالتنفيذ.",
+      "words": 3535,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا | BRIGHTAI",
+      "description": "استعد للتقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا. جهّز أدلة الاستخدام واقرأ مستوى النتيجة وحدّد الفجوات التي تحتاج خطة معالجة.",
+      "words": 3401,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "title": "مبادئ الذكاء الاصطناعي التوليدي من سدايا | BRIGHTAI",
+      "description": "قارن مبادئ الذكاء الاصطناعي التوليدي من سدايا للعموم والجهات الحكومية. حدّد النسخة المناسبة للجهة وما يتغير في تطبيق ضوابط الاستخدام.",
+      "words": 3380,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "title": "اكتشاف Shadow AI: الاستخدامات غير المعتمدة | BRIGHTAI",
+      "description": "ابدأ اكتشاف Shadow AI بحصر الاستخدامات غير المعتمدة وجمع أدلة تراعي الخصوصية، ثم قرّر كيف تخفف المخاطر أو تتيح بديلًا للموظف.",
+      "words": 910,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/pillars/privacy/",
+      "title": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي عبر تحديد نوع البيانات والغرض والقناة والمستلمين قبل اختبار أي أداة.",
+      "words": 263,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/pillars/safety/",
+      "title": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "حوّل السلامة والموثوقية إلى شروط تشغيل: صِف حدود النظام وما يحتاج تحققًا أو مراجعة، وحدد متى يوقف الفريق الاستخدام عند ظهور الخطر.",
+      "words": 233,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/pillars/transparency/",
+      "title": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "طبّق الشفافية والمساءلة بربط استخدام الذكاء الاصطناعي بغرض ومالك ومسؤولية ودليل قرار، ليتمكن المراجع من تتبع الإجراء لاحقًا.",
+      "words": 223,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/pricing/",
+      "title": "أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI",
+      "description": "راجع أسعار حوكمة الذكاء الاصطناعي لمنظومة AIGAS وكيف يؤثر نطاق الاستخدام والتشغيل على العرض النهائي. حدّد المنتجات المطلوبة قبل طلب السعر.",
+      "words": 754,
+      "htmlFirst": true,
+      "faqQuestions": 1,
+      "metaAligned": true
+    },
+    {
+      "path": "/privacy/",
+      "title": "الخصوصية وحدود معالجة البيانات | BRIGHTAI",
+      "description": "اطّلع على بيان الخصوصية لموقع BRIGHTAI وحدود معالجة بيانات الزائر وملفات الارتباط، وحالة اعتماد التفاصيل القانونية والتشغيلية.",
+      "words": 1306,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/",
+      "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+      "description": "قارن منتجات منصة حوكمة الذكاء الاصطناعي AIGAS بحسب حاجتك: فحص المحتوى، تقييم المخاطر، الموافقات، أدلة التدقيق، أو المحادثة المؤسسية.",
+      "words": 1148,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/firewall/",
+      "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+      "description": "AIGAS Firewall جدار حماية الذكاء الاصطناعي: يفحص طلبات ومخرجات النماذج وفق سياسة منشأتك ويسجّل قرار الحماية. جرّب المختبر ببيانات اصطناعية وراجع سعر البداية.",
+      "words": 6738,
+      "htmlFirst": true,
+      "faqQuestions": 4,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/human-gate/",
+      "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+      "description": "AIGAS Human Gate ينظّم الرقابة البشرية على إجراءات الذكاء الاصطناعي: السياق والصلاحية والدليل قبل التنفيذ. جرّب المختبر ببيانات اصطناعية.",
+      "words": 6449,
+      "htmlFirst": true,
+      "faqQuestions": 2,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/ledger/",
+      "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "description": "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
+      "words": 9101,
+      "htmlFirst": true,
+      "faqQuestions": 12,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/risk-engine/",
+      "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+      "description": "AIGAS Risk Engine لإدارة مخاطر الذكاء الاصطناعي: قدّر الاحتمال والأثر، واربط الضوابط والمعالجة، وراجع الخطر المتبقي. جرّب المختبر ببيانات اصطناعية.",
+      "words": 6640,
+      "htmlFirst": true,
+      "faqQuestions": 4,
+      "metaAligned": true
+    },
+    {
+      "path": "/products/secure-chat/",
+      "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+      "description": "AIGAS Secure Chat محادثة ذكاء اصطناعي مؤسسية محكومة بسياسات البيانات والوصول ومراجعة الطلبات والإجابات. افحص المعاينة والمختبر ببيانات اصطناعية.",
+      "words": 10878,
+      "htmlFirst": true,
+      "faqQuestions": 12,
+      "metaAligned": true
+    },
+    {
+      "path": "/resources/",
+      "title": "أصول حوكمة الذكاء الاصطناعي العربية | BRIGHTAI",
+      "description": "نزّل أصول حوكمة الذكاء الاصطناعي العربية القابلة للتحرير. اختر قالب السياسة أو سجل المخاطر أو مصفوفة المسؤوليات والأدلة مع عينات تعليمية.",
+      "words": 347,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "title": "سجل مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "description": "نزّل سجل مخاطر الذكاء الاصطناعي بالعربية. اربط الخطر بحالة الاستخدام والضابط والاختبار، وسجّل مالك المعالجة وقرار قبول الخطر المتبقي.",
+      "words": 719,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "title": "قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI",
+      "description": "نزّل قالب سياسة استخدام الذكاء الاصطناعي بالعربية. املأ قواعد الأدوات والبيانات والموافقات والاستثناءات، وحدّد قناة الإبلاغ ومسؤول النسخة.",
+      "words": 754,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "title": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "نزّل مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي، وعيّن من ينفذ ومن يعتمد، وحدّد الدليل اللازم لإغلاق كل ضابط ومتى يُراجع.",
+      "words": 743,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/resources/secure-chat-evaluation/",
+      "title": "قائمة تقييم المحادثة المؤسسية الآمنة | BRIGHTAI",
+      "description": "قائمة عربية لتقييم المحادثة المؤسسية الآمنة: الصلاحيات، تصنيف البيانات، فحص المدخل والمخرج، المزوّد والنقل، الاحتفاظ، السجلات، الحصص، العزل، والأدلة.",
+      "words": 1079,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/services/",
+      "title": "استشارات حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "حدّد نطاق استشارات حوكمة الذكاء الاصطناعي أو ورش BRIGHTAI بحسب احتياج المنشأة، من سياسة الاستخدام إلى تقييم المخاطر وتدريب الفريق.",
+      "words": 552,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/",
+      "title": "حلول حوكمة الذكاء الاصطناعي حسب القطاع | BRIGHTAI",
+      "description": "اختر حلول حوكمة الذكاء الاصطناعي حسب القطاع. قارن نقاط المراجعة في الحكومة والمصارف والصحة والشركات والتصنيع قبل تحديد حالة الاستخدام.",
+      "words": 407,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI",
+      "description": "خطّط لحوكمة الذكاء الاصطناعي للشركات بمعاملة أو مهمة محددة. عيّن الأدوات والبيانات المسموحة ونقاط مراجعة القرار قبل التنفيذ.",
+      "words": 761,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/finance/",
+      "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+      "description": "قيّم حوكمة الذكاء الاصطناعي في المصارف عبر حالة معاملة واحدة. اختبر ضوابط بيانات العميل ومخاطر التوصية وصلاحية المراجع قبل الاعتماد.",
+      "words": 898,
+      "htmlFirst": true,
+      "faqQuestions": 5,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/government/",
+      "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI",
+      "description": "خطّط لحوكمة الذكاء الاصطناعي للحكومات السعودية عبر خدمة واحدة. عيّن صاحب القرار ومجال البيانات، وحدد مسار التصعيد ودليل الاعتماد.",
+      "words": 800,
+      "htmlFirst": true,
+      "faqQuestions": 4,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI",
+      "description": "خطّط لحوكمة الذكاء الاصطناعي للرعاية الصحية السعودية. فرّق بين مهمة إدارية وتوصية سريرية وحدّد حدود بيانات المرضى والمراجعة المهنية.",
+      "words": 802,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "title": "حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI",
+      "description": "ابدأ حوكمة الذكاء الاصطناعي للتصنيع بحالة صيانة أو جودة. حدّد صلاحية التوصية ومالك القرار التشغيلي والضابط المطلوب قبل التنفيذ.",
+      "words": 766,
+      "htmlFirst": true,
+      "faqQuestions": 3,
+      "metaAligned": true
+    },
+    {
+      "path": "/terms/",
+      "title": "الشروط وحدود الاستخدام | BRIGHTAI",
+      "description": "اطّلع على الشروط وحدود الاستخدام لمحتوى BRIGHTAI، وعلى حالة مراجعة الشروط التي تحكم الخدمة والمنتج قبل الاتفاق على التشغيل.",
+      "words": 352,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    },
+    {
+      "path": "/trust/",
+      "title": "الثقة والشفافية في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": "راجع الثقة والشفافية في حوكمة الذكاء الاصطناعي عبر حالة الأدلة التي تنشرها BRIGHTAI عن المنتجات والبيانات والموردين والضوابط.",
+      "words": 915,
+      "htmlFirst": true,
+      "faqQuestions": 0,
+      "metaAligned": true
+    }
+  ]
+}

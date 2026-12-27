@@ -1,0 +1,10 @@
+{
+  "phase": "SEO-15",
+  "scope": "HTML build and rendered product pages; no design system change",
+  "method": "Chrome Playwright first-screen screenshots downsampled to 320x200; pixel difference threshold >15 per channel; compare clean HEAD baseline with current build; overflow measured six widths",
+  "products": ["firewall", "risk-engine", "human-gate", "ledger", "secure-chat"],
+  "widths": [320,390,768,1024,1440,1920],
+  "result": {"overflow": 0, "firstScreenRGBDelta": 0, "deterministicRegressions": 0},
+  "evidence": ["evidence/verification/06-product-search-journey-before-baseline.log", "evidence/verification/07-product-search-journey.log", "evidence/verification/product-marketing/firewall-390.png", "evidence/verification/product-marketing/firewall-workbench-1440.png"],
+  "limits": ["No human visual acceptance or cross-browser matrix claimed", "Downsample heuristic not full-page screenshot diff", "No visual change expected for products; content-only guide pages not included in product screenshot set"]
+}

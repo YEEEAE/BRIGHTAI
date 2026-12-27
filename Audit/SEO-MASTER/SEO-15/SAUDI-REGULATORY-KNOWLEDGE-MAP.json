@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-28",
+  "scope": "Knowledge architecture not legal opinion. Reference sources include regulatory instruments, official guidance, voluntary standards and technical frameworks.",
+  "references": [
+    {
+      "id": "PDPL",
+      "type": "binding_law",
+      "issuer": "السعودية؛ منصة حوكمة البيانات الوطنية",
+      "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+      "retrieval": "HTTP_200_OFFICIAL_PORTAL",
+      "scope": "معالجة البيانات الشخصية حيث ينطبق النظام؛ المادة 29 لنقل البيانات أو الإفصاح خارج المملكة ضمن شروطها.",
+      "owner": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "id": "PDPL-IR",
+      "type": "implementing_regulation",
+      "issuer": "سدايا",
+      "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/",
+      "retrieval": "HTTP_200_OFFICIAL_PORTAL",
+      "scope": "تفاصيل التنفيذ بما يشمل، حيث تنطبق الشروط، حقوق الأفراد وتقييم الأثر والإشعار بالتسرب.",
+      "owner": "/knowledge/pdpl-and-ai/"
+    },
+    {
+      "id": "PDPL-XFER",
+      "type": "regulation",
+      "issuer": "سدايا",
+      "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/",
+      "retrieval": "HTTP_200_OFFICIAL_PORTAL",
+      "scope": "انطباق ووجهة وشروط وضمانات نقل البيانات الشخصية خارج المملكة؛ اسم المنطقة وحده غير كافٍ.",
+      "owner": "/knowledge/ai-data-residency-saudi/"
+    },
+    {
+      "id": "SDAIA-ETHICS",
+      "type": "guidance",
+      "issuer": "سدايا",
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
+      "retrieval": "SOURCE_CITED_DIRECT_RESET",
+      "scope": "مبادئ الأخلاقيات مثل المساءلة والشفافية والخصوصية والعدالة؛ ليست شهادة.",
+      "owner": "/knowledge/saudi-ai-ethics-principles/"
+    },
+    {
+      "id": "SDAIA-ADOPT",
+      "type": "guidance",
+      "issuer": "سدايا",
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf",
+      "corroborationUrl": "https://www.spa.gov.sa/ar/w2216881",
+      "retrieval": "DIRECT_PDF_RESET_OFFICIAL_ANNOUNCEMENT_HTTP_200",
+      "scope": "دليل إرشادي للتبني المؤسسي؛ لا يثبت انطباق التزام على منشأة.",
+      "owner": "/knowledge/sdaia-ai-adoption-framework/"
+    },
+    {
+      "id": "SDAIA-GENAI",
+      "type": "guidance",
+      "issuer": "سدايا",
+      "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIGuidelinesForGovernment.pdf",
+      "retrieval": "SOURCE_CITED_DIRECT_RESET",
+      "scope": "وثيقة إرشادية للجهات الحكومية، ولا تُعمم على كل مؤسسة أو تُعامل بذاتها كنظام.",
+      "owner": "/knowledge/sdaia-generative-ai-guidelines/"
+    },
+    {
+      "id": "NDMO",
+      "type": "scope_dependent_policy",
+      "issuer": "مكتب إدارة البيانات الوطنية",
+      "url": "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf",
+      "retrieval": "SOURCE_CITED_DIRECT_RESET",
+      "scope": "سياسات حوكمة وتصنيف البيانات؛ يُحدد نطاق الجهة والنسخة المنطبقة ولا يُعمم على القطاع الخاص.",
+      "owner": "/knowledge/data-classification-for-ai/"
+    },
+    {
+      "id": "NCA-ECC",
+      "type": "scope_dependent_controls",
+      "issuer": "الهيئة الوطنية للأمن السيبراني",
+      "url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+      "retrieval": "HTTP_200_TITLE_MATCH",
+      "scope": "الضوابط الأساسية للأمن السيبراني للجهات المشمولة وفق وثيقة النطاق.",
+      "owner": "/knowledge/ai-cybersecurity-nca/"
+    },
+    {
+      "id": "NCA-CCC",
+      "type": "scope_dependent_controls",
+      "issuer": "الهيئة الوطنية للأمن السيبراني",
+      "url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ccc/",
+      "retrieval": "HTTP_200_TITLE_MATCH",
+      "scope": "ضوابط الأمن السيبراني للحوسبة السحابية؛ تحقق من دور الجهة كمزود أو مشترك والنطاق والنسخة."
+    },
+    {
+      "id": "SAMA-CF",
+      "type": "sector_specific_rulebook",
+      "issuer": "البنك المركزي السعودي",
+      "url": "https://rulebook.sama.gov.sa/en/38-counter-fraud-technology",
+      "retrieval": "HTTP_200_TITLE_MATCH",
+      "scope": "القسم 3.8 يخص تقنيات مكافحة الاحتيال في نطاقه، ولا يعمم على كل نشاط أو نموذج مالي.",
+      "owner": "/knowledge/ai-governance-financial-sector/"
+    },
+    {
+      "id": "SFDA-MDS-G010",
+      "type": "sector_specific_guidance",
+      "issuer": "الهيئة العامة للغذاء والدواء",
+      "url": "https://www.sfda.gov.sa/sites/default/files/2023-01/MDS_G010ML.pdf",
+      "retrieval": "HTTP_200_OFFICIAL_PDF",
+      "scope": "دليل الذكاء الاصطناعي وتعلم الآلة في الأجهزة الطبية؛ لا يُعمم على كل استخدام إداري في منشأة صحية.",
+      "owner": "/knowledge/ai-governance-healthcare/"
+    },
+    {
+      "id": "ISO-42001",
+      "type": "voluntary_management_system_standard",
+      "issuer": "ISO/IEC",
+      "url": "https://www.iso.org/standard/81230.html",
+      "retrieval": "SOURCE_CITED_DIRECT_HTTP_403",
+      "scope": "ISO/IEC 42001:2023 لنظام إدارة الذكاء الاصطناعي؛ الشهادة، إن وجدت، تخص نطاق الجهة الممنوحة، ولا تنتقل من مورد إلى عميل.",
+      "owner": "/knowledge/iso-42001-saudi/"
+    },
+    {
+      "id": "ISO-23894",
+      "type": "voluntary_risk_guidance",
+      "issuer": "ISO/IEC",
+      "url": "https://www.iso.org/standard/77304.html",
+      "retrieval": "SOURCE_CITED_DIRECT_HTTP_403",
+      "scope": "ISO/IEC 23894:2023 إرشاد لإدارة مخاطر الذكاء الاصطناعي وليس شهادة منتج."
+    },
+    {
+      "id": "ISO-27001",
+      "type": "voluntary_management_system_standard",
+      "issuer": "ISO/IEC",
+      "url": "https://www.iso.org/standard/27001",
+      "retrieval": "SOURCE_CITED_DIRECT_HTTP_403",
+      "scope": "ISO/IEC 27001 لنظام إدارة أمن المعلومات؛ ليس بديلًا لنظام إدارة الذكاء الاصطناعي أو النص التنظيمي."
+    },
+    {
+      "id": "NIST-RMF",
+      "type": "voluntary_framework",
+      "issuer": "NIST",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "retrieval": "HTTP_200_VOLUNTARY_SCOPE_MATCH",
+      "scope": "Govern وMap وMeasure وManage؛ إطار طوعي، لا لائحة سعودية؛ راجع النسخة عند الاستشهاد.",
+      "owner": "/knowledge/nist-ai-rmf-saudi/"
+    },
+    {
+      "id": "NIST-600-1",
+      "type": "voluntary_framework_profile",
+      "issuer": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "retrieval": "HTTP_200_OFFICIAL_PDF",
+      "scope": "ملف تعريف المخاطر للذكاء الاصطناعي التوليدي، مكمّل لـAI RMF."
+    },
+    {
+      "id": "OWASP-LLM",
+      "type": "technical_reference",
+      "issuer": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "retrieval": "HTTP_200_TITLE_AND_TOPIC_MATCH",
+      "scope": "تصنيف تقني لمخاطر تطبيقات نماذج اللغة؛ لا معيار اعتماد ولا قاعدة سعودية.",
+      "owner": "/docs/topics/ai-data-security/"
+    },
+    {
+      "id": "EU-AIA",
+      "type": "foreign_regulation",
+      "issuer": "الاتحاد الأوروبي",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "retrieval": "HTTP_200_TITLE_MATCH",
+      "scope": "لائحة الاتحاد الأوروبي 2024/1689؛ افحص النطاق في المادة 2، ودور الجهة والتصنيف والتواريخ السارية؛ مثال مقارن لا التزامًا سعوديًا تلقائيًا."
+    }
+  ],
+  "classification": [
+    "legal_requirement",
+    "regulatory_control",
+    "official_guidance",
+    "voluntary_standard",
+    "technical_framework",
+    "product_capability"
+  ],
+  "applicability": "depends on entity, activity, sector and processing facts",
+  "verificationLimitations": [
+    "HTTP 200 يثبت الوصول للوجهة المحددة، وليس تدقيق كل بند أو أحدث نسخة. حالات PDF المحجوبة تبقى استشهادات قائمة تحتاج تحققًا مباشرًا عند الاستخدام.",
+    "لا يوصف إطار سدايا أو NIST أو OWASP أو ISO بأنه قانون سعودي؛ قد تكتسب بعض الممارسات أثرًا تعاقديًا أو تنظيميًا إذا أُحيل إليها بنص منطبق.",
+    "الأداة توفر موضعًا محتملاً للدليل؛ الجهة تقرر الانطباق وتعتمد الصلاحيات وتثبت التطبيق. لا ادعاء شهادة أو استضافة أو امتثال شامل."
+  ],
+  "neverClaim": [
+    "امتثال تلقائي أو شهادة لكل منشأة",
+    "مساواة الإرشاد بالقانون",
+    "إقامة بيانات سعودية لم تُثبت",
+    "شراء AIGAS يعتبر تحقيق امتثال"
+  ],
+  "edit": "REGULATORY-CROSS-FRAMEWORK-MAP.json يحتفظ بالمصادر الكاملة"
+}

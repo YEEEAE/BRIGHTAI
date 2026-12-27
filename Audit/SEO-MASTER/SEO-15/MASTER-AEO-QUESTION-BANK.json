@@ -1,0 +1,2276 @@
+{
+  "version": 1,
+  "scope": "بنك إجابات مطابقة حرفيًا للمصدر المحلي المعروض، لا إثبات ظهور في محرك إجابات. استُبعدت الأسئلة المرشحة غير المطابقة من البنك وبقيت في التغطية.",
+  "coverage": "AEO-COVERAGE.json",
+  "answers": [
+    {
+      "path": "/products/",
+      "question": "ما هي منصة حوكمة الذكاء الاصطناعي؟",
+      "answer": "منصة حوكمة الذكاء الاصطناعي تجمع الضوابط والصلاحيات والأدلة التي تحتاجها المنشأة لتعريف استخدامات AI ومراجعتها والتحقق من تنفيذ القرار. لا تمنح المنصة امتثالًا تلقائيًا؛ قيمتها في ربط الغرض والمالك والبيانات والضابط والدليل في مسار قابل للمراجعة. يمكنك الآن تجربة منتجات AIGAS في مختبر الحوكمة ببيانات اصطناعية.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/index.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-1",
+      "id": "AEO-001",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/",
+      "question": "ما الفرق بين AIGAS Suite وAIGAS Kernel؟",
+      "answer": "AIGAS Suite هو الاسم الجامع للمنظومة وخمسة منتجات مستقلة وظيفيًا. AIGAS Kernel طبقة حوكمة مشتركة توفر الهوية والسياسات والتدقيق الأساسي، وليست منتجًا تجاريًا سادسًا. شراء منتج لا يفترض تلقائيًا شراء منتج آخر؛ التكامل بين المنتجات وظيفة إضافية تحتاج إثباتًا مستقلًا.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/index.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-2",
+      "id": "AEO-002",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/",
+      "question": "هل منتجات AIGAS متاحة للشراء الآن؟",
+      "answer": "المختبرات العامة تعمل ببيانات اصطناعية، لكن الإتاحة التجارية والتشغيل الإنتاجي غير مثبتين في سجل الأدلة الحالي. لا تعرض الصفحات سعرًا أو SLA معتمدًا. أي قرار شراء يحتاج عرضًا مكتوبًا ونطاقًا واختبار قبول ودليلًا على الوظائف المطلوبة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/index.astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-products-3",
+      "id": "AEO-003",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/firewall/",
+      "question": "ما هو جدار حماية الذكاء الاصطناعي؟",
+      "answer": "جدار حماية الذكاء الاصطناعي طبقة قرار بين تطبيق المنشأة والنموذج أو المورد: تفحص المدخلات والمخرجات وفق سياسة، ثم تسمح أو تنقح أو تطلب مراجعة أو تحظر. يختلف عن جدار حماية الشبكة لأنه يتعامل مع سياق الطلب والمحتوى، ويحتاج هوية وصلاحية وسجلًا. لا توجد طبقة تضمن اكتشاف كل هجوم أو تسريب.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/firewall.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-firewall-1",
+      "id": "AEO-004",
+      "legacyRefs": [
+        "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:10"
+      ]
+    },
+    {
+      "path": "/products/firewall/",
+      "question": "هل يوجد جدار حماية مخصص للذكاء الاصطناعي؟",
+      "answer": "نعم، ظهرت فئة أدوات تعمل عند نقطة تكامل الطلب أو عبر وكيل، وتتفاوت في نطاق الفحص وسهولة التجاوز وجودة السجل. تجربة AIGAS Firewall متاحة الآن ببيانات اصطناعية. عند التقييم اطلب سيناريوهات اختبار للسماح والحظر والتنقيح والتصعيد، وحدود الحالات التي لا تمر عبر الأداة.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/firewall.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-firewall-2",
+      "id": "AEO-005",
+      "legacyRefs": [
+        "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:11"
+      ]
+    },
+    {
+      "path": "/products/firewall/",
+      "question": "كيف تحمي الملكية الفكرية عند استخدام الذكاء الاصطناعي؟",
+      "answer": "ابدأ بتصنيف ما يجوز إدخاله: كود خاص، أسرار تجارية، بيانات عملاء وعقود لا تُرسل إلى أداة غير معتمدة. راجع شروط المورد وحقوق الاستخدام والاحتفاظ، وقلل المحتوى إلى الحد اللازم، ووثق القنوات والحسابات المعتمدة. الضابط التنظيمي لا يغني عن مراجعة قانونية لحقوق الملكية وشروط الترخيص.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/firewall.astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-products-firewall-3",
+      "id": "AEO-006",
+      "legacyRefs": [
+        "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:12"
+      ]
+    },
+    {
+      "path": "/products/firewall/",
+      "question": "ما الفرق بين حماية الطلب وحماية الشبكة؟",
+      "answer": "حماية الشبكة تضبط الاتصالات والبنية والمنافذ، بينما حماية طلب AI تفحص المحتوى والسياق والوجهة وسلوك الأدوات. قد يمر طلب مشروع عبر الشبكة ثم يحمل بيانات غير مسموحة؛ لذلك تحتاج المنشأة إلى طبقتين بمسؤوليات وسجلات واضحة، لا إلى استبدال إحداهما بالأخرى.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/firewall.astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-products-firewall-4",
+      "id": "AEO-007",
+      "legacyRefs": [
+        "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:13"
+      ]
+    },
+    {
+      "path": "/products/human-gate/",
+      "question": "ما المقصود بالرقابة البشرية ضمن حلقة التنفيذ؟",
+      "answer": "الرقابة البشرية (Human in the Loop) تعني وجود شخص مخول يراجع مهمة محددة قبل تنفيذها أو قبل اعتماد مخرجها، مع صلاحية رفض واضحة. وجود زر موافقة لا يكفي؛ يجب أن ينتظر النظام الخلفي قرارًا موثقًا مرتبطًا بالمهمة والنسخة والمدة، وأن يرفض التنفيذ عند غياب القرار أو انتهاء صلاحيته.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/human-gate.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-human-gate-1",
+      "id": "AEO-008",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/human-gate/",
+      "question": "كيف تضبط صلاحيات وكلاء الذكاء الاصطناعي قبل تنفيذ الإجراءات؟",
+      "answer": "طبّق أقل صلاحية: حدد الأدوات والبيانات التي يستطيع الوكيل الوصول إليها، واربط الموافقة بالإجراء والمبلغ أو النطاق، وحدد مدة الصلاحية وفصل المهام. اختبر التنفيذ قبل الموافقة وبعد انتهائها ومن حساب غير مخول، وسجّل القرار والسبب. لا تمنح وكيلًا صلاحية أوسع لأن التجربة نجحت في مسار واحد.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/human-gate.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-human-gate-2",
+      "id": "AEO-009",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "question": "هل يكفي انخفاض درجة الخطر لقبول الاستخدام؟",
+      "answer": "راجع سبب تغير التقدير ودليل فعالية الضابط وحدود التفويض. إذا كان الدليل يخص نسخة سابقة من النموذج فأعد الاختبار. يحدد صاحب الصلاحية نطاق القبول ومدته وشروط إعادة التقييم، وتبقى الموافقة على تنفيذ إجراء بعينه قرارًا مستقلًا.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/risk-engine.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-risk-engine-1",
+      "id": "AEO-010",
+      "legacyRefs": [
+        "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:32"
+      ]
+    },
+    {
+      "path": "/products/risk-engine/",
+      "question": "ما هي مخاطر الذكاء الاصطناعي؟",
+      "answer": "لا توجد قائمة واحدة تنطبق على كل استخدام. تشمل المخاطر الشائعة عدم دقة المخرجات، والتعامل مع بيانات شخصية أو سرية، والتحيز والأثر غير المتكافئ، وأمن المدخلات والأدوات، والاعتماد المفرط على الإجابة، وضعف المساءلة. التقييم يبدأ بوصف حالة الاستخدام والبيانات والأطراف المتأثرة لا باسم النموذج.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/risk-engine.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-risk-engine-2",
+      "id": "AEO-011",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "question": "كيف تنشئ سجل مخاطر لأنظمة الذكاء الاصطناعي؟",
+      "answer": "سجّل حالة استخدام بمعرف ومالك، ووصف الغرض والبيانات والمورد والتكاملات، ثم الضرر المحتمل والاحتمال والأثر والضوابط القائمة. أضف دليل الاختبار، وقرار الخطر المتبقي وصاحبه، وموعد إعادة التقييم. الحقول الناقصة تُظهر مع مسؤول وموعد تحقق بدل ملئها بتخمين.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/risk-engine.astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-products-risk-engine-3",
+      "id": "AEO-012",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "question": "ما الفرق بين تقييم المخاطر وتقييم الأثر؟",
+      "answer": "تقييم المخاطر يرتب الاحتمال والأثر والضوابط وقرار المعالجة. تقييم الأثر يركز على الأشخاص والحقوق والبدائل وكيف يتغير قرار أو خدمة تصل إليهم. قد يكمل أحدهما الآخر، ولا يحل تقييم الأثر محل تقييم أثر الخصوصية أو المتطلبات النظامية المنطبقة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/risk-engine.astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-products-risk-engine-4",
+      "id": "AEO-013",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما هو سجل تدقيق الذكاء الاصطناعي؟",
+      "answer": "سجل تدقيق الذكاء الاصطناعي يحفظ الحد الأدنى من الأدلة الذي يربط قرارًا أو تنفيذًا بوقته ومصدره وسياسة العمل والفاعل المخول. ليس نسخة كاملة من كل محادثة، ولا يثبت صحة القرار وحده. قيمته في قابلية الفحص والتصدير والتحقق من سلامة الدليل ضمن صلاحيات واحتفاظ معتمدين.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-1",
+      "id": "AEO-014",
+      "legacyRefs": [
+        "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:2"
+      ]
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما الغرض من سجلات التدقيق في أنظمة الذكاء الاصطناعي؟",
+      "answer": "تخدم التحقيق في حادث، وإثبات من اعتمد ماذا ومتى، ومراجعة الالتزام بالسياسة، وإعادة بناء مسار القرار. لتحقيق ذلك يجب تحديد ما يُسجل، ومن يصل إليه، ومدة الاحتفاظ، وآلية اكتشاف التعديل. السجل الغامض أو غير المحمي لا يكفي للمراجعة.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-2",
+      "id": "AEO-015",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما الفرق بين سجل AI وسجل المحادثات الخام؟",
+      "answer": "سجل AI التشغيلي يحفظ الحد الأدنى اللازم للمراجعة: الطلب ونسخة السياسة والقرار والفاعل المخول والتنفيذ الناتج. أما سجل المحادثات الخام فيحتفظ بالنصوص الكاملة وقد يتضمن بيانات لا يحتاجها المراجع. الفصل بينهما يقلل التعرض ويبقي الدليل قابلًا للفحص والتصدير ضمن صلاحيات واحتفاظ معتمدين.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-3",
+      "id": "AEO-016",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "كيف تحلل سجلات قرارات الذكاء الاصطناعي لأغراض التدقيق؟",
+      "answer": "ابدأ بسؤال محدد: هل نتحقق من صلاحية الاعتماد، أم من اكتمال السجل، أم من مطابقة السياسة؟ حدد الحقول اللازمة لذلك، وافحص التوقيت والتكرار والفاعل ونسخة السياسة، ثم اربط الحالة بالمصدر الأصلي. لا تعتمد على متوسط أو لوحة واحدة دون فهم ما استُبعد من السجل.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-4",
+      "id": "AEO-017",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما الفرق بين سجل تدقيق الذكاء الاصطناعي وسجل التطبيق العام؟",
+      "answer": "سجل التطبيق يخدم التشخيص والأداء ويحفظ أحداثًا تقنية كثيرة بلا معنى حوكمة بالضرورة. سجل التدقيق يحتفظ بالحد الأدنى الذي يربط الإجراء بمرجعه ونسخة السياسة والفاعل ونتيجة الفحص، مع عقد حقول ووصول وتحقق. لا يغني أحدهما عن الآخر، وقد يحتاج الفريق كليهما.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 5)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-5",
+      "id": "AEO-018",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما الأحداث التي يمكن أن يسجلها AIGAS Ledger حاليًا؟",
+      "answer": "عقده الحالي يقبل أحداث قرار Firewall، وطلبات Human Gate وقراراتها ونتيجة التنفيذ التجريبي، وأصول Risk Engine وتحديثاتها وتقييمها، وأحداث تدقيق Kernel، والأحداث الاصطناعية في المختبر. لا يشمل Secure Chat كمصدر أحداث مباشر، وأي مصدر خارجي يحتاج نوع حدث معتمدًا وتكاملًا مختبرًا.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 6)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-6",
+      "id": "AEO-019",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "هل يسجل Ledger نص الطلب أو مخرجات النموذج أو المحادثات؟",
+      "answer": "لا. يقبل Ledger حقولًا وصفية مسموحة لكل مصدر بحد أقصى 1024 بايت، ويرفض أي حقل إضافي. لا تُنسخ المطالبة ولا المخرج ولا محتوى المستندات ولا الأسرار. إذا احتاج المراجع إلى أصل المحتوى، يُربط بمرجع ويُفتح من مصدره المصرح به.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 7)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-7",
+      "id": "AEO-020",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "كيف يتحقق Ledger من سلامة الدليل؟",
+      "answer": "يعيد الفاحص حساب بصمة SHA-256 من مدخلات قانونية، ثم يفحص سلسلة البادئة حتى الحدث والتوقيعات ونقاط التثبيت إن وجدت. النتيجة: متحقق ضمن النطاق المورد، أو غير متحقق لنقص دليل، أو محجوب لتعارض. التحقق يخص البادئة المقدمة ولا يثبت اكتمال الذيل ولا صحة القرار.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 8)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-8",
+      "id": "AEO-021",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "هل يمنع Ledger تعديل السجل أو يضمن حجيته القانونية؟",
+      "answer": "يمنع العقد الحالي تحديث الصفوف وحذفها واقتطاعها عبر قيود قاعدة البيانات، ويكشف تغيير البصمة أو السلسلة أو التوقيع عند الفحص. لكن ذلك لا يمنع مسؤولًا يملك صلاحيات عليا من إعادة كتابة السلسلة كاملة، ولا يضمن القبول القانوني أو الامتثال. النظام tamper-evident ضمن شروط محددة وليس immutable مطلقًا.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 9)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-9",
+      "id": "AEO-022",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "كيف تُصدَّر أدلة التدقيق ومن يستطيع ذلك؟",
+      "answer": "التصدير متاح للمالك أو المسؤول في مساحة العمل، ويبني حزمة من البادئة حتى الحدث المطلوب مع توقيع Ed25519 ومواصفة تحقق وفاحص خارجي. يتوفر تصدير منقّح يعرض روابط البصمات والتوقيعات فقط. يُدرج مرجع سياسة الاحتفاظ المعتمد من المشغّل في الحزمة، ويُسجل حدث تدقيق بعملية التصدير.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 10)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-10",
+      "id": "AEO-023",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "هل يمكن تتبع إجراءات وكلاء الذكاء الاصطناعي في Ledger؟",
+      "answer": "يسجل مسار Kernel أحداث تدقيق الوكلاء المعرفة، وتشمل مرجع الإجراء والارتباط والسبب ونسخة الوكيل واسم المزود والاستخدام عند توفرها، دون نص المطالبة أو الاستجابة. لا يعني ذلك تغطية كل خطوة داخل نموذج خارجي. أدوات إعادة بناء الحادث وتحليل الفجوات استشارية ولا تمنح صلاحية ولا تثبت السلامة التشفيرية.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 11)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-11",
+      "id": "AEO-024",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/ledger/",
+      "question": "ما البيانات الشخصية التي يجب ألا تدخل سجل أدلة الذكاء الاصطناعي؟",
+      "answer": "لا تدخل السجل بيانات شخصية أو صحية أو مالية أو أسرار تجارية إلا إذا كان الغرض محددًا والصلاحية قائمة والحد الأدنى كافيًا. استخدم مراجع بدل المحتوى، وحدد مدة الاحتفاظ والوصول بحسب PDPL والمتطلبات القطاعية المنطبقة. تسجيل الحدث لا ينشئ أساسًا نظاميًا للمعالجة ولا يعفي من تقييم أثر الخصوصية عند انطباقه.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/ledger.astro (رقم 12)",
+      "type": "faq_component",
+      "section": "faq-products-ledger-12",
+      "id": "AEO-025",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "ما هي مخاطر استخدام ChatGPT في العمل؟",
+      "answer": "الخطر لا يقتصر على النموذج نفسه: قد تُدخل بيانات شخصية أو سرًا تجاريًا أو نص عقد في حساب غير معتمد، أو تشارك إجابة غير دقيقة مع عميل. راجع شروط الحساب والاحتفاظ والتدريب والصلاحيات، وحدد البيانات المسموحة والقناة المعتمدة ومسار المراجعة قبل الاستخدام.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-1",
+      "id": "AEO-026",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "هل محادثات ChatGPT خاصة؟",
+      "answer": "لا تفترض الخصوصية من اسم المنتج. تعتمد الإجابة على الخطة والإعدادات وشروط المورد والجهاز والحساب المستخدم. قد تُحفظ المحادثات أو تُراجع وفق سياسة الخدمة. للمنشأة أن تشترط عقدًا وإعدادًا وضوابط وصول، وأن تتحقق من ذلك بدليل بدل الاعتماد على وصف عام.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-2",
+      "id": "AEO-027",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "ما الذي لا يجب مشاركته مع مساعدات الذكاء الاصطناعي؟",
+      "answer": "لا تشارك كلمات مرور أو مفاتيح أو رموز دخول، وبيانات شخصية أو صحية أو مالية بلا أساس وصلاحية، وأسرارًا تجارية أو عقودًا أو كودًا مملوكًا في أداة غير معتمدة. لا تعتمد على حذف الاسم وحده؛ قد يبقى التعرف ممكنًا من السياق أو التفاصيل أو الربط بمصادر أخرى.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-3",
+      "id": "AEO-028",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "ما الفرق بين المحادثة العامة والمحادثة المؤسسية؟",
+      "answer": "المحادثة العامة أداة فردية غالبًا ما تحكمها شروط الحساب الشخصي، بينما المحادثة المؤسسية تجعل المستخدم عضوًا في مساحة عمل لهوية وصلاحيات وسياسة بيانات وحدود استخدام ومراجعة. الفرق ليس في جودة النموذج بل في من يقرر ما يُرسل ومن يراجع وما يُسجل وكيف يُوقف الاستخدام.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-4",
+      "id": "AEO-029",
+      "legacyRefs": [
+        "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:3"
+      ]
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "هل تُحفظ محادثات Secure Chat في قاعدة البيانات؟",
+      "answer": "في النسخة الحالية لا تُحفظ نصوص المحادثات ولا الردود في جدول محادثات؛ المسودة مؤقتة في التبويب. تُخزن بيانات الطلب الوصفية مثل معرّف الطلب والمستأجر ومرجع النموذج ونسخة السياسة والحالة والاستهلاك، وقرارات السياسة دون متن الرسالة. لا توجد ذاكرة دائمة أو استعادة للمحادثات، وأي تغيير في هذا العقد يحتاج مراجعة وتحديثًا للصفحة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 5)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-5",
+      "id": "AEO-030",
+      "legacyRefs": [
+        "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:8"
+      ]
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "ما البيانات التي تصل إلى مزوّد النموذج في Secure Chat؟",
+      "answer": "يصل إلى المزوّد فقط النص الذي اجتاز الحماية الأساسية وسياسة المؤسسة بعد التنقيح، ضمن النموذج المعتمد والنافذة المصرح بها. في الإعداد الحالي الاعتماد الخارجي مخصص للاستدلال الاصطناعي والسيناريوهات المسجلة، وحمولة المحتوى المؤسسي الحقيقي غير معتمدة. لا يتضمن الطلب مفتاح API ولا يصل المتصفح إلى المزوّد مباشرة.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 6)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-6",
+      "id": "AEO-031",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "كيف يطبق Secure Chat سياسات المدخلات والمخرجات؟",
+      "answer": "يمر الطلب بفحص أساسي دائم يحجب أنماط الأسرار وينقّح بعض بيانات الاتصال والهوية، ثم بفحص سياسة Kernel وقواعد Firewall المفعّلة للمستأجر على كل دور في السياق. يُرفض الطلب عند قاعدة منع أو تحذير أو تصعيد، ويعاد فحص الناتج المنقّح. يعاد فحص رد النموذج قبل عرضه. هذه ضوابط محدودة لا تمثل منع تسرب شاملًا ولا تثبت صحة الإجابة.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 7)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-7",
+      "id": "AEO-032",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "هل يسجل Secure Chat كل رسالة في Ledger؟",
+      "answer": "لا. عقد مصادر Ledger الحالي لا يتضمن Secure Chat كمصدر أحداث، ولا توجد سلسلة تجزئة أو توقيع لكل رسالة محادثة. ما قد يُسجل هو حدث تدقيق Kernel وصفي لقرار السياسة أو الحجب عند توفر Ledger واستحقاقه، دون نص الرسالة، وقد لا يُسجل إن لم يكن Ledger مهيأ. لا توجد إمكانية تصدير محادثات Secure Chat عبر Ledger في النسخة الحالية.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 8)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-8",
+      "id": "AEO-033",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "كيف تُعزل بيانات كل مؤسسة في Secure Chat؟",
+      "answer": "يربط الطلب بهوية المستخدم والمستأجر والجلسة، ويتحقق من العضوية والوصول إلى المنتج قبل الإرسال. تُقيّد استعلامات قاعدة البيانات بنطاق المستأجر وتستخدم سياسات صفوف ودور تشغيل محدود لا يملك صلاحية قراءة جداول محادثات. يُرفض معرّف الطلب المستخدم لمستأجر آخر، ويُطبّق قفل لكل مستأجر عند حجز الحصة. العزل ضمن حدود التطبيق المختبرة لا يثبت عزل الشبكة أو التخزين خارجها.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 9)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-9",
+      "id": "AEO-034",
+      "legacyRefs": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "من يستطيع استخدام Secure Chat وبأي نماذج؟",
+      "answer": "يستخدمه عضو مصرح له في مساحة عمل مع وصول إلى منتج Secure Chat. النموذج يُختار من إعداد الخادم البيئي ويجب أن يكون معتمدًا لنافذة سارية ونطاق المستأجر ومطابقًا لبيانات المزوّد، دون نموذج افتراضي أو تبديل تلقائي. غياب الاعتماد أو الحصة أو تكامل السياسات يوقف الإرسال. النافذة الحالية اصطناعية ومؤقتة، والنموذج المحلي الخامل للاختبار المعزول فقط.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 10)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-10",
+      "id": "AEO-035",
+      "legacyRefs": [
+        "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:21"
+      ]
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "ما حدود Secure Chat في النسخة الحالية؟",
+      "answer": "المثبت حاليًا هو محادثة نصية ضمن هوية وسياسة وحدود وحصص، مع فحص مدخل ومخرج وإلغاء وبيانات طلب وصفية. غير المفعّل يشمل رفع الملفات والاسترجاع من مصادر مؤسسية والذاكرة الدائمة والمشاركة والتصدير والبث المباشر والوكلاء المنفذين والواجهات المولّدة. لا يضمن المنتج صحة كل إجابة ولا يمنع كل هجوم أو تسريب، ولا يحل محل حوكمة المنشأة أو مراجعة المختص.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 11)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-11",
+      "id": "AEO-036",
+      "legacyRefs": [
+        "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:39"
+      ]
+    },
+    {
+      "path": "/products/secure-chat/",
+      "question": "كيف تبدأ المؤسسة السعودية تقييم Secure Chat قبل الاعتماد؟",
+      "answer": "ابدأ بمهمة واحدة ببيانات اصطناعية، وحدد الغرض وفئة البيانات والنموذج المعتمد والمزود وسياسة النقل والاحتفاظ. استخدم المعاينة والمختبر وقائمة التقييم، واختبر السماح والتنقيح والحجب والفشل والحصة والإلغاء، ثم وثّق ما يثبت وما بقي غير مثبت. أي تشغيل مؤسسي يحتاج عرضًا وعقدًا واعتمادًا مستقلًا؛ لا يُستنتج الامتثال أو الإقامة المحلية من وجود المنتج.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/products/secure-chat.astro (رقم 12)",
+      "type": "faq_component",
+      "section": "faq-products-secure-chat-12",
+      "id": "AEO-037",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/government/",
+      "question": "ما المقصود بحوكمة الذكاء الاصطناعي للحكومات؟",
+      "answer": "حوكمة الذكاء الاصطناعي للحكومات هي تحديد الخدمة العامة التي يستخدم فيها AI، والبيانات المسموح بها، ومن يملك قرار الاعتماد والتصعيد، والدليل الذي يثبت مراجعة التوصية قبل أن تمس المستفيد. تبدأ ببطاقة استخدام واحدة ومراجعة من الجهة المخولة، ولا تعني شراء منصة أو شهادة امتثال.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-solutions-government-1",
+      "id": "AEO-038",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/government/",
+      "question": "ما علاقة الأمن السيبراني بحوكمة الذكاء الاصطناعي في الجهات الحكومية؟",
+      "answer": "الأمن السيبراني يضبط الأصول والوصول والبيانات والتكاملات وسجلات التدقيق؛ وحوكمة الذكاء الاصطناعي تربط هذه الضوابط بغرض الاستخدام ومالكه وقراره. اربط كل حالة استخدام بضوابط الأمن السيبراني المنطبقة على الجهة، واختبر الصلاحيات والملفات المرفوعة، ولا يفترض أن وجود ضابط أمني يثبت اكتمال الحوكمة.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-solutions-government-2",
+      "id": "AEO-039",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/government/",
+      "question": "ما هي الحوكمة في المؤسسات الحكومية؟",
+      "answer": "في السياق الحكومي، الحوكمة تربط الخدمة العامة والقرار والبيانات بمسؤوليات وصلاحيات وضوابط محددة. تشمل تحديد مالك الاستخدام، والأثر على المستفيد، والجهة المخولة بالاعتماد، ومسار التصعيد، والدليل اللازم للمراجعة. لا توجد حزمة واحدة تثبت الامتثال لكل جهة؛ تحدد الجهة المختصة المتطلبات المنطبقة.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-solutions-government-3",
+      "id": "AEO-040",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/government/",
+      "question": "كيف تطبق الجهات الحكومية السعودية حوكمة الذكاء الاصطناعي؟",
+      "answer": "تبدأ بجرد حالات الاستخدام وتصنيف البيانات وتحديد القرارات التي تمس المستفيد، ثم مواءمة الضوابط مع سياسات الجهة والأطر الوطنية السارية. يشمل التطبيق اختبارًا ببيانات اصطناعية، ومراجعة بشرية مخولة، وسجلًا للأدلة، ومراجعة بعد التغيير. هذه خطوات تنظيمية مقترحة وليست إقرارًا بامتثال جهة بعينها.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-solutions-government-4",
+      "id": "AEO-041",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "question": "ما المقصود بحوكمة الذكاء الاصطناعي في المصارف؟",
+      "answer": "حوكمة الذكاء الاصطناعي في المصارف هي ضبط استخدام AI في خدمة العملاء والاحتيال والمخاطر والائتمان بملكية واضحة، ومراجعة بشرية مخولة قبل أي قرار يمس حساب العميل، ودليل يوضح البيانات والسياسة والمسؤول. تبقى المتطلبات التفصيلية راجعة إلى المؤسسة والجهة التنظيمية المختصة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-solutions-finance-1",
+      "id": "AEO-042",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "question": "ما هي حوكمة البيانات في المصارف؟",
+      "answer": "حوكمة البيانات في المصارف تحدد مالك البيانات وجودتها وتصنيفها وسياسة الوصول والاستخدام والاحتفاظ، بينما حوكمة الذكاء الاصطناعي تضيف الغرض والضابط والمراجعة وقرار الاستخدام. التكامل بينهما شرط: لا يصح إدخال بيانات عميل في نموذج قبل تصنيفها وتحديد صلاحية استخدامها وقناتها.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-solutions-finance-2",
+      "id": "AEO-043",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "question": "ما هي تطبيقات الذكاء الاصطناعي في القطاع المصرفي؟",
+      "answer": "تشمل أمثلة شائعة خدمة العملاء وكشف الاحتيال وتقييم المخاطر وتحليل المستندات ودعم القرار الائتماني. لا يعني انتشار التطبيق جواز كل استخدام؛ كل حالة تحتاج تقييم بيانات العميل والأثر والمراجعة البشرية والمتطلبات المنطبقة على المؤسسة المالية.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-solutions-finance-3",
+      "id": "AEO-044",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "question": "ما هي مبادئ الحوكمة في المصارف؟",
+      "answer": "من المبادئ العملية: مساءلة واضحة، فصل بين من يقترح ومن يعتمد، إدارة مخاطر وضوابط قابلة للاختبار، حماية بيانات العملاء، شفافية كافية للمراجعة، ومعالجة الشكاوى والحوادث. تبقى التفاصيل راجعة إلى الجهة التنظيمية وسياسات المؤسسة، وليست قائمة موحدة تغني عن النص الرسمي.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 4)",
+      "type": "faq_component",
+      "section": "faq-solutions-finance-4",
+      "id": "AEO-045",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "question": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+      "answer": "افصل إذن تنفيذ الدفع عن الموافقة على معالجة البيانات الشخصية. الموافقة على المعالجة لا تمنح وكيلًا صلاحية تحويل المال تلقائيًا، كما أن استخدام AI لا يجعل الموافقة الأساس النظامي الوحيد دائمًا. وثّق أساس المعالجة وتفويض الدفع والمبلغ والمستفيد وقابلية الإلغاء، وراجع المختص.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 5)",
+      "type": "faq_component",
+      "section": "faq-solutions-finance-5",
+      "id": "AEO-046",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "question": "ما المقصود بحوكمة الذكاء الاصطناعي للرعاية الصحية؟",
+      "answer": "حوكمة الذكاء الاصطناعي للرعاية الصحية هي الفصل بين الدعم الإداري والذكاء الاصطناعي السريري: تحديد البيانات الصحية المسموح بها، والمراجعة المهنية قبل أي مخرج يؤثر في قرار يخص المريض، والدليل الذي يثبت من راجع التوصية ومتى. لا تغني الأداة عن مسار الإبلاغ المهني والتنظيمي المعتمد.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-solutions-healthcare-1",
+      "id": "AEO-047",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "question": "كيف تحكم المنشآت الصحية استخدام الذكاء الاصطناعي؟",
+      "answer": "ابدأ بفصل الدعم الإداري عن القرار السريري. حدد البيانات الصحية والغرض والصلاحية، وقيّم الأثر على المريض، واشترط مراجعة مهنية مخولة قبل أي مخرج يؤثر في الرعاية. اختبر ببيانات اصطناعية، ووثق الدليل والاستثناء والتصعيد، وراجع المتطلبات الصحية وحماية البيانات المنطبقة.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-solutions-healthcare-2",
+      "id": "AEO-048",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "question": "ما هي مخاطر وتحديات الذكاء الاصطناعي في الرعاية الصحية؟",
+      "answer": "تشمل المخاطر خطأ التوصية أو التلخيص، وإدخال بيانات مريض في خدمة غير معتمدة، وتحيزًا في مجموعات البيانات، وضعف قابلية التفسير، وخلط الدعم الإداري بالقرار السريري. التحدي الحوكمي هو ضمان مراجعة مختص، وحدود واضحة للأداة، وقناة إبلاغ واستجابة، دون الاعتماد على وعد المورد وحده.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-solutions-healthcare-3",
+      "id": "AEO-049",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "question": "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+      "answer": "لا توجد أداة تضمن الالتزام تلقائيًا. تضمن الشركة الالتزام بأن تحدد وظيفة AI في المعاملة، وبياناتها وأطرافها المتأثرة، ثم تربط كل متطلب منطبّق بضابط واختبار ومالك وقرار مراجعة موثق. ابدأ بحالة معاملة واحدة، وافصل توصية AI عن التغيير الفعلي في السعر أو الالتزام أو الدفع.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-solutions-enterprise-1",
+      "id": "AEO-050",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "question": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+      "answer": "لا توجد أداة تضمن الالتزام تلقائيًا. يبدأ التاجر بتحديد وظيفة AI في المعاملة، والبيانات والأطراف المتأثرة، ثم يربط المتطلبات المنطبقة بضوابط واختبارات ومالك وقرار مراجعة موثق. افصل توصية المنتج عن تغيير السعر أو تنفيذ الدفع، واختبر الطلب غير المصرح به والإلغاء والخطأ.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-solutions-enterprise-2",
+      "id": "AEO-051",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "question": "كيف تبدأ حوكمة الذكاء الاصطناعي في الشركات؟",
+      "answer": "ابدأ بسياسة استخدام عملية وقائمة أدوات وحسابات معتمدة، ثم احصر حالات الاستخدام الأعلى أثرًا وحدد مالكًا لكل حالة. أضف تصنيفًا للبيانات ومسار مراجعة وتصعيد، واختبر السياسة بسيناريو لصق بيانات عميل ومخرج غير دقيق. لا تبدأ بمنصة قبل معرفة القرارات والصلاحيات المطلوبة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-solutions-enterprise-3",
+      "id": "AEO-052",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "question": "ما هي حوكمة الذكاء الاصطناعي في التصنيع؟",
+      "answer": "حوكمة الذكاء الاصطناعي في التصنيع هي تحديد القرار التشغيلي الذي قد يتأثر بمخرج AI، مثل جدولة الصيانة أو فحص الجودة أو تنبيه السلامة، ثم تعيين مالك لكل توصية وحدود للبيانات والصلاحيات ومراجعة بشرية قبل التنفيذ على الخط. ليست الأداة وحدها ضابطًا، ولا يُفترض أن التوصية صحيحة حتى تُختبر.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 1)",
+      "type": "faq_component",
+      "section": "faq-solutions-manufacturing-1",
+      "id": "AEO-053",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "question": "ما البيانات التي لا يجوز إدخالها في نماذج الذكاء الاصطناعي الصناعي؟",
+      "answer": "لا تُدخل أسرار التصنيع والملكية الفكرية أو بيانات العمال الشخصية أو مخططات خطوط الإنتاج في أداة غير معتمدة. صنّف البيانات أولًا: بيانات تشغيل عامة، وبيانات داخلية، وبيانات سرية أو شخصية؛ وحدد لكل فئة قناة وحسابًا وصلاحية، مع تنقيح ما يمكن تنقيحه دون فقدان المعنى.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 2)",
+      "type": "faq_component",
+      "section": "faq-solutions-manufacturing-2",
+      "id": "AEO-054",
+      "legacyRefs": []
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "question": "كيف تُراجع التوصية قبل تنفيذها على خط الإنتاج؟",
+      "answer": "اربط التوصية بمرجعها ودرجة ثقتها والبيانات التي اعتمدت عليها، واسم من يملك قرار التنفيذ. اجعل التنفيذ التلقائي محصورًا في الإجراءات القابلة للتراجع منخفضة الأثر، وضع أي توصية تمس السلامة أو الجدول أو الجودة الحساسة خلف اعتماد بشري مخول موثق.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/paa-faqs.ts → src/components/FaqAnswers.astro → src/pages/solutions/[sector].astro (رقم 3)",
+      "type": "faq_component",
+      "section": "faq-solutions-manufacturing-3",
+      "id": "AEO-055",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "question": "هل حجب مواقع AI يكفي لاكتشاف Shadow AI؟",
+      "answer": "لا؛ توجد أدوات مدمجة وإضافات وحسابات وتكاملات. يحتاج الحصر مصادر متعددة مصرحًا بها وتحققًا من سياق العمل.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:shadow-ai-detection → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-056",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "question": "هل كل استخدام غير معتمد حادث تسرب؟",
+      "answer": "لا. التصنيف يعتمد على البيانات والوصول وما وقع فعلًا. يُفعّل مسار الحوادث عند وجود مؤشرات مناسبة دون تحويل الشك إلى حقيقة.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:shadow-ai-detection → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-057",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "question": "هل RAG يلغي الهلوسة؟",
+      "answer": "لا. الاسترجاع يوفّر مواد مرجعية، لكن الإجابة قد تستند إلى مادة غير مناسبة أو تفسرها خطأ. تظل اختبارات الإسناد والمراجعة مطلوبة بحسب الأثر.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-hallucinations-controls → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-058",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "question": "هل ثقة النموذج في إجابته مقياس دقة؟",
+      "answer": "الصياغة الواثقة وحدها ليست دليلًا. القبول يعتمد على صحة الادعاء والسند واختبار السلوك في سياق المهمة.",
+      "limits": "",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-hallucinations-controls → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-059",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "question": "هل نحتاج كاشف تزييف لكل مكالمة؟",
+      "answer": "ليس ذلك نقطة البداية. الأولوية لمسار تحقق واعتماد مستقل للطلبات الحساسة؛ أدوات الكشف قد تدعم المراجعة لكنها لا تثبت الهوية وحدها.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/publications/reducing-risks-posed-synthetic-content-overview-technical-approaches-digital-content"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:deepfake-policy-organizations → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-060",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "question": "هل يكفي وضع عبارة محتوى مولد؟",
+      "answer": "الإفصاح لا يحل محل الحقوق والموافقات وضوابط الغرض. يجب تقييم المحتوى والأشخاص المتأثرين وقناة الاستخدام.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/publications/reducing-risks-posed-synthetic-content-overview-technical-approaches-digital-content"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:deepfake-policy-organizations → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-061",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "question": "هل ملف جدول يكفي للبداية؟",
+      "answer": "نعم إذا كانت الصلاحيات والتحديث والعلاقات والتاريخ واضحة وتناسب حجم العمل. شراء منصة لا يعالج غياب المالك أو القرار.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-inventory-register → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-062",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "question": "هل نسجل ميزة AI داخل برنامج معتمد؟",
+      "answer": "نعم عندما تضيف معالجة أو استخدامًا أو وصولًا يحتاج فهمًا مستقلًا. اعتماد البرنامج لا يثبت اعتماد كل ميزة جديدة فيه.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-inventory-register → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-063",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "question": "هل دورة عامة واحدة تكفي لجميع الموظفين؟",
+      "answer": "قد توفر أساسًا مشتركًا، لكنها لا تغطي تلقائيًا اختلاف الصلاحيات والبيانات والأثر بين الأدوار. أضف تمارين مخصصة للمهمات الأعلى أثرًا.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-employee-training → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-064",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "question": "كيف نقيس نجاح التدريب؟",
+      "answer": "بقدرة المشاركين على تطبيق السياسة والتحقق والتصعيد في سيناريوهات ممثلة للعمل، مع توثيق الفجوات وإعادة اختبارها.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-employee-training → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-065",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "question": "هل شهادة أمنية للمورد تكفي؟",
+      "answer": "هي أحد الأدلة، وتحتاج مراجعة نطاقها وفترتها وصلتها بالخدمة. لا تثبت وحدها إعداد حسابك أو ملاءمة المعالجة.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-vendor-assessment → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-066",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "question": "متى نعيد تقييم المورد؟",
+      "answer": "عند تغيير مؤثر في النطاق أو البيانات أو المناطق أو المعالجين أو التكاملات، وفي دورة مراجعة تناسب الخطر والعقد.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-vendor-assessment → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-067",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "question": "هل البيانات العامة مسموحة دائمًا لأي أداة؟",
+      "answer": "لا بالضرورة؛ قد تبقى حقوق استخدام أو شروط تعاقدية أو قيود غرض. افحص السياق بدل الاعتماد على وصف عام فقط.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-classification-for-ai → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-068",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "question": "هل حذف الاسم يكفي؟",
+      "answer": "لا؛ قد تتيح التفاصيل أو الربط بمصادر أخرى التعرف على الشخص. يلزم تقييم مناسب قبل اعتبار البيانات مجهولة الهوية.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-classification-for-ai → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-069",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "question": "هل يجب إنشاء لجنة مستقلة لكل منشأة؟",
+      "answer": "ليس هذا الدليل متطلبًا بذلك. اختر هيكلًا يوضح المسؤوليات والصلاحيات ويناسب حجم العمل والمخاطر والمتطلبات المنطبقة.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-committee-raci → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-070",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "question": "هل RACI تعطي صلاحية قانونية للتوقيع؟",
+      "answer": "لا؛ هي وسيلة تنظيم. مصدر الصلاحية هو تفويض الجهة والأنظمة والسياسات المنطبقة، ويجب أن تتسق المصفوفة معه.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-committee-raci → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-071",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "question": "ما الفرق عن سجل المخاطر؟",
+      "answer": "سجل المخاطر يتتبع أخطارًا وضوابط ومالكين، بينما يساعد تقييم الأثر على فهم الأشخاص ورحلة القرار والبدائل. يمكن ربطهما دون دمجهما في درجة واحدة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-impact-assessment → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-072",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "question": "هل تقييم أثر AI يثبت الامتثال؟",
+      "answer": "لا؛ هو دليل ضمن عملية المراجعة. الالتزامات والأذونات وقبول المخاطر تحتاج مصادرها وأصحاب الصلاحية المناسبين.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-impact-assessment → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-073",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "question": "هل يلزم حفظ كل نصوص المستخدمين؟",
+      "answer": "لا كقاعدة عامة. حدد الدليل اللازم والغرض والضوابط، ولا تجمع محتوى حساسًا لمجرد احتمال الاستفادة منه لاحقًا.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-audit-trail → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-074",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "question": "هل سلسلة SHA-256 تثبت صحة القرار؟",
+      "answer": "لا؛ قد تدعم اكتشاف تغييرات ضمن تصميم محدد، لكنها لا تثبت صحة القرار أو اكتمال ما سُجل من المصدر.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-audit-trail → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-075",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "question": "هل وجود سياسة AI يعني استيفاء بقية الأنظمة؟",
+      "answer": "لا؛ السياسة تجمع إجراءات داخلية، ولا تستبدل متطلبات البيانات أو الأمن أو القطاع أو العقد.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://www.ia.gov.sa/ar/home"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:saudi-ai-regulators-map → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-076",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "question": "هل هذه الخريطة قائمة شاملة بكل الجهات؟",
+      "answer": "لا. هي طريقة لتحديد نقاط البدء؛ استكمال نطاق الواقعة يحتاج مراجعة المصادر والاختصاصات ذات الصلة.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://www.ia.gov.sa/ar/home"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:saudi-ai-regulators-map → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-077",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "question": "ما أفضل منصة لحوكمة AI في السعودية؟",
+      "answer": "لا توجد إجابة مسؤولة دون نطاق وميزانية ومتطلبات وأدلة مقارنة حديثة. هذا الدليل يقدم طريقة اختبار، ولا يدعي ترتيبًا للموردين.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:choose-ai-governance-platform → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-078",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "question": "هل يمكنني تجربة AIGAS الآن؟",
+      "answer": "نعم، التجربة متاحة الآن لمدة 48 ساعة من التفعيل. اختر منتجًا في مختبر الحوكمة وسجّل الدخول. يتطلب التشغيل المؤسسي تقييمًا منفصلًا.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:choose-ai-governance-platform → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-079",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "question": "هل مواءمة ECC تعني اعتماد NCA للمنتج؟",
+      "answer": "لا؛ المواءمة وصف لربط المتطلبات بالإجراءات والأدلة. لا تُعرض كشهادة أو اعتماد دون دليل مستقل يخص النطاق.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-cybersecurity-nca → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-080",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "question": "هل حجب Prompt Injection يكفي للأمن؟",
+      "answer": "لا. تبقى الصلاحيات والمفاتيح والبيانات والتكاملات والمورد والحوادث ضمن التقييم الأمني بحسب النطاق.",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-cybersecurity-nca → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-081",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "question": "هل تنطبق المتطلبات نفسها على كل منشأة مالية؟",
+      "answer": "لا؛ يتحدد النطاق بحسب النشاط والترخيص والجهة المختصة والوقائع. ارجع إلى النص القطاعي المحدد والمختصين في الجهة.",
+      "limits": "",
+      "sources": [
+        "https://rulebook.sama.gov.sa/en/38-counter-fraud-technology"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-financial-sector → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-082",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "question": "هل موافقة موظف شكلية تعالج كل مخاطر القرار؟",
+      "answer": "لا. يلزم فحص ما يراه المراجع وقدرته ووقته وصلاحيته، وما إذا كانت المراجعة تغيّر التنفيذ فعلًا.",
+      "limits": "",
+      "sources": [
+        "https://rulebook.sama.gov.sa/en/38-counter-fraud-technology"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-financial-sector → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-083",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "question": "هل كل تطبيق AI صحي جهاز طبي؟",
+      "answer": "لا يُحسم ذلك من الاسم؛ يعتمد على الوظيفة والغرض والتصنيف والمتطلبات ذات الصلة. ارجع لهيئة الغذاء والدواء والمختصين.",
+      "limits": "",
+      "sources": [
+        "https://www.sfda.gov.sa/sites/default/files/2023-01/MDS_G010ML.pdf",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-healthcare → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-084",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "question": "هل يصلح هذا المقال لاتخاذ قرار علاجي؟",
+      "answer": "لا. هو دليل تحضير للحوكمة وحدود الاستخدام، وليس مرجعًا للتشخيص أو العلاج أو اعتماد نظام سريري.",
+      "limits": "",
+      "sources": [
+        "https://www.sfda.gov.sa/sites/default/files/2023-01/MDS_G010ML.pdf",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-governance-healthcare → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-085",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "question": "هل حذف سمة حساسة يمنع التحيز؟",
+      "answer": "لا بالضرورة؛ قد تحمل سمات أخرى معلومات مترابطة أو يبقى التفاوت في تصميم العملية. يحتاج الأمر اختبارًا وتفسيرًا مناسبين للسياق.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-bias-fairness → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-086",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "question": "هل تساوي نتيجة مقياس واحد يثبت العدالة؟",
+      "answer": "لا. تفسير المقاييس يعتمد على الأثر والعينة والهدف والمفاضلات، ولا يستبدل مراجعة عملية القرار.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-bias-fairness → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-087",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "question": "هل هذه البنود نموذج قانوني جاهز؟",
+      "answer": "لا. هي قائمة تحضير وأسئلة للمراجعة، وتحتاج الصياغة النهائية فحصًا متخصصًا يناسب الأطراف والوقائع.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-contract-clauses → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-088",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "question": "هل الوعد التعاقدي وحده يثبت خاصية تقنية؟",
+      "answer": "لا؛ يلزم ربط الالتزام بإعداد ودليل أو اختبار مناسب للنطاق، ومتابعة ما يتغير بعد التعاقد.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-contract-clauses → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-089",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "question": "هل كل إدخال خاطئ في AI يستلزم بلاغ 72 ساعة؟",
+      "answer": "ليس تلقائيًا. الحكم يتطلب تقييم طبيعة الواقعة والبيانات وشروط المادة 24 والالتزامات الأخرى المنطبقة.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-breach-72-hours-ai → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-090",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "question": "هل ننتظر اكتمال التحقيق قبل التصعيد؟",
+      "answer": "لا. يبدأ التصعيد والتوثيق والتقييم فورًا، وتُدار المعلومات الناقصة ومسارات الإشعار وفق النص والوقائع بواسطة المخولين.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-breach-72-hours-ai → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-091",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "question": "هل الاستضافة المحلية تثبت الامتثال؟",
+      "answer": "لا؛ هي عنصر ضمن تقييم المعالجة والضوابط والحقوق والعقد. تحتاج بقية المسارات والمتطلبات إلى تحقق.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-data-residency-saudi → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-092",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "question": "هل كل استخدام لمورد خارجي ممنوع؟",
+      "answer": "لا يمكن إطلاق حكم عام. يتحدد القرار بالبيانات والوقائع والمتطلبات والضمانات المنطبقة ومراجعة المختصين.",
+      "limits": "",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/RegulationonPersonalDataTransferOutsidetheKingdom/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:ai-data-residency-saudi → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-093",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "question": "هل تغني حوكمة البيانات عن حوكمة AI؟",
+      "answer": "لا؛ توفر أساسًا مهمًا، لكن تبقى أسئلة الغرض والسلوك والأثر والمراجعة وصلاحية التنفيذ.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-governance-vs-ai-governance → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-094",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "question": "هل نحتاج لجنة مستقلة لكل مسار؟",
+      "answer": "ليس بالضرورة. المهم وضوح المسؤوليات والقرارات والعلاقات؛ يمكن تنسيقها ضمن الهيكل المناسب للجهة.",
+      "limits": "",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:data-governance-vs-ai-governance → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-095",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "question": "هل NIST AI RMF ملزم في السعودية؟",
+      "answer": "لا؛ هو إطار طوعي أمريكي. الالتزامات في السعودية تأتي من الأنظمة والمتطلبات المنطبقة على حالتك كـPDPL ومتطلبات الجهة والقطاع، وقد تحيل جهة أو عقد إلى معيار ما فيصبح الالتزام تعاقديًا أو تنظيميًا بحسب النص.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:nist-ai-rmf-saudi → src/pages/knowledge/[article].astro:guide.faqs (رقم 1)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-096",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "question": "هل يمنح تطبيق NIST AI RMF شهادة؟",
+      "answer": "لا. الإطار لا يمنح شهادة امتثال؛ الشهادة تخص معايير مثل ISO/IEC 42001 عبر جهات منح معتمدة وبنطاق محدد. وجود ملف مخاطر جيد لا يساوي شهادة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:nist-ai-rmf-saudi → src/pages/knowledge/[article].astro:guide.faqs (رقم 2)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-097",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "question": "ما الفرق بين NIST AI RMF وISO 42001 باختصار؟",
+      "answer": "الأول إطار إرشادي لإدارة المخاطر وطريقة العمل، والثاني معيار متطلبات لنظام إدارة قابل للتدقيق والشهادة. الاختيار بحسب الهدف والدليل المطلوب من السوق أو الجهة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework",
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/",
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ],
+      "evidence": "src/data/knowledge-guides.ts:nist-ai-rmf-saudi → src/pages/knowledge/[article].astro:guide.faqs (رقم 3)",
+      "type": "guide_faq",
+      "section": "",
+      "id": "AEO-098",
+      "legacyRefs": []
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "question": "كيف تبدأ حوكمة الذكاء الاصطناعي في منشأة؟",
+      "answer": "ابدأ بحصر استخدامات الذكاء الاصطناعي القائمة وتعيين مالك لكل حالة، ثم صنّف البيانات وحدّد القرارات التي تحتاج مراجعة بشرية. اختر حالة واحدة، وثّق غرضها وضوابطها واختبارها، ولا تبدأ بشراء منصة قبل معرفة القرارات والصلاحيات المطلوبة.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-hubs.ts:ai-governance → src/pages/docs/topics/[topic].astro:faqs (رقم 1)",
+      "type": "hub_faq",
+      "section": "",
+      "id": "AEO-099",
+      "legacyRefs": []
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "question": "هل حوكمة الذكاء الاصطناعي مطلوبة نظاميًا في السعودية؟",
+      "answer": "تعتمد الإجابة على البيانات والقطاع والاستخدام. نظام حماية البيانات الشخصية PDPL ملزم عند معالجة بيانات شخصية، وهناك متطلبات قطاعية وضوابط أمن سيبراني. أما وثائق سدايا الإرشادية وإطار NIST وISO/IEC 42001 فطوعية ما لم يحل إليها عقد أو متطلب جهة؛ راجع النص الرسمي والمختص المخول.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-hubs.ts:ai-governance → src/pages/docs/topics/[topic].astro:faqs (رقم 2)",
+      "type": "hub_faq",
+      "section": "",
+      "id": "AEO-100",
+      "legacyRefs": []
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "question": "ما الفرق بين حوكمة الذكاء الاصطناعي والرقابة البشرية؟",
+      "answer": "حوكمة الذكاء الاصطناعي منظومة القرارات والمسؤوليات والضوابط والأدلة؛ والرقابة البشرية إحدى ضوابطها: شخص مخول يراجع المخرج أو يعتمد الإجراء قبل التنفيذ. وجود مراجعة بشرية لا يكفي وحده، بل يحتاج صلاحية موثقة وسجلًا يثبت القرار.",
+      "limits": "",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/knowledge-hubs.ts:ai-governance → src/pages/docs/topics/[topic].astro:faqs (رقم 3)",
+      "type": "hub_faq",
+      "section": "",
+      "id": "AEO-101",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "question": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+      "answer": "يجب فصل إذن تنفيذ عملية الدفع عن الموافقة على معالجة البيانات الشخصية. لا يُستنتج من استخدام AI أن الموافقة هي الأساس النظامي الوحيد لمعالجة البيانات؛ كما أن الموافقة على المعالجة لا تمنح الوكيل تلقائيًا صلاحية تنفيذ الدفع.",
+      "limits": "لا يحسم هذا الجواب شكل تفويض الدفع أو متطلبات مقدم الخدمة؛ يراجعها مختص المدفوعات والعقد. الإحالة التالية تخص معالجة البيانات الشخصية فقط.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL"
+      ],
+      "evidence": "src/data/answer-units.json:payment-consent → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "payment-consent",
+      "id": "AEO-102",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "question": "ما الفرق بين حوكمة البيانات وحوكمة الذكاء الاصطناعي في المصارف؟",
+      "answer": "حوكمة البيانات في المصارف تنظم مسؤولية البيانات وجودتها والوصول إليها واستخدامها؛ وحوكمة AI تضيف مسؤولية النموذج ومخرجاته وأثر القرار واختبار المخاطر ومراقبة التغيير. ترتبطان عندما يعتمد قرار AI على بيانات العملاء.",
+      "limits": "المقارنة شرح تعليمي؛ لا تحدد جميع متطلبات الجهة المنظمة ولا تثبت امتثال مصرف أو تشغيل BRIGHTAI.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:bank-data → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "bank-data",
+      "id": "AEO-103",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "question": "ما مزايا حوكمة البيانات في الرعاية الصحية؟",
+      "answer": "تساعد حوكمة البيانات الصحية على توضيح المالك والغرض والصلاحيات وجودة البيانات ومسار تصحيح الأخطاء. وعند استخدام AI توفر أساسًا لفحص ملاءمة البيانات وحدود استخدامها في دعم القرار.",
+      "limits": "هذه فوائد متوقعة من تنظيم العمل وليست نتائج مقيسة في BRIGHTAI أو ضمانًا للدقة السريرية؛ يلزم مختص صحي ومراجعة خصوصية بحسب الحالة.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:health-data-benefits → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "health-data-benefits",
+      "id": "AEO-104",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "question": "ما متطلبات تخزين البيانات للذكاء الاصطناعي؟",
+      "answer": "تُحدد متطلبات تخزين بيانات AI من نوع البيانات والغرض والقطاع والعقود ومواقع المعالجة والوصول والنسخ الاحتياطية ومدة الاحتفاظ. اسم منطقة الاستضافة وحده لا يثبت استيفاء متطلبات الإقامة أو النقل.",
+      "limits": "هذه قائمة فحص وليست قاعدة توجب التخزين المحلي لكل بيانات AI؛ يحدد المختص الأحكام المنطبقة على الواقعة.",
+      "sources": [
+        "https://www.uqn.gov.sa/details?p=25412"
+      ],
+      "evidence": "src/data/answer-units.json:storage-requirements → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "storage-requirements",
+      "id": "AEO-105",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "question": "ماذا يعني تحليل سجلات الذكاء الاصطناعي؟",
+      "answer": "تحليل سجلات AI هو ربط الأحداث بالاستخدام والفاعل وإصدار السياسة والنموذج ونتيجة القرار للبحث عن أخطاء أو تجاوزات أو تغيرات تستدعي المراجعة. حفظ السجل وحده لا يثبت أن الضابط عمل كما ينبغي.",
+      "limits": "هذا تعريف عملي؛ لا يثبت عدم قابلية سجل بعينه للتعديل ولا يبرر جمع نصوص المستخدمين أو بياناتهم الحساسة بلا حاجة.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:log-analysis → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "log-analysis",
+      "id": "AEO-106",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "question": "كيف يُستخدم نموذج نضج حوكمة الذكاء الاصطناعي؟",
+      "answer": "يستخدم نموذج النضج لمقارنة الممارسة الحالية بأهداف موثقة، مثل وضوح المسؤوليات واكتمال الجرد وإثبات الاختبارات والمراجعة. لا يكفي جمع نقاط أو شراء منصة لإثبات النضج.",
+      "limits": "هذا اقتراح تقييم داخلي؛ NIST AI RMF ليس شهادة نضج، ولا تقدم BRIGHTAI هنا درجة معتمدة أو مقارنة أداء مقيسة.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:maturity → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "maturity",
+      "id": "AEO-107",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "question": "ما هي حوكمة الذكاء الاصطناعي؟",
+      "answer": "حوكمة الذكاء الاصطناعي هي منظومة الأدوار والسياسات والضوابط والأدلة التي تحدد كيف تُختار استخدامات AI، وكيف تُدار مخاطرها، ومن يعتمد قرارها، وكيف تُراجع. ليست منتجًا واحدًا ولا مستندًا واحدًا؛ تبدأ بحصر حالات الاستخدام وربط كل حالة بمالك وغرض وبيانات وقرار.",
+      "limits": "تعريف عملي مستند إلى وظائف إطار NIST الطوعي، وليس تعريفًا نظاميًا سعوديًا. تحدد الجهة المختصة المتطلبات الملزمة بحسب النشاط والبيانات والقطاع.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:governance-definition → src/components/AnswerUnits.astro → src/pages/knowledge/ai-governance-saudi.astro",
+      "type": "answer_unit",
+      "section": "governance-definition",
+      "id": "AEO-108",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "question": "كيف تبدأ تنفيذ حوكمة الذكاء الاصطناعي في مؤسستك؟",
+      "answer": "ابدأ بحالة استخدام واحدة: سمِّ مالكها، واكتب الغرض والبيانات والقرار المتأثر، ثم اجمع مراجعة الأمن والخصوصية والجهة المخولة. أضف ضابطًا واحدًا قابلاً للاختبار ودليلًا وقرارًا مكتوبًا قبل التوسع. لا تبدأ بشراء منصة قبل معرفة القرار الذي تريد حوكمته.",
+      "limits": "هذه خطوات تنظيمية مقترحة، وليست منهجًا معتمدًا أو ضمانًا للامتثال. قد تختلف الأولويات بحسب القطاع والمخاطر والمتطلبات المنطبقة.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:implementation-start → src/components/AnswerUnits.astro → src/pages/knowledge/ai-governance-saudi.astro",
+      "type": "answer_unit",
+      "section": "implementation-start",
+      "id": "AEO-109",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "question": "كيف تقيس نضج حوكمة الذكاء الاصطناعي في المؤسسة؟",
+      "answer": "قِس النضج بما تستطيع إثباته: نسبة حالات الاستخدام المعروفة والتي لها مالك، ونسبة القرارات الموثقة، ووجود اختبارات للضوابط، وسرعة الإيقاف عند الحادث، وتغطية التدريب. لا تعتمد على عدد الاجتماعات أو وجود منصة بلا أدلة تنفيذ.",
+      "limits": "لا يوجد نموذج نضج رسمي واحد تتبناه BRIGHTAI؛ استخدم إطارًا معتمدًا لدى جهتك أو مؤشرات داخلية قابلة للمراجعة، ولا تحول الدرجة إلى ادعاء امتثال.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:maturity-measure → src/components/AnswerUnits.astro → src/pages/knowledge/ai-governance-saudi.astro",
+      "type": "answer_unit",
+      "section": "maturity-measure",
+      "id": "AEO-110",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "question": "ما هو حقن التعليمات (Prompt Injection)؟",
+      "answer": "حقن التعليمات محاولة لإدخال نص داخل مستند أو صفحة أو رسالة كي يتعامل معه النموذج كأنه تعليمات، فيتجاهل غرضه أو يكشف معلومات أو يستدعي أداة بما لا يملك صلاحيته. الخطر الحقيقي يظهر عندما تمنح قراءة المحتوى أو مخرج النموذج سلطة تنفيذ.",
+      "limits": "وصف تقني عام؛ لا توجد طبقة واحدة تمنع كل صور الحقن، ولا يثبت هذا الجواب أمان منتج بعينه.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:what-is-prompt-injection → src/components/AnswerUnits.astro → src/pages/knowledge/prompt-injection.astro",
+      "type": "answer_unit",
+      "section": "what-is-prompt-injection",
+      "id": "AEO-111",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "question": "ما الفرق بين حقن التعليمات وكسر قيود النموذج (Jailbreaking)؟",
+      "answer": "حقن التعليمات يستهدف عادة إدخال محتوى غير موثوق يغيّر تفسير المهمة أو يوجّه السلوك. كسر القيود يستهدف تجاوز سياسة النموذج أو قيود المورد عبر صياغة الطلب. قد يجتمعان، لكن الضابط يختلف: الأول يحتاج فصل البيانات والصلاحيات، والثاني يحتاج اختبار سياسة النموذج وحدود الاستخدام.",
+      "limits": "التصنيفات الأمنية ليست قانونًا موحدًا، وقد تختلف تسميتها بين المصادر. المهم هو تحليل مسار الهجوم والأثر والضابط لا حفظ المصطلح.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:injection-vs-jailbreak → src/components/AnswerUnits.astro → src/pages/knowledge/prompt-injection.astro",
+      "type": "answer_unit",
+      "section": "injection-vs-jailbreak",
+      "id": "AEO-112",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "question": "هل يمكن منع حقن التعليمات بالكامل؟",
+      "answer": "لا يمكن ضمان منع كل صور حقن التعليمات بأداة واحدة. يمكن تقليل الخطر بفصل السياق، وتقييد الأدوات والصلاحيات، والتحقق من المدخلات والمخرجات، واختبار الهجمات، والمراجعة البشرية للأفعال الحساسة. يبقى الخطر المتبقي ويحتاج مالكًا وقرارًا ومراقبة.",
+      "limits": "لا تدّعِ أي أداة حماية 100% أو منعًا كاملاً. تقييم الفعالية يحتاج مجموعة اختبار ونطاقًا محددًا ونتائج قابلة لإعادة الإنتاج.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:can-prevent → src/components/AnswerUnits.astro → src/pages/knowledge/prompt-injection.astro",
+      "type": "answer_unit",
+      "section": "can-prevent",
+      "id": "AEO-113",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "question": "ما هي مخاطر استخدام ChatGPT في العمل؟",
+      "answer": "تشمل المخاطر إدخال بيانات شخصية أو سرية في حساب غير معتمد، واعتماد إجابة غير دقيقة، وتسريب معلومات عبر لصق نص كامل، وتجاوز صلاحيات الحساب، والاحتفاظ أو الاستخدام وفق شروط الخدمة. الخطر ينتج من مجموع البيانات والقناة والصلاحية والقرار، لا من الأداة وحدها.",
+      "limits": "تختلف شروط الخدمة والإعدادات بحسب الخطة والحساب والمورد. لا يفترض هذا الجواب خصوصية أو تدريبًا أو احتفاظًا بعينه.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:chatgpt-risks → src/components/AnswerUnits.astro → src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "type": "answer_unit",
+      "section": "chatgpt-risks",
+      "id": "AEO-114",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "question": "هل محادثات ChatGPT خاصة؟",
+      "answer": "لا تفترض الخصوصية من اسم الخدمة. تعتمد الإجابة على الخطة والإعدادات وشروط المورد ونوع الحساب والجهاز. قد تُحفظ المحادثات أو تُستخدم وفق سياسة الخدمة. للمنشأة أن تشترط عقدًا مؤسسيًا وإعدادًا وضوابط وصول، وأن تتحقق من ذلك بدليل لا بوعد عام.",
+      "limits": "ليست إجابة قانونية على نطاق معالجة بعينه؛ راجع عقد المورد وإعدادات الحساب وسياسة الخصوصية المعتمدة.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:chatgpt-privacy → src/components/AnswerUnits.astro → src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "type": "answer_unit",
+      "section": "chatgpt-privacy",
+      "id": "AEO-115",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "question": "ما خمسة أنواع من المعلومات يجب عدم مشاركتها مع ChatGPT؟",
+      "answer": "تجنب: كلمات المرور والمفاتيح ورموز الدخول؛ البيانات الشخصية أو الصحية أو المالية بلا أساس وصلاحية؛ الأسرار التجارية والعقود غير المعلنة؛ الكود أو البنية الداخلية في أداة غير معتمدة؛ وسجلات العملاء أو ملفاتهم الخام. هذه أمثلة لا قائمة حصرية.",
+      "limits": "حتى بعد التنقيح قد يبقى التعرف ممكنًا من السياق أو التفاصيل. يحدد مالك البيانات والسياسة المعتمدة ما يجوز إدخاله.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:never-share → src/components/AnswerUnits.astro → src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "type": "answer_unit",
+      "section": "never-share",
+      "id": "AEO-116",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "question": "هل الذكاء الاصطناعي مراقب؟",
+      "answer": "ليست الإجابة واحدة لكل خدمة. قد تسجل الخدمة أحداثًا أو محادثات وفق شروطها، وقد يراقبها صاحب الحساب المؤسسي وفق صلاحياته، وقد يكون الحساب الشخصي مختلفًا. السؤال العملي: من يملك الحساب؟ وما سياسة الاحتفاظ والوصول؟ وما الدليل التعاقدي؟",
+      "limits": "لا يمكن الجزم بسلوك كل خدمة أو حساب. راجع إعدادات الخدمة وسياسة المنشأة والعقد.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:is-ai-watching → src/components/AnswerUnits.astro → src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "type": "answer_unit",
+      "section": "is-ai-watching",
+      "id": "AEO-117",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "question": "ما هي مخاطر الذكاء الاصطناعي؟",
+      "answer": "تشمل المخاطر الشائعة عدم دقة المخرجات، ومعالجة بيانات غير مصرح بها، والتحيز والأثر غير المتكافئ، وأمن المدخلات والأدوات، والاعتماد المفرط على الإجابة، وضعف المساءلة والمراجعة. لا توجد درجة واحدة تنطبق على كل استخدام؛ يتغير الخطر بتغير الغرض والبيانات والقرار.",
+      "limits": "قائمة توضيحية وليست تصنيفًا رسميًا أو حكمًا على نظام بعينه. قد تختلف المخاطر بحسب القطاع والجهة والمتطلبات.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:ai-risks → src/components/AnswerUnits.astro → src/pages/knowledge/ai-risk-assessment.astro",
+      "type": "answer_unit",
+      "section": "ai-risks",
+      "id": "AEO-118",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "question": "كيف تنشئ سجل مخاطر لأنظمة الذكاء الاصطناعي؟",
+      "answer": "أنشئ صفًا لكل حالة استخدام بمعرف ومالك، يشمل الغرض والبيانات والمورد والتكاملات والأطراف المتأثرة، ثم الاحتمال والأثر وأساس التقدير والضوابط القائمة. أضف دليل الاختبار، وقرار الخطر المتبقي وصاحبه، وموعد إعادة التقييم.",
+      "limits": "هذه بنية مقترحة؛ قد تختلف الحقول بحسب منهج الجهة. لا تملأ الحقول الناقصة بتخمين، بل أظهرها مع مسؤول وموعد.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:risk-register → src/components/AnswerUnits.astro → src/pages/knowledge/ai-risk-assessment.astro",
+      "type": "answer_unit",
+      "section": "risk-register",
+      "id": "AEO-119",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "question": "كيف يمكن تجنب مخاطر الذكاء الاصطناعي؟",
+      "answer": "لا يمكن تجنب كل المخاطر، لكن يمكن تقليلها: ابدأ بأقل بيانات وصلاحيات، وافصل الأدوات الحساسة، واختبر الدقة والرفض، واشترط مراجعة بشرية للأفعال المؤثرة، وراقب الحوادث، وحدد من يوقف الاستخدام. الأهم أن يكون لكل ضابط مالك ودليل وقرار.",
+      "limits": "لا توجد قائمة تضمن السلامة أو الامتثال. القرار يعتمد على الحالة والمتطلبات والجهة المختصة.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:avoid-risks → src/components/AnswerUnits.astro → src/pages/knowledge/ai-risk-assessment.astro",
+      "type": "answer_unit",
+      "section": "avoid-risks",
+      "id": "AEO-120",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "ما هي مخاطر الذكاء الاصطناعي على الخصوصية؟",
+      "answer": "تشمل إدخال بيانات شخصية في خدمة بلا أساس أو ضمانات، وجمع بيانات أكثر من اللازم، وإعادة استخدامها لغرض آخر، والاحتفاظ بها مدة غير معتمدة، ونقلها خارج المملكة بلا تقييم، وإعادة التعرف على شخص من بيانات منقحة أو مجمعة. الخطر يبدأ قبل النموذج: في جمع البيانات ومسارها.",
+      "limits": "هذا شرح توعوي لا يحدد انطباق PDPL على حالة بعينها. تحدد الخصوصية والمختص الأساس والضمانات والاستثناءات.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:privacy-risks → src/components/AnswerUnits.astro → src/pages/knowledge/pdpl-and-ai.astro",
+      "type": "answer_unit",
+      "section": "privacy-risks",
+      "id": "AEO-121",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "هل الذكاء الاصطناعي يتجسس علينا؟",
+      "answer": "ليس بالضرورة؛ لكن بعض الخدمات تجمع مدخلات أو بيانات استخدام وفق شروطها، وقد تستخدمها لتحسين الخدمة أو لأغراض أخرى. السؤال الحقيقي: ما البيانات التي تصل للخدمة؟ ومن يملك الحساب؟ وما الإعدادات والعقد؟ وما دليل الاحتفاظ والوصول؟ لا تُختزل الإجابة في نية المورد.",
+      "limits": "لا يمكن تعميم سلوك كل خدمة أو كل حساب. راجع سياسة الخدمة وإعدادات المنشأة والنصوص المنطبقة.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:ai-spying → src/components/AnswerUnits.astro → src/pages/knowledge/pdpl-and-ai.astro",
+      "type": "answer_unit",
+      "section": "ai-spying",
+      "id": "AEO-122",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "كيف توثق امتثال أنظمة الذكاء الاصطناعي للمتطلبات السعودية؟",
+      "answer": "ابدأ بتحديد النص الساري ونطاق انطباقه على جهتك وحالتك، ثم اربط كل متطلب بضابط ومالك ودليل واختبار وقرار. وثّق الفجوة وما لم يُثبت ومن يعالجها ومتى. لا يكفي ذكر إطار أو شهادة عامة كدليل امتثال.",
+      "limits": "لا تقدم BRIGHTAI شهادة أو رأيًا قانونيًا. تحدد الجهة المختصة والمستشار النصوص المنطبقة وتفسيرها.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:document-compliance → src/components/AnswerUnits.astro → src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro",
+      "type": "answer_unit",
+      "section": "document-compliance",
+      "id": "AEO-123",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "ما هي المسؤولية القانونية عن استخدام الذكاء الاصطناعي؟",
+      "answer": "لا توجد إجابة واحدة منشورة تغطي كل استخدام. قد تنطبق قواعد عامة في المسؤولية والعقود وحماية البيانات والقطاع، إضافة إلى التزامات الجهة والموظف. تحديد المسؤول يحتاج الوقائع والأدوار والنصوص السارية، وقد يختلف بين المطور والمشغل والمستخدم.",
+      "limits": "هذا ليس رأيًا قانونيًا، ولم يتم التحقق من وجود نظام شامل مستقل للمسؤولية عن أضرار AI في السعودية ضمن هذا العمل. راجع مستشارًا قانونيًا.",
+      "sources": [
+        "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL/"
+      ],
+      "evidence": "src/data/answer-units.json:legal-responsibility → src/components/AnswerUnits.astro → src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro",
+      "type": "answer_unit",
+      "section": "legal-responsibility",
+      "id": "AEO-124",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "question": "ما هي أخلاقيات استخدام الذكاء الاصطناعي؟",
+      "answer": "هي المبادئ التي توجّه كيف يُستخدم AI بالنسبة للناس والحقوق والسلامة والعدالة والشفافية والمساءلة. في السياق السعودي، نشرت سدايا مبادئ أخلاقية تشمل هذه الاتجاهات. تحويل المبدأ إلى عمل يحتاج سؤالًا وضابطًا ومالكًا ودليلًا، لا شعارًا في سياسة.",
+      "limits": "المبادئ الإرشادية لا تثبت الامتثال وحدها، وقد تختلف المتطلبات الملزمة بحسب الجهة والقطاع.",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:ai-ethics → src/components/AnswerUnits.astro → src/pages/knowledge/saudi-ai-ethics-principles.astro",
+      "type": "answer_unit",
+      "section": "ai-ethics",
+      "id": "AEO-125",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "question": "ما هي التحديات الأخلاقية التي يواجهها الذكاء الاصطناعي؟",
+      "answer": "من التحديات: التحيز في البيانات أو النتائج، وضعف الشفافية، وإمكانية التمييز أو الأثر غير المتكافئ، والخصوصية، والمساءلة عند الخطأ، والاستخدام المضلل للمحتوى المولد، وعدم توازن القدرة بين المورد والمنشأة. التحدي الحوكمي هو تحويل هذه المخاوف إلى قرارات وضوابط قابلة للاختبار.",
+      "limits": "ليست قائمة حصرية أو حكمًا على نظام بعينه؛ تحددها حالة الاستخدام والسياق والمتأثرون.",
+      "sources": [
+        "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:ethical-challenges → src/components/AnswerUnits.astro → src/pages/knowledge/saudi-ai-ethics-principles.astro",
+      "type": "answer_unit",
+      "section": "ethical-challenges",
+      "id": "AEO-126",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "ما هو إطار تبني الذكاء الاصطناعي؟",
+      "answer": "إطار التبني هو منهج منظم ينتقل بالجهة من تحديد الاستخدام والجاهزية إلى التجربة والتوسع والمراجعة. في السياق السعودي، أصدرت سدايا إطارًا لتبني AI. الإطار يوجّه الترتيب ولا يمنح اعتمادًا تلقائيًا؛ تحتاج الجهة إلى أدلة تنفيذ ومراجعة.",
+      "limits": "لا يمثل هذا الجواب نص الإطار الرسمي أو بديلًا عنه. راجع النسخة الرسمية الحالية وحدود انطباقها.",
+      "sources": [
+        "https://sdaia.gov.sa/"
+      ],
+      "evidence": "src/data/answer-units.json:adoption-framework → src/components/AnswerUnits.astro → src/pages/knowledge/sdaia-ai-adoption-framework.astro",
+      "type": "answer_unit",
+      "section": "adoption-framework",
+      "id": "AEO-127",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "question": "ما هي ضوابط استخدام الذكاء الاصطناعي؟",
+      "answer": "ضوابط الاستخدام هي قواعد عملية تحدد الأدوات والحسابات المعتمدة، وفئات البيانات المسموحة، ومن يراجع المخرج، وكيف يصعّد الموظف الشك أو الحادث. يجب أن تكون قابلة للتطبيق في مهمة يومية، لا عبارات عامة مثل “استخدم AI بمسؤولية”.",
+      "limits": "هذه صياغة تعليمية وليست سياسة نافذة أو لائحة موارد بشرية. تعتمد الجهة نسختها ومالكها وتاريخ سريانها.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:ai-use-controls → src/components/AnswerUnits.astro → src/pages/knowledge/ai-use-policy-employees.astro",
+      "type": "answer_unit",
+      "section": "ai-use-controls",
+      "id": "AEO-128",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "question": "ما المقصود بحوكمة البيانات؟",
+      "answer": "حوكمة البيانات هي منظومة الأدوار والسياسات والمعايير التي تحدد من يملك البيانات، وكيف تُصنف وتُدار جودتها وتُضبط صلاحيات الوصول إليها وتُحفظ. حوكمة AI تبني عليها قرارات استخدام النماذج والأدوات والمخرجات، لكنها لا تستبدلها.",
+      "limits": "تعريف عملي عام. تختلف تفاصيل الحوكمة بحسب سياسات الجهة والأنظمة المنطبقة.",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:data-governance-definition → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "data-governance-definition",
+      "id": "AEO-129",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "question": "ما هي وظيفة حوكمة البيانات؟",
+      "answer": "تحدد من يقرر ويصل ويستخدم البيانات، وتحمي جودتها وسريتها وتوافرها، وتجعل التصنيف والاحتفاظ والصلاحيات قابلة للمراجعة. بالنسبة لـAI، توفر الأساس الذي يحدد ما يمكن إدخاله في أي أداة ومن يستطيع ذلك ولأي غرض.",
+      "limits": "لا تمنح حوكمة البيانات وحدها امتثالًا لاستخدام AI؛ تحتاج قرارات إضافية عن الغرض والنموذج والأثر والمراجعة.",
+      "sources": [
+        "https://sdaia.gov.sa/ndmo/Files/Policiesar.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:data-governance-function → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "data-governance-function",
+      "id": "AEO-130",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "question": "ما المقصود بالرقابة البشرية ضمن حلقة التنفيذ؟",
+      "answer": "هي وجود شخص مخول يراجع مهمة محددة قبل تنفيذها أو اعتماد مخرجها، مع صلاحية رفض وقرار موثق. وجود زر موافقة لا يثبت أن النظام ينتظر قرارًا صحيحًا؛ يجب ربط الموافقة بالمهمة والنسخة والمدة ومنع التنفيذ عند غيابها.",
+      "limits": "مصطلح عام قد يختلف تطبيقه بين الأنظمة. لا يفترض هذا الجواب أن كل خطوة تحتاج موافقة بشرية؛ التصميم يعتمد على الأثر.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:human-in-loop-definition → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "human-in-loop-definition",
+      "id": "AEO-131",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "question": "كيف تطبق الرقابة البشرية في نظام الذكاء الاصطناعي؟",
+      "answer": "حدد الأفعال التي تحتاج اعتمادًا بشريًا بحسب الأثر، ثم اربط كل فعل بمهمة ونطاق وصلاحية ومدة. اجعل النظام يرفض أو يوقف بأمان عند غياب القرار، وسجّل المراجع والسبب والنسخة. اختبر الرفض والانتهاء والتجاوز قبل التفعيل.",
+      "limits": "هذه خطوات تصميمية مقترحة؛ لا تثبت تنفيذًا في منتج أو جهة. المتطلبات قد تختلف بحسب القطاع.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:implement-human-in-loop → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "implement-human-in-loop",
+      "id": "AEO-132",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "question": "ما علاقة الرقابة البشرية بالذكاء الاصطناعي الوكالي؟",
+      "answer": "يزداد أهمية الرقابة عندما يستطيع الوكيل استدعاء أدوات أو تغيير حالة خارجية. تحتاج صلاحيات محددة لكل أداة، وموافقة مرتبطة بالإجراء والمبلغ أو النطاق، وحدًا زمنيًا، وإمكانية إيقاف، وسجلًا. لا تكفي مراجعة النص النهائي إذا كان الوكيل نفّذ الفعل بالفعل.",
+      "limits": "لا توجد إجابة موحدة لكل وكيل أو إطار. قيّم الأثر والصلاحيات وقابلية العكس.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:human-in-loop-agentic → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "human-in-loop-agentic",
+      "id": "AEO-133",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "question": "ما الغرض من سجلات التدقيق في أنظمة الذكاء الاصطناعي؟",
+      "answer": "تخدم التحقيق في حادث، وإثبات من اعتمد ماذا ومتى، ومراجعة الالتزام بالسياسة، وإعادة بناء مسار القرار. لا تثبت صحة القرار وحدها؛ قيمتها في اكتمالها وسلامتها وصلاحية الوصول إليها وسياسة احتفاظها.",
+      "limits": "تختلف المتطلبات التنظيمية للسجلات بحسب القطاع والجهة. هذا شرح وظيفي وليس قائمة متطلبات.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:audit-trail-purpose → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "audit-trail-purpose",
+      "id": "AEO-134",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "question": "كيف تحلل سجلات قرارات الذكاء الاصطناعي لأغراض التدقيق؟",
+      "answer": "ابدأ بسؤال محدد: صلاحية الاعتماد، اكتمال السجل، أو مطابقة السياسة. افحص التوقيت والتكرار والفاعل ونسخة السياسة، واربط الحدث بالمصدر الأصلي. لا تعتمد على متوسط أو لوحة واحدة دون معرفة ما استُبعد.",
+      "limits": "التحليل لا يثبت الامتثال وحده؛ يحتاج معيارًا مرجعيًا ونطاقًا ومراجعًا مخولًا.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:analyze-ai-logs → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "analyze-ai-logs",
+      "id": "AEO-135",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "question": "كيف تختار منصة حوكمة الذكاء الاصطناعي المناسبة لمؤسستك؟",
+      "answer": "ابدأ بالقرارات التي تريد حوكمتها: جرد الاستخدامات، الصلاحيات، تقييم المخاطر، الموافقات، الأدلة، والتكامل مع الأنظمة القائمة. ثم اختبر المنصة بسيناريو فشل ورفض وصلاحية، واطلب دليلًا على التكامل والتصدير والخروج. لا تختر بالواجهة أو عدد الميزات.",
+      "limits": "لا توجد منصة مناسبة لكل جهة. هذا معيار تقييم وليس توصية بمنتج بعينه، ولا يثبت أن AIGAS Suite متاح.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:choose-platform → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "choose-platform",
+      "id": "AEO-136",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "question": "ما هي هلوسة الذكاء الاصطناعي؟",
+      "answer": "هلوسة الذكاء الاصطناعي هي تقديم محتوى غير صحيح أو غير مسنود بصياغة تبدو مقنعة. قد يكون رقمًا أو اقتباسًا أو إجراءً. لا تمنعها صيغة توجيه واحدة، ولا يعني وجود رابط أن الرابط يدعم الادعاء. الضابط هو فحص الادعاء ومصدره قبل تحويله إلى قرار أو رسالة.",
+      "limits": "وصف عام لا يحدد دقة نظام بعينه. تختلف المخاطر بحسب المهمة والمصدر.",
+      "sources": [
+        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      ],
+      "evidence": "src/data/answer-units.json:hallucination-definition → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "hallucination-definition",
+      "id": "AEO-137",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "question": "هل إطار NIST AI RMF ملزم في السعودية؟",
+      "answer": "لا؛ NIST AI RMF 1.0 إطار طوعي لإدارة مخاطر الذكاء الاصطناعي. الالتزامات الملزمة في السعودية مصدرها الأنظمة والمتطلبات المنطبقة على الحالة، مثل نظام حماية البيانات الشخصية ومتطلبات الجهة المختصة، وقد تصبح بنود الإطار ملزمة تعاقديًا إذا أحال إليها عقد.",
+      "limits": "لا يحسم هذا الجواب انطباق أي متطلب على حالة بعينها؛ يحدده المختصون بحسب البيانات والقطاع والنص الساري والنسخة الحالية من الإطار.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:nist-binding-saudi → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "nist-binding-saudi",
+      "id": "AEO-138",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "question": "ما وظائف NIST AI RMF الأربع؟",
+      "answer": "الحوكمة GOVERN: سياسات وصلاحيات وقبول المخاطر. تحديد السياق MAP: غرض الحالة وبياناتها والمتأثرون بها. القياس MEASURE: اختبارات ودليل على الضرر المحتمل. الإدارة MANAGE: قرار معالجة أو قبول مقيد أو إيقاف مع إعادة تقييم عند التغيير.",
+      "limits": "هذه طريقة عمل مقترحة لتطبيق الإطار على حالة واحدة؛ لا تغني عن المتطلبات النظامية والقطاعية المنطبقة.",
+      "sources": [
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      "evidence": "src/data/answer-units.json:nist-functions → src/components/AnswerUnits.astro → src/pages/knowledge/[article].astro",
+      "type": "answer_unit",
+      "section": "nist-functions",
+      "id": "AEO-139",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "question": "هل شراء منصة يثبت تطبيق الحوكمة؟",
+      "answer": "لا؛ تحتاج نطاقًا ومسؤوليات ومراجعات واختبارات وأدلة وقرارًا من المخول. المثال هنا تعليمي، ولا يثبت تشغيل منتج أو امتثال منشأة.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/ai-governance-saudi.astro:faqs (رقم 1)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-140",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "question": "هل الخطوات الست متطلب رسمي؟",
+      "answer": "لا؛ هي طريقة عمل تعليمية مقترحة. راجع جدول المصادر لتمييز النظام الملزم ووثيقة النطاق الحكومي والإطار الطوعي والمعيار.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/ai-governance-saudi.astro:faqs (رقم 2)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-141",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "هل أستطيع إدخال بيانات عميل في أداة AI؟",
+      "answer": "لا تحسم ذلك من اسم الأداة أو الحساب. وثّق نوع البيانات والغرض والدور والمسوغ والعقد والنقل والاحتفاظ، واعرض ما لم يُحسم على الخصوصية قبل الإدخال. هذا مسار مراجعة، وليس إذنًا عامًا بالمعالجة.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/pdpl-and-ai.astro:faqs (رقم 1)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-142",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "هل حذف الأسماء يجعل البيانات خارج النظام؟",
+      "answer": "لا يكفي وحده؛ قد يبقى التعرف غير المباشر ممكنًا. افحص الفرق بين الترميز وإخفاء الهوية وفعالية الإخفاء مع المختص.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/pdpl-and-ai.astro:faqs (رقم 2)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-143",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "هل أحتاج موافقة صريحة في كل حالة؟",
+      "answer": "ابدأ بتحديد المسوغ؛ المادة 6 من النظام تتضمن حالات لا تخضع للموافقة بشروطها. وعند الاعتماد على الموافقة، تراجع شروطها وحالات صراحتها في المادة 11 من اللائحة. لا تختزل المسوغ إلى توقيع عام.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/pdpl-and-ai.astro:faqs (رقم 3)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-144",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "question": "هل الحساب المؤسسي أو إيقاف التدريب يكفي؟",
+      "answer": "لا؛ هما إعدادان محتملان ضمن تقييم الخدمة. تحقق من أغراض المورد ودوره والضمانات والعقد الفعلي، ثم افحص النقل والاحتفاظ والحقوق.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/pdpl-and-ai.astro:faqs (رقم 4)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-145",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "هل يوجد قانون خاص بالذكاء الاصطناعي في السعودية؟",
+      "answer": "حتى 3 نوفمبر 2026، لا يظهر نظام مستقل للذكاء الاصطناعي صادر بمرسوم ملكي. التنظيم الملزم يأتي من أنظمة عامة، أبرزها حماية البيانات الشخصية، ومن متطلبات الأمن السيبراني والقطاعات المنظمة. وتوجد وثائق سدايا الإرشادية ومسودات لم تصدر كنظام. راجع النص الرسمي والمختص قبل أي قرار.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:faqItems (رقم 1)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-146",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "هل إرشادات سدايا ملزمة؟",
+      "answer": "ليست نظاماً بعقوبات مستقلة في الأصل، لكنها قد تصبح ملزمة بطريق غير مباشر: عقد حكومي أو مشتريات أو تعميم قطاعي أو سياسة داخلية. وقد تتداخل مع PDPL. تعامل معها كحد أدنى مهني، لا كبديل عن النص النظامي.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:faqItems (رقم 2)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-147",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "هل أتعرض لعقوبة إذا خالفتها؟",
+      "answer": "إذا خالفت نصاً نظامياً مثل PDPL أو ضوابط الأمن السيبراني أو متطلبات قطاعية، فقد تتعرض لعقوبات أو إجراءات رقابية. أما مخالفة وثيقة إرشادية بحد ذاتها فلا تحمل عقوبة مستقلة، لكنها قد تسبب آثاراً تعاقدية أو قطاعية أو سمعة. لا تجزم بالعقوبة قبل مراجعة النص والجهة المختصة.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:faqItems (رقم 3)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-148",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "هل ينطبق PDPL على الذكاء الاصطناعي؟",
+      "answer": "نعم، ينطبق على معالجة البيانات الشخصية في أدوات الذكاء الاصطناعي إذا توفرت شروطه: بيانات شخصية، وسياق مهني، ومعالجة في المملكة أو تخص مقيماً فيها. النموذج قد يكون معالجاً ومنشأتك متحكمة. راجع دليل PDPL والذكاء الاصطناعي.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:faqItems (رقم 4)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-149",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "question": "كيف أعرف إذا صدر نظام جديد؟",
+      "answer": "تابع أم القرى، وصفحة الأنظمة في سدايا، والجهة المنظمة لقطاعك، ومنصة استطلاع للمسودات. صدور النظام يعني مرسوم ملكي أو لائحة نافذة، لا خبر أو ورشة. سجّل التاريخ والنسخة، وأعد التقييم عند أي تغيير.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:faqItems (رقم 5)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-150",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "question": "هل ISO 42001 إلزامي في السعودية؟",
+      "answer": "لا ينشئ المعيار الدولي وحده التزاماً عاماً على كل منشأة في السعودية. قد يصبح تطبيقه أو تقديم شهادة به مطلوباً في عقد أو منافسة أو سياسة قطاعية أو قرار داخلي، لذلك تحقّق من النصوص والاشتراطات التي تنطبق على جهتك واستخدامك.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/iso-42001-saudi.astro:faqItems (رقم 1)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-151",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "question": "ما الفرق بينه وبين ISO 27001؟",
+      "answer": "ISO/IEC 42001 ينظم نظام إدارة الذكاء الاصطناعي، بما فيه مسؤولياته ومخاطره وأثره عبر دورة الحياة. ISO/IEC 27001 يركز على نظام إدارة أمن المعلومات. يتكاملان في موضوعات مثل البيانات والضوابط الأمنية، لكن شهادة أحدهما لا تعني استيفاء الآخر.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/iso-42001-saudi.astro:faqItems (رقم 2)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-152",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "question": "هل يغطي ISO/IEC 42001 الأدوات الجاهزة؟",
+      "answer": "نعم، يمكن أن يدخل استخدام المنشأة لأداة ذكاء اصطناعي جاهزة ضمن نطاق نظامها؛ فالمعيار موجه للمنظمات التي تطور أو تقدم أو تستخدم منتجات وخدمات قائمة على الذكاء الاصطناعي. تحديد النطاق يعتمد على الاستخدام الفعلي والسياق والمخاطر، وليس على كون النموذج مبنياً داخلياً.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/iso-42001-saudi.astro:faqItems (رقم 3)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-153",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "question": "كم يأخذ الحصول على الشهادة؟",
+      "answer": "لا توجد مدة واحدة تصلح لكل منشأة. تتغير المدة بحسب حجم النطاق وعدد المواقع والاستخدامات القائمة ونضج الوثائق والضوابط وتوفر الأدلة والموارد، إضافة إلى جدول جهة التدقيق. اطلب تقديراً مبنياً على نطاق مكتوب وتحليل فجوات؛ وأي مدة عامة بلا هذه التفاصيل تبقى تخميناً.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/iso-42001-saudi.astro:faqItems (رقم 4)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-154",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "question": "من يمنح الشهادة؟",
+      "answer": "تجري جهة منح شهادات مؤهلة تدقيق نظام الإدارة وتقرر إصدار الشهادة ضمن نطاق محدد. ISO تضع المعيار ولا تصدر شهادة للمنشأة. افحص اعتماد جهة المنح ونطاق اعتماده وصلاحية الشهادة مباشرة لدى جهة الاعتماد وجهة المنح قبل الاعتماد عليها.",
+      "limits": "",
+      "sources": [],
+      "evidence": "src/pages/knowledge/iso-42001-saudi.astro:faqItems (رقم 5)",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-155",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "هل الإطار إلزامي؟",
+      "answer": "لا. وصفته سدايا بأنه دليل إرشادي، ولا يفرض وحده التزامات على المنشآت. الالتزامات الملزمة تأتي من الأنظمة واللوائح السارية على نشاطك، مثل حماية البيانات الشخصية وما يصدره المنظم القطاعي، ويبقى الإطار مرجعاً للبناء والتحضير.",
+      "limits": "",
+      "sources": [
+        "https://www.spa.gov.sa/ar/w2216881"
+      ],
+      "evidence": "src/pages/knowledge/sdaia-ai-adoption-framework.astro:#faq",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-156",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "من أصدره ومتى؟",
+      "answer": "أصدرته الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) في سبتمبر 2024، وأُعلن عنه رسمياً في بيان وكالة الأنباء السعودية بتاريخ 1 ديسمبر 2024. وهو امتداد لعمل سدايا في الإرشادات والأطر، ومنها مبادئ أخلاقيات الذكاء الاصطناعي الصادرة عام 2023.",
+      "limits": "",
+      "sources": [
+        "https://www.spa.gov.sa/ar/w2216881"
+      ],
+      "evidence": "src/pages/knowledge/sdaia-ai-adoption-framework.astro:#faq",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-157",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "هل ينطبق على القطاع الخاص؟",
+      "answer": "نعم، يخاطب الإطار الجهات الحكومية والخاصة بحسب نص الوثيقة والبيان الرسمي، ويستهدف القادة والمديرين التنفيذيين ومديري وحدات الأعمال والمتخصصين. لكن تطبيقه يظل إرشادياً، وتختلف أولوياته بحسب القطاع وحجم المنشأة ودرجة نضجها.",
+      "limits": "",
+      "sources": [
+        "https://www.spa.gov.sa/ar/w2216881"
+      ],
+      "evidence": "src/pages/knowledge/sdaia-ai-adoption-framework.astro:#faq",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-158",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "هل يكفي الإطار وحده للامتثال؟",
+      "answer": "لا. الإطار مرجع للفهم والبناء، ولا يصدر شهادة ولا يثبت امتثالاً. الامتثال يحتاج تحديد الأنظمة المنطبقة، وتقييم المخاطر، وضوابط موثقة، وأدلة تنفيذ، ومراجعة بشرية مختصة، وقد تحتاج المنشأة متطلبات إضافية من جهة تنظيمية أخرى.",
+      "limits": "",
+      "sources": [
+        "https://www.spa.gov.sa/ar/w2216881"
+      ],
+      "evidence": "src/pages/knowledge/sdaia-ai-adoption-framework.astro:#faq",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-159",
+      "legacyRefs": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "question": "من وين أبدأ إذا ما عندنا شيء؟",
+      "answer": "ابدأ بسجل استخدامات بسيط: ما الأداة، ومن يستخدمها، ولأي غرض، وما البيانات التي تدخلها. بعدها سمِّ مالكاً واحداً للاستخدام، واكتب قراراً أولياً للمسموح والممنوع، ثم افحص المخاطر الأعلى قبل أي توسع. لا تبدأ بشراء منصة حوكمة.",
+      "limits": "",
+      "sources": [
+        "https://www.spa.gov.sa/ar/w2216881"
+      ],
+      "evidence": "src/pages/knowledge/sdaia-ai-adoption-framework.astro:#faq",
+      "type": "page_faq",
+      "section": "faq",
+      "id": "AEO-160",
+      "legacyRefs": []
+    },
+    {
+      "id": "AEO-161",
+      "path": "/knowledge/ai-vendor-assessment/",
+      "question": "ما متطلبات شراء منصة ذكاء اصطناعي للمنشأة؟",
+      "answer": "لا توجد قائمة نظامية موحدة تناسب كل منشأة؛ ضع نطاق الاستخدام والغرض والبيانات والمتطلبات المنطبقة أولًا، ثم اختبر السياسة والصلاحيات والوصول والأدلة والتصدير والخروج، ووثّق الدليل والنقص لكل معيار قبل الالتزام.",
+      "intent": "commercial",
+      "entity": "Procurement",
+      "owner": "تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل",
+      "evidence": "src/data/knowledge-guides.ts → [article].astro → FAQPage",
+      "coverage": "ANSWERED",
+      "commercialRelevance": "high",
+      "limits": "",
+      "sources": [
+        "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"
+      ]
+    }
+  ],
+  "budgetScope": "160 عنصر أصلي تمثل 142 من 302 مرجعًا قديمًا منظمًا؛ وتكرارات قديم متعلقة بالسؤال نفسه حسب المصدر. الإضافة AEO-161 ليست ضمن الـ302"
+}

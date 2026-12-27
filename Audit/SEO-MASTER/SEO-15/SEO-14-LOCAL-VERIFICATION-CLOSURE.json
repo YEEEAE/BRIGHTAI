@@ -1,0 +1,71 @@
+{
+  "phase": "SEO-15",
+  "status": "PASS_LOCAL",
+  "verifiedAt": "2026-12-27T21:10:55.873Z",
+  "head": "4796412d719709050bf5091aeefa9c90dc7a9002",
+  "scope": "Two prior SEO-14 local e2e drift blockers closed with isolated PG18 per run, loopback HTTPS, synthetic auth and no provider network. Production runtime, CSP, auth, tenancy, governance policies, database schema and product APIs were not changed.",
+  "LB_01": {
+    "id": "LB-01",
+    "previousStatus": "PRE_EXISTING_TEST_DRIFT",
+    "status": "PASS",
+    "runs": 3,
+    "eachRun": "2 tests passed, 0 failed, 0 skipped",
+    "rootCause": {
+      "oldHarness": "The old test assumed legacy /app/api/secure-chat/messages/ accepted a free-form synthetic payload and omitted governance environment fixtures. The current product requires an approved processing envelope; the legacy route safely refuses the unapproved payload with HTTP 403 PROCESSING_ENVELOPE_NOT_APPROVED before any provider dispatch. Historical label GATEWAY_POLICY_MISSING was a prior summary; this run measures the actual current error code.",
+      "actualPath": "Current governed trial API /app/api/trial/workspace/secure-chat/ with a synthetic reviewed registered scenario and a real synthetic assessment."
+    },
+    "verifiedBehaviors": [
+      "Unapproved legacy payload refused with HTTP 403 PROCESSING_ENVELOPE_NOT_APPROVED; zero provider transport calls; synthetic canaries absent from response, DB evidence, telemetry and logs; private, no-store.",
+      "Real trial API: unreviewed send refused 409 CHAT_REVIEW_REQUIRED; unregistered free-form scenario refused 403 PROCESSING_ENVELOPE_NOT_APPROVED after preflight; reviewed registered scenario review 200 PREFLIGHT then completion 200, exactly one fixture dispatch; replay 409 CHAT_ALREADY_DISPATCHED; sanitized synthetic content absent from matched ledger events.",
+      "Synthetic governance policy and ledger keyring are test-fixture scoped via env mocking/useEnv; no regulator approval granted; production PROVIDER_PROMPT_PAYLOAD policy not changed."
+    ],
+    "evidence": [
+      "evidence/lb01-run-1.log",
+      "evidence/lb01-run-2.log",
+      "evidence/lb01-run-3.log"
+    ],
+    "tests": [
+      "tests/secure-chat-security.e2e.mjs",
+      "tests/helpers/secure-chat-lab-fixture.mjs",
+      "tests/helpers/secure-chat-lab-transport.mjs"
+    ]
+  },
+  "LB_02": {
+    "id": "LB-02",
+    "previousStatus": "PRE_EXISTING_AUTH_ROUTE_DRIFT",
+    "status": "PASS",
+    "runs": 3,
+    "eachRun": "1 test passed, 0 failed, 0 skipped",
+    "rootCause": {
+      "oldHarness": "Legacy browser test used /app/secure-chat/ and implied an unauthenticated 200; actual current route redirects legacy to /app/lab/secure-chat/, then anonymous to sign-in.",
+      "actualPath": "Real Chrome context with loopback synthetic IdP sign-in, real server session gate and lab route /app/lab/secure-chat/."
+    },
+    "verifiedBehaviors": [
+      "Legacy route 301 to current lab path; anonymous 302 to local sign-in with returnTo lab path; synthetic authenticated workspace 200.",
+      "CSP script-src self and connect-src self; cache-control private no-store; X-Robots-Tag noindex; no GA4/measurement script, monitoring gate or gtag.",
+      "Real preflight review and confirmation send; exactly one fixture provider dispatch; literal markup rendered as text; no synthetic conversation content in localStorage, sessionStorage or URL; no external or telemetry requests and no page errors."
+    ],
+    "evidence": [
+      "evidence/lb02-run-1.log",
+      "evidence/lb02-run-2.log",
+      "evidence/lb02-run-3.log"
+    ],
+    "tests": [
+      "tests/secure-chat-browser.e2e.mjs",
+      "tests/helpers/secure-chat-lab-fixture.mjs",
+      "tests/helpers/secure-chat-lab-transport.mjs"
+    ]
+  },
+  "fixtureIsolation": {
+    "postgresMajor": 18,
+    "postgres": "loopback disposable cluster; separate empty database per test invocation",
+    "browser": "Google Chrome 159.0.8154.113 headless",
+    "provider": "local transport stub; no external network",
+    "syntheticDataOnly": true
+  },
+  "runtimeChanged": false,
+  "validationLimitations": [
+    "This verifies local synthetic behavior, not production deployment, real tenant data or external provider approval.",
+    "No change to PROVIDER_PROMPT_PAYLOAD authorization."
+  ]
+}

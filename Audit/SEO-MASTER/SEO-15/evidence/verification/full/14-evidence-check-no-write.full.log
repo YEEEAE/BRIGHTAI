@@ -1,0 +1,31 @@
+command: npm run evidence:check
+cwd: <repo>
+startedAt: 2026-12-27T21:16:38.444Z
+finishedAt: 2026-12-27T21:16:39.305Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+
+> brightai-monorepo@2.0.0 evidence:check
+> node scripts/seo-evidence-index.mjs --phase SEO-14 --check
+
+{
+  "ok": true,
+  "errors": [],
+  "mode": "historical",
+  "sourceBinding": "archived-git-tree",
+  "snapshotCommit": "4796412d719709050bf5091aeefa9c90dc7a9002",
+  "checked": 90,
+  "deliverables": 49,
+  "evidenceFiles": 41,
+  "historicalMissing": 309,
+  "testSummary": {
+    "status": "PASS_WITH_DOCUMENTED_PRE_EXISTING_E2E_DRIFT",
+    "suitesRun": 19,
+    "pass": 17,
+    "fail": 1,
+    "blocked": 1,
+    "skipped": 1,
+    "note": "One pre-existing route security e2e fails on missing harness env and intentionally NOT_APPROVED PROVIDER_PROMPT_PAYLOAD; one browser e2e fails on legacy path/auth redirect; neither caused by SEO-14 changes. Live Ollama synthetic test skipped (no loopback model)."
+  }
+}

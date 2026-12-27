@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "scope": "Local readiness vs measured visibility separated. Not a domain authority or competitor benchmark.",
+  "sources": ["SITEWIDE-CONTENT-INVENTORY.csv", "SITEWIDE-GSC-BASELINE.json", "MASTER-TOPICAL-AUTHORITY-MAP.json", "TOPICAL-QUALITY-GATE-RESULTS.json"],
+  "scoreDimensions": ["localTechnicalReadiness", "editorialSemanticReadiness", "measuredSearchVisibility", "measuredExternalAuthority", "evidenceCoverage"],
+  "sitewide": {
+    "localTechnicalReadiness": "VERIFIED_LOCAL: 84/84 sitemap and 200, canonical self, 0 blocker, test:seo 61/61",
+    "editorialSemanticReadiness": "LOCAL_IMPLEMENTATION: 3 pillar hubs, 18 mapped clusters, 5 distinct sector pages, 18 regulatory references with scope warnings. No 100/100 score falsely based on page counts.",
+    "measuredSearchVisibility": "GSC 365d 42 clicks / 3195 impressions / CTR 1.31% / avg position 15.07 (to 2026-12-24); 28d 18/1136 / 1.58% / 14.64",
+    "measuredExternalAuthority": "UNKNOWN: backlinks/authority providers not connected; OpenSEO project list empty. No simulated PageRank called DA.",
+    "evidenceCoverage": "Artifact SHA-256 index + source manifest; historical missing classified not recreated"
+  },
+  "pillars": [
+    {"id":"governance","owner":"/docs/topics/ai-governance/","topics":8,"editorialReadiness":"OWNER + depth + original guides and templates","localValidation":"PASS","visibilityWindow":"Saudi GSC rows visible; query families measured with hidden rows warning","externalAuthority":"UNKNOWN"},
+    {"id":"risk","owner":"/docs/topics/ai-risk/","topics":4,"editorialReadiness":"OWNER + risk assessment, impact, vendor and NIST pages","localValidation":"PASS","visibilityWindow":"Query data limited; do not equate absent row to zero search demand","externalAuthority":"UNKNOWN"},
+    {"id":"data-security","owner":"/docs/topics/ai-data-security/","topics":6,"editorialReadiness":"OWNER + privacy, injection, residency, shadow AI pages and resources","localValidation":"PASS","visibilityWindow":"GSC data on protected guide; nonbrand demand partly hidden","externalAuthority":"UNKNOWN"}
+  ],
+  "products": [
+    {"id":"firewall","owner":"/products/firewall/","local":["25 editorial sources","18 unique anchors","depth 1","main 6738 tokens/words by on-page scope"],"contextualPct":3.154116276069231,"external":"No product ranking causation claimed; GSC four windows identical shown; UNKNOWN hidden"},
+    {"id":"risk-engine","owner":"/products/risk-engine/","local":["27 editorial sources","14 unique anchors","depth 1"],"contextualPct":3.591126996168202,"external":"GSC page rows visible excerpt; UNKNOWN hidden"},
+    {"id":"human-gate","owner":"/products/human-gate/","local":["23 editorial sources","21 unique anchors","depth 1"],"contextualPct":4.067573830741815,"external":"UNKNOWN external authority"},
+    {"id":"ledger","owner":"/products/ledger/","local":["27 editorial sources","19 unique anchors","depth 1"],"contextualPct":5.209987731238059,"external":"UNKNOWN external authority"},
+    {"id":"secure-chat","owner":"/products/secure-chat/","local":["22 editorial sources","19 unique anchors","depth 1"],"contextualPct":4.38461826221139,"external":"GSC 365d 8/0 p15.75 before SEO-15; UNKNOWN hidden"}
+  ],
+  "sectors": [
+    {"id":"government","owner":"/solutions/government/","gsc90":{"query":"حوكمة الذكاء الاصطناعي للحكومات","queryImpressions":201,"canonicalPageImpressions":43,"clicks":0},"evidence":"Sector-specific canonical owner verified; legacy URLs redirect"},
+    {"id":"finance","owner":"/solutions/finance/","gsc90":{"query":"حوكمة الذكاء الاصطناعي في المصارف","queryImpressions":178,"canonicalPageImpressions":29,"clicks":0},"evidence":"Legacy aliases redirect to canonical"},
+    {"id":"healthcare","owner":"/solutions/healthcare/","gsc90":{"query":"حوكمة الذكاء الاصطناعي للرعاية الصحية","queryImpressions":164,"canonicalPageImpressions":48,"clicks":0},"evidence":"Legacy aliases redirect to canonical"},
+    {"id":"enterprise","owner":"/solutions/enterprise/","gsc90":{"queryImpressions":"visible lowCTR long-tail in GSC; UNKNOWN hidden"},"evidence":"Query demand NOT measured fully"},
+    {"id":"manufacturing","owner":"/solutions/manufacturing/","gsc90":{"queryImpressions":"visible long-tail; UNKNOWN hidden"},"evidence":"Distinct operational scenario documented"}
+  ],
+  "nonClaim": "No site-wide 100/100 score, no DA, no published rank improvement; after-indexation to be measured post deployment."
+}

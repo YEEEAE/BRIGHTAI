@@ -1,0 +1,215 @@
+{
+  "pillars": [
+    {
+      "id": "governance",
+      "topic": "حوكمة الذكاء الاصطناعي والرقابة البشرية",
+      "owner": "/docs/topics/ai-governance/",
+      "clusters": [
+        {
+          "id": "T01",
+          "topic": "بدء حوكمة الذكاء الاصطناعي في السعودية",
+          "owner": "/knowledge/ai-governance-saudi/",
+          "intent": "informational"
+        },
+        {
+          "id": "T02",
+          "topic": "تبنّي الذكاء الاصطناعي المؤسسي المحكوم",
+          "owner": "/knowledge/sdaia-ai-adoption-framework/",
+          "intent": "informational",
+          "section": "start"
+        },
+        {
+          "id": "T03",
+          "topic": "جرد الاستخدامات ومسؤوليات لجنة الحوكمة",
+          "owner": "/knowledge/ai-inventory-register/",
+          "intent": "implementation",
+          "support": [
+            "/knowledge/ai-governance-committee-raci/",
+            "/resources/responsibility-evidence-matrix/"
+          ]
+        },
+        {
+          "id": "T04",
+          "topic": "الحوكمة الوكالية وفصل الاقتراح عن التنفيذ",
+          "owner": "/docs/topics/ai-governance/",
+          "intent": "informational",
+          "evidenceHeading": "ما هي حوكمة الذكاء الاصطناعي الوكالي؟"
+        },
+        {
+          "id": "T05",
+          "topic": "المراجعة البشرية والموافقات المصرح بها",
+          "owner": "/products/human-gate/",
+          "intent": "commercial",
+          "section": "decision-workspace"
+        },
+        {
+          "id": "T06",
+          "topic": "تصميم سجل تدقيق الذكاء الاصطناعي",
+          "owner": "/knowledge/ai-audit-trail/",
+          "intent": "implementation",
+          "support": [
+            "/products/ledger/"
+          ]
+        },
+        {
+          "id": "T07",
+          "topic": "اختيار منصة حوكمة الذكاء الاصطناعي",
+          "owner": "/knowledge/choose-ai-governance-platform/",
+          "intent": "commercial"
+        },
+        {
+          "id": "T08",
+          "topic": "ما هو الملزم وما هو الإرشادي في السعودية",
+          "owner": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+          "intent": "informational",
+          "support": [
+            "/knowledge/saudi-ai-regulators-map/",
+            "/knowledge/iso-42001-saudi/"
+          ]
+        }
+      ],
+      "role": "Existing informational cluster hub/pillar; commercial products remain on own pages"
+    },
+    {
+      "id": "risk",
+      "topic": "تقييم مخاطر الذكاء الاصطناعي",
+      "owner": "/docs/topics/ai-risk/",
+      "clusters": [
+        {
+          "id": "T09",
+          "topic": "تقييم مخاطر الذكاء الاصطناعي والخطر المتبقي",
+          "owner": "/knowledge/ai-risk-assessment/",
+          "intent": "implementation",
+          "support": [
+            "/products/risk-engine/",
+            "/resources/ai-risk-register/"
+          ]
+        },
+        {
+          "id": "T10",
+          "topic": "تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات",
+          "owner": "/knowledge/ai-impact-assessment/",
+          "intent": "implementation",
+          "support": [
+            "/knowledge/ai-bias-fairness/"
+          ]
+        },
+        {
+          "id": "T11",
+          "topic": "تقييم مزودي الذكاء الاصطناعي قبل التعاقد",
+          "owner": "/knowledge/ai-vendor-assessment/",
+          "intent": "commercial",
+          "support": [
+            "/knowledge/ai-contract-clauses/"
+          ]
+        },
+        {
+          "id": "T12",
+          "topic": "تطبيق NIST AI RMF في المنشآت السعودية",
+          "owner": "/knowledge/nist-ai-rmf-saudi/",
+          "intent": "implementation"
+        }
+      ],
+      "role": "Existing informational cluster hub/pillar; commercial products remain on own pages"
+    },
+    {
+      "id": "data-security",
+      "topic": "أمن استخدام الذكاء الاصطناعي وحماية البيانات",
+      "owner": "/docs/topics/ai-data-security/",
+      "clusters": [
+        {
+          "id": "T13",
+          "topic": "تصنيف البيانات وسياسة استخدام الموظفين",
+          "owner": "/knowledge/data-classification-for-ai/",
+          "intent": "implementation",
+          "support": [
+            "/knowledge/ai-use-policy-employees/",
+            "/resources/ai-use-policy/"
+          ]
+        },
+        {
+          "id": "T14",
+          "topic": "حقن التعليمات وضوابط حماية الطلب والمخرج",
+          "owner": "/knowledge/prompt-injection/",
+          "intent": "informational",
+          "support": [
+            "/products/firewall/"
+          ]
+        },
+        {
+          "id": "T15",
+          "topic": "حماية بيانات المنشأة عند استخدام مساعدات المحادثة",
+          "owner": "/knowledge/protect-company-data-chatgpt/",
+          "intent": "informational",
+          "protected": true,
+          "support": [
+            "/products/secure-chat/",
+            "/resources/secure-chat-evaluation/"
+          ]
+        },
+        {
+          "id": "T16",
+          "topic": "نظام حماية البيانات الشخصية واستخدامات الذكاء الاصطناعي",
+          "owner": "/knowledge/pdpl-and-ai/",
+          "intent": "informational"
+        },
+        {
+          "id": "T17",
+          "topic": "إقامة بيانات الذكاء الاصطناعي ونقلها",
+          "owner": "/knowledge/ai-data-residency-saudi/",
+          "intent": "implementation",
+          "support": [
+            "/data-handling/"
+          ]
+        },
+        {
+          "id": "T18",
+          "topic": "اكتشاف استخدامات الذكاء الاصطناعي غير المعتمدة (Shadow AI)",
+          "owner": "/knowledge/shadow-ai-detection/",
+          "intent": "implementation",
+          "support": [
+            "/knowledge/ai-inventory-register/",
+            "/solutions/enterprise/"
+          ]
+        }
+      ],
+      "role": "Existing informational cluster hub/pillar; commercial products remain on own pages"
+    }
+  ],
+  "rules": [
+    "تملك المسارات الشاملة الفئة؛ الأدلة تملك السؤال أو المنهج، والمنتجات تملك سؤال القدرات والحدود والتقييم التجاري للمنتج نفسه.",
+    "المورد يملك نية القالب والتحقق العملي، والمختبر يملك نية التمرين الاصطناعي؛ لا يُعاد صياغة دليل أو صفحة منتج لمنافسة هذه النية.",
+    "يُحمى مسار حماية بيانات المنشأة عند استخدام ChatGPT وعنوانه وH1؛ لا يُحوّل إلى صفحة تجارية أو يُستهدف بنسخة موازية.",
+    "section تعرّف معرّف HTML بدون #؛ evidenceHeading مرجع نصي وليس مرساة عامة."
+  ],
+  "deferred": [
+    {
+      "id": "G01",
+      "topic": "Pillar مستقل لاختيار المنصة",
+      "coveredBy": "T07",
+      "disposition": "لا يُنشأ رابط قبل إثبات نية مستقلة؛ الدليل موجود بالفعل.",
+      "trigger": "دلائل صريحة على نية مقارنة أو شراء لا يغطيها دليل الاختيار، مع مادة مقارنة موثقة."
+    },
+    {
+      "id": "G02",
+      "topic": "Pillar مستقل لـ Shadow AI",
+      "coveredBy": "T18",
+      "disposition": "الدليل الموجود يملك نية الاكتشاف؛ التوسع يبدأ داخله.",
+      "trigger": "أدلة حاجة لمسار مستقل للتشغيل المستمر أو مراجعة برنامج الحوكمة."
+    },
+    {
+      "id": "G03",
+      "topic": "دراسات حالة ونتائج قطاعية",
+      "disposition": "لا تُنشر نتائج أو نسب، ولا تُعرض التمارين كعملاء حقيقيين.",
+      "trigger": "حالة وافق المالك على نشرها ونتيجة قابلة للتدقيق."
+    },
+    {
+      "id": "G04",
+      "topic": "ملاءمة قانونية وإقامة البيانات والتزامات القطاع",
+      "disposition": "خرائط تفسيرية فقط؛ لا ادعاء امتثال أو إقامة موثقة.",
+      "trigger": "مراجعة قانونية ووثائق عقد ومعالجة وبيئة نشر مثبتة."
+    }
+  ],
+  "machineType": "editorial plan + existing owner registry",
+  "checkedInBuild": true
+}

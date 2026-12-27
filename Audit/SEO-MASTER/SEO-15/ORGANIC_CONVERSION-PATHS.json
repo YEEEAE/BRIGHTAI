@@ -1,0 +1,174 @@
+{
+  "policy": [
+    "لا CTA تجاري مفروض داخل كل فقرة",
+    "لا تغيير في الأسعار أو التجربة",
+    "التتبع الموجود لا يرسل نصوص المحادثة أو الأسئلة الكاملة"
+  ],
+  "paths": [
+    {
+      "source": "/knowledge/ai-governance-saudi/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/choose-ai-governance-platform/",
+      "intent": "commercial",
+      "next": [
+        "/products/",
+        "/services/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-audit-trail/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-impact-assessment/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-risk-assessment/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-inventory-register/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-use-policy-employees/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-governance-committee-raci/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-employee-training/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-hallucinations-controls/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-bias-fairness/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-cybersecurity-nca/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-contract-clauses/",
+      "intent": "commercial",
+      "next": [
+        "/products/",
+        "/services/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-vendor-assessment/",
+      "intent": "commercial",
+      "next": [
+        "/products/",
+        "/services/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/ai-data-residency-saudi/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    },
+    {
+      "source": "/knowledge/data-breach-72-hours-ai/",
+      "intent": "informational",
+      "next": [
+        "/docs/",
+        "/products/",
+        "/contact/"
+      ],
+      "evidence": "ProductJourneyLinks / FaqAnswers / guide CTA policy (no new tracking)"
+    }
+  ],
+  "scope": "مراجعة النوايا، هندسة التحويل الشاملة SEO-24",
+  "notClaimed": [
+    "Event conversion from organic",
+    "Causal trial conversions"
+  ]
+}

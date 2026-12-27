@@ -1,0 +1,167 @@
+command: node --test tests/human-gate.test.mjs tests/human-gate-authority.test.mjs tests/human-gate-agent.test.mjs tests/human-gate-gd14-presentation.test.mjs tests/human-gate-gd15-presentation.test.mjs tests/human-gate-gd16-presentation.test.mjs tests/human-gate-gd17-presentation.test.mjs tests/seo12-human-gate-content.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:15:53.993Z
+finishedAt: 2026-12-27T21:15:54.313Z
+exitCode: 0
+--- summary ---
+--- sanitized tail (last 160 lines of merged output) ---
+# Subtest: TA: broken previous_hash is surfaced as mismatch and unknown, not matched
+ok 65 - TA: broken previous_hash is surfaced as mismatch and unknown, not matched
+  ---
+  duration_ms: 0.172083
+  type: 'test'
+  ...
+# Subtest: TA: verification inspector claims only covered rows and fails closed at a break
+ok 66 - TA: verification inspector claims only covered rows and fails closed at a break
+  ---
+  duration_ms: 0.200834
+  type: 'test'
+  ...
+# Subtest: TA: advisory inference metadata is read from recorded advisory events only
+ok 67 - TA: advisory inference metadata is read from recorded advisory events only
+  ---
+  duration_ms: 0.553083
+  type: 'test'
+  ...
+# Subtest: TA: traceability references are the recorded ids only
+ok 68 - TA: traceability references are the recorded ids only
+  ---
+  duration_ms: 0.357334
+  type: 'test'
+  ...
+# Subtest: TA: sanitized metadata is allowlisted, redacts secrets/free text, and is JSON-safe
+ok 69 - TA: sanitized metadata is allowlisted, redacts secrets/free text, and is JSON-safe
+  ---
+  duration_ms: 1.688041
+  type: 'test'
+  ...
+# Subtest: TA: receipt inspection accepts exact UUIDs and stays honest about UNCONFIRMED
+ok 70 - TA: receipt inspection accepts exact UUIDs and stays honest about UNCONFIRMED
+  ---
+  duration_ms: 0.225875
+  type: 'test'
+  ...
+# Subtest: TA: level-4 selection context is sanitized and never stores receipt keys
+ok 71 - TA: level-4 selection context is sanitized and never stores receipt keys
+  ---
+  duration_ms: 5.923958
+  type: 'test'
+  ...
+# Subtest: TA: derivations are pure and never mutate the recorded approval view
+ok 72 - TA: derivations are pure and never mutate the recorded approval view
+  ---
+  duration_ms: 0.8755
+  type: 'test'
+  ...
+# Subtest: TA: foreign tenant events cannot enter identifiers, timestamps or audit metadata
+ok 73 - TA: foreign tenant events cannot enter identifiers, timestamps or audit metadata
+  ---
+  duration_ms: 0.479625
+  type: 'test'
+  ...
+# Subtest: TA: stale or malformed coverage never verifies an event
+ok 74 - TA: stale or malformed coverage never verifies an event
+  ---
+  duration_ms: 0.083917
+  type: 'test'
+  ...
+# Subtest: GD17.1: malformed tenant and projected metadata cannot escape the audit view
+ok 75 - GD17.1: malformed tenant and projected metadata cannot escape the audit view
+  ---
+  duration_ms: 1.031375
+  type: 'test'
+  ...
+# Subtest: GD17.1: untrusted event envelopes cannot cross tenant or identifier boundaries
+ok 76 - GD17.1: untrusted event envelopes cannot cross tenant or identifier boundaries
+  ---
+  duration_ms: 0.905125
+  type: 'test'
+  ...
+# Subtest: GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs
+ok 77 - GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs
+  ---
+  duration_ms: 0.760208
+  type: 'test'
+  ...
+# Subtest: GD17.1: mismatched envelope tenants never enter any audit projection
+ok 78 - GD17.1: mismatched envelope tenants never enter any audit projection
+  ---
+  duration_ms: 0.101166
+  type: 'test'
+  ...
+# Subtest: GD17.1: digest and counter fields reject values of the wrong type
+ok 79 - GD17.1: digest and counter fields reject values of the wrong type
+  ---
+  duration_ms: 0.127125
+  type: 'test'
+  ...
+# Subtest: GD17.1: governed metadata rejects hostile values in allowed fields
+ok 80 - GD17.1: governed metadata rejects hostile values in allowed fields
+  ---
+  duration_ms: 6.408792
+  type: 'test'
+  ...
+# Subtest: GD17.1: resource relationships and direct metadata fail closed
+ok 81 - GD17.1: resource relationships and direct metadata fail closed
+  ---
+  duration_ms: 0.109625
+  type: 'test'
+  ...
+# Subtest: Human Gate input and separation of duties
+ok 82 - Human Gate input and separation of duties
+  ---
+  duration_ms: 0.557708
+  type: 'test'
+  ...
+# Subtest: Human Gate HTTP: auth first, origin, size, JSON and private errors
+ok 83 - Human Gate HTTP: auth first, origin, size, JSON and private errors
+  ---
+  duration_ms: 14.486292
+  type: 'test'
+  ...
+# Subtest: Human Gate reports missing schema and database privilege without leaking driver details
+ok 84 - Human Gate reports missing schema and database privilege without leaking driver details
+  ---
+  duration_ms: 1.618
+  type: 'test'
+  ...
+# Subtest: Human Gate list is routed to the transaction and rejects injected fields
+ok 85 - Human Gate list is routed to the transaction and rejects injected fields
+  ---
+  duration_ms: 0.730375
+  type: 'test'
+  ...
+# Subtest: rename approval binding changes with its principal, policy, target and effect
+ok 86 - rename approval binding changes with its principal, policy, target and effect
+  ---
+  duration_ms: 0.353375
+  type: 'test'
+  ...
+# Subtest: Human Gate authority section states the supported scope and key decision boundaries
+ok 87 - Human Gate authority section states the supported scope and key decision boundaries
+  ---
+  duration_ms: 0.441375
+  type: 'test'
+  ...
+# Subtest: Human Gate page links a public checklist and existing supporting guides
+ok 88 - Human Gate page links a public checklist and existing supporting guides
+  ---
+  duration_ms: 0.16275
+  type: 'test'
+  ...
+# Subtest: the protected product title, H1 intent, and canonical remain present
+ok 89 - the protected product title, H1 intent, and canonical remain present
+  ---
+  duration_ms: 0.092375
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 288.632125
+

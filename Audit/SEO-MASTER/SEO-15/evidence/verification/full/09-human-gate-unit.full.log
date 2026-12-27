@@ -1,0 +1,551 @@
+command: node --test tests/human-gate.test.mjs tests/human-gate-authority.test.mjs tests/human-gate-agent.test.mjs tests/human-gate-gd14-presentation.test.mjs tests/human-gate-gd15-presentation.test.mjs tests/human-gate-gd16-presentation.test.mjs tests/human-gate-gd17-presentation.test.mjs tests/seo12-human-gate-content.test.mjs
+cwd: <repo>
+startedAt: 2026-12-27T21:15:53.993Z
+finishedAt: 2026-12-27T21:15:54.313Z
+exitCode: 0
+--- summary ---
+--- sanitized full output ---
+TAP version 13
+# Subtest: review assistant reads only an authorized review and has no decision authority
+ok 1 - review assistant reads only an authorized review and has no decision authority
+  ---
+  duration_ms: 1.14075
+  type: 'test'
+  ...
+# Subtest: default agent resume verifier stays closed without transactional grant binding
+ok 2 - default agent resume verifier stays closed without transactional grant binding
+  ---
+  duration_ms: 0.10325
+  type: 'test'
+  ...
+# Subtest: READ-ONLY status vocabulary: the engine only writes two decisions
+ok 3 - READ-ONLY status vocabulary: the engine only writes two decisions
+  ---
+  duration_ms: 2.251417
+  type: 'test'
+  ...
+# Subtest: transition allow-list permits only PENDING -> APPROVED/REJECTED
+ok 4 - transition allow-list permits only PENDING -> APPROVED/REJECTED
+  ---
+  duration_ms: 0.906666
+  type: 'test'
+  ...
+# Subtest: authorised reviewer can decide a pending request
+ok 5 - authorised reviewer can decide a pending request
+  ---
+  duration_ms: 0.695709
+  type: 'test'
+  ...
+# Subtest: roles without decide authority are refused
+ok 6 - roles without decide authority are refused
+  ---
+  duration_ms: 0.411959
+  type: 'test'
+  ...
+# Subtest: separation of duties blocks the requester from deciding their own request
+ok 7 - separation of duties blocks the requester from deciding their own request
+  ---
+  duration_ms: 0.19425
+  type: 'test'
+  ...
+# Subtest: closed and expired requests are blocked before any role check matters
+ok 8 - closed and expired requests are blocked before any role check matters
+  ---
+  duration_ms: 0.308708
+  type: 'test'
+  ...
+# Subtest: lifecycle expiry and read-only window block decisions
+ok 9 - lifecycle expiry and read-only window block decisions
+  ---
+  duration_ms: 0.286041
+  type: 'test'
+  ...
+# Subtest: binding must resolve inside the same workspace and match the asset
+ok 10 - binding must resolve inside the same workspace and match the asset
+  ---
+  duration_ms: 0.155666
+  type: 'test'
+  ...
+# Subtest: review reason codes are derived from persisted evidence only
+ok 11 - review reason codes are derived from persisted evidence only
+  ---
+  duration_ms: 0.639042
+  type: 'test'
+  ...
+# Subtest: no decision is produced for missing or malformed input
+ok 12 - no decision is produced for missing or malformed input
+  ---
+  duration_ms: 0.3455
+  type: 'test'
+  ...
+# Subtest: missing governance indicators stay unavailable, never zero or guessed
+ok 13 - missing governance indicators stay unavailable, never zero or guessed
+  ---
+  duration_ms: 4.13225
+  type: 'test'
+  ...
+# Subtest: null approval renders an honest empty indicator strip
+ok 14 - null approval renders an honest empty indicator strip
+  ---
+  duration_ms: 0.141167
+  type: 'test'
+  ...
+# Subtest: risk indicator comes only from a recorded assessment
+ok 15 - risk indicator comes only from a recorded assessment
+  ---
+  duration_ms: 0.342625
+  type: 'test'
+  ...
+# Subtest: executive summary distinguishes recorded facts and missing reasons
+ok 16 - executive summary distinguishes recorded facts and missing reasons
+  ---
+  duration_ms: 0.980875
+  type: 'test'
+  ...
+# Subtest: summary surfaces pending information questions without inventing a legal conclusion
+ok 17 - summary surfaces pending information questions without inventing a legal conclusion
+  ---
+  duration_ms: 0.211
+  type: 'test'
+  ...
+# Subtest: authority: authorized reviewer on a pending approval may decide
+ok 18 - authority: authorized reviewer on a pending approval may decide
+  ---
+  duration_ms: 0.400833
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): an OPEN information request blocks a second one, not the decision
+ok 19 - authority (D14.1): an OPEN information request blocks a second one, not the decision
+  ---
+  duration_ms: 0.115083
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): a RESPONDED request is history — pending clears and a new request is allowed
+ok 20 - authority (D14.1): a RESPONDED request is history — pending clears and a new request is allowed
+  ---
+  duration_ms: 0.063584
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): an expired OPEN row is not pending information
+ok 21 - authority (D14.1): an expired OPEN row is not pending information
+  ---
+  duration_ms: 0.245375
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): BINDING_INVALID blocks the decision but not an information request
+ok 22 - authority (D14.1): BINDING_INVALID blocks the decision but not an information request
+  ---
+  duration_ms: 0.274208
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): role and self-review blocks deny both decision and information request
+ok 23 - authority (D14.1): role and self-review blocks deny both decision and information request
+  ---
+  duration_ms: 0.161583
+  type: 'test'
+  ...
+# Subtest: authority (D14.1): unknown outcome blocks the decision retry, not the information action
+ok 24 - authority (D14.1): unknown outcome blocks the decision retry, not the information action
+  ---
+  duration_ms: 1.571584
+  type: 'test'
+  ...
+# Subtest: authority: self-review block and read-only workspace deny decision
+ok 25 - authority: self-review block and read-only workspace deny decision
+  ---
+  duration_ms: 0.070417
+  type: 'test'
+  ...
+# Subtest: authority: unknown outcome blocks a fresh decision attempt
+ok 26 - authority: unknown outcome blocks a fresh decision attempt
+  ---
+  duration_ms: 0.043958
+  type: 'test'
+  ...
+# Subtest: authority: decided approval cannot be decided again
+ok 27 - authority: decided approval cannot be decided again
+  ---
+  duration_ms: 0.035625
+  type: 'test'
+  ...
+# Subtest: authority: null approval is never authorized
+ok 28 - authority: null approval is never authorized
+  ---
+  duration_ms: 0.027166
+  type: 'test'
+  ...
+# Subtest: source product label follows recorded links only
+ok 29 - source product label follows recorded links only
+  ---
+  duration_ms: 0.040208
+  type: 'test'
+  ...
+# Subtest: DC: intelligence facts keep recorded, deterministic and missing apart
+ok 30 - DC: intelligence facts keep recorded, deterministic and missing apart
+  ---
+  duration_ms: 4.347208
+  type: 'test'
+  ...
+# Subtest: DC: risk context maps only recorded values and reports gaps honestly
+ok 31 - DC: risk context maps only recorded values and reports gaps honestly
+  ---
+  duration_ms: 0.575916
+  type: 'test'
+  ...
+# Subtest: DC: readiness separates information completeness from reviewer eligibility
+ok 32 - DC: readiness separates information completeness from reviewer eligibility
+  ---
+  duration_ms: 0.211916
+  type: 'test'
+  ...
+# Subtest: DC: alternatives mirror confirmed contracts and never claim external execution
+ok 33 - DC: alternatives mirror confirmed contracts and never claim external execution
+  ---
+  duration_ms: 1.308
+  type: 'test'
+  ...
+# Subtest: DC: BINDING_INVALID leaves only the information alternative eligible
+ok 34 - DC: BINDING_INVALID leaves only the information alternative eligible
+  ---
+  duration_ms: 0.349625
+  type: 'test'
+  ...
+# Subtest: DC: an OPEN information request blocks a second one but not the decision
+ok 35 - DC: an OPEN information request blocks a second one but not the decision
+  ---
+  duration_ms: 0.299417
+  type: 'test'
+  ...
+# Subtest: DC: unknown outcome blocks decision alternatives but keeps information eligible
+ok 36 - DC: unknown outcome blocks decision alternatives but keeps information eligible
+  ---
+  duration_ms: 0.756125
+  type: 'test'
+  ...
+# Subtest: DC: missing information distinguishes unavailable from optional support
+ok 37 - DC: missing information distinguishes unavailable from optional support
+  ---
+  duration_ms: 0.185708
+  type: 'test'
+  ...
+# Subtest: DC: policy context exposes only recorded references, never an invented standard
+ok 38 - DC: policy context exposes only recorded references, never an invented standard
+  ---
+  duration_ms: 1.394542
+  type: 'test'
+  ...
+# Subtest: DC: evidence summary never presents the approval id as a ledger event
+ok 39 - DC: evidence summary never presents the approval id as a ledger event
+  ---
+  duration_ms: 0.442542
+  type: 'test'
+  ...
+# Subtest: DC: advisory snapshot goes stale when identity, state or assessment changes
+ok 40 - DC: advisory snapshot goes stale when identity, state or assessment changes
+  ---
+  duration_ms: 4.189708
+  type: 'test'
+  ...
+# Subtest: DC: null approval derivations stay explicitly empty, never zero-filled
+ok 41 - DC: null approval derivations stay explicitly empty, never zero-filled
+  ---
+  duration_ms: 0.186292
+  type: 'test'
+  ...
+# Subtest: EI: inventory classifies only server-linked resources with stable refs
+ok 42 - EI: inventory classifies only server-linked resources with stable refs
+  ---
+  duration_ms: 1.15375
+  type: 'test'
+  ...
+# Subtest: EI: VERIFIED requires chain coverage; hash presence alone never verifies
+ok 43 - EI: VERIFIED requires chain coverage; hash presence alone never verifies
+  ---
+  duration_ms: 4.325417
+  type: 'test'
+  ...
+# Subtest: EI: a blocked chain verifies only the covered prefix and fails the break point
+ok 44 - EI: a blocked chain verifies only the covered prefix and fails the break point
+  ---
+  duration_ms: 0.428875
+  type: 'test'
+  ...
+# Subtest: EI: provenance separates recorded, deterministic and user-provided sources
+ok 45 - EI: provenance separates recorded, deterministic and user-provided sources
+  ---
+  duration_ms: 0.59325
+  type: 'test'
+  ...
+# Subtest: EI: relationships come from recorded payload links only
+ok 46 - EI: relationships come from recorded payload links only
+  ---
+  duration_ms: 0.311334
+  type: 'test'
+  ...
+# Subtest: EI: timeline is recorded-order only, with recorded outcome and integrity
+ok 47 - EI: timeline is recorded-order only, with recorded outcome and integrity
+  ---
+  duration_ms: 0.403417
+  type: 'test'
+  ...
+# Subtest: EI: filter searches recorded fields, filters by present kinds, sorts deterministically
+ok 48 - EI: filter searches recorded fields, filters by present kinds, sorts deterministically
+  ---
+  duration_ms: 1.87575
+  type: 'test'
+  ...
+# Subtest: EI: lifecycle exposes OPEN, RESPONDED and derived EXPIRED without inventing states
+ok 49 - EI: lifecycle exposes OPEN, RESPONDED and derived EXPIRED without inventing states
+  ---
+  duration_ms: 0.204625
+  type: 'test'
+  ...
+# Subtest: EI: only RESPONDED requests become information-response evidence
+ok 50 - EI: only RESPONDED requests become information-response evidence
+  ---
+  duration_ms: 0.30925
+  type: 'test'
+  ...
+# Subtest: EI: comparison refuses to merge different kinds and compares same kinds fieldwise
+ok 51 - EI: comparison refuses to merge different kinds and compares same kinds fieldwise
+  ---
+  duration_ms: 0.385792
+  type: 'test'
+  ...
+# Subtest: EI: missing-information drafts are contextual but never auto-sent
+ok 52 - EI: missing-information drafts are contextual but never auto-sent
+  ---
+  duration_ms: 0.16325
+  type: 'test'
+  ...
+# Subtest: EI: selection store sanitizes level-3 references and drops malformed values
+ok 53 - EI: selection store sanitizes level-3 references and drops malformed values
+  ---
+  duration_ms: 13.818959
+  type: 'test'
+  ...
+# Subtest: EI-F01: full-chain success requires exact, current event coverage
+ok 54 - EI-F01: full-chain success requires exact, current event coverage
+  ---
+  duration_ms: 0.145041
+  type: 'test'
+  ...
+# Subtest: EI-F02: a Firewall event must match both anchors and its recorded relationship
+ok 55 - EI-F02: a Firewall event must match both anchors and its recorded relationship
+  ---
+  duration_ms: 0.091583
+  type: 'test'
+  ...
+# Subtest: EI-F03: advisory becomes stale when recorded context changes under the same IDs
+ok 56 - EI-F03: advisory becomes stale when recorded context changes under the same IDs
+  ---
+  duration_ms: 4.8405
+  type: 'test'
+  ...
+# Subtest: EI-F04: distinct events of the same kind support field inspection only
+ok 57 - EI-F04: distinct events of the same kind support field inspection only
+  ---
+  duration_ms: 0.1945
+  type: 'test'
+  ...
+# Subtest: EI-F05: missing, unknown and conflicting request state cannot enable submission
+ok 58 - EI-F05: missing, unknown and conflicting request state cannot enable submission
+  ---
+  duration_ms: 0.387833
+  type: 'test'
+  ...
+# Subtest: TA-19: real ledger verification bounds audit claims after tampering
+ok 59 - TA-19: real ledger verification bounds audit claims after tampering
+  ---
+  duration_ms: 31.733542
+  type: 'test'
+  ...
+# Subtest: TA: authorized identifiers are recorded values only, never invented
+ok 60 - TA: authorized identifiers are recorded values only, never invented
+  ---
+  duration_ms: 0.714458
+  type: 'test'
+  ...
+# Subtest: TA: timestamps preserve exact recorded ISO values and omit invalid ones
+ok 61 - TA: timestamps preserve exact recorded ISO values and omit invalid ones
+  ---
+  duration_ms: 0.671792
+  type: 'test'
+  ...
+# Subtest: TA: policy versions group recorded sources and keep missing versions explicit
+ok 62 - TA: policy versions group recorded sources and keep missing versions explicit
+  ---
+  duration_ms: 18.783625
+  type: 'test'
+  ...
+# Subtest: TA: accountability names the recorded human decision, actor and reason
+ok 63 - TA: accountability names the recorded human decision, actor and reason
+  ---
+  duration_ms: 1.311209
+  type: 'test'
+  ...
+# Subtest: TA: relationships and timeline come only from recorded link fields
+ok 64 - TA: relationships and timeline come only from recorded link fields
+  ---
+  duration_ms: 4.590292
+  type: 'test'
+  ...
+# Subtest: TA: broken previous_hash is surfaced as mismatch and unknown, not matched
+ok 65 - TA: broken previous_hash is surfaced as mismatch and unknown, not matched
+  ---
+  duration_ms: 0.172083
+  type: 'test'
+  ...
+# Subtest: TA: verification inspector claims only covered rows and fails closed at a break
+ok 66 - TA: verification inspector claims only covered rows and fails closed at a break
+  ---
+  duration_ms: 0.200834
+  type: 'test'
+  ...
+# Subtest: TA: advisory inference metadata is read from recorded advisory events only
+ok 67 - TA: advisory inference metadata is read from recorded advisory events only
+  ---
+  duration_ms: 0.553083
+  type: 'test'
+  ...
+# Subtest: TA: traceability references are the recorded ids only
+ok 68 - TA: traceability references are the recorded ids only
+  ---
+  duration_ms: 0.357334
+  type: 'test'
+  ...
+# Subtest: TA: sanitized metadata is allowlisted, redacts secrets/free text, and is JSON-safe
+ok 69 - TA: sanitized metadata is allowlisted, redacts secrets/free text, and is JSON-safe
+  ---
+  duration_ms: 1.688041
+  type: 'test'
+  ...
+# Subtest: TA: receipt inspection accepts exact UUIDs and stays honest about UNCONFIRMED
+ok 70 - TA: receipt inspection accepts exact UUIDs and stays honest about UNCONFIRMED
+  ---
+  duration_ms: 0.225875
+  type: 'test'
+  ...
+# Subtest: TA: level-4 selection context is sanitized and never stores receipt keys
+ok 71 - TA: level-4 selection context is sanitized and never stores receipt keys
+  ---
+  duration_ms: 5.923958
+  type: 'test'
+  ...
+# Subtest: TA: derivations are pure and never mutate the recorded approval view
+ok 72 - TA: derivations are pure and never mutate the recorded approval view
+  ---
+  duration_ms: 0.8755
+  type: 'test'
+  ...
+# Subtest: TA: foreign tenant events cannot enter identifiers, timestamps or audit metadata
+ok 73 - TA: foreign tenant events cannot enter identifiers, timestamps or audit metadata
+  ---
+  duration_ms: 0.479625
+  type: 'test'
+  ...
+# Subtest: TA: stale or malformed coverage never verifies an event
+ok 74 - TA: stale or malformed coverage never verifies an event
+  ---
+  duration_ms: 0.083917
+  type: 'test'
+  ...
+# Subtest: GD17.1: malformed tenant and projected metadata cannot escape the audit view
+ok 75 - GD17.1: malformed tenant and projected metadata cannot escape the audit view
+  ---
+  duration_ms: 1.031375
+  type: 'test'
+  ...
+# Subtest: GD17.1: untrusted event envelopes cannot cross tenant or identifier boundaries
+ok 76 - GD17.1: untrusted event envelopes cannot cross tenant or identifier boundaries
+  ---
+  duration_ms: 0.905125
+  type: 'test'
+  ...
+# Subtest: GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs
+ok 77 - GD17.1: metadata rejects unsafe allowed values and unbound envelope IDs
+  ---
+  duration_ms: 0.760208
+  type: 'test'
+  ...
+# Subtest: GD17.1: mismatched envelope tenants never enter any audit projection
+ok 78 - GD17.1: mismatched envelope tenants never enter any audit projection
+  ---
+  duration_ms: 0.101166
+  type: 'test'
+  ...
+# Subtest: GD17.1: digest and counter fields reject values of the wrong type
+ok 79 - GD17.1: digest and counter fields reject values of the wrong type
+  ---
+  duration_ms: 0.127125
+  type: 'test'
+  ...
+# Subtest: GD17.1: governed metadata rejects hostile values in allowed fields
+ok 80 - GD17.1: governed metadata rejects hostile values in allowed fields
+  ---
+  duration_ms: 6.408792
+  type: 'test'
+  ...
+# Subtest: GD17.1: resource relationships and direct metadata fail closed
+ok 81 - GD17.1: resource relationships and direct metadata fail closed
+  ---
+  duration_ms: 0.109625
+  type: 'test'
+  ...
+# Subtest: Human Gate input and separation of duties
+ok 82 - Human Gate input and separation of duties
+  ---
+  duration_ms: 0.557708
+  type: 'test'
+  ...
+# Subtest: Human Gate HTTP: auth first, origin, size, JSON and private errors
+ok 83 - Human Gate HTTP: auth first, origin, size, JSON and private errors
+  ---
+  duration_ms: 14.486292
+  type: 'test'
+  ...
+# Subtest: Human Gate reports missing schema and database privilege without leaking driver details
+ok 84 - Human Gate reports missing schema and database privilege without leaking driver details
+  ---
+  duration_ms: 1.618
+  type: 'test'
+  ...
+# Subtest: Human Gate list is routed to the transaction and rejects injected fields
+ok 85 - Human Gate list is routed to the transaction and rejects injected fields
+  ---
+  duration_ms: 0.730375
+  type: 'test'
+  ...
+# Subtest: rename approval binding changes with its principal, policy, target and effect
+ok 86 - rename approval binding changes with its principal, policy, target and effect
+  ---
+  duration_ms: 0.353375
+  type: 'test'
+  ...
+# Subtest: Human Gate authority section states the supported scope and key decision boundaries
+ok 87 - Human Gate authority section states the supported scope and key decision boundaries
+  ---
+  duration_ms: 0.441375
+  type: 'test'
+  ...
+# Subtest: Human Gate page links a public checklist and existing supporting guides
+ok 88 - Human Gate page links a public checklist and existing supporting guides
+  ---
+  duration_ms: 0.16275
+  type: 'test'
+  ...
+# Subtest: the protected product title, H1 intent, and canonical remain present
+ok 89 - the protected product title, H1 intent, and canonical remain present
+  ---
+  duration_ms: 0.092375
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 288.632125

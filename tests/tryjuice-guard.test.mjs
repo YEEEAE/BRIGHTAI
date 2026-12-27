@@ -62,6 +62,9 @@ test('still flags remote database URLs and literal credentials', () => {
   assert.deepEqual(scanText(remote).map((item) => item.rule), ['database-url']);
   const localRealPassword = ['postgres', '//u:not-a-fixture-password@localhost:5432/app'].join(':');
   assert.deepEqual(scanText(localRealPassword).map((item) => item.rule), ['database-url']);
+  const interpolatedLocal = ['postgresql', '://u:${' + 'credential}@127.0.0.1/dev'].join('');
+  assert.deepEqual(scanText(interpolatedLocal).map((item) => item.rule), ['database-url']);
+  assert.deepEqual(scanText(['postgresql', '://u:${' + 'credential}@localhost:5432/app'].join(''), { codeLike: false, file: '.env.example' }).map(item => item.rule), ['database-url']);
   assert.deepEqual(scanText(`PASSWORD: '${['super', 'secret', 'value'].join('')}'`).map((item) => item.rule), ['embedded-credential']);
 });
 

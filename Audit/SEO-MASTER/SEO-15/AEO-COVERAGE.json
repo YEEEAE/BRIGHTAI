@@ -1,0 +1,3080 @@
+{
+  "version": 1,
+  "bank": "MASTER-AEO-QUESTION-BANK.json",
+  "legacyRowCount": 302,
+  "exactBankAnswerCount": 161,
+  "statusCounts": {
+    "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 291,
+    "EXACT_SAME_ROUTE": 10,
+    "EXACT_OTHER_ROUTE_REVIEW": 1
+  },
+  "byPhase": {
+    "SEO-07": {
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 100
+    },
+    "SEO-10": {
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 36,
+      "EXACT_SAME_ROUTE": 4
+    },
+    "SEO-11": {
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 39,
+      "EXACT_SAME_ROUTE": 1
+    },
+    "SEO-12": {
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 40
+    },
+    "SEO-13": {
+      "EXACT_SAME_ROUTE": 1,
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 38,
+      "EXACT_OTHER_ROUTE_REVIEW": 1
+    },
+    "SEO-14": {
+      "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS": 38,
+      "EXACT_SAME_ROUTE": 4
+    }
+  },
+  "method": "طابق نص السؤال من سجلات SEO-07 وSEO-10 إلى SEO-14 مع سؤال وجواب معروضين في عناصر FAQ/AnswerUnits في صفحات المصدر، مع توحيد Unicode والمسافات والتشكيل وعلامة الاستفهام فقط. يجب تطابق المسار العام لقبول التغطية؛ المرساة تؤخذ من تنفيذ العرض لا السجل التاريخي. لم تُعتبر الإجابة المتشابهة أو اسم الفصل أو العنوان أو JSON-LD وحده إجابةً مثبتة.",
+  "limitations": [
+    "غياب التطابق لا يعني غياب جواب مكافئ في كامل نص الصفحة؛ لم تُطابق الفقرات الحرة يدويًا ولم تقَس محركات خارجية.",
+    "عند وجود إجابة مطابقة على مسار آخر، تُسجّل للمراجعة ولا تُغير ملكية السؤال تلقائيًا.",
+    "sources مراجع تعطيها الصفحة؛ بعضها مرجع للدليل ككل، لا إثبات أن النص اقتباس حرفي أو أن ادعاء المنتج تحقق حيًا.",
+    "حالات schema FAQ أو الظهور في الإجابات أو الاقتباس من المحركات ليست مستنتجة من هذا الفحص."
+  ],
+  "rows": [
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:2",
+      "legacyId": "Q001",
+      "question": "كيف تعمل حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:3",
+      "legacyId": "Q002",
+      "question": "ما معايير اختيار أداة حماية مدخلات ومخرجات الذكاء الاصطناعي للشركات؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:4",
+      "legacyId": "Q003",
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:5",
+      "legacyId": "Q004",
+      "question": "كيف ترتبط حماية مدخلات ومخرجات الذكاء الاصطناعي بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:6",
+      "legacyId": "Q005",
+      "question": "ما حدود حلول حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:7",
+      "legacyId": "Q006",
+      "question": "كيف يقارن المشتري بين حلول حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:8",
+      "legacyId": "Q007",
+      "question": "كيف يختبر الفريق حماية مدخلات ومخرجات الذكاء الاصطناعي قبل التعاقد؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:9",
+      "legacyId": "Q008",
+      "question": "ما دور المراجعة البشرية في حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:10",
+      "legacyId": "Q009",
+      "question": "ما أثر سياسات البيانات على حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:11",
+      "legacyId": "Q010",
+      "question": "كيف يُوثق استخدام حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:12",
+      "legacyId": "Q011",
+      "question": "كيف تعمل تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:13",
+      "legacyId": "Q012",
+      "question": "ما معايير اختيار أداة تقييم مخاطر الذكاء الاصطناعي للشركات؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:14",
+      "legacyId": "Q013",
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:15",
+      "legacyId": "Q014",
+      "question": "كيف ترتبط تقييم مخاطر الذكاء الاصطناعي بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:16",
+      "legacyId": "Q015",
+      "question": "ما حدود حلول تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:17",
+      "legacyId": "Q016",
+      "question": "كيف يقارن المشتري بين حلول تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:18",
+      "legacyId": "Q017",
+      "question": "كيف يختبر الفريق تقييم مخاطر الذكاء الاصطناعي قبل التعاقد؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:19",
+      "legacyId": "Q018",
+      "question": "ما دور المراجعة البشرية في تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:20",
+      "legacyId": "Q019",
+      "question": "ما أثر سياسات البيانات على تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:21",
+      "legacyId": "Q020",
+      "question": "كيف يُوثق استخدام تقييم مخاطر الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:22",
+      "legacyId": "Q021",
+      "question": "كيف تعمل الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:23",
+      "legacyId": "Q022",
+      "question": "ما معايير اختيار أداة الإشراف البشري على قرارات الذكاء الاصطناعي للشركات؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:24",
+      "legacyId": "Q023",
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:25",
+      "legacyId": "Q024",
+      "question": "كيف ترتبط الإشراف البشري على قرارات الذكاء الاصطناعي بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:26",
+      "legacyId": "Q025",
+      "question": "ما حدود حلول الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:27",
+      "legacyId": "Q026",
+      "question": "كيف يقارن المشتري بين حلول الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:28",
+      "legacyId": "Q027",
+      "question": "كيف يختبر الفريق الإشراف البشري على قرارات الذكاء الاصطناعي قبل التعاقد؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:29",
+      "legacyId": "Q028",
+      "question": "ما دور المراجعة البشرية في الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:30",
+      "legacyId": "Q029",
+      "question": "ما أثر سياسات البيانات على الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:31",
+      "legacyId": "Q030",
+      "question": "كيف يُوثق استخدام الإشراف البشري على قرارات الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:32",
+      "legacyId": "Q031",
+      "question": "كيف تعمل تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:33",
+      "legacyId": "Q032",
+      "question": "ما معايير اختيار أداة تدقيق أحداث الذكاء الاصطناعي للشركات؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:34",
+      "legacyId": "Q033",
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:35",
+      "legacyId": "Q034",
+      "question": "كيف ترتبط تدقيق أحداث الذكاء الاصطناعي بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:36",
+      "legacyId": "Q035",
+      "question": "ما حدود حلول تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:37",
+      "legacyId": "Q036",
+      "question": "كيف يقارن المشتري بين حلول تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:38",
+      "legacyId": "Q037",
+      "question": "كيف يختبر الفريق تدقيق أحداث الذكاء الاصطناعي قبل التعاقد؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:39",
+      "legacyId": "Q038",
+      "question": "ما دور المراجعة البشرية في تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:40",
+      "legacyId": "Q039",
+      "question": "ما أثر سياسات البيانات على تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:41",
+      "legacyId": "Q040",
+      "question": "كيف يُوثق استخدام تدقيق أحداث الذكاء الاصطناعي؟",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:42",
+      "legacyId": "Q041",
+      "question": "كيف تعمل المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:43",
+      "legacyId": "Q042",
+      "question": "ما معايير اختيار أداة المحادثة المؤسسية الآمنة للشركات؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:44",
+      "legacyId": "Q043",
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:45",
+      "legacyId": "Q044",
+      "question": "كيف ترتبط المحادثة المؤسسية الآمنة بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:46",
+      "legacyId": "Q045",
+      "question": "ما حدود حلول المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:47",
+      "legacyId": "Q046",
+      "question": "كيف يقارن المشتري بين حلول المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:48",
+      "legacyId": "Q047",
+      "question": "كيف يختبر الفريق المحادثة المؤسسية الآمنة قبل التعاقد؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:49",
+      "legacyId": "Q048",
+      "question": "ما دور المراجعة البشرية في المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:50",
+      "legacyId": "Q049",
+      "question": "ما أثر سياسات البيانات على المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:51",
+      "legacyId": "Q050",
+      "question": "كيف يُوثق استخدام المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:52",
+      "legacyId": "Q051",
+      "question": "What is AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:53",
+      "legacyId": "Q052",
+      "question": "How do enterprises evaluate AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:54",
+      "legacyId": "Q053",
+      "question": "What evidence should buyers request for AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:55",
+      "legacyId": "Q054",
+      "question": "How does AI firewall relate to data protection in Saudi Arabia?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:56",
+      "legacyId": "Q055",
+      "question": "What are the limitations of AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:57",
+      "legacyId": "Q056",
+      "question": "How should an organization compare AI firewall providers?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:58",
+      "legacyId": "Q057",
+      "question": "How can teams test AI firewall before procurement?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:59",
+      "legacyId": "Q058",
+      "question": "Who should approve decisions involving AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:60",
+      "legacyId": "Q059",
+      "question": "What policies apply to AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:61",
+      "legacyId": "Q060",
+      "question": "How can an organization audit AI firewall?",
+      "legacyTarget": "https://brightai.live/products/firewall/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:62",
+      "legacyId": "Q061",
+      "question": "What is AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:63",
+      "legacyId": "Q062",
+      "question": "How do enterprises evaluate AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:64",
+      "legacyId": "Q063",
+      "question": "What evidence should buyers request for AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:65",
+      "legacyId": "Q064",
+      "question": "How does AI risk assessment relate to data protection in Saudi Arabia?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:66",
+      "legacyId": "Q065",
+      "question": "What are the limitations of AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:67",
+      "legacyId": "Q066",
+      "question": "How should an organization compare AI risk assessment providers?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:68",
+      "legacyId": "Q067",
+      "question": "How can teams test AI risk assessment before procurement?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:69",
+      "legacyId": "Q068",
+      "question": "Who should approve decisions involving AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:70",
+      "legacyId": "Q069",
+      "question": "What policies apply to AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:71",
+      "legacyId": "Q070",
+      "question": "How can an organization audit AI risk assessment?",
+      "legacyTarget": "https://brightai.live/products/risk-engine/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:72",
+      "legacyId": "Q071",
+      "question": "What is human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:73",
+      "legacyId": "Q072",
+      "question": "How do enterprises evaluate human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:74",
+      "legacyId": "Q073",
+      "question": "What evidence should buyers request for human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:75",
+      "legacyId": "Q074",
+      "question": "How does human oversight of AI decisions relate to data protection in Saudi Arabia?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:76",
+      "legacyId": "Q075",
+      "question": "What are the limitations of human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:77",
+      "legacyId": "Q076",
+      "question": "How should an organization compare human oversight of AI decisions providers?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:78",
+      "legacyId": "Q077",
+      "question": "How can teams test human oversight of AI decisions before procurement?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:79",
+      "legacyId": "Q078",
+      "question": "Who should approve decisions involving human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:80",
+      "legacyId": "Q079",
+      "question": "What policies apply to human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:81",
+      "legacyId": "Q080",
+      "question": "How can an organization audit human oversight of AI decisions?",
+      "legacyTarget": "https://brightai.live/products/human-gate/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:82",
+      "legacyId": "Q081",
+      "question": "What is AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:83",
+      "legacyId": "Q082",
+      "question": "How do enterprises evaluate AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:84",
+      "legacyId": "Q083",
+      "question": "What evidence should buyers request for AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:85",
+      "legacyId": "Q084",
+      "question": "How does AI audit trails relate to data protection in Saudi Arabia?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:86",
+      "legacyId": "Q085",
+      "question": "What are the limitations of AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:87",
+      "legacyId": "Q086",
+      "question": "How should an organization compare AI audit trails providers?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:88",
+      "legacyId": "Q087",
+      "question": "How can teams test AI audit trails before procurement?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:89",
+      "legacyId": "Q088",
+      "question": "Who should approve decisions involving AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:90",
+      "legacyId": "Q089",
+      "question": "What policies apply to AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:91",
+      "legacyId": "Q090",
+      "question": "How can an organization audit AI audit trails?",
+      "legacyTarget": "https://brightai.live/products/ledger/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:92",
+      "legacyId": "Q091",
+      "question": "What is secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:93",
+      "legacyId": "Q092",
+      "question": "How do enterprises evaluate secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:94",
+      "legacyId": "Q093",
+      "question": "What evidence should buyers request for secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:95",
+      "legacyId": "Q094",
+      "question": "How does secure enterprise AI chat relate to data protection in Saudi Arabia?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:96",
+      "legacyId": "Q095",
+      "question": "What are the limitations of secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:97",
+      "legacyId": "Q096",
+      "question": "How should an organization compare secure enterprise AI chat providers?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:98",
+      "legacyId": "Q097",
+      "question": "How can teams test secure enterprise AI chat before procurement?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:99",
+      "legacyId": "Q098",
+      "question": "Who should approve decisions involving secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:100",
+      "legacyId": "Q099",
+      "question": "What policies apply to secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-07/AEO-QUESTION-PAGE-MAPPING.csv:101",
+      "legacyId": "Q100",
+      "question": "How can an organization audit secure enterprise AI chat?",
+      "legacyTarget": "https://brightai.live/products/secure-chat/",
+      "legacyStatus": "PROVISIONAL — answer coverage and intent unverified",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:2",
+      "legacyId": null,
+      "question": "كيف يفحص جدار حماية الذكاء الاصطناعي الطلب قبل وبعد النموذج؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:3",
+      "legacyId": null,
+      "question": "ما معايير اختيار أداة حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:4",
+      "legacyId": null,
+      "question": "ما الأدلة التي ينبغي طلبها عند تقييم Firewall قبل التعاقد؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:5",
+      "legacyId": null,
+      "question": "كيف يرتبط Firewall بحوكمة البيانات في السعودية؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:6",
+      "legacyId": null,
+      "question": "ما حدود حلول حماية مدخلات ومخرجات الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:7",
+      "legacyId": null,
+      "question": "كيف يقارن المشتري بين حلول جدار حماية الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:8",
+      "legacyId": null,
+      "question": "كيف يختبر الفريق Firewall قبل التعاقد؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:9",
+      "legacyId": null,
+      "question": "من يوافق على سياسات Firewall وكيف تُراجع؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:10",
+      "legacyId": null,
+      "question": "ما هو جدار حماية الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-004",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:11",
+      "legacyId": null,
+      "question": "هل يوجد جدار حماية مخصص للذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-005",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:12",
+      "legacyId": null,
+      "question": "كيف تحمي الملكية الفكرية عند استخدام الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-006",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:13",
+      "legacyId": null,
+      "question": "ما الفرق بين حماية الطلب وحماية الشبكة؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "VISIBLE",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-007",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:14",
+      "legacyId": null,
+      "question": "كيف أختار تطبيقًا واحدًا لبدء تقييم Firewall؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:15",
+      "legacyId": null,
+      "question": "أين يوضع فحص الطلب في بنية التطبيق؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:16",
+      "legacyId": null,
+      "question": "أين يُفحص الرد قبل عرضه؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:17",
+      "legacyId": null,
+      "question": "ما الإجراء عند توقف خدمة الفحص؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:18",
+      "legacyId": null,
+      "question": "من يملك السياسة عند الربط؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:19",
+      "legacyId": null,
+      "question": "متى أحتاج إلى تحذير بدل الحجب؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:20",
+      "legacyId": null,
+      "question": "متى يكون التنقيح مناسبًا؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:21",
+      "legacyId": null,
+      "question": "كيف أعرف أن التنقيح أبقى المعنى؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:22",
+      "legacyId": null,
+      "question": "كيف يُختبر طلب اصطناعي مسموح؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:23",
+      "legacyId": null,
+      "question": "متى يُحال الطلب إلى مراجع؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:24",
+      "legacyId": null,
+      "question": "كيف أتحقق من صلاحيات المراجع؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:25",
+      "legacyId": null,
+      "question": "ما دليل اختبار قرار الحجب؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:26",
+      "legacyId": null,
+      "question": "أين أدوّن سبب القرار؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:27",
+      "legacyId": null,
+      "question": "كيف أسجل نسخة السياسة مع العينة؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:28",
+      "legacyId": null,
+      "question": "كيف أعالج نتيجة تختلف عن التوقع؟",
+      "legacyTarget": "/docs/topics/ai-data-security/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:29",
+      "legacyId": null,
+      "question": "هل يحمي حسابات عامة خارج تكاملي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:30",
+      "legacyId": null,
+      "question": "هل يغني عن جدار حماية الشبكة؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:31",
+      "legacyId": null,
+      "question": "ما الفرق بين WAF وFirewall للنموذج؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:32",
+      "legacyId": null,
+      "question": "كيف يكمل أدوات DLP؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:33",
+      "legacyId": null,
+      "question": "ما الفرق بينه وبين Secure Chat؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:34",
+      "legacyId": null,
+      "question": "كيف يرتبط بتقييم المخاطر؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:35",
+      "legacyId": null,
+      "question": "هل تجربة المختبر تستخدم بيانات حقيقية؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:36",
+      "legacyId": null,
+      "question": "ما سعر البداية المعروض للمنتج؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:37",
+      "legacyId": null,
+      "question": "هل العرض يشمل تكلفة الدمج؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:38",
+      "legacyId": null,
+      "question": "كيف أطلب تقييمًا مؤسسيًا؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:39",
+      "legacyId": null,
+      "question": "هل يمكن الجزم بالامتثال قبل مراجعة نطاق الاستخدام؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:40",
+      "legacyId": null,
+      "question": "ماذا تعني ضوابط NCA ضمن نطاقي؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-10/FIREWALL-AEO-QUESTION-BANK.csv:41",
+      "legacyId": null,
+      "question": "كيف أخطط لفحص بيانات وهمية في خدمة عملاء؟",
+      "legacyTarget": "/products/firewall/",
+      "legacyStatus": "EDITORIAL CANDIDATE",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:2",
+      "legacyId": null,
+      "question": "كيف أحدد أصلًا يحتاج تقييمًا؟",
+      "legacyTarget": "/knowledge/ai-risk-assessment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:3",
+      "legacyId": null,
+      "question": "ما أثر تغير المورد؟",
+      "legacyTarget": "/knowledge/ai-risk-assessment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:4",
+      "legacyId": null,
+      "question": "كيف أميز التحيز عن الهلوسة؟",
+      "legacyTarget": "/knowledge/ai-risk-assessment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:5",
+      "legacyId": null,
+      "question": "من يتأثر بخطأ الفرز؟",
+      "legacyTarget": "/knowledge/ai-risk-assessment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:6",
+      "legacyId": null,
+      "question": "متى أراجع نسخة النموذج؟",
+      "legacyTarget": "/knowledge/ai-risk-assessment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:7",
+      "legacyId": null,
+      "question": "ماذا يشتري فريق المخاطر وكيف يختبره؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "P1",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:8",
+      "legacyId": null,
+      "question": "هل يصلح المحرك لإدارة مخاطر شركة سعودية؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:9",
+      "legacyId": null,
+      "question": "ما البيانات اللازمة للتجربة؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:10",
+      "legacyId": null,
+      "question": "ما دور Kernel في التقييم؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:11",
+      "legacyId": null,
+      "question": "متى يفيد التحليل الاستشاري؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:12",
+      "legacyId": null,
+      "question": "كيف تُحسب درجة الخطر في المختبر؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "P1",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:13",
+      "legacyId": null,
+      "question": "هل الاحتمال نسبة مئوية؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:14",
+      "legacyId": null,
+      "question": "ما معنى الدرجة ستة؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:15",
+      "legacyId": null,
+      "question": "لماذا تختلف المحاكاة عن المختبر؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:16",
+      "legacyId": null,
+      "question": "كيف أفسر تقديرين مختلفين؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:17",
+      "legacyId": null,
+      "question": "كيف أختبر أثر المراجعة؟",
+      "legacyTarget": "/governance-lab/risk-matrix/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:18",
+      "legacyId": null,
+      "question": "هل تنخفض الدرجة بإضافة ضابط؟",
+      "legacyTarget": "/governance-lab/risk-matrix/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:19",
+      "legacyId": null,
+      "question": "كيف أفصل الاحتمال عن الأثر؟",
+      "legacyTarget": "/governance-lab/risk-matrix/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:20",
+      "legacyId": null,
+      "question": "كيف أوثّق فشل الضابط؟",
+      "legacyTarget": "/governance-lab/risk-matrix/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:21",
+      "legacyId": null,
+      "question": "متى أستخدم Firewall؟",
+      "legacyTarget": "/governance-lab/risk-matrix/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:22",
+      "legacyId": null,
+      "question": "كيف أحسب المتبقي؟",
+      "legacyTarget": "/governance-lab/risk-treatment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:23",
+      "legacyId": null,
+      "question": "هل يحتفظ الفريق بالتقدير الأولي؟",
+      "legacyTarget": "/governance-lab/risk-treatment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:24",
+      "legacyId": null,
+      "question": "متى يكفي دليل الاختبار؟",
+      "legacyTarget": "/governance-lab/risk-treatment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:25",
+      "legacyId": null,
+      "question": "ماذا لو لم يتغير الأثر؟",
+      "legacyTarget": "/governance-lab/risk-treatment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:26",
+      "legacyId": null,
+      "question": "كيف أراجع فعالية ضابط سابق؟",
+      "legacyTarget": "/governance-lab/risk-treatment/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:27",
+      "legacyId": null,
+      "question": "كيف أعد خطة معالجة؟",
+      "legacyTarget": "/resources/ai-risk-register/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:28",
+      "legacyId": null,
+      "question": "من يملك الإجراء؟",
+      "legacyTarget": "/resources/ai-risk-register/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:29",
+      "legacyId": null,
+      "question": "متى أوقف الاستخدام؟",
+      "legacyTarget": "/resources/ai-risk-register/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:30",
+      "legacyId": null,
+      "question": "كيف أوثق البدائل؟",
+      "legacyTarget": "/resources/ai-risk-register/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:31",
+      "legacyId": null,
+      "question": "ما الحقول المطلوبة في السجل؟",
+      "legacyTarget": "/resources/ai-risk-register/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:32",
+      "legacyId": null,
+      "question": "هل يكفي انخفاض درجة الخطر لقبول الاستخدام؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "P1",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-010",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:33",
+      "legacyId": null,
+      "question": "من يملك القبول؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:34",
+      "legacyId": null,
+      "question": "ما الفرق بين قبول الخطر والموافقة على إجراء؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:35",
+      "legacyId": null,
+      "question": "كيف أحدد مدة الاستثناء؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:36",
+      "legacyId": null,
+      "question": "هل يحقق التقييم الامتثال؟",
+      "legacyTarget": "/products/risk-engine/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:37",
+      "legacyId": null,
+      "question": "متى يعاد فتح القرار؟",
+      "legacyTarget": "/knowledge/nist-ai-rmf-saudi/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:38",
+      "legacyId": null,
+      "question": "كيف أراقب تغير المدخلات؟",
+      "legacyTarget": "/knowledge/nist-ai-rmf-saudi/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:39",
+      "legacyId": null,
+      "question": "ماذا أراجع بعد حادثة؟",
+      "legacyTarget": "/knowledge/nist-ai-rmf-saudi/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:40",
+      "legacyId": null,
+      "question": "كيف أربط المراجعة بإطار NIST؟",
+      "legacyTarget": "/knowledge/nist-ai-rmf-saudi/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv:41",
+      "legacyId": null,
+      "question": "ما مرجع التقييم الدوري؟",
+      "legacyTarget": "/knowledge/nist-ai-rmf-saudi/",
+      "legacyStatus": "candidate",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:2",
+      "legacyId": null,
+      "question": "ما هو Human-in-the-Loop؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:3",
+      "legacyId": null,
+      "question": "ما الفرق بين Human-in-the-Loop وHuman-on-the-Loop؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:4",
+      "legacyId": null,
+      "question": "متى يحتاج وكيل الذكاء الاصطناعي إلى موافقة بشرية؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:5",
+      "legacyId": null,
+      "question": "كيف تحدد المؤسسة الإجراءات التي تتطلب مراجعة بشرية؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:6",
+      "legacyId": null,
+      "question": "كيف تراجع المؤسسة قرارًا صادرًا عن الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:7",
+      "legacyId": null,
+      "question": "من يملك صلاحية اعتماد إجراء يقترحه وكيل ذكي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:8",
+      "legacyId": null,
+      "question": "كيف تمنع الموافقة الذاتية من مقدم الطلب؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:9",
+      "legacyId": null,
+      "question": "ما المعلومات التي يحتاجها مراجع قرار AI؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:10",
+      "legacyId": null,
+      "question": "ماذا يفعل المراجع عند نقص الأدلة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:11",
+      "legacyId": null,
+      "question": "هل طلب المعلومات يعني الموافقة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:12",
+      "legacyId": null,
+      "question": "كيف توثق رفض طلب ذكاء اصطناعي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:13",
+      "legacyId": null,
+      "question": "ماذا يحدث عند انتهاء مهلة طلب المراجعة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:14",
+      "legacyId": null,
+      "question": "كيف تتعامل مع تغير نطاق الإجراء بعد الموافقة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:15",
+      "legacyId": null,
+      "question": "كيف تفصل بين تقييم المخاطر والموافقة البشرية؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:16",
+      "legacyId": null,
+      "question": "ما دور Human Gate في حوكمة الوكلاء؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:17",
+      "legacyId": null,
+      "question": "هل Human Gate بديل عن أنظمة BPM؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:18",
+      "legacyId": null,
+      "question": "ما الفرق بين الموافقات البشرية وإدارة التذاكر؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:19",
+      "legacyId": null,
+      "question": "هل يراقب Human Gate أداء النموذج؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:20",
+      "legacyId": null,
+      "question": "كيف تربط الموافقة بالفعل الذي ينفذه النظام؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:21",
+      "legacyId": null,
+      "question": "كيف تختبر صلاحية المراجع؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:22",
+      "legacyId": null,
+      "question": "كيف تختبر عزل المؤسسات في مسار المراجعة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:23",
+      "legacyId": null,
+      "question": "كيف تتعامل مع غياب المراجع؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:24",
+      "legacyId": null,
+      "question": "متى تستخدم تصعيد القرار؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:25",
+      "legacyId": null,
+      "question": "كيف تحدد أدلة كافية للمراجعة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:26",
+      "legacyId": null,
+      "question": "كيف تحمي أدلة الطلب الحساسة؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:27",
+      "legacyId": null,
+      "question": "هل يجب أن يراجع إنسان كل مخرج AI؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:28",
+      "legacyId": null,
+      "question": "كيف تصمم سياسة موافقات لوكيل ذكاء اصطناعي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:29",
+      "legacyId": null,
+      "question": "كيف تسجل نسخة السياسة وقت القرار؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:30",
+      "legacyId": null,
+      "question": "ما الفرق بين موافقة المراجع ونتيجة التنفيذ؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:31",
+      "legacyId": null,
+      "question": "كيف تراجع تغيير صلاحيات الوكيل؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:32",
+      "legacyId": null,
+      "question": "كيف تنشئ مصفوفة RACI لحوكمة الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:33",
+      "legacyId": null,
+      "question": "كيف توزع مسؤوليات AI governance في جهة سعودية؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:34",
+      "legacyId": null,
+      "question": "ما علاقة مبادئ سدايا بالإشراف البشري؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:35",
+      "legacyId": null,
+      "question": "هل يتطلب PDPL موافقة بشرية لكل قرار آلي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:36",
+      "legacyId": null,
+      "question": "كيف تفصل صلاحيات مقدم الطلب والمراجع؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:37",
+      "legacyId": null,
+      "question": "كيف يطلب مراجع استكمال معلومات؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:38",
+      "legacyId": null,
+      "question": "ما خيارات المؤسسة عند رفض إجراء AI؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:39",
+      "legacyId": null,
+      "question": "كيف تقيس زمن مراجعة طلبات الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:40",
+      "legacyId": null,
+      "question": "ما الأسئلة التي تطرحها عند شراء منصة إشراف بشري؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-12/HUMAN-GATE-AEO-QUESTION-BANK.csv:41",
+      "legacyId": null,
+      "question": "كيف تختبر موافقة وكيل على مشاركة بيانات مع مورد؟",
+      "legacyTarget": "/products/human-gate/ or existing supporting page",
+      "legacyStatus": "Editorial target; no engine citation claimed",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:2",
+      "legacyId": null,
+      "question": "ما هو سجل تدقيق الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-014",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:3",
+      "legacyId": null,
+      "question": "ما الفرق بين سجل التدقيق وسجل التطبيق؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:4",
+      "legacyId": null,
+      "question": "ما الفرق بين الحدث والسجل والدليل؟",
+      "legacyTarget": "/products/ledger/#evidence-lifecycle",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:5",
+      "legacyId": null,
+      "question": "ما هي دورة الأدلة في Ledger؟",
+      "legacyTarget": "/products/ledger/#evidence-lifecycle",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:6",
+      "legacyId": null,
+      "question": "ما هو AI Audit Trail؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:7",
+      "legacyId": null,
+      "question": "ما الأحداث التي يسجلها Ledger حاليًا؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:8",
+      "legacyId": null,
+      "question": "هل يسجل Ledger محادثات Secure Chat؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:9",
+      "legacyId": null,
+      "question": "ما الحقول التي تُحفظ مع كل حدث؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:10",
+      "legacyId": null,
+      "question": "هل يمكن تسجيل قرار رفض بشري؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:11",
+      "legacyId": null,
+      "question": "هل يُسجل تقييم المخاطر ومستواه؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:12",
+      "legacyId": null,
+      "question": "كيف يتحقق Ledger من سلامة الدليل؟",
+      "legacyTarget": "/governance-lab/evidence-verification/",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_OTHER_ROUTE_REVIEW",
+      "answerId": null,
+      "reviewCandidateIds": [
+        "AEO-021"
+      ]
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:13",
+      "legacyId": null,
+      "question": "ما معنى VERIFIED وUNVERIFIED وBLOCKED؟",
+      "legacyTarget": "/governance-lab/evidence-verification/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:14",
+      "legacyId": null,
+      "question": "هل يثبت التحقق اكتمال السجل؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:15",
+      "legacyId": null,
+      "question": "ما الفرق بين tamper-evident وimmutable؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:16",
+      "legacyId": null,
+      "question": "هل يستخدم Ledger blockchain؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:17",
+      "legacyId": null,
+      "question": "كيف أفحص الحزمة دون الاتصال بالخادم؟",
+      "legacyTarget": "/governance-lab/evidence-export/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:18",
+      "legacyId": null,
+      "question": "كيف تُربط الأحداث بالقرارات؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:19",
+      "legacyId": null,
+      "question": "هل يمكن البحث عن قرار بمرجعه؟",
+      "legacyTarget": "/governance-lab/evidence-verification/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:20",
+      "legacyId": null,
+      "question": "هل يظهر ترتيب الأحداث لاحقًا عند وصول حدث متأخر؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:21",
+      "legacyId": null,
+      "question": "ما معنى معرف الارتباط؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:22",
+      "legacyId": null,
+      "question": "كيف يُسجل قرار الموافقة البشرية؟",
+      "legacyTarget": "/products/human-gate/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:23",
+      "legacyId": null,
+      "question": "ما الفرق بين الموافقة ونتيجة التنفيذ؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:24",
+      "legacyId": null,
+      "question": "من المسؤول عن الدليل ومن المسؤول عن القرار؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:25",
+      "legacyId": null,
+      "question": "هل Ledger بديل عن SIEM أو GRC؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:26",
+      "legacyId": null,
+      "question": "هل يمكن تتبع إجراءات وكلاء الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:27",
+      "legacyId": null,
+      "question": "هل تشمل التغطية كل خطوات الوكيل الخارجي؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:28",
+      "legacyId": null,
+      "question": "ما القدرات التحليلية المتاحة؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:29",
+      "legacyId": null,
+      "question": "ما البيانات التي ينبغي عدم تسجيلها؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:30",
+      "legacyId": null,
+      "question": "ما حد حجم البيانات الوصفية؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:31",
+      "legacyId": null,
+      "question": "كيف يُقلل الكشف عند التصدير؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:32",
+      "legacyId": null,
+      "question": "كم مدة الاحتفاظ؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:33",
+      "legacyId": null,
+      "question": "من يستطيع تصدير الأدلة؟",
+      "legacyTarget": "/products/ledger/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:34",
+      "legacyId": null,
+      "question": "ماذا تتضمن الحزمة المصدّرة؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:35",
+      "legacyId": null,
+      "question": "هل يُسجل حدث عند التصدير؟",
+      "legacyTarget": "/products/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:36",
+      "legacyId": null,
+      "question": "ما حدود تكامل AIGAS Kernel؟",
+      "legacyTarget": "/kernel/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:37",
+      "legacyId": null,
+      "question": "هل Ledger يتكامل مع Secure Chat؟",
+      "legacyTarget": "/products/ledger/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:38",
+      "legacyId": null,
+      "question": "كم تكلفة AIGAS Ledger؟",
+      "legacyTarget": "/pricing/",
+      "legacyStatus": "UNVERIFIED_PRICE_CONTEXT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:39",
+      "legacyId": null,
+      "question": "كيف أجرب Ledger؟",
+      "legacyTarget": "/app/lab/ledger/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:40",
+      "legacyId": null,
+      "question": "هل Ledger يضمن الامتثال للأنظمة السعودية؟",
+      "legacyTarget": "/knowledge/saudi-ai-regulators-map/",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-13/LEDGER-AEO-QUESTION-BANK.csv:41",
+      "legacyId": null,
+      "question": "ما علاقة Ledger بـ PDPL؟",
+      "legacyTarget": "/knowledge/pdpl-and-ai/",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:2",
+      "legacyId": "SC-Q001",
+      "question": "ما هي المحادثة المؤسسية الآمنة للذكاء الاصطناعي؟",
+      "legacyTarget": "/products/secure-chat/#capability-boundaries",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:3",
+      "legacyId": "SC-Q002",
+      "question": "ما الفرق بين المحادثة العامة والمحادثة المؤسسية؟",
+      "legacyTarget": "/products/secure-chat/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-029",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:4",
+      "legacyId": "SC-Q003",
+      "question": "ما المقصود بمحادثة ذكاء اصطناعي مؤسسية محكومة؟",
+      "legacyTarget": "/products/secure-chat/#conversation-lifecycle",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:5",
+      "legacyId": "SC-Q004",
+      "question": "ما هو AIGAS Secure Chat؟",
+      "legacyTarget": "/products/secure-chat/#product-details",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:6",
+      "legacyId": "SC-Q005",
+      "question": "هل تبقى بيانات المحادثة داخل المؤسسة؟",
+      "legacyTarget": "/products/secure-chat/#privacy-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:7",
+      "legacyId": "SC-Q006",
+      "question": "ما البيانات التي تصل إلى مزوّد النموذج؟",
+      "legacyTarget": "/products/secure-chat/#privacy-boundaries",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:8",
+      "legacyId": "SC-Q007",
+      "question": "هل تُحفظ محادثات Secure Chat في قاعدة البيانات؟",
+      "legacyTarget": "/products/secure-chat/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-030",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:9",
+      "legacyId": "SC-Q008",
+      "question": "هل يُستخدم المحتوى لتدريب المزود؟",
+      "legacyTarget": "/products/secure-chat/#privacy-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:10",
+      "legacyId": "SC-Q009",
+      "question": "كيف أحمي بيانات شركتي عند استخدام ChatGPT؟",
+      "legacyTarget": "/knowledge/protect-company-data-chatgpt/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:11",
+      "legacyId": "SC-Q010",
+      "question": "ما البيانات التي لا يمكن مشاركتها مع مساعدات الذكاء الاصطناعي؟",
+      "legacyTarget": "/products/secure-chat/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:12",
+      "legacyId": "SC-Q011",
+      "question": "كيف يحجب Secure Chat الأسرار وينقّح البيانات؟",
+      "legacyTarget": "/products/secure-chat/#control-matrix",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:13",
+      "legacyId": "SC-Q012",
+      "question": "هل يمنع Secure Chat كل تسرب بيانات؟",
+      "legacyTarget": "/products/secure-chat/#control-matrix | /products/secure-chat/ FAQ 10",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:14",
+      "legacyId": "SC-Q013",
+      "question": "ما الفرق بين تنقيح البيانات وإخفاء الهوية؟",
+      "legacyTarget": "/knowledge/data-classification-for-ai/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:15",
+      "legacyId": "SC-Q014",
+      "question": "كيف يمكن التحكم في استخدام الموظفين للذكاء الاصطناعي؟",
+      "legacyTarget": "/knowledge/ai-use-policy-employees/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:16",
+      "legacyId": "SC-Q015",
+      "question": "كيف أضع سياسة استخدام الذكاء الاصطناعي للموظفين؟",
+      "legacyTarget": "/knowledge/ai-use-policy-employees/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:17",
+      "legacyId": "SC-Q016",
+      "question": "ما الفرق بين سياسة المنشأة والمتطلب النظامي؟",
+      "legacyTarget": "/knowledge/ai-use-policy-employees/#scope",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:18",
+      "legacyId": "SC-Q017",
+      "question": "كيف نتعامل مع الاستخدام غير المصرح به (Shadow AI)؟",
+      "legacyTarget": "/products/secure-chat/#enterprise-adoption | /knowledge/shadow-ai-detection/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:19",
+      "legacyId": "SC-Q018",
+      "question": "كيف تُدار صلاحيات الموظفين في Secure Chat؟",
+      "legacyTarget": "/products/secure-chat/#conversation-lifecycle",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:20",
+      "legacyId": "SC-Q019",
+      "question": "كيف تُعزل بيانات كل مؤسسة؟",
+      "legacyTarget": "/products/secure-chat/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:21",
+      "legacyId": "SC-Q020",
+      "question": "من يستطيع استخدام Secure Chat وبأي نماذج؟",
+      "legacyTarget": "/products/secure-chat/#faq",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-035",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:22",
+      "legacyId": "SC-Q021",
+      "question": "كيف تُختار النماذج المعتمدة في Secure Chat؟",
+      "legacyTarget": "/products/secure-chat/#provider-boundary",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:23",
+      "legacyId": "SC-Q022",
+      "question": "هل يدعم Secure Chat جميع النماذج والمزودين؟",
+      "legacyTarget": "/products/secure-chat/#provider-boundary",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:24",
+      "legacyId": "SC-Q023",
+      "question": "كيف يُفحص الطلب قبل إرساله إلى النموذج؟",
+      "legacyTarget": "/governance-lab/chat-request-review/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:25",
+      "legacyId": "SC-Q024",
+      "question": "كيف يُفحص رد النموذج قبل عرضه؟",
+      "legacyTarget": "/governance-lab/chat-response-review/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:26",
+      "legacyId": "SC-Q025",
+      "question": "هل يسجل Secure Chat المحادثات في Ledger؟",
+      "legacyTarget": "/products/secure-chat/#ledger-boundary",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:27",
+      "legacyId": "SC-Q026",
+      "question": "ما علاقة Secure Chat بـ Kernel وFirewall؟",
+      "legacyTarget": "/products/secure-chat/#ledger-boundary",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:28",
+      "legacyId": "SC-Q027",
+      "question": "هل يتكامل Secure Chat مع أنظمة المؤسسة؟",
+      "legacyTarget": "/products/secure-chat/#capability-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:29",
+      "legacyId": "SC-Q028",
+      "question": "كيف أختار منصة محادثة ذكاء اصطناعي مؤسسية؟",
+      "legacyTarget": "/resources/secure-chat-evaluation/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:30",
+      "legacyId": "SC-Q029",
+      "question": "ما الفرق بين Secure Chat ومساعدات ChatGPT للمؤسسات؟",
+      "legacyTarget": "/products/secure-chat/#positioning-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:31",
+      "legacyId": "SC-Q030",
+      "question": "ما الفرق بين Secure Chat وروبوتات خدمة العملاء؟",
+      "legacyTarget": "/products/secure-chat/#positioning-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:32",
+      "legacyId": "SC-Q031",
+      "question": "ما الفرق بين Secure Chat ومنصات RAG؟",
+      "legacyTarget": "/products/secure-chat/#positioning-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:33",
+      "legacyId": "SC-Q032",
+      "question": "كيف أقارن بين بدائل المحادثة المؤسسية الآمنة؟",
+      "legacyTarget": "/resources/secure-chat-evaluation/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:34",
+      "legacyId": "SC-Q033",
+      "question": "كيف تبدأ أسعار Secure Chat وما الذي يحدد السعر النهائي؟",
+      "legacyTarget": "/products/secure-chat/#lab",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:35",
+      "legacyId": "SC-Q034",
+      "question": "هل توجد تجربة مجانية؟",
+      "legacyTarget": "/products/secure-chat/#lab",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:36",
+      "legacyId": "SC-Q035",
+      "question": "ما حدود استخدام Secure Chat؟",
+      "legacyTarget": "/products/secure-chat/#conversation-lifecycle",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:37",
+      "legacyId": "SC-Q036",
+      "question": "كيف نجرّب Secure Chat قبل التعاقد؟",
+      "legacyTarget": "/governance-lab/chat-request-review/ | /governance-lab/chat-response-review/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:38",
+      "legacyId": "SC-Q037",
+      "question": "كيف نبدأ تقييم Secure Chat قبل الاعتماد؟",
+      "legacyTarget": "/resources/secure-chat-evaluation/",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:39",
+      "legacyId": "SC-Q038",
+      "question": "ما حدود Secure Chat في النسخة الحالية؟",
+      "legacyTarget": "/products/secure-chat/#capability-boundaries",
+      "legacyStatus": "VISIBLE_FAQ",
+      "status": "EXACT_SAME_ROUTE",
+      "answerId": "AEO-036",
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:40",
+      "legacyId": "SC-Q039",
+      "question": "كيف تختار الشركات السعودية منصة ذكاء اصطناعي آمنة؟",
+      "legacyTarget": "/products/secure-chat/#saudi-regulatory",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:41",
+      "legacyId": "SC-Q040",
+      "question": "ما علاقة Secure Chat بنظام حماية البيانات الشخصية PDPL؟",
+      "legacyTarget": "/products/secure-chat/#saudi-regulatory",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:42",
+      "legacyId": "SC-Q041",
+      "question": "هل توجد إقامة بيانات داخل السعودية في Secure Chat؟",
+      "legacyTarget": "/products/secure-chat/#privacy-boundaries",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    },
+    {
+      "legacyRef": "SEO-14/SECURE-CHAT-AEO-QUESTION-BANK.csv:43",
+      "legacyId": "SC-Q042",
+      "question": "ما متطلبات نقل البيانات الشخصية خارج المملكة؟",
+      "legacyTarget": "/products/secure-chat/#saudi-regulatory",
+      "legacyStatus": "VISIBLE_CONTENT",
+      "status": "NO_EXACT_EVIDENCE_IN_REVIEWED_COMPONENTS",
+      "answerId": null,
+      "reviewCandidateIds": []
+    }
+  ],
+  "additionalS15Answer": {
+    "answerId": "AEO-161",
+    "path": "/knowledge/ai-vendor-assessment/",
+    "status": "ANSWERED",
+    "note": "سؤال شراء جديد؛ ليس مطابقة لسؤال تاريخي"
+  },
+  "statusLegend": {
+    "ANSWERED": "إجابة مباشرة مطابقة/مُثبتة في الصفحة المالكة",
+    "PARTIALLY_ANSWERED": "شرح قريب يحتاج تحققًا",
+    "UNANSWERED": "لا جواب في نطاق الفحص",
+    "UNSUPPORTED": "ادعاء يحتاج مصدرًا",
+    "DUPLICATE": "نفس النية بصياغة قريبة"
+  }
+}

@@ -1,0 +1,7 @@
+status,source,target,anchor,template,placement
+"ADDED","/docs/topics/ai-governance/","/knowledge/sdaia-ai-adoption-framework/","إطار تبني الذكاء الاصطناعي من سدايا","false","content"
+"ADDED","/docs/topics/ai-data-security/","/knowledge/ai-data-residency-saudi/","إقامة بيانات الذكاء الاصطناعي ونقلها","false","content"
+"ADDED","/docs/topics/ai-data-security/","/knowledge/shadow-ai-detection/","اكتشاف الاستخدامات غير المعتمدة (Shadow AI)","false","content"
+"ADDED","/knowledge/sdaia-ai-adoption-framework/","/knowledge/shadow-ai-detection/","دليل Shadow AI","false","content"
+"RECLASSIFIED_TEMPLATE","/knowledge/saudi-ai-regulators-map/","/knowledge/ai-cybersecurity-nca/","حوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل","false","content"
+"RECLASSIFIED_TEMPLATE","/solutions/enterprise/","/knowledge/ai-employee-training/","تدريب الموظفين على الذكاء الاصطناعي","false","content"
