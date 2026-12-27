@@ -1,0 +1,56 @@
+{
+  "status": "PARTIAL",
+  "scope": "Source application unchanged; local audit scripts and artifacts only",
+  "checks": [
+    {
+      "check": "build and test:seo",
+      "status": "PASS",
+      "detail": "37 passed, no failures; loopback permission enabled"
+    },
+    {
+      "check": "seo:verify",
+      "status": "PASS",
+      "detail": "83 routes and 200 responses, 83 sitemap entries, 1148 links, 509 redirect checks, 7 gone, 0 blocking"
+    },
+    {
+      "check": "typecheck",
+      "status": "PASS",
+      "detail": "0 errors, 0 warnings, 21 hints"
+    },
+    {
+      "check": "test:links",
+      "status": "PASS",
+      "detail": "9 tests"
+    },
+    {
+      "check": "seo:performance:verify",
+      "status": "PASS",
+      "detail": "83 pages, 0 failures; direct HTML asset coverage only"
+    },
+    {
+      "check": "test-seo07.py",
+      "status": "PASS",
+      "detail": "6 tests covering sitemap mapping, product URLs, private paths, literal preservation, query rows and question targets"
+    },
+    {
+      "check": "dashboard Chrome desktop",
+      "status": "PASS",
+      "detail": "83 rows initially; firewall search returned 5; zero page errors"
+    },
+    {
+      "check": "dashboard mobile and accessibility",
+      "status": "NOT RUN",
+      "detail": "No mobile or accessibility evaluation"
+    },
+    {
+      "check": "authenticated CDN isolation and product scenarios",
+      "status": "NOT RUN",
+      "detail": "No new independent sessions or scenario browser testing"
+    },
+    {
+      "check": "initial sandbox run",
+      "status": "BLOCKED",
+      "detail": "127.0.0.1 EPERM; subsequent authorized local reruns passed"
+    }
+  ]
+}

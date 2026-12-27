@@ -1,0 +1,12 @@
+﻿id,gap,status,evidence
+SEO06-01,Query-page coverage,PARTIAL,94 queries and 180 query-page rows; all countries 90d; Saudi/device/time-specific relationships not extracted; Google anonymizes queries
+SEO06-02,Autocomplete relevance,PARTIAL,All raw literals retained; 30 historical manual candidates; remainder needs manual semantic review
+SEO06-03,Saudi SERP / competitive keyword gap / demand / difficulty,PARTIAL,"6 historical localized queries, 3 visible links each; additional web search not Saudi verified; volume/CPC/KD UNKNOWN"
+SEO06-04,Backlinks and conversions,BLOCKED,Existing sources lack backlink details; PostHog accessible Default project has ingested_event=false and cannot be identified as BRIGHT AI; GA4 previously blocked
+SEO06-05,ChatSEO,PARTIAL,"list_sites/get_usage/get_site/list_site_actions now succeed; linked GSC, saved actions empty; no credit-consuming analysis run"
+SEO06-06,Trend / search share of voice,NOT RUN,Comparable Saudi SERP and market demand measurements unavailable
+SEO05-01,Field CWV,BLOCKED,No field data this run; local direct-asset budget is not field CWV
+SEO05-02,Authenticated shared-cache isolation,NOT RUN,Two independent authenticated sessions and shared CDN evidence absent
+SEO05-03,503 root cause,PARTIAL,Historical aggregate status does not establish causal mechanism
+SEO05-04,Dynamic asset budget,PARTIAL,Local verifier only checks direct HTML references
+SEO05-05,"Legacy, empty and Human Gate default scenarios",PARTIAL,Prior browser evidence incomplete; no new browser scenario test in this run

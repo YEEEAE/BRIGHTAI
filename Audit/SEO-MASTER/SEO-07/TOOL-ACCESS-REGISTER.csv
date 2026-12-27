@@ -1,0 +1,8 @@
+﻿tool,status,result,limitations
+HYPD Search Console,PASS,"siteOwner; finalized global 90d query/page data, 94 breakdowns, Saudi 28d totals",anonymization; global breakdowns not Saudi/device scoped
+ChatSEO,PARTIAL,list_sites/get_usage/get_site/list_site_actions succeeded; connected site; actions empty,No consumption of agent usage or external changes
+PostHog,PARTIAL,One accessible Default project; ingested_event=false,No proof project belongs to BRIGHT AI; conversions UNKNOWN
+GA4 Windsor and Google Analytics,HISTORICAL BLOCKED,SEO-06 documented free-plan account limit and missing scope,Not rechecked in this run
+Saudi SERP,PARTIAL,SEO-06 six localized queries; this session web discovery not localized,Sample not representative and cannot calculate share of voice
+"Search volume, CPC, KD and backlinks",UNKNOWN,No verified free output retrieved,Do not substitute impressions or DR
+remote Git HEAD,BLOCKED,git ls-remote DNS resolution failed,Local origin/main ref is not live remote proof

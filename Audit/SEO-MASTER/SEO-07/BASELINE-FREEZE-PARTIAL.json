@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL",
+  "head": "21be4459ff662bfd84db99570eb5fe4bb4982d47",
+  "local_origin_main_ref": "21be4459ff662bfd84db99570eb5fe4bb4982d47",
+  "live_remote_head": "UNKNOWN: DNS resolution failed",
+  "historical_page_inventory_count": 83,
+  "historical_keyword_candidates": 200,
+  "historical_query_page_rows": 52,
+  "historical_queries": 12,
+  "sources": [
+    "../SEO-06/SITEWIDE-SEARCH-PERFORMANCE.csv",
+    "../SEO-06/MASTER-KEYWORD-DATABASE.csv",
+    "../SEO-06/GSC-QUERY-PAGE-MATRIX.csv"
+  ],
+  "limitations": [
+    "Historical inventories are not a current sitemap or complete query-page export.",
+    "Counts of pages and keywords do not imply validated mapping."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PROVISIONAL",
+  "organization": {
+    "name": "BRIGHT AI",
+    "url": "https://brightai.live/"
+  },
+  "platform": {
+    "name": "AIGAS",
+    "url": "https://brightai.live/products/"
+  },
+  "shared_layer": {
+    "name": "AIGAS Kernel",
+    "url": "https://brightai.live/kernel/",
+    "commercial_product": false
+  },
+  "products": [
+    {
+      "name": "AIGAS firewall",
+      "url": "https://brightai.live/products/firewall/",
+      "topic": "جدار حماية الذكاء الاصطناعي",
+      "capabilities": "REVIEW against current technical evidence",
+      "questions": "AEO-QUESTION-PAGE-MAPPING.csv"
+    },
+    {
+      "name": "AIGAS risk-engine",
+      "url": "https://brightai.live/products/risk-engine/",
+      "topic": "إدارة مخاطر الذكاء الاصطناعي",
+      "capabilities": "REVIEW against current technical evidence",
+      "questions": "AEO-QUESTION-PAGE-MAPPING.csv"
+    },
+    {
+      "name": "AIGAS human-gate",
+      "url": "https://brightai.live/products/human-gate/",
+      "topic": "الموافقة والرقابة البشرية على قرارات الذكاء الاصطناعي",
+      "capabilities": "REVIEW against current technical evidence",
+      "questions": "AEO-QUESTION-PAGE-MAPPING.csv"
+    },
+    {
+      "name": "AIGAS ledger",
+      "url": "https://brightai.live/products/ledger/",
+      "topic": "سجل تدقيق الذكاء الاصطناعي",
+      "capabilities": "REVIEW against current technical evidence",
+      "questions": "AEO-QUESTION-PAGE-MAPPING.csv"
+    },
+    {
+      "name": "AIGAS secure-chat",
+      "url": "https://brightai.live/products/secure-chat/",
+      "topic": "محادثة ذكاء اصطناعي مؤسسية",
+      "capabilities": "REVIEW against current technical evidence",
+      "questions": "AEO-QUESTION-PAGE-MAPPING.csv"
+    }
+  ],
+  "standards_and_sectors": "Mapped through current page register in MASTER-PAGE-KEYWORD-MAPPING.csv; no certification implied",
+  "citation": "Schema does not guarantee citations"
+}

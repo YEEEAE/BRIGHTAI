@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "clicks": 4,
+      "impressions": 637,
+      "ctr": 0.006279434850863423,
+      "position": 15.993720565149136
+    }
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "query": {
+    "start_date": "2026-11-27",
+    "end_date": "2026-12-24",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [],
+    "row_limit": 25000,
+    "start_row": 0,
+    "countries": [
+      "sau"
+    ],
+    "estimated_data_finalized_through": "2026-12-24"
+  }
+}

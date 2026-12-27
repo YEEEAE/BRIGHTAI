@@ -1,0 +1,32 @@
+[
+  {
+    "id": "SEO05-01",
+    "gap": "Field CWV",
+    "status": "BLOCKED",
+    "evidence": "No field data this run; local direct-asset budget is not field CWV"
+  },
+  {
+    "id": "SEO05-02",
+    "gap": "Authenticated shared-cache isolation",
+    "status": "NOT RUN",
+    "evidence": "Two independent authenticated sessions and shared CDN evidence absent"
+  },
+  {
+    "id": "SEO05-03",
+    "gap": "503 root cause",
+    "status": "PARTIAL",
+    "evidence": "Historical aggregate status does not establish causal mechanism"
+  },
+  {
+    "id": "SEO05-04",
+    "gap": "Dynamic asset budget",
+    "status": "PARTIAL",
+    "evidence": "Local verifier only checks direct HTML references"
+  },
+  {
+    "id": "SEO05-05",
+    "gap": "Legacy, empty and Human Gate default scenarios",
+    "status": "PARTIAL",
+    "evidence": "Prior browser evidence incomplete; no new browser scenario test in this run"
+  }
+]

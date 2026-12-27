@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SEO06-01",
+    "gap": "Query-page coverage",
+    "status": "PARTIAL",
+    "evidence": "94 queries and 180 query-page rows; all countries 90d; Saudi/device/time-specific relationships not extracted; Google anonymizes queries"
+  },
+  {
+    "id": "SEO06-02",
+    "gap": "Autocomplete relevance",
+    "status": "PARTIAL",
+    "evidence": "All raw literals retained; 30 historical manual candidates; remainder needs manual semantic review"
+  },
+  {
+    "id": "SEO06-03",
+    "gap": "Saudi SERP / competitive keyword gap / demand / difficulty",
+    "status": "PARTIAL",
+    "evidence": "6 historical localized queries, 3 visible links each; additional web search not Saudi verified; volume/CPC/KD UNKNOWN"
+  },
+  {
+    "id": "SEO06-04",
+    "gap": "Backlinks and conversions",
+    "status": "BLOCKED",
+    "evidence": "Existing sources lack backlink details; PostHog accessible Default project has ingested_event=false and cannot be identified as BRIGHT AI; GA4 previously blocked"
+  },
+  {
+    "id": "SEO06-05",
+    "gap": "ChatSEO",
+    "status": "PARTIAL",
+    "evidence": "list_sites/get_usage/get_site/list_site_actions now succeed; linked GSC, saved actions empty; no credit-consuming analysis run"
+  },
+  {
+    "id": "SEO06-06",
+    "gap": "Trend / search share of voice",
+    "status": "NOT RUN",
+    "evidence": "Comparable Saudi SERP and market demand measurements unavailable"
+  }
+]

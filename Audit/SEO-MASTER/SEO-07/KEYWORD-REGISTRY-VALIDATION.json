@@ -1,0 +1,13 @@
+{
+  "sitemap_count": 83,
+  "mapped": 83,
+  "missing_registry": [],
+  "extra_registry": [],
+  "duplicate_urls": [],
+  "duplicate_cluster_ids": [],
+  "missing_intent": [],
+  "invalid_target": [],
+  "redirect_target": [],
+  "private_target": [],
+  "note": "Structural checks only; no claim of independently verified intent or live route state."
+}

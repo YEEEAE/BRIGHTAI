@@ -1,0 +1,837 @@
+{
+  "status": "PROVISIONAL",
+  "source_of_site_truth": "src/server/seo/page-registry.mjs",
+  "note": "SEO-07 overlay; page-intent identifiers are not claims of independently validated SERP clusters.",
+  "clusters": [
+    {
+      "cluster_id": "PAGE-42099b4af0",
+      "topic": "brand",
+      "owner": "https://brightai.live/",
+      "primary_keyword": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-3b79d51135",
+      "topic": "brand",
+      "owner": "https://brightai.live/about/",
+      "primary_keyword": "عن BRIGHTAI",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-57a3b5ee97",
+      "topic": "brand",
+      "owner": "https://brightai.live/authors/",
+      "primary_keyword": "الناشر والمساهمون",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-1cc3cae2e4",
+      "topic": "brand",
+      "owner": "https://brightai.live/authors/brightai-team/",
+      "primary_keyword": "فريق التحرير القديم",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4fbf6384a8",
+      "topic": "brand",
+      "owner": "https://brightai.live/authors/yazeed-alshareef/",
+      "primary_keyword": "ملف المؤلف الشخصي",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-6313fe37d9",
+      "topic": "standards",
+      "owner": "https://brightai.live/compliance/",
+      "primary_keyword": "حوكمة ومتطلبات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-638fc45cbd",
+      "topic": "commercial",
+      "owner": "https://brightai.live/contact/",
+      "primary_keyword": "تواصل مع BRIGHTAI",
+      "intent": "transactional",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-6fb2e14e9a",
+      "topic": "privacy",
+      "owner": "https://brightai.live/data-handling/",
+      "primary_keyword": "معالجة بيانات التجربة",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4a67bd2640",
+      "topic": "governance",
+      "owner": "https://brightai.live/docs/",
+      "primary_keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-fbb94eaec2",
+      "topic": "security",
+      "owner": "https://brightai.live/docs/topics/ai-data-security/",
+      "primary_keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-71728cb56a",
+      "topic": "governance",
+      "owner": "https://brightai.live/docs/topics/ai-governance/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-2df4753880",
+      "topic": "risk",
+      "owner": "https://brightai.live/docs/topics/ai-risk/",
+      "primary_keyword": "مسار تقييم مخاطر الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-29eb0e3ced",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/",
+      "primary_keyword": "مختبر حوكمة الذكاء الاصطناعي",
+      "intent": "transactional",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-14913f421e",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/approval-information/",
+      "primary_keyword": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "human-gate",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-fb482595c8",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/approval-review/",
+      "primary_keyword": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "human-gate",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-5f56c99ec4",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/chat-request-review/",
+      "primary_keyword": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+      "intent": "informational",
+      "product": "secure-chat",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-43e8c1a403",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/chat-response-review/",
+      "primary_keyword": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+      "intent": "informational",
+      "product": "secure-chat",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-618675cdb0",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/evidence-export/",
+      "primary_keyword": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "ledger",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-eae3fb53ca",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/evidence-verification/",
+      "primary_keyword": "التحقق من سجل قرارات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "ledger",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-edfaa03d07",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/input-policy/",
+      "primary_keyword": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "firewall",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-21602d24f8",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/output-review/",
+      "primary_keyword": "تنقيح مخرجات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "firewall",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4908089712",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/policy-versioning/",
+      "primary_keyword": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-6ea5f45228",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/risk-matrix/",
+      "primary_keyword": "مصفوفة مخاطر الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-24a8bd28ac",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/risk-treatment/",
+      "primary_keyword": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-cb518a9c37",
+      "topic": "product",
+      "owner": "https://brightai.live/governance-lab/workspace-access/",
+      "primary_keyword": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-08d63de242",
+      "topic": "product",
+      "owner": "https://brightai.live/kernel/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-a7c27f66a4",
+      "topic": "audit",
+      "owner": "https://brightai.live/knowledge/ai-audit-trail/",
+      "primary_keyword": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+      "intent": "informational",
+      "product": "ledger",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-5c28a12662",
+      "topic": "oversight",
+      "owner": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "primary_keyword": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-56252c8d60",
+      "topic": "commercial",
+      "owner": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "primary_keyword": "بنود عقود الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-c68633f172",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-1c939d2fb9",
+      "topic": "privacy",
+      "owner": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "primary_keyword": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-91f9ea35ad",
+      "topic": "governance",
+      "owner": "https://brightai.live/knowledge/ai-employee-training/",
+      "primary_keyword": "تدريب الموظفين على الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-bdde8cb0f3",
+      "topic": "oversight",
+      "owner": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "primary_keyword": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-9b5bede271",
+      "topic": "sector",
+      "owner": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-b588bbb0de",
+      "topic": "sector",
+      "owner": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-29afe0db1f",
+      "topic": "governance",
+      "owner": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "primary_keyword": "تنفيذ حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-b89d3528d0",
+      "topic": "security",
+      "owner": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "primary_keyword": "هلوسة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-6a4d748c8f",
+      "topic": "risk",
+      "owner": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "primary_keyword": "تقييم أثر الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-a183ea395f",
+      "topic": "governance",
+      "owner": "https://brightai.live/knowledge/ai-inventory-register/",
+      "primary_keyword": "سجل جرد استخدامات الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-2ac83d319e",
+      "topic": "risk",
+      "owner": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "primary_keyword": "تقييم مخاطر الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-0191131a57",
+      "topic": "governance",
+      "owner": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "primary_keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-09d0ea8e23",
+      "topic": "commercial",
+      "owner": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "primary_keyword": "تقييم موردي الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-a9e8205c2a",
+      "topic": "commercial",
+      "owner": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "primary_keyword": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-1296d00e52",
+      "topic": "privacy",
+      "owner": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "primary_keyword": "تسرب بيانات عبر AI",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-9de8dc962f",
+      "topic": "privacy",
+      "owner": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "primary_keyword": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "firewall",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-ab32ceccc7",
+      "topic": "governance",
+      "owner": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "primary_keyword": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-34241a0487",
+      "topic": "security",
+      "owner": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "primary_keyword": "سياسة التزييف العميق للمنشآت",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-f319338179",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "primary_keyword": "ISO/IEC 42001 للمنشآت السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-bf10652aa9",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "primary_keyword": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-1688e2f1ab",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "primary_keyword": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-09f7b7bf06",
+      "topic": "security",
+      "owner": "https://brightai.live/knowledge/prompt-injection/",
+      "primary_keyword": "Prompt Injection",
+      "intent": "informational",
+      "product": "firewall",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4b5d8be525",
+      "topic": "privacy",
+      "owner": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "primary_keyword": "حماية بيانات المنشأة عند استخدام ChatGPT",
+      "intent": "informational",
+      "product": "secure-chat",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-8b43d4d9dc",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "primary_keyword": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-3e157e4320",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "primary_keyword": "قانون الذكاء الاصطناعي في السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-9e6c1538fc",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "primary_keyword": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-7b3fb935a5",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "primary_keyword": "إطار تبني الذكاء الاصطناعي من سدايا",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-526d28b0e6",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "primary_keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-9eb9d7336e",
+      "topic": "standards",
+      "owner": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "primary_keyword": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-8948630108",
+      "topic": "security",
+      "owner": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "primary_keyword": "اكتشاف Shadow AI",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-322820596e",
+      "topic": "privacy",
+      "owner": "https://brightai.live/pillars/privacy/",
+      "primary_keyword": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-44f5b84b6b",
+      "topic": "security",
+      "owner": "https://brightai.live/pillars/safety/",
+      "primary_keyword": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-a6c5fa4357",
+      "topic": "audit",
+      "owner": "https://brightai.live/pillars/transparency/",
+      "primary_keyword": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-b6f0342109",
+      "topic": "commercial",
+      "owner": "https://brightai.live/pricing/",
+      "primary_keyword": "أسعار حوكمة الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-aff86e4572",
+      "topic": "legal",
+      "owner": "https://brightai.live/privacy/",
+      "primary_keyword": "الخصوصية",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-8c40d590c7",
+      "topic": "product",
+      "owner": "https://brightai.live/products/",
+      "primary_keyword": "منصة حوكمة الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-b4adaa3e85",
+      "topic": "product",
+      "owner": "https://brightai.live/products/firewall/",
+      "primary_keyword": "جدار حماية الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "firewall",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4f3d10fd8c",
+      "topic": "product",
+      "owner": "https://brightai.live/products/human-gate/",
+      "primary_keyword": "الرقابة البشرية",
+      "intent": "commercial",
+      "product": "human-gate",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-773c9ba8b7",
+      "topic": "product",
+      "owner": "https://brightai.live/products/ledger/",
+      "primary_keyword": "سجل تدقيق الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "ledger",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-f99aa7b97c",
+      "topic": "product",
+      "owner": "https://brightai.live/products/risk-engine/",
+      "primary_keyword": "إدارة مخاطر الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-f38c0c4441",
+      "topic": "product",
+      "owner": "https://brightai.live/products/secure-chat/",
+      "primary_keyword": "محادثة ذكاء اصطناعي مؤسسية",
+      "intent": "commercial",
+      "product": "secure-chat",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-adb3ebee14",
+      "topic": "editorial",
+      "owner": "https://brightai.live/resources/",
+      "primary_keyword": "أصول حوكمة الذكاء الاصطناعي العربية",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-67e9cda47c",
+      "topic": "editorial",
+      "owner": "https://brightai.live/resources/ai-risk-register/",
+      "primary_keyword": "سجل مخاطر الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "risk-engine",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-b747672467",
+      "topic": "editorial",
+      "owner": "https://brightai.live/resources/ai-use-policy/",
+      "primary_keyword": "قالب سياسة استخدام الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-42543daf43",
+      "topic": "editorial",
+      "owner": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "primary_keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-e34614aae1",
+      "topic": "editorial",
+      "owner": "https://brightai.live/services/",
+      "primary_keyword": "استشارات حوكمة الذكاء الاصطناعي",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-18e4dbe10a",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/",
+      "primary_keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-10b8bd77a8",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/enterprise/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي للشركات",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-8d073721e9",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/finance/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-55981fa15a",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/government/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-2bf6e7db10",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/healthcare/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-4060f3f038",
+      "topic": "sector",
+      "owner": "https://brightai.live/solutions/manufacturing/",
+      "primary_keyword": "حوكمة الذكاء الاصطناعي للتصنيع",
+      "intent": "commercial",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-7a09ccf064",
+      "topic": "legal",
+      "owner": "https://brightai.live/terms/",
+      "primary_keyword": "الشروط وحدود الاستخدام",
+      "intent": "navigational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    },
+    {
+      "cluster_id": "PAGE-e1c93112d6",
+      "topic": "brand",
+      "owner": "https://brightai.live/trust/",
+      "primary_keyword": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+      "intent": "informational",
+      "product": "cross-product",
+      "status": "PROVISIONAL — intent/SERP review",
+      "evidence": "Existing public-page registry; not evidence of distinct SERP intent"
+    }
+  ]
+}

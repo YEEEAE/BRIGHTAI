@@ -1,0 +1,342 @@
+{
+  "overall": "PARTIAL",
+  "criteria": [
+    {
+      "id": "S07-01",
+      "criterion": "Baseline",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-02",
+      "criterion": "Prior phase review",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-03",
+      "criterion": "SEO-06 gap completion",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-04",
+      "criterion": "SEO-05 inherited gaps",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-05",
+      "criterion": "Unified keyword database",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-06",
+      "criterion": "Traceable data sources",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-07",
+      "criterion": "Arabic normalization",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-08",
+      "criterion": "Semantic clustering",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-09",
+      "criterion": "Search intent classification",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-10",
+      "criterion": "Search ownership",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-11",
+      "criterion": "Page roles",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-12",
+      "criterion": "Homepage",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-13",
+      "criterion": "Products hub",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-14",
+      "criterion": "Firewall",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-15",
+      "criterion": "Risk Engine",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-16",
+      "criterion": "Human Gate",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-17",
+      "criterion": "Ledger",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-18",
+      "criterion": "Secure Chat",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-19",
+      "criterion": "Cross-product overlap",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-20",
+      "criterion": "Sectors",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-21",
+      "criterion": "Regulatory",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-22",
+      "criterion": "Knowledge and blog",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-23",
+      "criterion": "Public documentation",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-24",
+      "criterion": "Expanded query-page matrix",
+      "status": "PARTIAL",
+      "evidence": "QUERY-PAGE-MATRIX.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-25",
+      "criterion": "Cannibalization detector",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-26",
+      "criterion": "Severity classification",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-27",
+      "criterion": "Healthy overlap",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-28",
+      "criterion": "Page decision register",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-29",
+      "criterion": "Ranking protection",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-30",
+      "criterion": "Keyword gap",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-31",
+      "criterion": "Long tail",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-32",
+      "criterion": "AEO mapping",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-33",
+      "criterion": "GEO entity mapping",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-34",
+      "criterion": "Internal authority",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-35",
+      "criterion": "Backlink target mapping",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-36",
+      "criterion": "Opportunity scoring",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-37",
+      "criterion": "Page blueprint",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-38",
+      "criterion": "Keyword registry",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-39",
+      "criterion": "Registry validation",
+      "status": "PARTIAL",
+      "evidence": "KEYWORD-REGISTRY-VALIDATION.json; test-seo07.py",
+      "limitation": "Structural tests pass; semantic conflict and live checks remain"
+    },
+    {
+      "id": "S07-40",
+      "criterion": "Private route exclusion",
+      "status": "PASS",
+      "evidence": "KEYWORD-REGISTRY-VALIDATION.json",
+      "limitation": "Local evidence and scope only"
+    },
+    {
+      "id": "S07-41",
+      "criterion": "Product/design protection",
+      "status": "PASS",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "Local evidence and scope only"
+    },
+    {
+      "id": "S07-42",
+      "criterion": "Regression verification",
+      "status": "PARTIAL",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitation": "SEO, links and budgets passed; product scenario and authenticated CDN tests not rerun"
+    },
+    {
+      "id": "S07-43",
+      "criterion": "Interactive report",
+      "status": "PARTIAL",
+      "evidence": "SEO-07-INTERACTIVE-REPORT.html; REGRESSION-TEST-RESULTS.json",
+      "limitation": "Desktop search checked; full dashboard sections and mobile/accessibility checks missing"
+    },
+    {
+      "id": "S07-44",
+      "criterion": "Evidence delivery",
+      "status": "PASS",
+      "evidence": "MASTER-PAGE-KEYWORD-MAPPING.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "Local evidence and scope only"
+    },
+    {
+      "id": "S07-45",
+      "criterion": "SEO-08 handoff",
+      "status": "PARTIAL",
+      "evidence": "SEO-08-EXECUTION-HANDOFF.md",
+      "limitation": "See deferred gaps and conditional data labels"
+    },
+    {
+      "id": "S07-46",
+      "criterion": "No fabricated data",
+      "status": "PASS",
+      "evidence": "MASTER-KEYWORD-DATABASE.csv; DEFERRED-GAPS-REGISTER.csv",
+      "limitation": "Local evidence and scope only"
+    },
+    {
+      "id": "S07-47",
+      "criterion": "High risk approval",
+      "status": "PASS",
+      "evidence": "PAGE-DECISION-REGISTER.csv",
+      "limitation": "Local evidence and scope only"
+    },
+    {
+      "id": "S07-48",
+      "criterion": "No unauthorized external changes",
+      "status": "PASS",
+      "evidence": "git status; no external mutations performed",
+      "limitation": "Local evidence and scope only"
+    }
+  ],
+  "note": "No completion claim; current data does not establish full SERP intent validation or external effects."
+}

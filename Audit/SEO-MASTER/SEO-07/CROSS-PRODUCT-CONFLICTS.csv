@@ -1,0 +1,5 @@
+﻿area,boundary,decision,evidence
+Firewall ↔ Secure Chat,Firewall فحص مدخلات ومخرجات تمر عبر نقطة التكامل؛ Secure Chat تجربة محادثة مؤسسية,DIFFERENTIATE / REVIEW,صفحتا المنتج في سجل الصفحات؛ إثبات التغطية التشغيلية مطلوب
+Risk Engine ↔ Human Gate,تقييم المخاطر ومعالجتها مقابل مراجعة واعتماد بشري,DIFFERENTIATE / REVIEW,سجل الصفحات ووصف المنتج المحلي
+Human Gate ↔ Ledger,قرار الشخص المخوّل مقابل توثيق القرار والأدلة,DIFFERENTIATE / REVIEW,سجل الصفحات ووصف المنتج المحلي
+Firewall ↔ Ledger,تطبيق السياسة مقابل سجل الحدث والأدلة,DIFFERENTIATE / REVIEW,سجل الصفحات ووصف المنتج المحلي
