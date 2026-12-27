@@ -1,0 +1,419 @@
+{
+  "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+  "generatedAt": "2026-12-27T19:12:53.000Z",
+  "policy": "Every PASS claim references a local file; external measurements marked UNKNOWN/BLOCKED are not counted as PASS.",
+  "deliverables": [
+    {
+      "file": "ALL-PRODUCT-AUTHORITY-IMPACT.json",
+      "bytes": 3097,
+      "sha256": "406990b37aa3ddd545e8da5bbd3a39563166350757db7f73f659703fdfe7b1fb"
+    },
+    {
+      "file": "BASELINE-FREEZE.json",
+      "bytes": 4679,
+      "sha256": "62edab8198a069b48ac9779853c656fdc53fc2c7a3dab749b7c425420dfc3da2"
+    },
+    {
+      "file": "CHANGED-FILES.md",
+      "bytes": 2425,
+      "sha256": "905ae3a41226e2ddc176b2e09d60dbd2155e503cd130c0bb3bd8da39a029ae5d"
+    },
+    {
+      "file": "EVIDENCE-INDEX.json",
+      "bytes": 13909,
+      "sha256": null
+    },
+    {
+      "file": "EXECUTION-REGISTER.csv",
+      "bytes": 3822,
+      "sha256": "2f69b6ee0cfcaf8b1bd5ebaa522d32321788589f7d4922ab0e3e9d4c3b50f6da"
+    },
+    {
+      "file": "EXTERNAL-DEPENDENCIES.csv",
+      "bytes": 214,
+      "sha256": "94895c1e7e95e1349d68d91ac85d6edbd86c8596d61048cf58f16b25a1aefa21"
+    },
+    {
+      "file": "LEDGER-AEO-QUESTION-BANK.csv",
+      "bytes": 11854,
+      "sha256": "e9b7820ef40eb622859fc0f4bc52d5327690f1cf72f141b85fb84123beff65ef"
+    },
+    {
+      "file": "LEDGER-AUTHORITY-SCORECARD.json",
+      "bytes": 2707,
+      "sha256": "830ae23bcb1fb43ee36ac34f031b211c1be92b9c1caaf8ac406d5d8efd7d6721"
+    },
+    {
+      "file": "LEDGER-BACKLINK-AUDIT.csv",
+      "bytes": 800,
+      "sha256": "111c797e3778e50568885fecd704b5334259b371bb1735bc6996d6da5814d6f9"
+    },
+    {
+      "file": "LEDGER-BACKLINK-OPPORTUNITIES.csv",
+      "bytes": 1799,
+      "sha256": "12ca6e8abd2445958df8497fdde0988293b1961d3f44553e06d9143895341b8b"
+    },
+    {
+      "file": "LEDGER-CLAIM-VERIFICATION.csv",
+      "bytes": 3119,
+      "sha256": "cde127484e59eb1b9208cb7448d451915794ea865345876d1fb1cc1c267fc108"
+    },
+    {
+      "file": "LEDGER-COMPETITOR-INTELLIGENCE.csv",
+      "bytes": 3466,
+      "sha256": "14718427a193ca308935084e1100b62e5cb8c8fc6b17c330f44d273d51c8933d"
+    },
+    {
+      "file": "LEDGER-CONTENT-GAP-REGISTER.csv",
+      "bytes": 2430,
+      "sha256": "066001c4bbf974d8a7851ea38b6d26b2bace2bb23591bd51ce96adc69c0a8a53"
+    },
+    {
+      "file": "LEDGER-CONVERSION-AUDIT.json",
+      "bytes": 1799,
+      "sha256": "4fe6ec6fce7ec9ac6c590b78b7c7da3cfbb64bc9292dd7552e5cbe9b1d6b8a26"
+    },
+    {
+      "file": "LEDGER-CTR-OPTIMIZATION.csv",
+      "bytes": 1847,
+      "sha256": "cce15147cc62e228121ebf1c27b5840e8c8d213e61bb1601db7f23cb2d18fe0c"
+    },
+    {
+      "file": "LEDGER-ENTITY-GRAPH.json",
+      "bytes": 2330,
+      "sha256": "976067dc5d77925bfecac039058bd91e6e616b3c5c00810c851c3f745910a41b"
+    },
+    {
+      "file": "LEDGER-EVIDENCE-CONTROL-MATRIX.csv",
+      "bytes": 3292,
+      "sha256": "f15b120dc81708ab55f33e16b34f5880f6e1b8f8b693762690f82cbd66066ddd"
+    },
+    {
+      "file": "LEDGER-EVIDENCE-LIFECYCLE.json",
+      "bytes": 4544,
+      "sha256": "628e89c82c5d6be4293b617382d11047ca2b99cc55e673bc778279795fa2c7ca"
+    },
+    {
+      "file": "LEDGER-GEO-BENCHMARK.json",
+      "bytes": 1813,
+      "sha256": "a8eb4cf8b118aed074ccbac20356ba9abdab159360d13a2f9fa7c7128f9c9ec4"
+    },
+    {
+      "file": "LEDGER-GSC-BASELINE.json",
+      "bytes": 3388,
+      "sha256": "af4cb55ad0ed889ae3a1a8f67aedec813d4403ad7d7e942ef0a79d11da2c1778"
+    },
+    {
+      "file": "LEDGER-INTEGRITY-MECHANISM-AUDIT.json",
+      "bytes": 5771,
+      "sha256": "53f3a90ec9c8802cb6c092895258adf64c84e198099bd36d730cf7ba929dff9a"
+    },
+    {
+      "file": "LEDGER-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "bytes": 3779,
+      "sha256": "bf48ddf524afb28a1cfd9d7e55e9cf738fa4a60ec633a2247df3234e6b9ff01f"
+    },
+    {
+      "file": "LEDGER-INTERNAL-LINK-REGISTER.csv",
+      "bytes": 8325,
+      "sha256": "1556330b71d0d38631ff1b5ced3fdcd1e94dea024b479befaedbaa29b42334f0"
+    },
+    {
+      "file": "LEDGER-KEYWORD-OWNERSHIP.csv",
+      "bytes": 2829,
+      "sha256": "9f47f1747756146829363ed08097c16ac368e55ba1c900ad320b5ff1ae47fea2"
+    },
+    {
+      "file": "LEDGER-KEYWORD-UNIVERSE.csv",
+      "bytes": 17122,
+      "sha256": "d066dbc1ef7a0bb3f1450ca6291c485f0a9973e8b5dfb4cf1ab0634ca67a9306"
+    },
+    {
+      "file": "LEDGER-LINKABLE-ASSETS-REGISTER.csv",
+      "bytes": 1342,
+      "sha256": "35c7451ee6c4caf8a3c284fb1a6921bb717576cb0a5ad7cf1a29992a8b17495c"
+    },
+    {
+      "file": "LEDGER-OPPORTUNITY-PRIORITIES.csv",
+      "bytes": 3284,
+      "sha256": "cc80e2d7195b39706ea4fc7e536308d25d4f60f4372ff863dcbb86d6211737b6"
+    },
+    {
+      "file": "LEDGER-PRIVACY-CLAIM-AUDIT.json",
+      "bytes": 3084,
+      "sha256": "9aba788dabba50f801a948290af22397715e677892ecec4c4c08e867df7afc15"
+    },
+    {
+      "file": "LEDGER-PRODUCT-CAPABILITY-MATRIX.csv",
+      "bytes": 10422,
+      "sha256": "7b6e58af868d6a900e88be993f1bc3bf2f5f7a1d298d82f7d2189c030cdacd9d"
+    },
+    {
+      "file": "LEDGER-RANKING-PROTECTION.json",
+      "bytes": 3476,
+      "sha256": "46bbf8ea9b6b2c7d0b29df12710d08ac4de367a4821937427a9521b69abee715"
+    },
+    {
+      "file": "LEDGER-REGULATORY-MAPPING.csv",
+      "bytes": 3826,
+      "sha256": "d177815fbf10a200fd1305069dc16c9414ae1ca9f0e3015d8cd57bf3a753738e"
+    },
+    {
+      "file": "LEDGER-SECTOR-MAPPING.csv",
+      "bytes": 2762,
+      "sha256": "3791041f45713bc90adab665b27079074e509b3df1a493de5150e384dcff1e83"
+    },
+    {
+      "file": "LEDGER-SERP-ANALYSIS.csv",
+      "bytes": 1444,
+      "sha256": "dc6743fd5155848b88ceadddc908ff80a982f43b8dcac7d33e6f8546e6ec261e"
+    },
+    {
+      "file": "LEDGER-STRUCTURED-DATA-VALIDATION.json",
+      "bytes": 1317,
+      "sha256": "abba24afc3f3065793b1670ca20d6a167e9635fefa2f26f6c5f83acf07eadafc"
+    },
+    {
+      "file": "LEDGER-TOPICAL-AUTHORITY-MAP.json",
+      "bytes": 7936,
+      "sha256": "f5daf526aa8f43f38819609e868ffd3c48c26f75e2fa5d84bfcee11c3cf32465"
+    },
+    {
+      "file": "LEDGER-VISUAL-REGRESSION.json",
+      "bytes": 2867,
+      "sha256": "6508b814246fb55f661b253d5006105bb273c4feebbe7511eb716064a45f35b1"
+    },
+    {
+      "file": "LOCAL-BLOCKERS-REGISTER.json",
+      "bytes": 1467,
+      "sha256": "4f9e1229d70fe5256c08210337f285708169c47726665f118e7e03adb443e6a7"
+    },
+    {
+      "file": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "bytes": 4196,
+      "sha256": "50544f8e27b6a02dee64c3c9f52fc2052b79222333fa899a0d474b49d6b9debe"
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "bytes": 6116,
+      "sha256": "9964e140ae1123c1544eb5014ed410686050b5f38b9716035eb1c772093d7b2a"
+    },
+    {
+      "file": "SEO-12-VERIFICATION-GATE.json",
+      "bytes": 4044,
+      "sha256": "ee2ff702c58f4ab5441a1669f96afabe5d7891993ba41e09073f5edfbfa528ce"
+    },
+    {
+      "file": "SEO-13-ACCEPTANCE.json",
+      "bytes": 11273,
+      "sha256": "15ac6d483218c34f3cabefdd9ef0dbab19b73ea310a6e32a20445ff7f7301a7a"
+    },
+    {
+      "file": "SEO-13-EXECUTIVE-SUMMARY.md",
+      "bytes": 7261,
+      "sha256": "9e8094734c44ea11657c2d924627fe70c49d4a7254bffe2051f84825cd9096f4"
+    },
+    {
+      "file": "SEO-13-INTERACTIVE-REPORT.html",
+      "bytes": 24866,
+      "sha256": "64606604ed9556a6d65154ff5b12b4962047bc102dbfb49d9189be187c5ed9c3"
+    },
+    {
+      "file": "SEO-13-LEDGER-AUTHORITY-REPORT.md",
+      "bytes": 6309,
+      "sha256": "5f9114d2fd14bbb4f1347cde3a2824e5b969325e8380b4cfc730769d4748b62d"
+    },
+    {
+      "file": "SEO-14-EXECUTION-HANDOFF.md",
+      "bytes": 5837,
+      "sha256": "810242c3df4e32be6538150ca50a45b0fb5f4998be4bf5e86e4c150f8ee24a6b"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/accessibility-after.log",
+      "bytes": 132417,
+      "sha256": "effc67aff6163675eaf7d0454b6a5eb83acf81bbf3fb58023b0817c04da41961"
+    },
+    {
+      "path": "evidence/accessibility-smoke.log",
+      "bytes": 128911,
+      "sha256": "46cc30ea8808f854bf2e179d57a24873646d2099f75d8a8fd8bcbf88ccabfaf9"
+    },
+    {
+      "path": "evidence/analytics-after.log",
+      "bytes": 4152,
+      "sha256": "f7eed6851fb3e86bc3267d1269a0b36cc32521f8e37ba3d4667447657c434f1e"
+    },
+    {
+      "path": "evidence/analytics-tests.log",
+      "bytes": 3189,
+      "sha256": "033886d33d874829c680f8ff1f8a047ef6a249d18f050a3489f6d6e2b75e23f0"
+    },
+    {
+      "path": "evidence/design-check.log",
+      "bytes": 138,
+      "sha256": "652ff7990286d9e0a98e40ed4c7a3780a4fe5876d3412acc24bcb09f4700c6bf"
+    },
+    {
+      "path": "evidence/generate-acceptance.mjs",
+      "bytes": 9821,
+      "sha256": "1daf074737ddd82d1a6d1772fd1b8b4059379c4c24bcffaadbb248bccad486a9"
+    },
+    {
+      "path": "evidence/generate-deliverables-2.mjs",
+      "bytes": 63328,
+      "sha256": "f347609c8094ad5f3a1e7398af98884b636272ab82bf652046ba332586b9d533"
+    },
+    {
+      "path": "evidence/generate-deliverables-3.mjs",
+      "bytes": 17532,
+      "sha256": "7a35fcbf26debcb68dbb3b31ead0db1978fdecc31617574b656bde8edd16ce01"
+    },
+    {
+      "path": "evidence/generate-deliverables.mjs",
+      "bytes": 47918,
+      "sha256": "c4836711a34dec6094ac830c6ebd571d7a2294be48450c68ba5601792af1506b"
+    },
+    {
+      "path": "evidence/human-gate-content-after.log",
+      "bytes": 775,
+      "sha256": "2e2632b80caa339a2a2f2bede6f4966baafaece4555e98ac9f71fd2299329ae6"
+    },
+    {
+      "path": "evidence/human-gate-responsive-after.log",
+      "bytes": 614,
+      "sha256": "59aab123842cee333b713591db09e6ffbc9a763f3e4de0b132c5154edc698b8f"
+    },
+    {
+      "path": "evidence/human-gate-responsive.log",
+      "bytes": 614,
+      "sha256": "59aab123842cee333b713591db09e6ffbc9a763f3e4de0b132c5154edc698b8f"
+    },
+    {
+      "path": "evidence/human-gate-tests-after.log",
+      "bytes": 20609,
+      "sha256": "c63f6aa3bfaf5af47b28b8d491c25812996c3580214d9ce6d3c891d3f838082e"
+    },
+    {
+      "path": "evidence/human-gate-tests.log",
+      "bytes": 21019,
+      "sha256": "6b5e6688f746fd62619d14ad9f858103c2af7cfe17edfcdb54443465c9f17155"
+    },
+    {
+      "path": "evidence/ledger-db-tests.log",
+      "bytes": 4520,
+      "sha256": "eb82e0cefdf0bd1539cf8733dbb9832aeefc327afbecb0c04864a636d70d7195"
+    },
+    {
+      "path": "evidence/ledger-restore-test.log",
+      "bytes": 357,
+      "sha256": "d2ec51bee14bf037b23679e78ce09721bfd7682bc95295cf9c9e7ff9c75a7132"
+    },
+    {
+      "path": "evidence/performance-after.json",
+      "bytes": 17817,
+      "sha256": "90fd551a14c8981961ee6c164d1d05f083fa3eb9456c7b4b3316b76f178b9e54"
+    },
+    {
+      "path": "evidence/performance-after.log",
+      "bytes": 196,
+      "sha256": "0295b9b9a0878458f8f9f4cb6ef3a47a9561d8e161ed2c0dc67e2c2b5352b79e"
+    },
+    {
+      "path": "evidence/performance-before.json",
+      "bytes": 17816,
+      "sha256": "ecd947087df090bf3389b1532f30fda7e791aa31e11a412df75a01dbf8875f8b"
+    },
+    {
+      "path": "evidence/performance.log",
+      "bytes": 197,
+      "sha256": "bd1c6406cc9b55bc8e2670d069bc18c4421bbdb585321559d92eea3e3c0c9ff1"
+    },
+    {
+      "path": "evidence/product-marketing-after.log",
+      "bytes": 878,
+      "sha256": "212eb5b4b4d80996cf75465764aad1f427c228e554f636d267a7f88b61064c49"
+    },
+    {
+      "path": "evidence/product-marketing.log",
+      "bytes": 878,
+      "sha256": "4a673e380e88b7d708fa87ae193b4d379ef6dc667d02128e5c98f419dd9c07a8"
+    },
+    {
+      "path": "evidence/product-search-journey.log",
+      "bytes": 619,
+      "sha256": "37074235ab77d8e94275be2a22187460f8cedbcb92020f1dd03eaa5b3bde08a4"
+    },
+    {
+      "path": "evidence/security-after.log",
+      "bytes": 358,
+      "sha256": "d30753b639410783589aa36956f563d773c4e6ce4590b32fb755731a3c252340"
+    },
+    {
+      "path": "evidence/security-smoke.log",
+      "bytes": 358,
+      "sha256": "d30753b639410783589aa36956f563d773c4e6ce4590b32fb755731a3c252340"
+    },
+    {
+      "path": "evidence/seo-verify-after.log",
+      "bytes": 7505,
+      "sha256": "a4b3a23f6023542a26a1b0c79848752fd6af1e8e4a1a9c61a7d83958ca90f3c0"
+    },
+    {
+      "path": "evidence/seo-verify.log",
+      "bytes": 7505,
+      "sha256": "2f57425b23a4266eb1d164aab26584058d19882c95843746da7aaea03991a9a1"
+    },
+    {
+      "path": "evidence/test-links-after.log",
+      "bytes": 4357,
+      "sha256": "f40697cc4b16abe1d2c3e2a69b21d52b699fb11860478657b0a32caee90f4595"
+    },
+    {
+      "path": "evidence/test-links.log",
+      "bytes": 4357,
+      "sha256": "2a84c7b55bcf94f06cbced9b29fef6e4564dd61bee2951fcfef2efdbe63f703d"
+    },
+    {
+      "path": "evidence/test-seo-after.log",
+      "bytes": 18411,
+      "sha256": "00f17d406cdbcf8b964dd7e77d8ee930e4072b79b2fa79cfb529a757cc385227"
+    },
+    {
+      "path": "evidence/test-seo.log",
+      "bytes": 18420,
+      "sha256": "f8e8d0b2a47b410aa499a600a3ca6c67a50de63779957f254d591a9cf5fe9580"
+    },
+    {
+      "path": "evidence/trial-and-product-tests.log",
+      "bytes": 5885,
+      "sha256": "b5921fd5469f4be6630f9b6fa446b72f804576b7b8897f7a6f1a35c7f2485969"
+    },
+    {
+      "path": "evidence/typecheck-after.log",
+      "bytes": 6548,
+      "sha256": "336f9b5a32962cc773e7861bccec5baefe937ced0bfd821e6565807483df79dc"
+    },
+    {
+      "path": "evidence/typecheck.log",
+      "bytes": 6560,
+      "sha256": "c1e78b012024104129c07d25b891ffa2c186d661b515f19881e125112ee3e525"
+    },
+    {
+      "path": "evidence/visual-after.log",
+      "bytes": 687,
+      "sha256": "73e427d8d20c9039a02506ecdab9694588e08790719621c8c7b59ee12067a0c4"
+    },
+    {
+      "path": "evidence/visual-before.log",
+      "bytes": 687,
+      "sha256": "73e427d8d20c9039a02506ecdab9694588e08790719621c8c7b59ee12067a0c4"
+    }
+  ],
+  "externalEvidence": {
+    "LEDGER-GSC-BASELINE.json": "Derived from google-seo MCP gsc_search_analytics responses on 2026-12-27; exact queries recorded.",
+    "competitor vendor pages": "Direct webfetch of official vendor URLs on 2026-12-27; no ranking inference.",
+    "missing historical evidence": "Audit/SEO-MASTER/SEO-12/evidence/ does not exist on disk."
+  }
+}

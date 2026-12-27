@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-27T19:07:59.963Z",
+  "source": "dist/client/products/ledger/index.html",
+  "blockCount": 1,
+  "jsonValid": true,
+  "parseError": null,
+  "graphTypes": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "BreadcrumbList",
+    "FAQPage",
+    "SoftwareApplication",
+    "SoftwareApplication"
+  ],
+  "ids": [
+    "https://brightai.live/#organization",
+    "https://brightai.live/#website",
+    "https://brightai.live/products/ledger/",
+    "https://brightai.live/products/ledger/#breadcrumb",
+    "https://brightai.live/products/ledger/#faq",
+    "https://brightai.live/#aigas",
+    "https://brightai.live/products/ledger/#software"
+  ],
+  "faq": {
+    "questionCount": 12,
+    "allQuestionsVisibleInHtml": true,
+    "matchesPaaFaqs": true
+  },
+  "entityConsistency": {
+    "productId": "SoftwareApplication",
+    "partOfAigas": true,
+    "providerOrganization": true
+  },
+  "forbiddenChecked": {
+    "aggregateRating": false,
+    "review": false,
+    "offer": false
+  },
+  "visibleContentAlignment": "Product definition, FAQ answers and page title/H1 match the visible page. No ratings, certifications or prices are emitted in JSON-LD.",
+  "limitations": [
+    "Schema validity checked locally with JSON.parse and HTML visibility; Google Rich Results Test was not available offline."
+  ]
+}

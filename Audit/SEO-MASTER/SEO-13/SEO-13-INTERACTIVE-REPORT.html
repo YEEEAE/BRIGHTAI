@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-13 — تقرير سلطة AI Ledger</title>
+<style>
+  :root { --bg:#0d100b; --panel:#141811; --edge:#333a2c; --text:#ecefe4; --muted:#b9bfae; --accent:#d7ef8a; --warn:#ffd37a; --bad:#ff9d8a; --ok:#9fe3a8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: "Segoe UI", Tahoma, Arial, system-ui, sans-serif; line-height:1.75; }
+  header, main, footer { max-width: 1180px; margin-inline:auto; padding: 20px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); line-height:1.25; margin-block: 8px 10px; }
+  h2 { font-size: 1.35rem; margin-block: 6px 12px; }
+  h3 { font-size: 1.05rem; margin-block: 0 8px; }
+  p { margin-block: 0 10px; }
+  .kicker { color: var(--accent); font-weight:700; letter-spacing: .2px; }
+  .gates { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:10px; margin-block: 18px; }
+  .gate { background:var(--panel); border:1px solid var(--edge); padding:14px; border-radius:10px; }
+  .gate strong { display:block; color:var(--muted); font-size:.9rem; }
+  .gate b { font-size:1.15rem; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:10px; margin-block:16px; }
+  .card { background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:14px; }
+  .card b { display:block; font-size:1.45rem; color:var(--accent); }
+  .card span { color:var(--muted); font-size:.9rem; }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-block: 18px; border-block-end:1px solid var(--edge); padding-block-end:12px; }
+  nav.tabs button { min-height:44px; padding:8px 14px; border-radius:999px; border:1px solid var(--edge); background:transparent; color:var(--text); cursor:pointer; font:inherit; }
+  nav.tabs button[aria-selected="true"] { background:var(--accent); color:#10120d; border-color:var(--accent); font-weight:700; }
+  section.panel { display:none; }
+  section.panel.active { display:block; }
+  table { width:100%; border-collapse:collapse; margin-block:12px; font-size:.93rem; }
+  th, td { text-align:start; vertical-align:top; padding:9px 10px; border-block-end:1px solid var(--edge); }
+  th { color:var(--accent); font-weight:700; }
+  .wrap { overflow-x:auto; border:1px solid var(--edge); border-radius:10px; background:var(--panel); padding:4px; }
+  ul, ol { padding-inline-start: 20px; margin-block: 0 12px; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; background:#0a0c08; padding:1px 5px; border-radius:4px; direction:ltr; display:inline-block; }
+  .note { border:1px solid var(--edge); background:var(--panel); padding:12px 14px; border-radius:10px; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:12px; }
+  input[type="search"] { width:100%; min-height:44px; padding:10px 12px; border-radius:8px; border:1px solid var(--edge); background:var(--panel); color:var(--text); font:inherit; margin-block:10px; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; border:1px solid var(--edge); font-size:.82rem; color:var(--muted); }
+  footer { color: var(--muted); font-size: .88rem; border-block-start:1px solid var(--edge); }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">BRIGHT AI — SEO-13 · AI Ledger</p>
+  <h1>تقرير سلطة البحث والأدلة لمنتج AI Ledger</h1>
+  <p>مراجعة محلية على HEAD <code>ab6cc27aca9f9d31114938ed8d35eaa29958ddfe</code> مع تغييرات working tree غير ملتزمة. لا نشر ولا commit ولا نتائج خارجية مُختلقة.</p>
+  <div class="gates">
+    <div class="gate"><strong>LOCAL_EXECUTION_GATE</strong><b class="ok">PASS</b></div>
+    <div class="gate"><strong>LOCAL_VERIFICATION_STATUS</strong><b class="ok">COMPLETE</b></div>
+    <div class="gate"><strong>EXTERNAL_MEASUREMENT_STATUS</strong><b class="warn">PARTIAL</b></div>
+    <div class="gate"><strong>سجل القبول S13-01..48</strong><b>40 PASS · 6 PARTIAL · 2 BLOCKED</b></div>
+  </div>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><b>6878</b><span>كلمة عربية في قبول المنتجات (كانت 5031)</span></div>
+    <div class="card"><b>5.5579%</b><span>السلطة السياقية لـLedger (كانت 3.5380%)</span></div>
+    <div class="card"><b>27</b><span>مصدرًا تحريريًا (كان 21)</span></div>
+    <div class="card"><b>19</b><span>مرسًى فريدًا (كان 15)</span></div>
+    <div class="card"><b>12</b><span>سؤالًا شائعًا مرئيًا في FAQPage</span></div>
+    <div class="card"><b>14</b><span>ظهورًا لصفحة Ledger في GSC 365d · 0 نقرة</span></div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="أقسام التقرير">
+    <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">نظرة عامة</button>
+    <button role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false">البيانات والكلمات</button>
+    <button role="tab" id="tab-authority" aria-controls="panel-authority" aria-selected="false">السلطة والروابط</button>
+    <button role="tab" id="tab-capabilities" aria-controls="panel-capabilities" aria-selected="false">القدرات والحدود</button>
+    <button role="tab" id="tab-lifecycle" aria-controls="panel-lifecycle" aria-selected="false">دورة الأدلة</button>
+    <button role="tab" id="tab-competitors" aria-controls="panel-competitors" aria-selected="false">المنافسون</button>
+    <button role="tab" id="tab-tests" aria-controls="panel-tests" aria-selected="false">الاختبارات</button>
+    <button role="tab" id="tab-external" aria-controls="panel-external" aria-selected="false">الحدود الخارجية</button>
+  </nav>
+
+  <section class="panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <h2>ما نُفذ فعليًا</h2>
+    <ul>
+      <li>تصحيح ادعاءات القدرات في محتوى Ledger لتطابق الكود: لا بحث لغة طبيعية منفصل، Secure Chat ليس مصدر أحداث، أدوات AI استشارية ولا تثبت السلامة التشفيرية.</li>
+      <li>إضافة أقسام قابلة للاستشهاد: <code>#evidence-lifecycle</code> و<code>#capability-boundaries</code> و<code>#evidence-resources</code>.</li>
+      <li>إضافة 8 أسئلة شائعة موثقة (12 إجمالًا) ومورد عربي قابل للتنزيل: <a href="../../../public/resources/ai-evidence-register-checklist.md">قائمة تحقق سجل أدلة الذكاء الاصطناعي</a>.</li>
+      <li>إضافة 6 روابط تحريرية من أدلة الأدلة والحوكمة والمخاطر والقطاعات إلى Ledger دون حذف روابط المنتجات الأخرى.</li>
+      <li>تغطية قياس صفحة Ledger بالأحداث الثابتة الموجودة دون إرسال محتوى الأدلة أو السجلات.</li>
+      <li>إغلاق نواقص SEO-12 المحلية: قبول المنتجات الخمسة، PG18 معزول، 6 مقاسات، بصريات، أمان، وصول، أداء.</li>
+    </ul>
+    <div class="note">Title وH1 وCanonical وDescription لصفحة Ledger بقيت كما هي حرفيًا. لم تُعدل APIs ولا المخططات ولا التشفير ولا سياسات الاحتفاظ ولا المصادقة ولا الأسعار.</div>
+    <h2>المخرجات الرئيسية</h2>
+    <ul>
+      <li><a href="SEO-13-LEDGER-AUTHORITY-REPORT.md">تقرير السلطة التفصيلي</a> · <a href="SEO-13-EXECUTIVE-SUMMARY.md">الملخص التنفيذي</a></li>
+      <li><a href="SEO-13-ACCEPTANCE.json">سجل القبول S13-01..48</a> · <a href="REGRESSION-TEST-RESULTS.json">نتائج الاختبارات</a></li>
+      <li><a href="LEDGER-PRODUCT-CAPABILITY-MATRIX.csv">مصفوفة القدرات</a> · <a href="LEDGER-CLAIM-VERIFICATION.csv">التحقق من الادعاءات</a> · <a href="LEDGER-INTEGRITY-MECHANISM-AUDIT.json">تدقيق آليات السلامة</a></li>
+      <li><a href="SEO-12-VERIFICATION-GATE.json">بوابة تحقق SEO-12</a> · <a href="../SEO-12/LOCAL-VERIFICATION-CLOSURE.json">إغلاق SEO-12</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+    <h2>GSC — صفحة /products/ledger/</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>الفترة</th><th>الظهور</th><th>النقرات</th><th>CTR</th><th>متوسط الموضع</th></tr></thead>
+      <tbody>
+        <tr><td>7 أيام</td><td>9</td><td>0</td><td>0%</td><td>16.33</td></tr>
+        <tr><td>28 يومًا</td><td>14</td><td>0</td><td>0%</td><td>13.29</td></tr>
+        <tr><td>90 يومًا</td><td>14</td><td>0</td><td>0%</td><td>13.29</td></tr>
+        <tr><td>180 يومًا</td><td>14</td><td>0</td><td>0%</td><td>13.29</td></tr>
+        <tr><td>365 يومًا</td><td>14</td><td>0</td><td>0%</td><td>13.29</td></tr>
+      </tbody>
+    </table></div>
+    <p>الفترات 28–365 متطابقة فلا يُستنتج اتجاه. الاستعلام الوحيد: «سجل الذكاء الاصطناعي» 4 ظهور وموضع 8، السعودية فقط (كمبيوتر 1@9، جوال 3@7.67). العنوان التاريخي <code>/solutions/ai-audit-trail/</code> يحوّل 301 إلى الصفحة الرسمية وما زال له 52 ظهورًا في 365 يومًا.</p>
+    <h2>تصفية عينة من الكلمات</h2>
+    <label for="kwFilter">ابحث في العينة</label>
+    <input id="kwFilter" type="search" placeholder="مثال: تدقيق، AI، evidence">
+    <div class="wrap"><table id="kwTable">
+      <thead><tr><th>الكلمة</th><th>المجموعة</th><th>النية</th><th>الوجهة</th><th>المقاييس</th></tr></thead>
+      <tbody>
+        <tr><td>نظام سجل تدقيق الذكاء الاصطناعي</td><td>Commercial</td><td>commercial</td><td>/products/ledger/</td><td>UNKNOWN</td></tr>
+        <tr><td>سجل تدقيق الذكاء الاصطناعي</td><td>Audit Trail</td><td>informational</td><td>/products/ledger/ + /knowledge/ai-audit-trail/</td><td>UNKNOWN</td></tr>
+        <tr><td>تتبع قرارات الذكاء الاصطناعي</td><td>Decision Traceability</td><td>informational</td><td>/products/ledger/ + /knowledge/ai-audit-trail/</td><td>UNKNOWN</td></tr>
+        <tr><td>التحقق من سلامة الأدلة الرقمية</td><td>Evidence Integrity</td><td>informational-commercial</td><td>/knowledge/ai-audit-trail/ + /products/ledger/</td><td>UNKNOWN</td></tr>
+        <tr><td>سجل تدقيق وكلاء الذكاء الاصطناعي</td><td>AI Agent Governance</td><td>commercial-investigational</td><td>/products/ledger/#capability-boundaries</td><td>UNKNOWN</td></tr>
+        <tr><td>تدقيق أنظمة الذكاء الاصطناعي في السعودية</td><td>Saudi Market</td><td>commercial-investigational</td><td>/products/ledger/</td><td>UNKNOWN</td></tr>
+        <tr><td>AI Audit Trail Software</td><td>Commercial</td><td>commercial</td><td>/products/ledger/</td><td>UNKNOWN</td></tr>
+        <tr><td>Evidence Integrity</td><td>Evidence Integrity</td><td>informational-commercial</td><td>/knowledge/ai-audit-trail/ + /products/ledger/</td><td>UNKNOWN</td></tr>
+        <tr><td>AI Compliance Evidence</td><td>Compliance and Investigation</td><td>informational-commercial</td><td>/knowledge/ai-audit-trail/ + /governance-lab/evidence-verification/</td><td>UNKNOWN</td></tr>
+        <tr><td>AI Agent Audit Trail</td><td>AI Agent Governance</td><td>commercial-investigational</td><td>/products/ledger/#capability-boundaries</td><td>UNKNOWN</td></tr>
+        <tr><td>سجل الذكاء الاصطناعي</td><td>GSC observed</td><td>informational</td><td>/products/ledger/</td><td>4 ظهور · موضع 8</td></tr>
+        <tr><td>سجل ai</td><td>GSC historical URL</td><td>informational</td><td>/products/ledger/ (301)</td><td>41 ظهور · موضع 6.24</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pill">قاعدة الكاملة: 50 كلمة + 3 مستبعدة (محاسبة مالية/عملات رقمية) في <a href="LEDGER-KEYWORD-UNIVERSE.csv">LEDGER-KEYWORD-UNIVERSE.csv</a>. أحجام البحث وCPC والصعوبة UNKNOWN لعدم توفر الأدوات.</p>
+  </section>
+
+  <section class="panel" id="panel-authority" role="tabpanel" aria-labelledby="tab-authority">
+    <h2>السلطة السياقية الداخلية (محاكاة SEO-09)</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>المنتج</th><th>قبل</th><th>بعد</th><th>التغير</th><th>المصادر</th><th>المراسي</th><th>العمق</th></tr></thead>
+      <tbody>
+        <tr><td>Ledger</td><td>3.5380%</td><td>5.5579%</td><td class="ok">+2.0199</td><td>21 → 27</td><td>15 → 19</td><td>1 → 1</td></tr>
+        <tr><td>Firewall</td><td>3.8136%</td><td>3.2266%</td><td class="warn">-0.5870</td><td>25 → 25</td><td>18 → 18</td><td>1 → 1</td></tr>
+        <tr><td>Risk Engine</td><td>3.9889%</td><td>3.7060%</td><td class="warn">-0.2829</td><td>27 → 27</td><td>14 → 14</td><td>1 → 1</td></tr>
+        <tr><td>Human Gate</td><td>4.5530%</td><td>4.4995%</td><td>-0.0535</td><td>23 → 23</td><td>21 → 21</td><td>1 → 1</td></tr>
+        <tr><td>Secure Chat</td><td>2.6886%</td><td>2.6499%</td><td>-0.0387</td><td>17 → 17</td><td>12 → 12</td><td>1 → 1</td></tr>
+      </tbody>
+    </table></div>
+    <p>هذه محاكاة للروابط الداخلية فقط، وليست ترتيبًا خارجيًا. لم تُحذف مصادر أو مراسي من المنتجات الأخرى؛ التغير redistribution.</p>
+    <h2>المصادر الستة الجديدة</h2>
+    <ul>
+      <li>/knowledge/ai-inventory-register/</li>
+      <li>/knowledge/ai-governance-committee-raci/</li>
+      <li>/knowledge/ai-vendor-assessment/</li>
+      <li>/knowledge/data-classification-for-ai/</li>
+      <li>/knowledge/ai-governance-financial-sector/</li>
+      <li>/knowledge/ai-governance-healthcare/</li>
+    </ul>
+    <div class="note">الروابط الخلفية غير مقاسة (BLOCKED). لا يُدعى أي referring domain أو ترتيب.</div>
+  </section>
+
+  <section class="panel" id="panel-capabilities" role="tabpanel" aria-labelledby="tab-capabilities">
+    <h2>مثبت / غير مثبت</h2>
+    <div class="grid2">
+      <div class="gate"><h3 class="ok">مطبق ويمكن فحصه</h3><ul>
+        <li>مصادر أحداث: Firewall، Human Gate، Risk Engine، Kernel، مختبر Ledger.</li>
+        <li>SHA-256 chain v2 + Ed25519 لكل حدث + إدارة مفاتيح ACTIVE/RETIRED/REVOKED.</li>
+        <li>Append-only triggers + قيود قاعدة بيانات + RLS + أدوار.</li>
+        <li>تصدير موقّع ومنقّح + فاحص خارجي + anchors محلية اختيارية.</li>
+        <li>سياسة احتفاظ كمرجع يقدمه المشغّل + حدث تدقيق للتصدير.</li>
+      </ul></div>
+      <div class="gate"><h3 class="bad">غير مثبت أو غير مدعوم</h3><ul>
+        <li>Secure Chat ليس مصدر أحداث في عقد Ledger الحالي.</li>
+        <li>لا blockchain ولا طابع زمني خارجي ولا حماية ضد مسؤول عليا.</li>
+        <li>لا يثبت اكتمال الذيل ولا صدق المصدر/الساعة ولا الحجية القانونية.</li>
+        <li>لا واجهة حذف أو legal hold أو مدة احتفاظ افتراضية.</li>
+        <li>لا بحث لغة طبيعية منفصل؛ قدرات AI استشارية وتتطلب إعدادًا.</li>
+      </ul></div>
+    </div>
+    <p>تفاصيل 32 قدرة:</p>
+    <ul>
+      <li><a href="LEDGER-PRODUCT-CAPABILITY-MATRIX.csv">LEDGER-PRODUCT-CAPABILITY-MATRIX.csv</a></li>
+      <li><a href="LEDGER-INTEGRITY-MECHANISM-AUDIT.json">LEDGER-INTEGRITY-MECHANISM-AUDIT.json</a></li>
+      <li><a href="LEDGER-PRIVACY-CLAIM-AUDIT.json">LEDGER-PRIVACY-CLAIM-AUDIT.json</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-lifecycle" role="tabpanel" aria-labelledby="tab-lifecycle">
+    <h2>دورة الأدلة الثمانية</h2>
+    <ol>
+      <li><strong>الحدث:</strong> خدمة المصدر تنتج نوع حدث معتمدًا ضمن عقد AIGAS.</li>
+      <li><strong>الالتقاط:</strong> الخادم يربط الفاعل والمؤسسة والمصدر ومرجع القرار ونسخة السياسة ومفتاح منع التكرار.</li>
+      <li><strong>السياق:</strong> allowlist لكل مصدر، حد 1024 بايت، لا نص طلب أو مخرج.</li>
+      <li><strong>السجل:</strong> قفل لكل مؤسسة، تسلسل، بصمة SHA-256 v2، توقيع Ed25519، رفض تحديث/حذف/اقتطاع.</li>
+      <li><strong>الربط:</strong> معرّف ارتباط ومرجع قرار/طلب/أصل/تقييم/تدقيق؛ الربط ليس سببية.</li>
+      <li><strong>التحقق:</strong> VERIFIED / UNVERIFIED / BLOCKED على البادئة الموردة مع فاحص خارجي.</li>
+      <li><strong>المراجعة:</strong> عرض وتصفية حسب الدور؛ التحليل الذكي استشاري ولا يعدّل الدليل.</li>
+      <li><strong>التصدير:</strong> حزمة موقعة أو منقّحة + مرجع سياسة احتفاظ + حدث تدقيق.</li>
+    </ol>
+    <p>الملف التفصيلي: <a href="LEDGER-EVIDENCE-LIFECYCLE.json">LEDGER-EVIDENCE-LIFECYCLE.json</a> · المصفوفة: <a href="LEDGER-EVIDENCE-CONTROL-MATRIX.csv">LEDGER-EVIDENCE-CONTROL-MATRIX.csv</a>.</p>
+  </section>
+
+  <section class="panel" id="panel-competitors" role="tabpanel" aria-labelledby="tab-competitors">
+    <h2>قراءة المنافسين (مصادر رسمية مباشرة)</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>المنصة</th><th>الفئة</th><th>منافس مباشر؟</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>IBM watsonx.governance</td><td>حوكمة AI / GRC واسعة</td><td>جزئي</td><td>مرئية واحتواء ومساءلة مستمرة؛ منصة أوسع من طبقة أدلة.</td></tr>
+        <tr><td>Credo AI</td><td>منصة حوكمة AI</td><td>جزئي</td><td>سجل وسياسات ومخاطر وأدلة وتقارير؛ أقرب فئة منصة.</td></tr>
+        <tr><td>Holistic AI</td><td>منصة حوكمة AI</td><td>جزئي</td><td>اختبار ومراقبة وضوابط وأدلة تدقيق كجزء من المنصة.</td></tr>
+        <tr><td>OneTrust AI Governance</td><td>ثقة/خصوصية/حوكمة</td><td>جزئي</td><td>جرد ومخاطر وحواجز وأدلة؛ منصة عريضة.</td></tr>
+        <tr><td>Microsoft Purview</td><td>أمن/حوكمة بيانات</td><td>لا (مجاور)</td><td>تصنيف وحماية بيانات وامتثال.</td></tr>
+        <tr><td>ModelOp</td><td>دورة حياة AI</td><td>لا/جزئي</td><td>نظام سجل وأتمتة تسليم.</td></tr>
+        <tr><td>Fiddler AI</td><td>رصد/إنفاذ AI</td><td>لا (مجاور)</td><td>مراقبة وتقييم وحواجز ومساءلة.</td></tr>
+        <tr><td>Arthur AI</td><td>مرشح</td><td>غير متحقق</td><td>لم تُفحص في هذه المرحلة.</td></tr>
+      </tbody>
+    </table></div>
+    <p>التفاصيل في <a href="LEDGER-COMPETITOR-INTELLIGENCE.csv">LEDGER-COMPETITOR-INTELLIGENCE.csv</a>. هذه ليست نتائج ترتيب Google؛ SERP الحية غير متاحة.</p>
+  </section>
+
+  <section class="panel" id="panel-tests" role="tabpanel" aria-labelledby="tab-tests">
+    <h2>نتائج الاختبار النهائية</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>الفحص</th><th>النتيجة</th><th>التفصيل</th></tr></thead>
+      <tbody>
+        <tr><td>build / typecheck</td><td class="ok">PASS</td><td>0 errors · 0 warnings · 21 hints</td></tr>
+        <tr><td>test:seo</td><td class="ok">PASS</td><td>48/48</td></tr>
+        <tr><td>seo:verify</td><td class="ok">PASS</td><td>83 صفحة · 1192 رابطًا · 509 تحويلًا · 0 مانع</td></tr>
+        <tr><td>test:links</td><td class="ok">PASS</td><td>20/20</td></tr>
+        <tr><td>Product Marketing Acceptance</td><td class="ok">PASS</td><td>5 منتجات × 390/1440 · Ledger 6878 كلمة</td></tr>
+        <tr><td>Human Gate PG18 معزول</td><td class="ok">PASS</td><td>96 pass · 1 skip خارجي · 0 fail</td></tr>
+        <tr><td>Ledger PG18 معزول</td><td class="ok">PASS</td><td>18 pass · restore PASS منفصلًا</td></tr>
+        <tr><td>Responsive E2E</td><td class="ok">PASS</td><td>320–1920 · بلا overflow · التفاعل يعمل</td></tr>
+        <tr><td>Visual regression</td><td class="ok">PASS</td><td>4 منتجات مطابقة بالبكسل · Ledger بلا overflow</td></tr>
+        <tr><td>Security smoke</td><td class="ok">PASS</td><td>87 مستندًا + APIs + CSP</td></tr>
+        <tr><td>Accessibility smoke</td><td class="ok">PASS</td><td>10 صفحات · 0 failures · Ledger axe 0</td></tr>
+        <tr><td>Performance</td><td class="ok">PASS</td><td>83 صفحة · 0 failures · Ledger lab LCP 44ms · CLS 0.002</td></tr>
+        <tr><td>Analytics + journey</td><td class="ok">PASS</td><td>16 pass/1 skip خارجي · ledger events PASS</td></tr>
+      </tbody>
+    </table></div>
+    <p>السجل الكامل: <a href="REGRESSION-TEST-RESULTS.json">REGRESSION-TEST-RESULTS.json</a>.</p>
+  </section>
+
+  <section class="panel" id="panel-external" role="tabpanel" aria-labelledby="tab-external">
+    <h2>ما لم يُقس خارجيًا</h2>
+    <ul>
+      <li><span class="bad">BLOCKED</span> أحجام البحث/CPC/الصعوبة — الأدوات تحتاج أرصدة؛ لم تُشترَ.</li>
+      <li><span class="bad">BLOCKED</span> الروابط الخلفية — لا API/مشروع متصل.</li>
+      <li><span class="bad">BLOCKED</span> GA4 — HTTP 403 صلاحيات غير كافية.</li>
+      <li><span class="bad">BLOCKED</span> محركات GEO (ChatGPT Search، Google AI Overviews/AI Mode، Gemini، Perplexity، Copilot) — لا وصول مصادق؛ لا اقتباسات مختلقة.</li>
+      <li><span class="warn">PARTIAL</span> GSC — epochs فقط؛ searchAppearance بلا صفوف؛ لا فصل Web/AI.</li>
+      <li><span class="bad">NOT RUN</span> الترتيب بعد النشر وCWV الميداني والتحويل الفعلي — تحتاج نشرًا وموافقة المالك.</li>
+    </ul>
+    <p>التفاصيل في <a href="EXTERNAL-DEPENDENCIES.csv">EXTERNAL-DEPENDENCIES.csv</a> و<a href="LOCAL-BLOCKERS-REGISTER.json">LOCAL-BLOCKERS-REGISTER.json</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>BRIGHTAI · SEO-13 AI Ledger · تقرير محلي تفاعلي. جميع الأرقام مأخوذة من ملفات الأدلة داخل <code>Audit/SEO-MASTER/SEO-13/</code>. لا يمثل هذا التقرير ضمانًا لترتيب أو امتثال أو حجية قانونية.</p>
+</footer>
+<script>
+  const tabs = [...document.querySelectorAll('nav.tabs button')];
+  const panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
+  function activate(index) {
+    tabs.forEach((b, i) => {
+      const on = i === index;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      panels[i].classList.toggle('active', on);
+    });
+  }
+  tabs.forEach((b, i) => {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', () => activate(i));
+    b.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowLeft' ? 1 : -1;
+        const next = (i + dir + tabs.length) % tabs.length;
+        tabs[next].focus(); activate(next);
+      }
+    });
+  });
+  const filter = document.getElementById('kwFilter');
+  filter?.addEventListener('input', () => {
+    const q = filter.value.trim().toLowerCase();
+    document.querySelectorAll('#kwTable tbody tr').forEach(row => {
+      row.hidden = q && !row.textContent.toLowerCase().includes(q);
+    });
+  });
+</script>
+</body>
+</html>

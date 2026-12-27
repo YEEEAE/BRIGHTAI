@@ -1,0 +1,24 @@
+{
+  "blocking_local": [],
+  "partial_local": [
+    "Legal applicability of PDPL/NCA/NDMO/sector obligations requires qualified review; artifact is a mapping not legal advice.",
+    "Historical SEO-12 evidence folder absent; fresh local evidence captured instead.",
+    "Visual diff of Ledger first screen at 320/390 shows 3.5-3.8% pixel change below y=721px; no overflow; 768-1920 identical.",
+    "Production deployment, real crawl of changed pages, field Core Web Vitals, and real-user accessibility remain external verification."
+  ],
+  "external": [
+    "Keyword volume/CPC/difficulty providers unavailable (HYPD/Keyword Tool/paid APIs).",
+    "Backlink API unavailable; no referring-domain audit.",
+    "GA4 API 403 insufficient authentication scopes.",
+    "GEO engines (ChatGPT Search, Google AI Overviews/AI Mode, Gemini, Perplexity, Copilot) not accessible in this environment.",
+    "SERP features/competitor ranking positions not measured; web search provider returned HTTP 402.",
+    "GSC searchAppearance returned 0 rows; Web vs Generative AI split unavailable.",
+    "Post-deployment ranking/CTR/trial conversion data unavailable until owner publishes."
+  ],
+  "environment_constraints": {
+    "node": "22.23.5 (pinned)",
+    "postgres_used": "PostgreSQL 18.6 local Homebrew cluster (isolated on 5456); system default 5432 was PG16.9 and unused",
+    "docker": "daemon not running (not needed)",
+    "deploy": "not allowed without owner approval"
+  }
+}

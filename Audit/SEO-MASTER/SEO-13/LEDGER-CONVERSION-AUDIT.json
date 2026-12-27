@@ -1,0 +1,51 @@
+{
+  "auditedAt": "2026-12-27T19:08:58.876Z",
+  "journey": [
+    "Search landing",
+    "Product page",
+    "Evidence understanding",
+    "Verification demo (lab)",
+    "Trial start",
+    "Qualified lead"
+  ],
+  "steps": [
+    {
+      "step": "Search -> Product page",
+      "verified": "GSC 14 impressions/365d, 0 clicks; title/description/canonical protected",
+      "status": "MEASURED LOW VOLUME"
+    },
+    {
+      "step": "Product page clarity",
+      "verified": "Page improved with positioning, lifecycle, boundaries, resources; 6878 Arabic words acceptance scope; local pixel/layout checks pass",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "step": "Demo interaction",
+      "verified": "Evidence explorer 3 events, radio change works, product_demo_used event now instrumented for ledger; product-search-journey PASS",
+      "status": "VERIFIED LOCALLY"
+    },
+    {
+      "step": "Trial CTA",
+      "verified": "Link to /app/lab/ledger/ present; lab route 302 -> sign-in with noindex (product-marketing acceptance); Trial 48h policy unchanged",
+      "status": "VERIFIED LOCALLY"
+    },
+    {
+      "step": "Conversion rate",
+      "verified": "No GA4/CRM conversion data available (GA4 403; trial events server-side not queried)",
+      "status": "UNKNOWN"
+    }
+  ],
+  "changesMade": [
+    "Added downloadable checklist CTA (no login)",
+    "Added related lab guide links",
+    "Added analytics events for ledger product page (product_engaged, product_demo_used, trial_cta_clicked, product_contact_clicked) using existing fixed schema"
+  ],
+  "boundariesRespected": [
+    "No pricing change",
+    "No lab/auth function change",
+    "No login requirement added to checklist"
+  ],
+  "limitations": [
+    "Lead quality and trial conversion rates are unmeasured; no causal claims."
+  ]
+}

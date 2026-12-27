@@ -1,0 +1,134 @@
+{
+  "capturedAt": "2026-12-27T19:08:58.876Z",
+  "scope": "src/server/ledger/*, migrations/0003/0013/0057, public/downloads verifiers, tests/ledger*.test.mjs",
+  "mechanisms": [
+    {
+      "mechanism": "Hashing",
+      "present": true,
+      "detail": "SHA-256 over canonical JSON array of event fields; metadata keys sorted; UTC ISO timestamp; lowercase hex.",
+      "evidence": [
+        "src/server/ledger/core.mjs",
+        "tests/ledger.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Hash chain",
+      "present": true,
+      "detail": "Per-tenant sequence_no and previous_hash; profile aigas-ledger-sha256-chain-v2; genesis previous_hash null; DB FK and insert trigger guard.",
+      "evidence": [
+        "migrations/0003_aigas_ledger.sql",
+        "migrations/0013_aigas_ledger_five_state_and_chain_guard.sql",
+        "tests/ledger-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Digital signatures",
+      "present": true,
+      "detail": "Ed25519 per-event signature stored in aigas_ld_event_signatures; keyring supports ACTIVE/RETIRED/REVOKED and validity windows; signed export uses Ed25519 over bundle payload.",
+      "evidence": [
+        "src/server/ledger/signing.mjs",
+        "tests/ledger-signing-keys.test.mjs",
+        "tests/ledger-signed-export.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Append-only records",
+      "present": true,
+      "detail": "BEFORE UPDATE OR DELETE and BEFORE TRUNCATE triggers raise exception; runtime grants SELECT/INSERT; no update/delete API.",
+      "evidence": [
+        "migrations/0003",
+        "migrations/0057",
+        "tests/ledger-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Verification receipts",
+      "present": true,
+      "detail": "verify endpoint returns result/state/reasons/chain/signature/anchoring facts; stored events are never mutated by candidate verification.",
+      "evidence": [
+        "src/server/ledger/service.mjs",
+        "scripts/ledger.ts",
+        "tests/ledger-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Database constraints",
+      "present": true,
+      "detail": "CHECK constraints on source/event_type/metadata allowlist/1024 bytes/reference UUIDs/hash format/sequence; UNIQUE tenant+sequence, tenant+source+idempotency, tenant+hash; FK parent hash; RLS.",
+      "evidence": [
+        "migrations/0003_aigas_ledger.sql",
+        "tests/ledger-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Access controls",
+      "present": true,
+      "detail": "requireProductAccess + OWNER/ADMIN/MEMBER role check + tenantGuard/workspace selector; API no-store/noindex; origin check on POST; body schema validation.",
+      "evidence": [
+        "src/server/ledger/service.mjs",
+        "src/server/ledger/http.mjs",
+        "tests/ledger-db.test.mjs",
+        "tests/ledger.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Operator local anchors",
+      "present": true,
+      "detail": "Optional aigas_ld_anchors; separate ANCHOR key role; scope OPERATOR_LOCAL; append-only triggers; verified bindings on export.",
+      "evidence": [
+        "src/server/ledger/anchor.mjs",
+        "migrations/0057",
+        "tests/ledger-anchor-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "Redacted export",
+      "present": true,
+      "detail": "aigas-ledger-redacted-v1 contains only event id/tenant/sequence/previous/integrity hash + signature; removes metadata/actor/source/timestamp/idempotency.",
+      "evidence": [
+        "src/server/ledger/redacted-export.mjs",
+        "tests/ledger-db.test.mjs"
+      ]
+    },
+    {
+      "mechanism": "External timestamp / public ledger / blockchain",
+      "present": false,
+      "detail": "No external anchoring, no transparency log, no blockchain.",
+      "evidence": [
+        "anchor.mjs comments; verifier limitations"
+      ]
+    },
+    {
+      "mechanism": "Legal hold / deletion workflow",
+      "present": false,
+      "detail": "Retention is an operator-supplied reference; no deletion API or hold state.",
+      "evidence": [
+        "retention.mjs"
+      ]
+    },
+    {
+      "mechanism": "Admin-proof storage",
+      "present": false,
+      "detail": "Privileged database administrator can still rewrite schema/triggers or entire chain; verifier cannot detect full supplied-chain rewrite.",
+      "evidence": [
+        "public/downloads/aigas-ledger-verifier.mjs limitations",
+        "service.mjs limitations"
+      ]
+    }
+  ],
+  "terminology": {
+    "Tambper-evident note": "Use \"tamper-evident within key custody and append-only constraints\" not \"tamper-proof\".",
+    "tamper_evident": "APPLICABLE within stated scope: changes to stored rows or chain/signature are detectable on verification.",
+    "tamper_resistant": "NOT CLAIMED: no admin-proof storage or independent external anchor.",
+    "append_only": "IMPLEMENTED at application and database-trigger level for runtime role; not immutable against privileged schema changes.",
+    "immutable": "NOT CLAIMED.",
+    "cryptographically_verified": "PARTIAL: hashes/signatures/anchors verify technical consistency of supplied prefix; not source/clock/legal truth.",
+    "blockchain": "NOT IMPLEMENTED / NOT CLAIMED."
+  },
+  "limits_stated_by_verifier": "No independent signature or external anchor without signed verifier and trusted anchor key; cannot prove source truth, timestamp truth, omitted tail, legal validity, or detect an administrator rewriting the entire supplied chain; no retention guarantee.",
+  "verification_results": {
+    "integrity_tests": "tests/ledger-db.test.mjs 18 pass / 1 skipped in single-DB mode",
+    "restore_test": "tests/ledger-anchor-restore.test.mjs 1 pass on distinct PG18.6 DBs",
+    "skipped_review": "single-DB skip requires distinct source/target DBs; rerun separately PASS"
+  }
+}

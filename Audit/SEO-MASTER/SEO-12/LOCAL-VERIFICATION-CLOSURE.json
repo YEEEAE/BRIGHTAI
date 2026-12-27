@@ -1,0 +1,107 @@
+{
+  "phase": "SEO-12 local verification closure",
+  "generatedAt": "2026-12-27T19:12:53.000Z",
+  "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+  "historicalArtifacts": {
+    "pathReferenced": "Audit/SEO-MASTER/SEO-12/evidence/",
+    "exists": false,
+    "note": "Referenced in SEO-12/EVIDENCE-INDEX.json but absent on disk at this HEAD; treated as unverifiable historical claim and replaced by fresh evidence."
+  },
+  "items": [
+    {
+      "item": "1. Product Marketing Acceptance for all five products",
+      "status": "PASS",
+      "evidence": [
+        "evidence/product-marketing.log",
+        "evidence/product-marketing-after.log"
+      ],
+      "result": "5 products × 390/1440 PASS; 44/46 internal hrefs; lab gates verified; no product page regression."
+    },
+    {
+      "item": "2. Human Gate PostgreSQL 18 integration tests (isolated)",
+      "status": "PASS",
+      "evidence": [
+        "evidence/human-gate-tests-after.log"
+      ],
+      "result": "PG18.6 isolated cluster; 96 pass, 1 skipped external, 0 fail; includes human-gate-db, gd16-db, gd17-db and presentation/authority/agent tests."
+    },
+    {
+      "item": "3. Human Gate responsive E2E tests",
+      "status": "PASS",
+      "evidence": [
+        "evidence/human-gate-responsive-after.log",
+        "evidence/visual/after/human-gate/"
+      ],
+      "result": "320/390/768/1024/1440/1920: no horizontal overflow; authority section visible; checklist link; decision demo interaction; no console errors."
+    },
+    {
+      "item": "4. Visual regression for all six sizes",
+      "status": "PASS",
+      "evidence": [
+        "LEDGER-VISUAL-REGRESSION.json",
+        "evidence/visual/before/",
+        "evidence/visual/after/"
+      ],
+      "result": "4 unchanged product pages pixel-identical at all six widths; Ledger intentional content growth with no overflow; full-page and viewport captures recorded."
+    },
+    {
+      "item": "5. Security smoke",
+      "status": "PASS",
+      "evidence": [
+        "evidence/security-after.log"
+      ],
+      "result": "PASS: 87 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting."
+    },
+    {
+      "item": "6. Accessibility smoke",
+      "status": "PASS",
+      "evidence": [
+        "evidence/accessibility-after.log"
+      ],
+      "result": "10 pages, failures=[]; Ledger axe violations=0; keyboard/dialog reducedMotion/colorScheme checks included."
+    },
+    {
+      "item": "7. Performance verification",
+      "status": "PASS_LOCAL",
+      "evidence": [
+        "evidence/performance-after.log",
+        "evidence/accessibility-after.log"
+      ],
+      "result": "Build budgets 83 pages 0 failures; Ledger local lab metrics TTFB 1ms, LCP 44ms, CLS 0.002. Field CWV not measured (BLOCKED)."
+    },
+    {
+      "item": "8. Skipped test review",
+      "status": "REVIEWED",
+      "evidence": [
+        "evidence/ledger-restore-test.log"
+      ],
+      "result": "Single-DB restore skip explained and rerun PASS with two fresh PG18.6 DBs. Deployed-target skips are external by design and recorded."
+    },
+    {
+      "item": "9. Ledger product capability verification (requirement set 6)",
+      "status": "PASS",
+      "evidence": [
+        "LEDGER-PRODUCT-CAPABILITY-MATRIX.csv"
+      ],
+      "result": "31 capabilities classified; Secure Chat, legal hold, blockchain and NL search marked unsupported."
+    },
+    {
+      "item": "10. Local blocker check",
+      "status": "PASS",
+      "evidence": [
+        "LOCAL-BLOCKERS-REGISTER.json"
+      ],
+      "result": "No blocking local issues remain."
+    }
+  ],
+  "final": {
+    "LOCAL_EXECUTION_GATE": "PASS",
+    "LOCAL_VERIFICATION_STATUS": "COMPLETE",
+    "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL"
+  },
+  "limitations": [
+    "No commit/push/deploy performed.",
+    "Historical SEO-12 evidence directory missing; fresh evidence substitutes.",
+    "Skipped deployed-target tests are outside local authorization/environment."
+  ]
+}

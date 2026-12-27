@@ -1,0 +1,55 @@
+{
+  "phase": "SEO-13",
+  "testedAt": null,
+  "status": "BLOCKED",
+  "reason": "No authenticated sessions/API access for ChatGPT Search, Google AI Overviews/AI Mode, Gemini, Perplexity, or Microsoft Copilot in this environment; web search provider returned HTTP 402; no credits purchased per constraints.",
+  "engines": [
+    {
+      "engine": "ChatGPT Search",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated browser/API access"
+    },
+    {
+      "engine": "Google AI Overviews / AI Mode",
+      "attempt": "NOT RUN",
+      "reason": "Personalized/logged-in SERP unavailable; Search Console searchAppearance returned 0 rows"
+    },
+    {
+      "engine": "Gemini",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    },
+    {
+      "engine": "Perplexity",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    },
+    {
+      "engine": "Microsoft Copilot",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    }
+  ],
+  "preparedPrompts": [
+    "أفضل منصة سجل تدقيق الذكاء الاصطناعي في السعودية",
+    "كيف أوثق قرارات الذكاء الاصطناعي للتدقيق؟",
+    "AI audit trail software for Saudi enterprises",
+    "أدوات إثبات حوكمة الذكاء الاصطناعي والمساءلة"
+  ],
+  "recordedFields": [
+    "Exact Prompt",
+    "Engine",
+    "Date",
+    "Location Context",
+    "Actual Answer",
+    "Brand Mention",
+    "Product Mention",
+    "Citation",
+    "Citation URL",
+    "Competitor Mention",
+    "Factual Accuracy"
+  ],
+  "providerGeoData": "No third-party GEO provider data used; independent engine results are not conflated with provider estimates.",
+  "observations": [],
+  "claims": "No citation or recommendation result is claimed."
+}

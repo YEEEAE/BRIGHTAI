@@ -1,0 +1,111 @@
+{
+  "phase": "SEO-13",
+  "capturedAt": "2026-12-27T19:07:59.963Z",
+  "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+  "workingTree": "local changes not committed (owner approval required)",
+  "methodology": {
+    "pages": "public page registry + built dist/client HTML (83 indexable pages, 3 noindex HTML artifacts)",
+    "redirects": "seo:verify registry (509 redirects, 7 gone)",
+    "links": "internal-link-graph / SEO-09 PageRank method (scripts/seo-link-authority.mjs, scripts/seo12-authority.mjs)",
+    "words": "two distinct scopes: product-marketing-acceptance main Arabic words (5031 baseline) and seo-onpage-audit main words (6318 baseline); never compared across scopes",
+    "protectedKeywords": "29 keywords in Audit/SEO-MASTER/SEO-08/RANKING-PROTECTION-REGISTER.csv",
+    "storage": "evidence/before and evidence/after (HTML archives, JSON audits, screenshots)"
+  },
+  "before": {
+    "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+    "builtAt": "2026-12-27 (pre-change build)",
+    "publicPages": 83,
+    "sitemapPages": 83,
+    "redirects": 509,
+    "gone": 7,
+    "linksChecked": 1191,
+    "protectedKeywords": 29,
+    "ledger": {
+      "path": "/products/ledger/",
+      "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "h1": [
+        "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+      ],
+      "canonical": "https://brightai.live/products/ledger/",
+      "description": "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
+      "mainWordsOnpageScope": 6318,
+      "mainWordsAcceptanceScope": 5031,
+      "contextualAuthorityPct": 3.538,
+      "editorialSources": 21,
+      "uniqueAnchors": 15,
+      "clickDepth": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication x2"
+      ],
+      "faqCount": 4
+    },
+    "evidence": {
+      "html": "evidence/before/ledger-before.html",
+      "siteArchive": "evidence/before/html-before.tar.gz",
+      "onpage": "evidence/before/onpage-before.json",
+      "authority": "evidence/before/authority-before.json",
+      "visual": "evidence/visual/before/",
+      "sha256": {
+        "ledgerHtml": "2a0ad5eec90f5d415be784382ff1f47eb0b432128fd0c783be7b03ea32406fb0"
+      }
+    }
+  },
+  "after": {
+    "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+    "publicPages": 83,
+    "sitemapPages": 83,
+    "redirects": 509,
+    "gone": 7,
+    "linksChecked": 1192,
+    "protectedKeywords": 29,
+    "ledger": {
+      "path": "/products/ledger/",
+      "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "h1": [
+        "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+      ],
+      "canonical": "https://brightai.live/products/ledger/",
+      "description": "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
+      "mainWordsOnpageScope": 9101,
+      "mainWordsAcceptanceScope": 6878,
+      "contextualAuthorityPct": 5.5579,
+      "editorialSources": 27,
+      "uniqueAnchors": 19,
+      "clickDepth": 1,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication x2"
+      ],
+      "faqCount": 12,
+      "checklistDownload": "/resources/ai-evidence-register-checklist.md",
+      "newStableSections": [
+        "#evidence-lifecycle",
+        "#capability-boundaries",
+        "#evidence-resources"
+      ]
+    },
+    "evidence": {
+      "html": "evidence/after/ledger-after.html",
+      "siteArchive": "evidence/after/html-after.tar.gz",
+      "onpage": "evidence/after/onpage-after.json",
+      "authority": "evidence/after/authority-after.json",
+      "visual": "evidence/visual/after/",
+      "performance": "evidence/performance-after.json",
+      "sha256": {
+        "ledgerHtml": "a07056a43ff2f811c296e99371f579767c586e792cc7b7a78cd010b4e2cb6eaf"
+      }
+    }
+  },
+  "historicalGaps": [
+    "Audit/SEO-MASTER/SEO-12/evidence/ referenced by SEO-12/EVIDENCE-INDEX.json is absent on disk and in git at this HEAD; fresh evidence was captured instead."
+  ]
+}

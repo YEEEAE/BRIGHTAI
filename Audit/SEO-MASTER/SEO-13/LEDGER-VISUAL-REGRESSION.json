@@ -1,0 +1,112 @@
+{
+  "method": "Playwright full-page screenshots (reducedMotion=reduce, animations=disabled), Chrome, local production server; pixel diff via PIL (any channel delta > 0 counts changed pixel; diffRatio = changed / max area)",
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "evidenceDir": "evidence/visual/",
+  "results": {
+    "unchanged_products_pixel_identical": [
+      "/products/firewall/",
+      "/products/risk-engine/",
+      "/products/human-gate/",
+      "/products/secure-chat/"
+    ],
+    "unchanged_products_diff_ratio_all_widths": 0,
+    "ledger": {
+      "purpose": "Intentional content growth: new lifecycle section, capability boundaries, resource links, 8 new FAQ answers.",
+      "fullPageDimensionsChanged": true,
+      "noHorizontalOverflowAllWidths": true,
+      "oneH1AllWidths": true,
+      "canonicalUnchanged": true,
+      "robotsIndexable": true,
+      "explorerInteraction": {
+        "present": true,
+        "events": 3,
+        "lastVisible": true,
+        "lastDecision": "{\n  \"event_id\": \"DEMO-9019\",\n  \"correlation_id\": \"CASE-DEMO-021\",\n  \"decision\": \"REASSESS\",\n  \"record_type\": \"synthetic_example\"\n}",
+        "firstVisible": true
+      },
+      "viewportFirstScreenDiff": [
+        {
+          "width": 320,
+          "viewportDiffRatio": 0.035056,
+          "before": [
+            320,
+            900
+          ],
+          "after": [
+            320,
+            900
+          ]
+        },
+        {
+          "width": 390,
+          "viewportDiffRatio": 0.038291,
+          "before": [
+            390,
+            900
+          ],
+          "after": [
+            390,
+            900
+          ]
+        },
+        {
+          "width": 768,
+          "viewportDiffRatio": 0,
+          "before": [
+            768,
+            900
+          ],
+          "after": [
+            768,
+            900
+          ]
+        },
+        {
+          "width": 1024,
+          "viewportDiffRatio": 0,
+          "before": [
+            1024,
+            900
+          ],
+          "after": [
+            1024,
+            900
+          ]
+        },
+        {
+          "width": 1440,
+          "viewportDiffRatio": 0,
+          "before": [
+            1440,
+            900
+          ],
+          "after": [
+            1440,
+            900
+          ]
+        },
+        {
+          "width": 1920,
+          "viewportDiffRatio": 0,
+          "before": [
+            1920,
+            900
+          ],
+          "after": [
+            1920,
+            900
+          ]
+        }
+      ],
+      "note": "320/390 first-screen diff 3.5-3.8% appears below y=721px; 768-1920 are pixel-identical. No overflow or console error at any width."
+    }
+  },
+  "limitations": "Screenshot diff is local Chrome on macOS; it does not substitute for cross-browser or assistive-technology testing."
+}

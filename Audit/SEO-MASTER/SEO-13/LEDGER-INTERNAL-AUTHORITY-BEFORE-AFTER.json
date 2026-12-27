@@ -1,0 +1,119 @@
+{
+  "method": "SEO-09 PageRank, damping .85; contextual excludes repeated/template links; static HTML only",
+  "before": {
+    "pages": 83,
+    "edges": 3205,
+    "contextual": 631
+  },
+  "after": {
+    "pages": 83,
+    "edges": 3222,
+    "contextual": 644
+  },
+  "products": {
+    "/products/firewall/": {
+      "contextual_before_pct": 3.8136,
+      "contextual_after_pct": 3.2266,
+      "delta_pp": -0.587,
+      "full_before_pct": 2.2083,
+      "full_after_pct": 2.1995,
+      "full_delta_pp": -0.0088,
+      "weighted_before_pct": 2.8752,
+      "weighted_after_pct": 2.8231,
+      "weighted_delta_pp": -0.0521,
+      "editorial_sources_before": 25,
+      "editorial_sources_after": 25,
+      "unique_anchors_before": 18,
+      "unique_anchors_after": 18,
+      "click_depth_before": 1,
+      "click_depth_after": 1
+    },
+    "/products/risk-engine/": {
+      "contextual_before_pct": 3.9889,
+      "contextual_after_pct": 3.706,
+      "delta_pp": -0.2829,
+      "full_before_pct": 2.061,
+      "full_after_pct": 2.0512,
+      "full_delta_pp": -0.0098,
+      "weighted_before_pct": 2.7434,
+      "weighted_after_pct": 2.6862,
+      "weighted_delta_pp": -0.0572,
+      "editorial_sources_before": 27,
+      "editorial_sources_after": 27,
+      "unique_anchors_before": 14,
+      "unique_anchors_after": 14,
+      "click_depth_before": 1,
+      "click_depth_after": 1
+    },
+    "/products/human-gate/": {
+      "contextual_before_pct": 4.553,
+      "contextual_after_pct": 4.4995,
+      "delta_pp": -0.0535,
+      "full_before_pct": 2.2995,
+      "full_after_pct": 2.2947,
+      "full_delta_pp": -0.0048,
+      "weighted_before_pct": 2.7815,
+      "weighted_after_pct": 2.7728,
+      "weighted_delta_pp": -0.0087,
+      "editorial_sources_before": 23,
+      "editorial_sources_after": 23,
+      "unique_anchors_before": 21,
+      "unique_anchors_after": 21,
+      "click_depth_before": 1,
+      "click_depth_after": 1
+    },
+    "/products/ledger/": {
+      "contextual_before_pct": 3.538,
+      "contextual_after_pct": 5.5579,
+      "delta_pp": 2.0199,
+      "full_before_pct": 2.1083,
+      "full_after_pct": 2.1937,
+      "full_delta_pp": 0.0854,
+      "weighted_before_pct": 2.9613,
+      "weighted_after_pct": 3.3539,
+      "weighted_delta_pp": 0.3926,
+      "editorial_sources_before": 21,
+      "editorial_sources_after": 27,
+      "unique_anchors_before": 15,
+      "unique_anchors_after": 19,
+      "click_depth_before": 1,
+      "click_depth_after": 1
+    },
+    "/products/secure-chat/": {
+      "contextual_before_pct": 2.6886,
+      "contextual_after_pct": 2.6499,
+      "delta_pp": -0.0387,
+      "full_before_pct": 1.9741,
+      "full_after_pct": 1.9666,
+      "full_delta_pp": -0.0075,
+      "weighted_before_pct": 2.3126,
+      "weighted_after_pct": 2.2834,
+      "weighted_delta_pp": -0.0292,
+      "editorial_sources_before": 17,
+      "editorial_sources_after": 17,
+      "unique_anchors_before": 12,
+      "unique_anchors_after": 12,
+      "click_depth_before": 1,
+      "click_depth_after": 1
+    }
+  },
+  "ledger": {
+    "added_editorial_sources": [
+      "/knowledge/ai-inventory-register/",
+      "/knowledge/ai-governance-committee-raci/",
+      "/knowledge/ai-vendor-assessment/",
+      "/knowledge/data-classification-for-ai/",
+      "/knowledge/ai-governance-financial-sector/",
+      "/knowledge/ai-governance-healthcare/"
+    ],
+    "removed_editorial_sources": [],
+    "added_anchors": [
+      "تدقيق أحداث الذكاء الاصطناعي",
+      "الأدلة القابلة للتحقق",
+      "أدلة الحوكمة الرقمية",
+      "سجل أدلة مساعدات الذكاء الاصطناعي"
+    ],
+    "removed_anchors": [],
+    "scope": "static HTML graph simulation only; does not prove external rankings"
+  }
+}

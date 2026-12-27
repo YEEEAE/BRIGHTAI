@@ -1,0 +1,305 @@
+{
+  "phase": "SEO-13",
+  "generatedAt": "2026-12-27T19:11:29.953Z",
+  "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+  "LOCAL_EXECUTION_GATE": "PASS",
+  "LOCAL_VERIFICATION_STATUS": "COMPLETE",
+  "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+  "criteria": [
+    {
+      "id": "S13-01",
+      "criterion": "إغلاق اختبارات SEO-12 المتبقية",
+      "status": "PASS",
+      "evidence": "SEO-12/LOCAL-VERIFICATION-CLOSURE.json; evidence/product-marketing-after.log; evidence/human-gate-tests-after.log; evidence/human-gate-responsive-after.log; evidence/ledger-restore-test.log; evidence/security-after.log; evidence/accessibility-after.log; evidence/performance-after.log"
+    },
+    {
+      "id": "S13-02",
+      "criterion": "خط أساس جديد",
+      "status": "PASS",
+      "evidence": "BASELINE-FREEZE.json; evidence/before/*; evidence/after/*"
+    },
+    {
+      "id": "S13-03",
+      "criterion": "التحقق من قدرات Ledger",
+      "status": "PASS",
+      "evidence": "LEDGER-PRODUCT-CAPABILITY-MATRIX.csv (32 rows); tests/ledger*, ledger-agent, signing keys"
+    },
+    {
+      "id": "S13-04",
+      "criterion": "دقة ادعاءات سلامة الأدلة",
+      "status": "PASS",
+      "evidence": "LEDGER-INTEGRITY-MECHANISM-AUDIT.json; LEDGER-CLAIM-VERIFICATION.csv; page #capability-boundaries"
+    },
+    {
+      "id": "S13-05",
+      "criterion": "التموضع التجاري",
+      "status": "PASS",
+      "evidence": "ledger.md positioning section; SEO-13-LEDGER-AUTHORITY-REPORT.md"
+    },
+    {
+      "id": "S13-06",
+      "criterion": "حماية حدود المنتجات",
+      "status": "PASS",
+      "evidence": "ledger.md boundary + integration sections; capability matrix"
+    },
+    {
+      "id": "S13-07",
+      "criterion": "البحث السعودي",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-KEYWORD-UNIVERSE.csv; GSC query rows; volume/CPC/KD UNKNOWN — tools unavailable, no credits purchased"
+    },
+    {
+      "id": "S13-08",
+      "criterion": "GSC Baseline",
+      "status": "PASS",
+      "evidence": "LEDGER-GSC-BASELINE.json (7/28/90/180/365, queries, country/device, historical URL, sitewide)"
+    },
+    {
+      "id": "S13-09",
+      "criterion": "حماية الترتيب والعناوين التاريخية",
+      "status": "PASS",
+      "evidence": "LEDGER-RANKING-PROTECTION.json; before/after onpage; curl 301 local"
+    },
+    {
+      "id": "S13-10",
+      "criterion": "تحليل المنافسين",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-COMPETITOR-INTELLIGENCE.csv (7 direct-fetched vendor sites + Arthur AI NOT_VERIFIED); no live SERP/rankings"
+    },
+    {
+      "id": "S13-11",
+      "criterion": "Keyword Universe",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-KEYWORD-UNIVERSE.csv (50 active + 3 excluded); metrics UNKNOWN"
+    },
+    {
+      "id": "S13-12",
+      "criterion": "Keyword Ownership",
+      "status": "PASS",
+      "evidence": "LEDGER-KEYWORD-OWNERSHIP.csv; /products/ledger/ official commercial owner"
+    },
+    {
+      "id": "S13-13",
+      "criterion": "Topical Authority",
+      "status": "PASS",
+      "evidence": "LEDGER-TOPICAL-AUTHORITY-MAP.json (16 subtopics)"
+    },
+    {
+      "id": "S13-14",
+      "criterion": "تحسين صفحة المنتج",
+      "status": "PASS",
+      "evidence": "ledger.astro; ledger.md; paa-faqs.ts; evidence/after/ledger-after.html"
+    },
+    {
+      "id": "S13-15",
+      "criterion": "المحافظة على 5000 كلمة مفيدة",
+      "status": "PASS",
+      "evidence": "product-marketing-after.log: 6878 Arabic words; onpage-after mainWordCount 9101 (different scope)"
+    },
+    {
+      "id": "S13-16",
+      "criterion": "دقة دورة الأدلة",
+      "status": "PASS",
+      "evidence": "LEDGER-EVIDENCE-LIFECYCLE.json (8 stages mapped to code)"
+    },
+    {
+      "id": "S13-17",
+      "criterion": "Evidence Control Matrix",
+      "status": "PASS",
+      "evidence": "LEDGER-EVIDENCE-CONTROL-MATRIX.csv (9 event rows incl. unsupported Secure Chat)"
+    },
+    {
+      "id": "S13-18",
+      "criterion": "دقة قدرات الذكاء الاصطناعي",
+      "status": "PASS",
+      "evidence": "LEDGER-CLAIM-VERIFICATION.csv; capability matrix E-LG-02..06 configuration dependent"
+    },
+    {
+      "id": "S13-19",
+      "criterion": "السياق التنظيمي",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-REGULATORY-MAPPING.csv (10 references); official links; legal scope review pending"
+    },
+    {
+      "id": "S13-20",
+      "criterion": "الخصوصية وتقليل البيانات",
+      "status": "PASS",
+      "evidence": "LEDGER-PRIVACY-CLAIM-AUDIT.json; code/tests evidence"
+    },
+    {
+      "id": "S13-21",
+      "criterion": "المحتوى القطاعي",
+      "status": "PASS",
+      "evidence": "LEDGER-SECTOR-MAPPING.csv (8 sectors); distinct ledger.md sections"
+    },
+    {
+      "id": "S13-22",
+      "criterion": "تحسين السلطة الداخلية",
+      "status": "PASS",
+      "evidence": "LEDGER-INTERNAL-AUTHORITY-BEFORE-AFTER.json; 3.5380% -> 5.5579%; sources 21->27; anchors 15->19"
+    },
+    {
+      "id": "S13-23",
+      "criterion": "قياس الأثر على المنتجات الخمسة",
+      "status": "PASS",
+      "evidence": "ALL-PRODUCT-AUTHORITY-IMPACT.json; no removed sources/anchors on other products"
+    },
+    {
+      "id": "S13-24",
+      "criterion": "إغلاق فجوات المحتوى",
+      "status": "PASS",
+      "evidence": "LEDGER-CONTENT-GAP-REGISTER.csv (7 closed, 3 deferred)"
+    },
+    {
+      "id": "S13-25",
+      "criterion": "Linkable Assets",
+      "status": "PASS",
+      "evidence": "LEDGER-LINKABLE-ASSETS-REGISTER.csv; public/resources/ai-evidence-register-checklist.md HTTP 200"
+    },
+    {
+      "id": "S13-26",
+      "criterion": "Backlink Intelligence",
+      "status": "BLOCKED",
+      "evidence": "LEDGER-BACKLINK-AUDIT.csv — no backlink API/project; no paid credits purchased"
+    },
+    {
+      "id": "S13-27",
+      "criterion": "Backlink Opportunities",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-BACKLINK-OPPORTUNITIES.csv — 6 evidence-backed candidate targets, not contacted"
+    },
+    {
+      "id": "S13-28",
+      "criterion": "AEO",
+      "status": "PASS",
+      "evidence": "LEDGER-AEO-QUESTION-BANK.csv (40 rows); 12 visible FAQ with schema; 8 new answers"
+    },
+    {
+      "id": "S13-29",
+      "criterion": "GEO",
+      "status": "BLOCKED",
+      "evidence": "LEDGER-GEO-BENCHMARK.json — no authenticated engine access; prepared prompts recorded; no fabricated citations"
+    },
+    {
+      "id": "S13-30",
+      "criterion": "Citation Readiness",
+      "status": "PASS",
+      "evidence": "direct answers, tables/matrices, stable section IDs, crawlable HTML, FAQPage; llms.txt untouched/build PASS"
+    },
+    {
+      "id": "S13-31",
+      "criterion": "Entity SEO",
+      "status": "PASS",
+      "evidence": "LEDGER-ENTITY-GRAPH.json; product entities unchanged; disambiguation"
+    },
+    {
+      "id": "S13-32",
+      "criterion": "Structured Data",
+      "status": "PASS",
+      "evidence": "LEDGER-STRUCTURED-DATA-VALIDATION.json; FAQPage 12 matches visible; no ratings/offers/reviews"
+    },
+    {
+      "id": "S13-33",
+      "criterion": "E-E-A-T",
+      "status": "PASS",
+      "evidence": "sources, synthetic examples, limits, update date; no fabricated customers/certifications"
+    },
+    {
+      "id": "S13-34",
+      "criterion": "CTR Readiness",
+      "status": "PASS",
+      "evidence": "LEDGER-CTR-OPTIMIZATION.csv — KEEP protected title/H1/canonical/description with documented rationale"
+    },
+    {
+      "id": "S13-35",
+      "criterion": "Organic Conversion",
+      "status": "PARTIAL",
+      "evidence": "LEDGER-CONVERSION-AUDIT.json — journey links/CTA verified; conversion rates UNKNOWN (no GA4)"
+    },
+    {
+      "id": "S13-36",
+      "criterion": "Analytics Verification",
+      "status": "PASS",
+      "evidence": "evidence/analytics-after.log (16 pass/1 external skip); evidence/product-search-journey.log ledger events PASS; provider delivery not verified"
+    },
+    {
+      "id": "S13-37",
+      "criterion": "Technical SEO",
+      "status": "PASS",
+      "evidence": "evidence/seo-verify-after.log: 83 routes 200, 0 blockers, 509 redirects, 7 gone, 1192 links; robots/noindex checks via security/core tests"
+    },
+    {
+      "id": "S13-38",
+      "criterion": "Design and Performance",
+      "status": "PASS",
+      "evidence": "LEDGER-VISUAL-REGRESSION.json; evidence/performance-after.log; evidence/accessibility-after.log; 6 widths no overflow"
+    },
+    {
+      "id": "S13-39",
+      "criterion": "Opportunity Prioritization",
+      "status": "PASS",
+      "evidence": "LEDGER-OPPORTUNITY-PRIORITIES.csv (scores + separate confidence)"
+    },
+    {
+      "id": "S13-40",
+      "criterion": "Authority Scorecard",
+      "status": "PASS",
+      "evidence": "LEDGER-AUTHORITY-SCORECARD.json — dimensions separated; external authority UNKNOWN"
+    },
+    {
+      "id": "S13-41",
+      "criterion": "التنفيذ الفعلي",
+      "status": "PASS",
+      "evidence": "CHANGED-FILES.md; EXECUTION-REGISTER.csv; real source changes + tests"
+    },
+    {
+      "id": "S13-42",
+      "criterion": "اختبارات الانحدار",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json — all runnable local suites executed; external NOT RUN listed"
+    },
+    {
+      "id": "S13-43",
+      "criterion": "سلامة التحقق من الأدلة",
+      "status": "PASS",
+      "evidence": "evidence/ledger-db-tests.log (18 pass, tamper mismatch, verification states, signature/anchor tests); evidence/ledger-restore-test.log"
+    },
+    {
+      "id": "S13-44",
+      "criterion": "سلامة التصدير",
+      "status": "PASS",
+      "evidence": "ledger-db signed/redacted export + offline verifier tests; ledger-signed-export.test.mjs; retention ref failure test"
+    },
+    {
+      "id": "S13-45",
+      "criterion": "عزل المؤسسات والصلاحيات",
+      "status": "PASS",
+      "evidence": "ledger-db cross-tenant 403/404 and role 403 tests; RLS migrations"
+    },
+    {
+      "id": "S13-46",
+      "criterion": "حماية المسارات والبيانات الخاصة",
+      "status": "PASS",
+      "evidence": "security-after.log; ledger/http.mjs no-store/noindex/origin checks; security-headers tests; private app/api excluded from sitemap (83 pages)"
+    },
+    {
+      "id": "S13-47",
+      "criterion": "اكتمال المخرجات وسلامة الأدلة",
+      "status": "PASS",
+      "evidence": "All required deliverables present; EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S13-48",
+      "criterion": "التسليم إلى SEO-14",
+      "status": "PASS",
+      "evidence": "SEO-14-EXECUTION-HANDOFF.md (Secure Chat scope, constraints, tests)"
+    }
+  ],
+  "counts": {
+    "PASS": 40,
+    "PARTIAL": 6,
+    "BLOCKED": 2
+  },
+  "missingDeliverables": [],
+  "finalGateExplanation": "All mandatory runnable local tests executed on final working tree; external measurements (keyword/backlink/GEO/GA4/field CWV/post-deploy rankings) are explicitly PARTIAL/BLOCKED and not counted as PASS."
+}

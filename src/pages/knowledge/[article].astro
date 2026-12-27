@@ -4,6 +4,7 @@ import PageShell from '../../components/PageShell.astro';
 import { articleStructuredData } from '../../data/structured-data';
 import { newGuides, type Guide } from '../../data/knowledge-guides';
 import { productContextLinks } from '../../data/guide-product-links';
+import { evidenceContextLinks } from '../../data/evidence-context-links';
 import { articles } from '../../data/knowledge';
 
 export const prerender = true;
@@ -39,6 +40,7 @@ const seoTitles: Record<string, string> = {
 };
 const pageTitle = seoTitles[guide.slug] ?? `${guide.title} | BRIGHTAI`;
 const productContext = productContextLinks[guide.slug];
+const evidenceContext = evidenceContextLinks[guide.slug];
 ---
 <PageShell title={pageTitle} description={guide.description} crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: guide.title }]} ogType="article" structuredData={article} editorial={guide.editorial}>
   <article class="practical-guide">
@@ -60,6 +62,7 @@ const productContext = productContextLinks[guide.slug];
       </div>}
       {guide.slug === 'ai-hallucinations-controls' && index === 1 && <p>إذا كان فريقك يقيّم مساعدًا داخليًا، راجع <a href="/products/secure-chat/">مسار مراجعة الإجابات في Secure Chat</a> للتعرّف على حدود فحص المخرجات. ولتدريب المراجع على مطابقة الادعاء بالمصدر، استخدم <a href="/governance-lab/chat-response-review/">تمرين التحقق من إجابة محادثة اصطناعية</a>.</p>}
       {index === guide.sections.length - 1 && productContext && <p>{productContext.lead}<a href={productContext.path}>{productContext.anchor}</a>{productContext.tail}</p>}
+      {index === guide.sections.length - 1 && evidenceContext && <p>{evidenceContext.lead}<a href={evidenceContext.path}>{evidenceContext.anchor}</a>{evidenceContext.tail}{evidenceContext.extra && <> راجع <a href={evidenceContext.extra.href}>{evidenceContext.extra.anchor}</a>{evidenceContext.extra.suffix}</>}</p>}
     </section>)}
     <section class="block"><h2>مثال تطبيقي افتراضي</h2><blockquote><p>{guide.example}</p></blockquote></section>
     <section class="block"><h2>قائمة تحقق للعمل</h2><ol class="list">{guide.checklist.map(item => <li>{item}</li>)}</ol></section>

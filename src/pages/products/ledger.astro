@@ -43,6 +43,60 @@ const events = [
       { label: 'ربط السياق', title: 'ترتبط الموافقة بالسياسة والعملية', copy: 'تجتمع الإشارات من سياق طلب المشاركة بمعرف ربط واحد، وتظل لكل واقعة هوية مستقلة.' },
       { label: 'تجهيز الدليل', title: 'يصل المراجع إلى الحزمة المصرح بها', copy: 'تجمع الحزمة وقت الأحداث والقرارات ومراجع الأدلة التي يسمح نطاق المراجعة بقراءتها.' },
     ]} />
+    <section class="ledger-boundaries" id="evidence-lifecycle" aria-labelledby="evidence-lifecycle-title">
+      <header>
+        <p class="ledger-accent">دورة الأدلة وفق العقد المطبق</p>
+        <h2 id="evidence-lifecycle-title">من الحدث إلى التصدير القابل للفحص</h2>
+        <p>ثماني خطوات تصف ما ينفذه المسار الخادمي: الالتقاط، ثم السياق، ثم الإلحاق والربط، ثم التحقق والمراجعة والتصدير. كل خطوة لها حدّ معلن، والحدث المخزّن هو مصدر الحقيقة.</p>
+      </header>
+      <ol class="ledger-lifecycle">
+        <li><strong>الحدث</strong><span>تنتجه خدمة المصدر ضمن عقد أحداث معتمد.</span></li>
+        <li><strong>الالتقاط</strong><span>يتحقق الخادم من المصدر والفاعل والمؤسسة ومرجع القرار ونسخة السياسة.</span></li>
+        <li><strong>السياق</strong><span>حقول وصفية مسموحة فقط، دون نص الطلب أو المخرجات.</span></li>
+        <li><strong>السجل</strong><span>إلحاق متسلسل ببصمة SHA-256 وتوقيع Ed25519 ورفض قاعدة بيانات للتعديل.</span></li>
+        <li><strong>الربط</strong><span>معرّف ارتباط ومعرّف قرار أو كيان يربطان الوقائع دون خلط هوية الحدث.</span></li>
+        <li><strong>التحقق</strong><span>فحص البادئة والسلاسل والتوقيعات: متحقق، أو غير متحقق، أو محجوب.</span></li>
+        <li><strong>المراجعة</strong><span>عرض وتصفية وصلاحيات دور؛ التحليل الذكي استشاري ولا يعدّل الدليل.</span></li>
+        <li><strong>التصدير</strong><span>حزمة موقعة أو منقّحة مع فاحص خارجي ومرجع سياسة احتفاظ من المشغّل.</span></li>
+      </ol>
+    </section>
+    <section class="ledger-boundaries" id="capability-boundaries" aria-labelledby="capability-boundaries-title">
+      <header>
+        <p class="ledger-accent">حدود القدرات</p>
+        <h2 id="capability-boundaries-title">ما يثبته Ledger وما لا يدّعيه</h2>
+      </header>
+      <div class="ledger-claims">
+        <article>
+          <h3>مطبق وقابل للفحص</h3>
+          <ul>
+            <li>سلسلة بصمات SHA-256 وتسلسل لكل مؤسسة.</li>
+            <li>توقيع Ed25519 لكل حدث وإدارة مفاتيح بدورة حالة.</li>
+            <li>رفض التعديل والحذف والاقتطاع على مستوى قاعدة البيانات.</li>
+            <li>عزل مؤسسات وصلاحيات أدوار وتصدير منقّح.</li>
+            <li>فاحص خارجي للحزمة المصدّرة دون اتصال بخادم.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>حدود يجب قراءتها</h3>
+          <ul>
+            <li>التحقق يخص البادئة الموردة فقط، ولا يثبت اكتمال الذيل.</li>
+            <li>التوقيع يثبت الأثر لا صدق المصدر أو الساعة.</li>
+            <li>نقطة التثبيت المحلية ليست طابعًا زمنيًا خارجيًا.</li>
+            <li>لا حجية قانونية مضمونة ولا امتثال تلقائي.</li>
+            <li>لا تغطية مباشرة لمحادثات Secure Chat في العقد الحالي.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>ليس بديلًا عن</h3>
+          <ul>
+            <li>SIEM أو منصات الرصد والتشخيص التشغيلي.</li>
+            <li>أنظمة GRC أو إدارة المخاطر والمستندات.</li>
+            <li>Blockchain أو السجلات المالية.</li>
+            <li>Firewall أو Risk Engine أو Human Gate في وظائفها.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
     <section id="evidence-explorer" class="ledger-explorer" data-ledger-explorer>
       <header>
         <p class="ledger-accent">معاينة تفاعلية ببيانات اصطناعية</p>
@@ -77,6 +131,18 @@ const events = [
     <section class="ledger-anatomy" id="ecosystem">
       <div><h2>أدلة تربط قرارات منظومة AIGAS</h2><p>يوفر Kernel سياق الجهة والصلاحيات المشتركة. يستقبل Ledger الأحداث من مسارات المنتجات التي تختار ربطها.</p></div>
       <nav aria-label="منتجات AIGAS"><a href="/products/firewall/"><bdi>Firewall</bdi></a><a href="/products/risk-engine/"><bdi>Risk Engine</bdi></a><a href="/products/human-gate/"><bdi>Human Gate</bdi></a><a href="/products/secure-chat/"><bdi>Secure Chat</bdi></a></nav>
+    </section>
+    <section class="ledger-support" id="evidence-resources" aria-labelledby="evidence-resources-title">
+      <h2 id="evidence-resources-title">موارد وأدلة مرتبطة</h2>
+      <p>ابدأ بقائمة تحقق قابلة للتعديل، ثم طبّق التمرينين على بيانات اصطناعية وراجع توزيع المسؤوليات قبل ربط أي مسار تشغيلي.</p>
+      <ul>
+        <li><a href="/resources/ai-evidence-register-checklist.md" download>قائمة تحقق سجل أدلة الذكاء الاصطناعي (Markdown)</a></li>
+        <li><a href="/governance-lab/evidence-verification/">التحقق من سجل قرارات الذكاء الاصطناعي</a></li>
+        <li><a href="/governance-lab/evidence-export/">تصدير أدلة تدقيق الذكاء الاصطناعي</a></li>
+        <li><a href="/knowledge/ai-audit-trail/">سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟</a></li>
+        <li><a href="/knowledge/ai-governance-committee-raci/">مصفوفة مسؤوليات لجنة الحوكمة</a></li>
+        <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة</a></li>
+      </ul>
     </section>
     <section data-product-next class="ledger-convert" id="lab">
       <h2>افتح سجل الأدلة في المختبر</h2>
@@ -132,9 +198,26 @@ const events = [
   .ledger-inspector dd { margin: 0; overflow-wrap: anywhere; }
   .ledger-inspector pre { background: #090b08; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--edge); }
   .ledger-guide { max-inline-size: 72ch; margin-inline: auto; padding-block: 48px; line-height: 1.9; }
+  .ledger-boundaries, .ledger-support { padding-block: clamp(32px, 5vw, 64px); border-block-end: 1px solid var(--edge); }
+  .ledger-boundaries header { max-inline-size: 78ch; }
+  .ledger-boundaries h2, .ledger-support h2 { margin-block: 8px 14px; }
+  .ledger-lifecycle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: lifecycle; }
+  .ledger-lifecycle li { display: grid; gap: 6px; padding: 14px; background: var(--surface); border: 1px solid var(--edge); min-inline-size: 0; }
+  .ledger-lifecycle li::before { counter-increment: lifecycle; content: counter(lifecycle, arabic-indic); color: var(--accent); font-size: .85rem; }
+  .ledger-lifecycle span { color: #c9cbc3; font-size: .9rem; line-height: 1.7; }
+  .ledger-claims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-block-start: 20px; }
+  .ledger-claims article { padding: 16px; background: var(--surface); border: 1px solid var(--edge); min-inline-size: 0; }
+  .ledger-claims h3 { margin-block: 0 10px; font-size: 1rem; }
+  .ledger-claims ul, .ledger-support ul { margin: 0; padding-inline-start: 1.1rem; line-height: 1.9; }
+  .ledger-support ul { display: grid; gap: 6px; max-inline-size: 78ch; }
   .ledger-convert { padding-block: 40px; }
+  @media (max-width:1020px) {
+    .ledger-lifecycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-claims { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width:760px) {
     .ledger-hero, .ledger-anatomy, .ledger-explorer { grid-template-columns: minmax(0,1fr); }
     .ledger-layers, .ledger-hero nav a[href="#anatomy"] { display: none; }
+    .ledger-lifecycle { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

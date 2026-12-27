@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-27T19:08:58.876Z",
+  "source": "src/data/product-entities.ts + page JSON-LD (unchanged identities)",
+  "entities": [
+    {
+      "id": "https://brightai.live/#organization",
+      "type": "Organization",
+      "name": "مؤسسة مُشرقة BRIGHT AI",
+      "sameAs": []
+    },
+    {
+      "id": "https://brightai.live/#aigas",
+      "type": "SoftwareApplication",
+      "name": "AIGAS",
+      "partOf": "organization"
+    },
+    {
+      "id": "https://brightai.live/products/ledger/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Ledger",
+      "alternateName": [
+        "سجل تدقيق الذكاء الاصطناعي"
+      ],
+      "isPartOf": "https://brightai.live/#aigas"
+    },
+    {
+      "id": "https://brightai.live/products/firewall/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Firewall"
+    },
+    {
+      "id": "https://brightai.live/products/risk-engine/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Risk Engine"
+    },
+    {
+      "id": "https://brightai.live/products/human-gate/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Human Gate"
+    },
+    {
+      "id": "https://brightai.live/products/secure-chat/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Secure Chat"
+    }
+  ],
+  "conceptRelations": [
+    [
+      "BRIGHT AI",
+      "AIGAS",
+      "provider/platform"
+    ],
+    [
+      "AIGAS",
+      "AIGAS Ledger",
+      "hasPart"
+    ],
+    [
+      "AIGAS Ledger",
+      "AI Audit Trail",
+      "primaryConcept"
+    ],
+    [
+      "AIGAS Ledger",
+      "Evidence Integrity",
+      "primaryCapability"
+    ],
+    [
+      "AIGAS Ledger",
+      "AI Accountability",
+      "outcome"
+    ],
+    [
+      "AIGAS Ledger",
+      "AIGAS Kernel",
+      "usesPlatformLayer"
+    ],
+    [
+      "AIGAS Ledger",
+      "Ambiguous: financial ledger",
+      "NOT_RELATED — explicitly disambiguated on page"
+    ],
+    [
+      "AIGAS Ledger",
+      "Blockchain",
+      "NOT_RELATED — explicitly disambiguated on page"
+    ]
+  ],
+  "disambiguation": "Ledger is positioned as AI governance audit evidence, not financial accounting and not blockchain.",
+  "addedSameAs": [],
+  "note": "No new entities or sameAs added; identities preserved from existing product entities."
+}

@@ -1,0 +1,166 @@
+{
+  "core": "AI Auditability and Accountability",
+  "notes": "Owner pages are existing public routes verified 200 on the final local build. Gaps are editorial assessments; keyword metrics are UNKNOWN.",
+  "subtopics": [
+    {
+      "topic": "Audit Trail Foundations",
+      "owner": "/knowledge/ai-audit-trail/",
+      "intent": "informational",
+      "keywords": "سجل تدقيق الذكاء الاصطناعي, AI Audit Trail",
+      "status": "CLOSED: direct definition + distinction from application logs in FAQ and guide",
+      "source": "NIST AI RMF, NCA ECC",
+      "links": "/knowledge/ai-audit-trail/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "AI Event Logging",
+      "owner": "/products/ledger/",
+      "intent": "commercial-informational",
+      "keywords": "تسجيل أحداث الذكاء الاصطناعي, AI Event Logging",
+      "status": "Implemented: event source matrix and exact event types listed on page",
+      "source": "src/server/ledger/core.mjs",
+      "links": "/products/ledger/",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Decision Evidence",
+      "owner": "/products/ledger/#evidence-lifecycle",
+      "intent": "commercial-informational",
+      "keywords": "أدلة القرارات الآلية, Decision Evidence",
+      "status": "Implemented: lifecycle and record vs decision distinction",
+      "source": "ledger service, UI",
+      "links": "/products/ledger/#evidence-lifecycle",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Evidence Provenance",
+      "owner": "/governance-lab/evidence-export/",
+      "intent": "informational",
+      "keywords": "Evidence Provenance, تصدير أدلة تدقيق الذكاء الاصطناعي",
+      "status": "Supported by signed export + redacted export docs; source/actor metadata not stored in redacted export",
+      "source": "service.mjs, redacted-export.mjs",
+      "links": "/governance-lab/evidence-export/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Evidence Integrity",
+      "owner": "/governance-lab/evidence-verification/",
+      "intent": "informational-commercial",
+      "keywords": "التحقق من سلامة الأدلة الرقمية, Evidence Integrity",
+      "status": "Implemented: hash chain, Ed25519 signatures, anchors and explicit limits page",
+      "source": "core.mjs, signing.mjs, anchor.mjs",
+      "links": "/governance-lab/evidence-verification/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Verification",
+      "owner": "/products/ledger/#capability-boundaries",
+      "intent": "commercial-informational",
+      "keywords": "Audit Evidence Verification",
+      "status": "Implemented: VERIFIED/UNVERIFIED/BLOCKED states, prefix scope, offline verifier",
+      "source": "service.mjs, verifier",
+      "links": "/products/ledger/#capability-boundaries",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Correlation",
+      "owner": "/products/ledger/",
+      "intent": "informational",
+      "keywords": "AI Decision Traceability, تتبع القرارات",
+      "status": "Implemented: correlation_id and decision references, search by references; no causal claim",
+      "source": "events.mjs, filters",
+      "links": "/products/ledger/",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Human Decision Records",
+      "owner": "/products/human-gate/",
+      "intent": "commercial",
+      "keywords": "موافقة بشرية, Human Gate",
+      "status": "Boundary retained: Human Gate owns human decisions; Ledger stores human_gate events with INTERNAL_DEMO_NOTE scope",
+      "source": "human-gate service, ledger contract",
+      "links": "/products/human-gate/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "AI Agent Traceability",
+      "owner": "/products/ledger/#capability-boundaries",
+      "intent": "informational-commercial",
+      "keywords": "سجل تدقيق وكلاء الذكاء الاصطناعي, AI Agent Audit Trail",
+      "status": "Partial: kernel.audit.recorded has run/causation/agent_version/provider fields; not full external agent internals",
+      "source": "kernel/events.mjs, writer.mjs",
+      "links": "/products/ledger/#capability-boundaries",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Incident Reconstruction",
+      "owner": "/knowledge/ai-audit-trail/",
+      "intent": "informational",
+      "keywords": "AI Incident Investigation, التحقيق في حوادث الذكاء الاصطناعي",
+      "status": "Partly covered; E-LG-03 advisory capability exists in capability catalog (configuration dependent)",
+      "source": "capability-catalog.mjs",
+      "links": "/knowledge/ai-audit-trail/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Evidence Export",
+      "owner": "/governance-lab/evidence-export/",
+      "intent": "informational",
+      "keywords": "AI Compliance Evidence, أدلة امتثال الذكاء الاصطناعي",
+      "status": "Implemented: OWNER/ADMIN export, signed/redacted, retention ref, offline verifier",
+      "source": "service.mjs, signing.mjs",
+      "links": "/governance-lab/evidence-export/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Retention",
+      "owner": "/products/ledger/",
+      "intent": "informational",
+      "keywords": "سياسات الاحتفاظ",
+      "status": "Implemented as operator-supplied reference only; no default period or deletion endpoint",
+      "source": "retention.mjs",
+      "links": "/products/ledger/",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Access Control",
+      "owner": "/products/ledger/",
+      "intent": "informational",
+      "keywords": "صلاحيات الوصول, tenant isolation",
+      "status": "Implemented: requireProductAccess roles + RLS tenant scope, verified by DB tests",
+      "source": "service.mjs, migrations",
+      "links": "/products/ledger/",
+      "conversion_opportunity": "trial CTA + checklist download"
+    },
+    {
+      "topic": "Regulatory Context",
+      "owner": "/knowledge/ai-governance-saudi/",
+      "intent": "informational",
+      "keywords": "السياق التنظيمي السعودي",
+      "status": "Covered by regulatory mapping and Ledger page section; legal review remains manual",
+      "source": "Audit/SEO-MASTER/SEO-13/LEDGER-REGULATORY-MAPPING.csv",
+      "links": "/knowledge/ai-governance-saudi/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Sector Applications",
+      "owner": "/solutions/",
+      "intent": "commercial",
+      "keywords": "تدقيق أنظمة الذكاء الاصطناعي في السعودية",
+      "status": "Distinct sector scenarios on Ledger page and sector mapping CSV; no city pages created",
+      "source": "LEDGER-SECTOR-MAPPING.csv",
+      "links": "/solutions/",
+      "conversion_opportunity": "return path to Ledger product page"
+    },
+    {
+      "topic": "Audit Readiness",
+      "owner": "/resources/ai-evidence-register-checklist.md",
+      "intent": "commercial-informational",
+      "keywords": "AI Audit Readiness, قائمة تحقق سجل الأدلة",
+      "status": "Implemented: downloadable Arabic checklist (no login) linked from Ledger page",
+      "source": "public/resources/ai-evidence-register-checklist.md",
+      "links": "/resources/ai-evidence-register-checklist.md",
+      "conversion_opportunity": "return path to Ledger product page"
+    }
+  ]
+}

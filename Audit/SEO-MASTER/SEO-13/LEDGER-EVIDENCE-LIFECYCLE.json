@@ -1,0 +1,80 @@
+{
+  "model": [
+    "Event",
+    "Capture",
+    "Context",
+    "Record",
+    "Correlation",
+    "Verification",
+    "Review",
+    "Export"
+  ],
+  "stages": [
+    {
+      "stage": "Event",
+      "description": "Source service produces an approved event type",
+      "implementation": "src/server/firewall/service.mjs, human-gate/service.mjs, risk-engine/service.mjs, kernel/events.mjs, ledger/service.mjs",
+      "contract": "kernel/events.mjs definitions + ledger/core.mjs sourceTypes",
+      "limit": "Secure Chat is not an event source in the current contract"
+    },
+    {
+      "stage": "Capture",
+      "description": "Server binds actor, tenant, source, correlation, decision reference, policy version, idempotency key",
+      "implementation": "kernel/events.mjs buildProductEvent; ledger/writer.mjs appendEvent",
+      "contract": "aigas-product-event-v1",
+      "limit": "No HTTP ingestion endpoint accepts source/actor/tenant"
+    },
+    {
+      "stage": "Context",
+      "description": "Per-source metadata allowlist, max 1024 bytes, synthetic flag, policy version",
+      "implementation": "ledger/core.mjs metadata + migrations/0003_aigas_ledger.sql check constraint",
+      "contract": "exact allowlisted scalar fields",
+      "limit": "No prompt, output, file content or secrets are accepted"
+    },
+    {
+      "stage": "Record",
+      "description": "Per-tenant advisory lock, sequence increment, previous hash, SHA-256 v2 hash, Ed25519 signature, append-only triggers",
+      "implementation": "ledger/writer.mjs; signing.mjs; migration 0003/0013/0057",
+      "contract": "aigas-ledger-sha256-chain-v2; aigas-ledger-event-ed25519-v1",
+      "limit": "Writes fail closed if signing key or prior tail verification fails"
+    },
+    {
+      "stage": "Correlation",
+      "description": "correlation_id links related events; decision_ref/request_ref/asset_ref/assessment_ref/audit_ref point to the cycle",
+      "implementation": "kernel/events.mjs reference cross-check; ledger search filters",
+      "contract": "UUID references; same tenant",
+      "limit": "Correlation is not proof of causation; source truth remains with the originating product"
+    },
+    {
+      "stage": "Verification",
+      "description": "Recompute event hash, verify prefix chain, signatures and optional anchors; returns VERIFIED / UNVERIFIED / BLOCKED",
+      "implementation": "ledger/core.mjs verifyEvent/verificationState; ledger/service.mjs chainThrough; public/downloads verifiers",
+      "contract": "aigas-ledger-bundle-v2 verifier 2.2.0; MAX_EVENTS 10000",
+      "limit": "Supply-prefix scope only; no tail completeness, source truth, clock truth, or admin-rewrite protection"
+    },
+    {
+      "stage": "Review",
+      "description": "Role-scoped list/detail with filters and synthetic/operational classification",
+      "implementation": "pages/app/api/ledger/events; scripts/ledger.ts; features/governance-lab/ledger",
+      "contract": "OWNER/ADMIN/MEMBER read; OWNER/ADMIN create/export",
+      "limit": "AI advisory analysis is read-only, configuration dependent, and cannot alter verification state"
+    },
+    {
+      "stage": "Export",
+      "description": "Signed bundle or redacted hash-link bundle with retention_policy_ref and verifier metadata; export audit row",
+      "implementation": "service.mjs export; signing.mjs signExport; redacted-export.mjs; retention.mjs",
+      "contract": "aigas-ledger-signed-export-v1; aigas-ledger-redacted-v1",
+      "limit": "Export refuses on unsigned/mismatch/unsupported profiles; no legal validity claim"
+    }
+  ],
+  "distinctions": {
+    "event": "An occurrence reported by an authorized source service.",
+    "record": "The persisted row with tenant, sequence, previous hash, integrity hash and signature receipt.",
+    "evidence": "A bundle of records used to answer a scoped review question.",
+    "verification_result": "VERIFIED / UNVERIFIED / BLOCKED over a supplied prefix, never a judgment on decision correctness.",
+    "decision": "The outcome authorized by a policy or authorized human in the owning product (Firewall / Risk Engine / Human Gate), passed as reference.",
+    "execution_outcome": "Confirmed effect recorded separately (e.g. human_gate.demo_note.completed only with INTERNAL_DEMO_NOTE).",
+    "export_report": "A signed or redacted package with manifest, canonical inputs, anchors, verification spec and retained policy reference."
+  },
+  "source_of_truth": "The stored event row is authoritative; AI interpretations and reports are derived and advisory."
+}

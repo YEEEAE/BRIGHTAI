@@ -1,0 +1,8 @@
+﻿metric,value,method,confidence,note
+"Referring domains","UNKNOWN","Backlink API unavailable (OpenSEO no project; no paid credits purchased)","NOT MEASURED","Public web search provider returned HTTP 402; no free index used."
+"Deep backlinks to /products/ledger/","UNKNOWN","NOT MEASURED","NOT MEASURED",""
+"Deep backlinks to /solutions/ai-audit-trail/","UNKNOWN","NOT MEASURED","NOT MEASURED","Historical URL returns 301 -> /products/ledger/ locally."
+"Anchor text distribution","UNKNOWN","NOT MEASURED","NOT MEASURED",""
+"Lost links / broken links","UNKNOWN","NOT MEASURED","NOT MEASURED",""
+"Unlinked mentions","UNKNOWN","NOT MEASURED","NOT MEASURED",""
+"Competitor link intersections","UNKNOWN","NOT MEASURED","NOT MEASURED","Vendor homepages fetched for positioning only; no backlink dataset."

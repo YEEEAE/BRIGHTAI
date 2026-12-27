@@ -56,13 +56,13 @@ if (!window.__brightaiMeasurementInstalled) {
     } finally { checking = false; }
   }
   if (!(/^\/(?:app|auth|api)(?:\/|$)/i.test(window.location.pathname) && !/^\/app\/lab\//i.test(window.location.pathname))) {
-    const product = window.location.pathname.match(/^\/products\/(firewall|risk-engine)\/$/)?.[1];
+    const product = window.location.pathname.match(/^\/products\/(firewall|risk-engine|ledger)\/$/)?.[1];
     if (product) {
       let engaged = false;
       const record = name => track(name, {product}, crypto.randomUUID());
       const engage = () => { if (!engaged) engaged = record('product_engaged'); };
       document.addEventListener('change', event => {
-        if (!event.isTrusted || !enabled() || !event.target.matches?.('#inspection input[type=radio], #risk-sim input[type=checkbox]')) return;
+        if (!event.isTrusted || !enabled() || !event.target.matches?.('#inspection input[type=radio], #risk-sim input[type=checkbox], #evidence-explorer input[type=radio]')) return;
         engage();
         record('product_demo_used');
       });

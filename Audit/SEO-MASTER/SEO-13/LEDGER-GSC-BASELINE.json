@@ -1,0 +1,121 @@
+{
+  "source": "google-seo MCP gsc_search_analytics",
+  "property": "sc-domain:brightai.live",
+  "retrievalDate": "2026-12-27",
+  "dataState": "final",
+  "endDate": "2026-12-24",
+  "periods": {
+    "7d": {
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-24",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 16.33
+    },
+    "28d": {
+      "startDate": "2026-11-29",
+      "endDate": "2026-12-24",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 13.29
+    },
+    "90d": {
+      "startDate": "2026-09-28",
+      "endDate": "2026-12-24",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 13.29
+    },
+    "180d": {
+      "startDate": "2026-06-30",
+      "endDate": "2026-12-24",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 13.29
+    },
+    "365d": {
+      "startDate": "2025-12-27",
+      "endDate": "2026-12-24",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 13.29
+    }
+  },
+  "ledgerPage": "https://brightai.live/products/ledger/",
+  "queries": {
+    "365d": [
+      {
+        "query": "سجل الذكاء الاصطناعي",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
+    "90d": [
+      {
+        "query": "سجل الذكاء الاصطناعي",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
+    "note": "Only one query row returned; query totals (4) differ from page totals (14) because rare queries are anonymised."
+  },
+  "countryDevice": {
+    "365d": [
+      {
+        "country": "sau",
+        "device": "DESKTOP",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 9
+      },
+      {
+        "country": "sau",
+        "device": "MOBILE",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 7.67
+      }
+    ]
+  },
+  "searchAppearance": {
+    "rows": 0,
+    "note": "No rows returned for searchAppearance dimension; Web vs Generative AI split is not available from this query."
+  },
+  "brandSplit": "Open query rows are too few to classify brand vs non-brand with confidence; the single query سجل الذكاء الاصطناعي is non-brand product category.",
+  "historicalUrl": {
+    "rows": 6,
+    "impressions": 52,
+    "clicks": 0,
+    "topRow": {
+      "page": "https://brightai.live/solutions/ai-audit-trail/",
+      "query": "سجل ai",
+      "impressions": 41,
+      "position": 6.24
+    },
+    "otherRows": "aib audit 1@4; تحليل سجلات الذكاء الاصطناعي 7@24; سجل الذكاء الاصطناعي 1@4; أدوات تدقيق تكنولوجيا المعلومات 1@77"
+  },
+  "sitewide365d": {
+    "clicks": 42,
+    "impressions": 3195,
+    "ctr": 0.0131,
+    "position": 15.07
+  },
+  "observations": [
+    "The 28/90/180/365 day totals are identical (14 impressions, 0 clicks); therefore no trend is inferred.",
+    "The 7-day window has 9 impressions and a different average position (16.33) but zero clicks.",
+    "Impressions are very low; absence of query rows does not prove absence of demand."
+  ],
+  "limitations": [
+    "GA4 not available: google-seo ga_list_properties returned 403 insufficient authentication scopes.",
+    "No Search Console bulk export/pagination beyond rowLimit 100 for the filtered queries."
+  ]
+}

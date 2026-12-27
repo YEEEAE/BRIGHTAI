@@ -1,0 +1,149 @@
+{
+  "build": {
+    "status": "PASS",
+    "evidence": "evidence/build and test:seo-after (Astro build completed)",
+    "note": "Final source build; 83 indexable pages + 3 noindex artifacts."
+  },
+  "typecheck": {
+    "status": "PASS",
+    "evidence": "evidence/typecheck-after.log",
+    "detail": "0 errors, 0 warnings, 21 hints"
+  },
+  "test:seo": {
+    "status": "PASS",
+    "evidence": "evidence/test-seo-after.log",
+    "detail": "48 tests, 48 pass, 0 fail, 0 skipped"
+  },
+  "seo:verify": {
+    "status": "PASS",
+    "evidence": "evidence/seo-verify-after.log",
+    "detail": "83 routes, 83 served 200, 83 sitemap, 1192 links, 509 redirects, 7 gone, 0 blocking"
+  },
+  "test:links": {
+    "status": "PASS",
+    "evidence": "evidence/test-links-after.log",
+    "detail": "20 tests, 20 pass"
+  },
+  "design:check": {
+    "status": "PASS",
+    "evidence": "evidence/design-check.log",
+    "detail": "1170 files scanned, OK"
+  },
+  "product-marketing-acceptance": {
+    "status": "PASS",
+    "evidence": "evidence/product-marketing-after.log",
+    "detail": "5 products × 390/1440 PASS; 46 internal hrefs; Ledger 6878 Arabic words"
+  },
+  "product-marketing-before": {
+    "status": "PASS",
+    "evidence": "evidence/product-marketing.log",
+    "detail": "5 products × 390/1440 PASS; 44 internal hrefs; Ledger 5031 Arabic words baseline"
+  },
+  "human-gate-pg18-integration": {
+    "status": "PASS",
+    "evidence": "evidence/human-gate-tests-after.log",
+    "detail": "PG18.6 isolated cluster port 5456; 97 tests, 96 pass, 1 skipped (deployed target not configured), 0 fail"
+  },
+  "ledger-pg18-integration": {
+    "status": "PASS",
+    "evidence": "evidence/ledger-db-tests.log",
+    "detail": "PG18.6 isolated; 19 tests, 18 pass, 1 skipped in single-DB mode (requires distinct restore DBs)"
+  },
+  "ledger-restore-skipped-test": {
+    "status": "PASS",
+    "evidence": "evidence/ledger-restore-test.log",
+    "detail": "Re-ran with distinct fresh PG18.6 source/target DBs; 1 test PASS",
+    "skip_reason": "single-database mode cannot test dump/restore source->target"
+  },
+  "seo12-human-gate-responsive": {
+    "status": "PASS",
+    "evidence": "evidence/human-gate-responsive-after.log",
+    "detail": "6 widths (320-1920) no overflow; authority section visible; checklist link; interaction; no console errors"
+  },
+  "seo12-human-gate-content": {
+    "status": "PASS",
+    "evidence": "evidence/human-gate-content-after.log",
+    "detail": "3 tests PASS"
+  },
+  "product-search-journey": {
+    "status": "PASS",
+    "evidence": "evidence/product-search-journey.log",
+    "detail": "firewall, risk-engine, ledger: product_engaged, product_demo_used, trial_cta_clicked, product_contact_clicked each once with fixed schema; stop switch works"
+  },
+  "analytics-privacy": {
+    "status": "PASS",
+    "evidence": "evidence/analytics-after.log",
+    "detail": "17 tests, 16 pass, 1 skipped (deployed MEASUREMENT_STATUS_LIVE_URL not configured); measurement.test + privacy + status contract"
+  },
+  "product-navigation-trial-unit": {
+    "status": "PASS",
+    "evidence": "evidence/trial-and-product-tests.log",
+    "detail": "28 tests, 28 pass"
+  },
+  "security-smoke": {
+    "status": "PASS",
+    "evidence": "evidence/security-after.log",
+    "detail": "87 built documents, auth, app, Secure Chat, API, GA4 fixture, assets, CSP reporting PASS"
+  },
+  "accessibility-smoke": {
+    "status": "PASS",
+    "evidence": "evidence/accessibility-after.log",
+    "detail": "10 pages, 0 failures; Ledger axe violations 0, passes 27; local lab metrics TTFB 1ms, LCP 44ms, CLS 0.002"
+  },
+  "performance-budget": {
+    "status": "PASS",
+    "evidence": "evidence/performance-after.log",
+    "detail": "83 pages, 0 failures (build asset budget); field CWV NOT MEASURED"
+  },
+  "visual-regression": {
+    "status": "PASS",
+    "evidence": "LEDGER-VISUAL-REGRESSION.json",
+    "detail": "4 unchanged products pixel-identical at 6 widths; Ledger no overflow at 6 widths, explorer functional; intentional content growth"
+  },
+  "skipped-tests-review": {
+    "status": "REVIEWED",
+    "detail": [
+      {
+        "test": "ledger-anchor-restore (single-DB mode)",
+        "reason": "test requires LEDGER_RESTORE_SOURCE/TARGET distinct DBs",
+        "action": "rerun with two fresh PG18.6 DBs",
+        "result": "PASS"
+      },
+      {
+        "test": "human-gate-agent deployed target contract",
+        "reason": "requires a deployed target URL; local-only policy",
+        "action": "documented as external; not run",
+        "result": "SKIPPED_EXTERNAL"
+      },
+      {
+        "test": "measurement-status deployed URL check",
+        "reason": "MEASUREMENT_STATUS_LIVE_URL not configured",
+        "action": "local server contract covered; deployed check not run",
+        "result": "SKIPPED_EXTERNAL"
+      }
+    ]
+  },
+  "not_run_external": [
+    "GSC/GEO live engine tests (ChatGPT/Perplexity/Gemini/Copilot)",
+    "GA4 property query (403 insufficient scopes)",
+    "backlink APIs",
+    "paid keyword volume/difficulty",
+    "post-deployment crawl/rankings",
+    "field Core Web Vitals (CrUX)"
+  ],
+  "host": {
+    "node": "v22.23.5",
+    "postgres": "PostgreSQL 18.6 (Homebrew) isolated disposable cluster at 127.0.0.1:5456; databases brightai_gd13_acceptance_test, aigas_ledger_restore_src/dst",
+    "note": "System default server on 5432 was PostgreSQL 16.9 and was not used."
+  },
+  "run_incidents": [
+    {
+      "incident": "Two parallel `npm run build` invocations (typecheck/test:seo batch) raced on dist and temporarily removed dist/client/products/human-gate/index.html; seo12-human-gate-content failed with ENOENT in the combined human-gate log.",
+      "resolution": "Rebuilt sequentially; the content test passed 3/3 and the full human-gate group was rerun cleanly: 96 pass / 1 external skip / 0 fail. Both logs retained."
+    },
+    {
+      "incident": "websearch tool returned HTTP 402 (payment required); Google GA4 API returned 403 insufficient scopes.",
+      "resolution": "Recorded as external BLOCKED; no paid credits purchased; direct official page fetch used for competitor evidence."
+    }
+  ]
+}

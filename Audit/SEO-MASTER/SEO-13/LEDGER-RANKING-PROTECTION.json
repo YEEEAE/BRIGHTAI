@@ -1,0 +1,67 @@
+{
+  "protectedKeywords": 29,
+  "ledgerKeywords": [
+    {
+      "keyword": "aib audit",
+      "target_path": "/products/ledger/",
+      "observed_urls": "https://brightai.live/solutions/ai-audit-trail/",
+      "priority": "HIGH",
+      "status": "PROTECTED",
+      "protection_note": "العنوان والـH1 محفوظان؛ أُضيفت إجابات مباشرة محدودة أسفل المحتوى القائم"
+    },
+    {
+      "keyword": "سجل ai",
+      "target_path": "/products/ledger/",
+      "observed_urls": "https://brightai.live/solutions/ai-audit-trail/",
+      "priority": "HIGH",
+      "status": "PROTECTED",
+      "protection_note": "العنوان والـH1 محفوظان؛ أُضيفت إجابات مباشرة محدودة أسفل المحتوى القائم"
+    },
+    {
+      "keyword": "سجل الذكاء الاصطناعي",
+      "target_path": "/products/ledger/",
+      "observed_urls": "https://brightai.live/products/ledger/ | https://brightai.live/resources/ai-risk-register/ | https://brightai.live/solutions/ai-audit-trail/",
+      "priority": "HIGH",
+      "status": "PROTECTED",
+      "protection_note": "العنوان والـH1 محفوظان؛ أُضيفت إجابات مباشرة محدودة أسفل المحتوى القائم"
+    }
+  ],
+  "onPageCheck": {
+    "title": {
+      "before": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "after": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "status": "UNCHANGED"
+    },
+    "h1": {
+      "before": [
+        "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+      ],
+      "after": [
+        "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+      ],
+      "status": "UNCHANGED"
+    },
+    "canonical": {
+      "before": "https://brightai.live/products/ledger/",
+      "after": "https://brightai.live/products/ledger/",
+      "status": "UNCHANGED"
+    },
+    "description": {
+      "before": "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
+      "after": "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
+      "status": "UNCHANGED"
+    }
+  },
+  "historicalUrl": {
+    "path": "/solutions/ai-audit-trail/",
+    "localStatus": "301 Moved Permanently",
+    "location": "/products/ledger/",
+    "verifiedBy": "curl local production server (scripts/server.mjs) on final build",
+    "gscRows365d": 52,
+    "note": "GSC still reports impressions for the historical URL in the 365-day window; the 301 is intact."
+  },
+  "historicalRankingSnapshot": {
+    "note": "A previous single Saudi session showed a first-position snapshot for سجل تدقيق الذكاء الاصطناعي; treated as historical and not stable. Current GSC 365d shows query سجل الذكاء الاصطناعي at 4 impressions, position 8."
+  },
+  "decision": "KEEP title, H1, canonical, description unchanged; no CTR-driven rewrite without external evidence."
+}

@@ -1,0 +1,60 @@
+{
+  "auditedAt": "2026-12-27T19:08:58.876Z",
+  "claims": [
+    {
+      "claim": "Metadata-only logging; no prompt/output/file content",
+      "status": "VERIFIED",
+      "evidence": "core.mjs metadata per-source allowlist; kernel/events.mjs comment \"no content, prompt or personal data is copied\"; migration 0003 metadata constraints; tests reject extra fields"
+    },
+    {
+      "claim": "Metadata size bounded",
+      "status": "VERIFIED",
+      "evidence": "octet_length(metadata_json::text) <= 1024 in migration 0003; HTTP body limit 8192; tests oversized JSON 413"
+    },
+    {
+      "claim": "Tenant isolation",
+      "status": "VERIFIED",
+      "evidence": "RLS enable + tenant_scope policies (migrations 0003/0025/0057); tenantGuard; ledger-db cross-tenant 403/404 tests"
+    },
+    {
+      "claim": "Role-based access",
+      "status": "VERIFIED",
+      "evidence": "service.mjs requireProductAccess + requireRole; permissions object returned; tests member create/export 403"
+    },
+    {
+      "claim": "Redacted export",
+      "status": "VERIFIED",
+      "evidence": "redacted-export.mjs removes metadata, actor, source, event_type, policy, timestamp, idempotency, canonical inputs; test asserts absence"
+    },
+    {
+      "claim": "Retention handled by operator policy reference",
+      "status": "VERIFIED",
+      "evidence": "retention.mjs requires AIGAS_LEDGER_RETENTION_POLICY_REF; test returns 503 when absent and writes ref to manifest/audit"
+    },
+    {
+      "claim": "Export operations audited",
+      "status": "VERIFIED",
+      "evidence": "service.mjs audit ledger.event.exported[.redacted]:id:policyRef; ledger-db test counts audit row"
+    },
+    {
+      "claim": "Deletion boundaries",
+      "status": "PARTIAL / UNSUPPORTED",
+      "evidence": "No ledger deletion or legal hold API; append-only triggers reject deletion; operator retention policy governs external process. Do not claim automated deletion."
+    },
+    {
+      "claim": "No training on evidence/metadata",
+      "status": "CONTRACT STATEMENT (NOT INDEPENDENTLY AUDITED)",
+      "evidence": "Bundle limitations state metadata/evidence are not used to train AI models; Ledger service only stores/verifies; no training pipeline in repo. Requires contractual verification for enterprise claims."
+    },
+    {
+      "claim": "Sensitive data redaction at capture",
+      "status": "LIMITED",
+      "evidence": "Ledger does not accept content fields; it does not scan arbitrary metadata strings for personal data beyond allowlist shape. Caller must not place personal data in free-text fields; current allowlist fields are IDs/enums/flags/fingerprint."
+    }
+  ],
+  "data_collected_by_analytics": "Public measurement contract allows only fixed product/asset/channel event payloads; ledger event content, ids and metadata are not sent to analytics. Verified by tests/measurement.test.mjs and static contract.",
+  "limitations": [
+    "Privacy behavior verified in code/tests local; not a legal compliance audit.",
+    "Operator must configure retention and DB/admin roles appropriately."
+  ]
+}
