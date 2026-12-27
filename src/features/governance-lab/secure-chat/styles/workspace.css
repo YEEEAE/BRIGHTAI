@@ -513,7 +513,30 @@
   #secure-chat .sc-workspace-grid { grid-template-columns: minmax(0, 1fr) var(--sc-insp-w); }
 }
 
+/* Tablet workspace embedding: keep the conversation window inside the shell
+   instead of forcing a full-viewport height under the sticky topbar, and keep
+   touch targets at 44px. */
+@media (max-width: 1199px) {
+  .lab-app-workspace #secure-chat .app-viewport {
+    block-size: min(calc(100dvh - 5rem), 46rem);
+    min-block-size: 420px;
+  }
+}
+
+@media (max-width: 1199px), (pointer: coarse) {
+  .lab-app-workspace #secure-chat :is(.sc-icon-btn, .header-action-btn, .send-btn, .sc-select, .sc-cap, .sc-topic, .sc-jump, .drawer-link) {
+    min-block-size: 44px;
+  }
+  .lab-app-workspace #secure-chat .send-btn { inline-size: 44px; block-size: 44px; }
+  .lab-app-workspace #secure-chat :is(.sc-icon-btn, .header-action-btn) { min-inline-size: 44px; }
+}
+
 @media (max-width: 960px) {
+  .lab-app-workspace #secure-chat .app-viewport {
+    block-size: min(calc(100dvh - 5rem), 44rem);
+    min-block-size: 360px;
+    padding: 8px 0;
+  }
   #secure-chat .workspace-body { grid-template-columns: minmax(0, 1fr); }
   #secure-chat .workspace-body:has(.nav-sidebar:not(.is-collapsed)) { grid-template-columns: minmax(0, 1fr); }
   #secure-chat .nav-sidebar {

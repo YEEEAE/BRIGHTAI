@@ -9,8 +9,11 @@
 .lab-app, .lab-app *, .lab-app *::before, .lab-app *::after { box-sizing: border-box; }
 
 .lab-app {
+  --sidebar-w: 232px;
+  --lab-topbar-height: 0px;
+  --lab-sticky-inset: calc(var(--lab-topbar-height, 0px) + 1rem);
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   min-block-size: 100dvh;
   background: var(--workbench-ground);
 }
@@ -22,8 +25,9 @@
   flex-direction: column;
   gap: 10px;
   block-size: 100dvh;
-  padding: 18px 14px;
+  padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--workbench-surface);
   border-inline-end: 1px solid var(--workbench-line);
 }
@@ -48,10 +52,11 @@
   color: var(--workbench-muted);
 }
 .lab-app-nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 9px;
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding: 6px 9px;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -82,7 +87,7 @@
 .lab-app-sidebar-foot progress { inline-size: 100%; block-size: 5px; accent-color: var(--workbench-action); }
 .lab-app-site-link { display: inline-flex; align-items: center; gap: 4px; min-block-size: 36px; color: var(--workbench-text); }
 
-.lab-app-body { min-inline-size: 0; display: flex; flex-direction: column; }
+.lab-app-body { grid-column: 2; min-inline-size: 0; display: flex; flex-direction: column; }
 .lab-app-top {
   position: sticky;
   inset-block-start: 0;
@@ -93,7 +98,9 @@
   justify-content: space-between;
   gap: 8px 14px;
   min-block-size: 58px;
-  padding: 10px clamp(14px, 2.5vw, 28px);
+  padding-block: 10px max(10px, env(safe-area-inset-top));
+  padding-inline-start: max(clamp(14px, 2.5vw, 28px), env(safe-area-inset-right));
+  padding-inline-end: max(clamp(14px, 2.5vw, 28px), env(safe-area-inset-left));
   background: color-mix(in srgb, var(--workbench-bar) 92%, transparent);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--workbench-line);
@@ -116,6 +123,8 @@
 .lab-app-chip[data-state="offline"] { border-color: var(--workbench-error); color: var(--workbench-error); }
 .lab-app-chip.lab-app-jump { min-block-size: 32px; color: var(--workbench-text); text-decoration: none; border-color: var(--workbench-control-line); }
 .lab-app-chip.lab-app-jump:hover { background: var(--workbench-panel); }
+.lab-theme-toggle { cursor: pointer; font-family: inherit; }
+.lab-theme-toggle:hover { background: var(--workbench-panel); }
 
 .lab-app-main {
   inline-size: 100%;
@@ -247,7 +256,7 @@
 
 @media (max-width: 999px) {
   .lab-app { grid-template-columns: minmax(0, 1fr); }
-  .lab-app-sidebar {
+  .lab-app > .lab-app-sidebar {
     position: static;
     block-size: auto;
     flex-direction: row;
@@ -257,13 +266,83 @@
     border-inline-end: 0;
     border-block-end: 1px solid var(--workbench-line);
   }
-  .lab-app-sidebar nav { display: flex; flex: 1 1 100%; gap: 6px; overflow-x: auto; padding-block-end: 4px; }
-  .lab-app-nav-label { display: none; }
-  .lab-app-nav-link { flex: none; min-block-size: 42px; }
-  .lab-app-sidebar-foot { display: none; }
-  .lab-app-top { position: static; }
+  .lab-app > .lab-app-sidebar nav { display: flex; flex: 1 1 100%; gap: 6px; overflow-x: auto; padding-block-end: 4px; }
+  .lab-app > .lab-app-sidebar .lab-app-nav-label { display: none; }
+  .lab-app > .lab-app-sidebar .lab-app-nav-link { flex: none; min-block-size: 44px; }
+  .lab-app > .lab-app-sidebar .lab-app-sidebar-foot { display: none; }
+  .lab-app-body { grid-column: 1; }
   .lab-app-clock { justify-items: start; }
   .lab-app-clock progress { inline-size: min(72vw, 300px); }
+}
+
+/* Phones keep the topbar in flow; tablets keep it sticky with the measured
+   height feeding --lab-sticky-inset for anchors and inspectors. */
+@media (max-width: 599px) {
+  .lab-app-top { position: static; }
+}
+
+@media (min-width: 600px) and (max-width: 999px) {
+  .lab-app-top { position: sticky; inset-block-start: 0; }
+  .lab-app .lab-app-main :is([id], [tabindex], :focus-visible) {
+    scroll-margin-block-start: var(--lab-sticky-inset);
+  }
+}
+
+/* Tablet landscape compact rail: icons remain reachable with 44px targets and
+   accessible names; the toggle opens the shared drawer with full labels. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  body .lab-app { --sidebar-w: 4.5rem; }
+  body .lab-app > .lab-app-sidebar {
+    align-items: center;
+    padding-inline: 6px;
+  }
+  body .lab-app > .lab-app-sidebar .lab-app-brand { justify-content: center; }
+  body .lab-app > .lab-app-sidebar :is(.lab-app-brand-copy, .lab-app-nav-label, .lab-app-sidebar-foot) { display: none; }
+  body .lab-app > .lab-app-sidebar nav { inline-size: 100%; }
+  body .lab-app > .lab-app-sidebar .lab-app-nav-link {
+    justify-content: center;
+    min-block-size: 48px;
+    padding-inline: 4px;
+  }
+  body .lab-app > .lab-app-sidebar .lab-app-nav-link > span + span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+#lab-drawer .lab-app-sidebar .lab-app-brand-copy { display: grid; }
+#lab-drawer .lab-app-sidebar .lab-app-nav-label { display: block; }
+#lab-drawer .lab-app-nav-link > span + span { position: static; inline-size: auto; block-size: auto; margin: 0; clip-path: none; overflow: visible; white-space: normal; }
+
+/* Touch sizing: primary controls stay at least 44 CSS px on touch tablets and
+   in every layout below the expanded desktop tier. */
+@media (max-width: 1199px), (pointer: coarse) {
+  .lab-app :is(.lab-app-nav-link, .lab-app-chip, .lab-app-site-link, .lab-toggle, .lab-close,
+    .lab-app-main button, .lab-app-main summary, .lab-app-main select,
+    .lab-app-main input:not([type=checkbox]):not([type=radio]),
+    .lab-app-main textarea,
+    .lab-app-main :is(.kops-evidence-link, .fwi-context-link, .hg-inline-link, .ledger-context__link,
+      .risk-links a, #risk-product-links a)) {
+    min-block-size: 44px !important;
+  }
+  .lab-app-main :is(button, summary, select, input, textarea) { min-inline-size: 44px; }
+  .lab-app-main :is(.kops-evidence-link, .fwi-context-link, .hg-inline-link, .ledger-context__link) {
+    display: inline-flex;
+    align-items: center;
+  }
+  .lab-app-main :is(input[type=checkbox], input[type=radio]) { inline-size: 22px; block-size: 22px; min-block-size: 0 !important; }
+}
+
+@media (pointer: coarse) {
+  .lab-app button[aria-label],
+  .lab-app [role="button"] { min-inline-size: 44px; min-block-size: 44px; }
 }
 
 /* The embedded Kernel shares the light workbench, including status metadata. */

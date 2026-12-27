@@ -64,7 +64,7 @@ const navIcons: Record<string, string> = {
 <html lang="ar-SA" dir="rtl" data-color-scheme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'" />
@@ -126,6 +126,7 @@ const navIcons: Record<string, string> = {
       <div class="lab-app-top-actions">
         <span class="lab-app-chip" data-lab-connection>جارٍ التحقق من الاتصال</span>
         <span class="lab-app-chip" data-lab-provider hidden>المزوّد غير متحقق</span>
+        <button type="button" class="lab-app-chip lab-theme-toggle" data-lab-theme-toggle aria-pressed="false">النمط الداكن</button>
         <WorkspaceAccount />
       </div>
     </header>

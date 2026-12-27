@@ -226,6 +226,8 @@ export async function bootDesignHarness({ databaseVar = 'PRODUCT_DESIGN_EXCELLEN
     origin, api, ok, owner, users, tenantA, tenantB, userA, userB, ssrFetch, cookieFor,
     jwtFor: userId => jwtByUser.get(userId),
     serverStderr: () => serverStderr,
+    providerLog: fakeCallLog,
+    providerCalls: async () => (await readFile(fakeCallLog, 'utf8')).trim().split('\n').filter(Boolean).map(line => JSON.parse(line)),
     async close() {
       server.kill('SIGTERM');
       authServer.close();

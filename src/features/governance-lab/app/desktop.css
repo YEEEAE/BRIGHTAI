@@ -4,9 +4,10 @@
 
 @media (min-width: 1000px) {
   body .lab-app {
-    --sidebar-w: clamp(12rem, 16.2vw, 15.5rem);
     --lab-sticky-inset: calc(var(--lab-topbar-height, 65px) + 1rem);
   }
+  body .lab-app .lab-app-body { grid-column: 2; grid-row: 1; }
+  body .lab-app.rail-closed .lab-app-body { grid-column: 1; }
 
   .lab-app .lab-app-main {
     max-inline-size: 108rem;
@@ -77,5 +78,13 @@
     max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
     overflow: auto;
     overscroll-behavior: contain;
+  }
+}
+
+/* The expanded sidebar starts at the desktop tier; 1000-1199px uses the
+   compact rail defined in lab-app.css. */
+@media (min-width: 1200px) {
+  body .lab-app {
+    --sidebar-w: clamp(13rem, 15.5vw, 15.5rem);
   }
 }

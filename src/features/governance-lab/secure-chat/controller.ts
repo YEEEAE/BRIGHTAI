@@ -1018,6 +1018,10 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     sync();
   });
 
+  input.addEventListener('focus', () => {
+    requestAnimationFrame(() => input.scrollIntoView({ block: 'nearest' }));
+  });
+
   input.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
     event.preventDefault();

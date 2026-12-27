@@ -149,7 +149,7 @@ function applyPrefs(values: typeof defaults, save = true) {
   if (save) { try { saveWorkspacePreferences(next); $<HTMLElement>('[data-prefs-status]').textContent = 'حُفظت التفضيلات في هذا المتصفح.'; } catch { $<HTMLElement>('[data-prefs-status]').textContent = 'تعذر حفظ التفضيلات في المتصفح.'; } }
 }
 applyPrefs(restoreWorkspacePreferences(), false);
-prefs.addEventListener('change', () => { const data = new FormData(prefs); applyPrefs({ density: String(data.get('density')), motion: String(data.get('motion')), scale: String(data.get('scale')) }); });
+prefs.addEventListener('change', () => { const data = new FormData(prefs); applyPrefs({ density: String(data.get('density')), motion: String(data.get('motion')), scale: String(data.get('scale')), theme: data.get('theme') === 'dark' ? 'dark' : 'light' }); });
 $<HTMLButtonElement>('[data-reset-prefs]').addEventListener('click', () => { applyPrefs(defaults, false); try { saveWorkspacePreferences(null); $<HTMLElement>('[data-prefs-status]').textContent = 'استُعيدت التفضيلات الافتراضية في هذا المتصفح.'; } catch { $<HTMLElement>('[data-prefs-status]').textContent = 'تعذر حذف التفضيلات المحفوظة.'; } });
 const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.settings-nav a')];
 function focusSection(hash: string) {

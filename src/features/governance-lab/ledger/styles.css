@@ -736,6 +736,7 @@
         padding-right: 18px;
         padding-left: 18px;
       }
+      .control-strip { margin-inline: -18px; }
       .split-grid {
         grid-template-columns: 1fr;
         gap: 24px;

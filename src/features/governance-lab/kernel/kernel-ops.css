@@ -439,6 +439,9 @@
 .kops-evidence-item,
 .kops-activity-item { display: flex; flex-direction: column; gap: 2px; }
 .kops-evidence-link { align-self: flex-start; color: var(--aigas-primary); font-size: 12px; text-decoration: underline; text-underline-offset: 0.2em; min-block-size: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 1199px), (pointer: coarse) {
+  .kops-evidence-link { min-block-size: 44px; }
+}
 .kops-event-code { color: var(--aigas-ink-subtle); font-size: 11px; }
 
 /* ── Activity, queue, checks ──────────────────────────────────────────── */

@@ -12,8 +12,13 @@ export async function launchDesignBrowser() {
   });
 }
 
-export async function openAuthenticatedPage(browser, ctx, path, { width = 1440, height = 1000, as = ctx.userA } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, locale: 'ar-SA' });
+export async function openAuthenticatedPage(browser, ctx, path, {
+  width = 1440, height = 1000, as = ctx.userA, hasTouch = false, isMobile = false, reducedMotion,
+} = {}) {
+  const context = await browser.newContext({
+    viewport: { width, height }, locale: 'ar-SA', hasTouch, isMobile,
+    ...(reducedMotion ? { reducedMotion } : {}),
+  });
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));

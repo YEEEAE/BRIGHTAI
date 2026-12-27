@@ -796,7 +796,7 @@
 /* Below 900px the investigation core leads: console → decision → AI, then the
    event queue and supporting panels. `.fwi-main__queue` dissolves so its two
    children can be ordered among the other panels. */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-width: 999px) and (orientation: portrait) {
   .fwi-main { display: flex; flex-direction: column; gap: var(--aigas-space-lg, 16px); }
   .fwi-main__inspection { display: contents; }
   .fwi-main [data-fwi-console] { order: 1; }

@@ -2,7 +2,7 @@ import { canRetryRead, captureRecoveryFocus, captureResourceView, commandOperati
 import { cancelAigasReveal, revealAigasSurface } from './aigas-motion';
 import { loadSelection, MAX_PENDING_WRITES, saveSelection, setSelectionNamespace } from '../features/governance-lab/shared/selection-store';
 import type { ResourceState } from '../features/governance-lab/risk-engine/types';
-import { restoreWorkspacePreferences } from './workspace-preferences';
+import { restoreWorkspacePreferences, toggleWorkspaceTheme } from './workspace-preferences';
 import { labRouteForSlug } from '../shared/lab-routes.mjs';
 import { mountFirewall } from '../features/governance-lab/firewall/controller';
 import { mountHumanGate } from '../features/governance-lab/human-gate/controller';
@@ -81,6 +81,20 @@ function start(root: HTMLElement) {
   const refresh = root.querySelector<HTMLButtonElement>('[data-lab-refresh]')!;
 
   const auth = createWorkspaceAuth();
+  const themeToggle = root.querySelector<HTMLButtonElement>('[data-lab-theme-toggle]');
+  if (themeToggle) {
+    const syncTheme = () => {
+      const dark = document.body.dataset.aigasTheme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      themeToggle.textContent = dark ? 'النمط الفاتح' : 'النمط الداكن';
+      themeToggle.setAttribute('aria-label', dark ? 'التبديل إلى النمط الفاتح' : 'التبديل إلى النمط الداكن');
+    };
+    syncTheme();
+    themeToggle.addEventListener('click', () => {
+      toggleWorkspaceTheme();
+      syncTheme();
+    });
+  }
   let tick: ReturnType<typeof setInterval> | undefined;
   let requestVersion = 0;
   let expiredHandled = false;
@@ -1118,15 +1132,20 @@ function start(root: HTMLElement) {
 }
 
 // Keep a single navigation tree so live entitlements survive viewport changes.
+// Below 600px the rail lives in the drawer, 600-999px uses a drawer trigger in
+// the sticky topbar, 1000-1199px keeps a compact icon rail that can expand into
+// the same accessible drawer, and 1200px+ keeps the expanded sidebar.
 function mountNavigation(shell: HTMLElement) {
   const rail = shell.querySelector<HTMLElement>('#lab-navigation')!;
   const toggle = shell.querySelector<HTMLButtonElement>('.lab-toggle')!;
   const drawer = shell.querySelector<HTMLDialogElement>('#lab-drawer')!;
   const close = rail.querySelector<HTMLButtonElement>('.lab-close')!;
-  const compact = matchMedia('(max-width: 999px)');
+  const narrow = matchMedia('(max-width: 999px)');
+  const railMode = matchMedia('(min-width: 1000px) and (max-width: 1199px)');
+  const stickyBar = matchMedia('(min-width: 600px)');
   const topbar = shell.querySelector<HTMLElement>('.lab-app-top')!;
   const measureTopbar = () => {
-    const height = compact.matches ? 0 : Math.ceil(topbar.getBoundingClientRect().height);
+    const height = stickyBar.matches ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
     shell.style.setProperty('--lab-topbar-height', `${height}px`);
   };
   const topbarObserver = new ResizeObserver(measureTopbar);
@@ -1135,33 +1154,46 @@ function mountNavigation(shell: HTMLElement) {
   window.addEventListener('pageshow', () => topbarObserver.observe(topbar));
   let collapsed = false;
   function sync() {
-    const mobile = compact.matches;
+    const mobile = narrow.matches;
+    const railCompact = !mobile && railMode.matches;
+    const overlay = mobile || railCompact;
     const focus = document.activeElement;
     const focusInRail = focus instanceof HTMLElement && rail.contains(focus);
     const wasOpen = drawer.open;
-    if (!mobile && wasOpen) drawer.close();
-    if (mobile && rail.parentElement !== drawer) drawer.append(rail);
-    if (!mobile && rail.parentElement === drawer) drawer.after(rail);
-    rail.hidden = !mobile && collapsed;
-    shell.classList.toggle('rail-closed', rail.hidden);
-    close.hidden = !mobile;
+
+    if (!overlay && wasOpen) drawer.close();
+    if (mobile) {
+      if (rail.parentElement !== drawer) drawer.append(rail);
+    } else if (railCompact) {
+      if (wasOpen && rail.parentElement !== drawer) drawer.append(rail);
+      if (!wasOpen && rail.parentElement === drawer) drawer.after(rail);
+    } else if (rail.parentElement === drawer) {
+      drawer.after(rail);
+    }
+
+    rail.hidden = !mobile && !railCompact && collapsed;
+    shell.classList.toggle('rail-closed', !overlay && collapsed);
+    close.hidden = !(mobile || (railCompact && drawer.open));
     toggle.hidden = false;
-    toggle.setAttribute('aria-expanded', String(mobile ? drawer.open : !collapsed));
-    toggle.setAttribute('aria-controls', mobile ? drawer.id : rail.id);
-    if (mobile) toggle.setAttribute('aria-haspopup', 'dialog');
+    toggle.setAttribute('aria-expanded', String(overlay ? drawer.open : !collapsed));
+    toggle.setAttribute('aria-controls', overlay ? drawer.id : rail.id);
+    if (overlay) toggle.setAttribute('aria-haspopup', 'dialog');
     else toggle.removeAttribute('aria-haspopup');
     measureTopbar();
 
     if (focusInRail) {
-      const target = mobile || rail.hidden ? toggle
+      const target = overlay ? (drawer.open ? focus : toggle)
+        : rail.hidden ? toggle
         : focus === close ? (rail.querySelector<HTMLElement>('[aria-current="page"]') ?? rail.querySelector<HTMLElement>('.lab-app-brand')) : focus;
       target?.focus({ preventScroll: true });
     }
   }
   toggle.onclick = () => {
-    if (compact.matches) {
+    if (narrow.matches || railMode.matches) {
       if (drawer.open) return;
+      if (railMode.matches) drawer.append(rail);
       drawer.showModal();
+      close.hidden = false;
       close.focus({ preventScroll: true });
       toggle.setAttribute('aria-expanded', 'true');
     } else {
@@ -1171,9 +1203,11 @@ function mountNavigation(shell: HTMLElement) {
   };
   close.onclick = () => drawer.close();
   drawer.onclose = () => {
-    if (!compact.matches || drawer.open) return;
-    toggle.setAttribute('aria-expanded', 'false');
-    if (document.activeElement === document.body) toggle.focus({ preventScroll: true });
+    sync();
+    if (narrow.matches || railMode.matches) {
+      toggle.setAttribute('aria-expanded', 'false');
+      if (document.activeElement === document.body || drawer.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+    }
   };
   // The panel fills its dialog box. Only a gesture starting and ending
   // on the native backdrop dismisses it.
@@ -1183,7 +1217,9 @@ function mountNavigation(shell: HTMLElement) {
     if (backdropPress && event.target === drawer) drawer.close();
     backdropPress = false;
   };
-  compact.addEventListener('change', sync);
+  narrow.addEventListener('change', sync);
+  railMode.addEventListener('change', sync);
+  stickyBar.addEventListener('change', sync);
   sync();
 }
 if (root) mountNavigation(root);

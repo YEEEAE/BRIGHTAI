@@ -68,7 +68,7 @@
 .lab-app-theme .lab-app-sidebar .lab-app-nav-label { color: #878c78; letter-spacing: 0.14em; }
 .lab-app-theme .lab-app-sidebar .lab-app-nav-link {
   color: var(--ink-rail-text);
-  min-block-size: 42px;
+  min-block-size: 44px;
   border-color: transparent;
 }
 .lab-app-theme .lab-app-sidebar .lab-app-nav-link:hover { background: var(--ink-rail-soft); color: #f4f6e6; }
