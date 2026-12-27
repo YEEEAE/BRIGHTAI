@@ -79,6 +79,8 @@ export function mountLedger(root: HTMLElement, { call, post }: {
       if (row) {
         if (active) row.dataset.selected = 'true';
         else delete row.dataset.selected;
+        const jump = row.querySelector<HTMLElement>('.ledger-context-jump');
+        if (jump) jump.hidden = !active;
       }
     }
   }
@@ -259,6 +261,12 @@ export function mountLedger(root: HTMLElement, { call, post }: {
     select.append(title, date);
     select.addEventListener('click', () => selectEntry(entry, { reveal: true }));
     item.append(select);
+    const jump = document.createElement('a');
+    jump.className = 'ledger-context-jump';
+    jump.href = '#ledger-context-title';
+    jump.textContent = 'عرض سياق الحدث';
+    jump.hidden = entry.id !== selectedEventId;
+    item.append(jump);
     return item;
   }
 

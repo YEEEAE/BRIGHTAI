@@ -1,0 +1,265 @@
+{
+  "revision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "run": "tablet-closure",
+  "current": true,
+  "verified": [
+    {
+      "product": "",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "kernel",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "kernel",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "enterprise-use"
+    },
+    {
+      "product": "kernel",
+      "input": "touch",
+      "subject": "selected relationship"
+    },
+    {
+      "product": "firewall",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "firewall",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "sensitive-data"
+    },
+    {
+      "product": "firewall",
+      "input": "touch",
+      "subject": "long Arabic draft, short viewport, inspector focus and dismissal"
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "risk-assessment"
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "matrix cell"
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "deterministic simulation and comparison table"
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "delayed read, rotation, 403, and recovery"
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "subject": "delayed read, rotation, 503, and recovery"
+    },
+    {
+      "product": "human-gate",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "human-gate",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "human-review"
+    },
+    {
+      "product": "human-gate",
+      "input": "touch",
+      "subject": "case identity across the four review levels"
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "event-investigation"
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "decision-trace"
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "subject": "selected event across rotation and reload"
+    },
+    {
+      "product": "secure-chat",
+      "input": "touch",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "secure-chat",
+      "input": "touch",
+      "subject": "story step and focus",
+      "id": "governed-chat"
+    },
+    {
+      "product": "secure-chat",
+      "input": "touch",
+      "subject": "long Arabic draft, short viewport, inspector focus and dismissal"
+    },
+    {
+      "product": "",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "kernel",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "kernel",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "enterprise-use"
+    },
+    {
+      "product": "kernel",
+      "input": "pointer",
+      "subject": "selected relationship"
+    },
+    {
+      "product": "firewall",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "firewall",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "sensitive-data"
+    },
+    {
+      "product": "firewall",
+      "input": "pointer",
+      "subject": "long Arabic draft, short viewport, inspector focus and dismissal"
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "risk-assessment"
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "subject": "matrix cell"
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "subject": "deterministic simulation and comparison table"
+    },
+    {
+      "product": "human-gate",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "human-gate",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "human-review"
+    },
+    {
+      "product": "human-gate",
+      "input": "pointer",
+      "subject": "case identity across the four review levels"
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "event-investigation"
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "decision-trace"
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "subject": "selected event across rotation and reload"
+    },
+    {
+      "product": "secure-chat",
+      "input": "pointer",
+      "subject": "navigation",
+      "cycles": 5
+    },
+    {
+      "product": "secure-chat",
+      "input": "pointer",
+      "subject": "story step and focus",
+      "id": "governed-chat"
+    },
+    {
+      "product": "secure-chat",
+      "input": "pointer",
+      "subject": "long Arabic draft, short viewport, inspector focus and dismissal"
+    }
+  ],
+  "errors": [],
+  "remaining": [
+    "Physical iPad and Android virtual keyboard",
+    "Every deferred response and protected-session expiry case during an open inspector",
+    "Rotation while the Secure Chat response is in flight"
+  ]
+}

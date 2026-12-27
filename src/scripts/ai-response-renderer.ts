@@ -436,7 +436,7 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>, ctx:
   grid.setAttribute('role', 'group');
   bindAnalyticalNavigation(grid, '.ai-rich-matrix-point, .ai-rich-matrix-cell-btn');
   grid.setAttribute('aria-label', `مصفوفة المخاطر ${block.scale} في ${block.scale}: الأعمدة للأثر من 1 إلى ${block.scale}، والصفوف للاحتمالية من ${block.scale} إلى 1`);
-  grid.style.gridTemplateColumns = `minmax(30px, auto) repeat(${block.scale}, minmax(0, 1fr))`;
+  grid.style.setProperty('--ai-rich-matrix-columns', String(block.scale));
   grid.append(element('span', 'ai-rich-matrix-axis ai-rich-matrix-corner', 'احتمالية / أثر'));
   for (let impact = 1; impact <= block.scale; impact += 1) {
     const columnLabel = element('span', 'ai-rich-matrix-axis', `أثر ${impact}`);
@@ -513,7 +513,12 @@ function riskMatrixNode(block: Extract<RichBlock, { type: 'risk_matrix' }>, ctx:
       grid.append(cell);
     }
   }
-  section.append(grid, detail);
+  const viewport = element('div', 'ai-rich-matrix-viewport');
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', 'مصفوفة المخاطر — منطقة قابلة للتمرير الأفقي');
+  viewport.append(grid);
+  section.append(viewport, detail);
   const list = element('ul', 'ai-rich-matrix-legend');
   for (const point of block.points) {
     const item = element('li');

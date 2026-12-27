@@ -284,7 +284,7 @@ try {
   const googlePage = await googleContext.newPage();
   const images = process.env.AUTH_EVIDENCE_DIR;
   const gd16Images = process.env.GD16_EVIDENCE_DIR ?? images;
-  const gd17Images = process.env.GD17_EVIDENCE_DIR ?? join(process.cwd(), 'Audit/R12.8.2-G/evidence/gd17');
+  const gd17Images = process.env.GD17_EVIDENCE_DIR ?? images;
   if (gd16Images) await mkdir(gd16Images, { recursive: true });
   if (gd17Images) await mkdir(gd17Images, { recursive: true });
   if (images) await mkdir(images, { recursive: true });
@@ -383,6 +383,16 @@ try {
       baseline: process.env.GD19_DESKTOP_BASELINE === 'true',
     });
     console.log('PASS GD19 desktop browser matrix and seven keyboard story cycles');
+  }
+
+  if (process.env.GD20_TABLET_EVIDENCE_DIR) {
+    const { auditTabletWorkspace } = await import('./helpers/tablet-workspace.mjs');
+    const callsBeforeLayoutAudit = (await providerCalls()).length;
+    await auditTabletWorkspace(googleContext, newInstance, process.env.GD20_TABLET_EVIDENCE_DIR, {
+      baseline: process.env.GD20_TABLET_BASELINE === 'true',
+    });
+    assert.equal((await providerCalls()).length, callsBeforeLayoutAudit, 'Tablet layout and deterministic simulation never invoke the provider');
+    console.log('Completed GD20 tablet browser matrix');
   }
 
   async function openStory(page, id) {
@@ -1393,6 +1403,8 @@ try {
   }
 
   const callsBefore = (await providerCalls()).length;
+  const tabletEvidence = process.env.GD20_TABLET_EVIDENCE_DIR;
+  if (tabletEvidence) await googlePage.setViewportSize({ width: 820, height: 1180 });
   await googlePage.goto(newInstance + '/app/lab/secure-chat/?assessment=' + chatAssessment.id);
   await googlePage.locator('#chatAssessmentContext').filter({ hasText: 'التقييم المرتبط:' }).waitFor();
   const chatStory = await openStory(googlePage, 'governed-chat');
@@ -1414,18 +1426,36 @@ try {
   const send = googlePage.getByRole('button', { name: /إرسال بعد المراجعة|متابعة بالمحتوى الآمن/ });
   await send.waitFor();
   assert.equal((await providerCalls()).length, callsBefore);
-  const completion = googlePage.waitForResponse(response => {
-    if (!new URL(response.url()).pathname.includes('/workspace/secure-chat')) return false;
-    return response.request().postDataJSON()?.phase === 'send';
-  });
-  await send.click();
-  const reply = await completion;
+  if (tabletEvidence) {
+    const draft = await googlePage.locator('#composerInput').inputValue();
+    await googlePage.setViewportSize({ width: 1180, height: 820 });
+    assert.equal(await googlePage.locator('#composerInput').inputValue(), draft);
+    assert.equal((await providerCalls()).length, callsBefore, 'Rotation cannot confirm a reviewed request');
+  }
+  let reply;
+  try {
+    [reply] = await Promise.all([
+      googlePage.waitForResponse(response => new URL(response.url()).pathname.endsWith('/workspace/secure-chat/') &&
+        response.request().method() === 'POST' && response.request().postDataJSON()?.phase === 'send'),
+      send.click({ timeout: 8000 }),
+    ]);
+  } catch (error) {
+    if (images) await googlePage.screenshot({ path: join(images, 'gd181-chat-confirmation-failure.png') });
+    throw error;
+  }
   assert.equal(reply.status(), 200, await reply.text());
   const result = await reply.json();
   assert.equal(result.intelligence.authority, 'ADVISORY_ONLY');
   assert.equal(result.generative_ui.contract, 'aigas-generative-ui-v1');
   await googlePage.getByText('هذه إجابة استشارية محكومة.', { exact: false }).first().waitFor();
   await googlePage.locator('.sc-structured').first().waitFor();
+  if (tabletEvidence) {
+    await googlePage.setViewportSize({ width: 820, height: 1180 });
+    const structured = googlePage.locator('.sc-structured').first();
+    await structured.waitFor();
+    await structured.scrollIntoViewIfNeeded();
+    await googlePage.screenshot({ path: join(tabletEvidence, 'secure-chat-structured-after-rotation.png') });
+  }
   await storyEvidence(chatStory, /ردًا استشاريًا منظمًا/);
   if (images) await chatStory.screenshot({ path: join(images, 'gd181-secure-chat-structured.png') });
   console.log('PASS GD181 guided Secure Chat advances after structured Stub output');

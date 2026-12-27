@@ -538,6 +538,11 @@
   display: block;
 }
 
+@media (min-width: 600px) and (max-width: 1199px) {
+  .risk-explorer .matrix-cell { min-inline-size: 44px; }
+  .risk-explorer .risk-filters > * { flex: 1 1 12rem; min-inline-size: 0; }
+}
+
 .risk-explorer .matrix-cell[aria-pressed="true"],
 .risk-record[aria-current="true"] {
   box-shadow: inset 0 0 0 2px var(--aigas-primary);

@@ -1,0 +1,364 @@
+{
+  "priorBaseline": "5dbfb1fa09aed4e20026608f46e804a6c5251c6b",
+  "testedRevision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "desktopSourceCurrent": true,
+  "registerBasis": "DE labels assigned here to the available desktop acceptance obligations. No authoritative DE-01..35 definitions were present in the repository.",
+  "evidence": "evidence/gd20/desktop/desktop-results.json",
+  "beforeAfter": {
+    "D19-01": {
+      "width1024": {
+        "before": {
+          "sidebar": 248,
+          "workspace": 716,
+          "guideHeight": 135
+        },
+        "after": {
+          "sidebar": 72,
+          "workspace": 911,
+          "guideHeight": 73
+        }
+      },
+      "width2560": {
+        "before": {
+          "sidebar": 248,
+          "workspace": 1260,
+          "guideHeight": 154
+        },
+        "after": {
+          "sidebar": 248,
+          "workspace": 1664,
+          "guideHeight": 74
+        }
+      }
+    },
+    "D19-02": {
+      "before": "Historical inspector offset 12–16px versus 65px topbar",
+      "after": {
+        "kernel": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        },
+        "firewall": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        },
+        "risk-engine": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        },
+        "human-gate": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        },
+        "ledger": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        },
+        "secure-chat": {
+          "destinationTop": 80.546875,
+          "topbarBottom": 65
+        }
+      }
+    },
+    "D19-03": {
+      "width1440": {
+        "before": {
+          "sidebar": 248,
+          "workspace": 1132,
+          "guideHeight": 154
+        },
+        "after": {
+          "sidebar": 223,
+          "workspace": 1159,
+          "guideHeight": 74
+        }
+      },
+      "shortcutMeasured": true
+    },
+    "D19-04": {
+      "before": "Historical decision in a separate row",
+      "after": {
+        "editor": {
+          "x": 1012,
+          "y": 219.328125,
+          "width": 628,
+          "height": 602.625
+        },
+        "decision": {
+          "x": 389,
+          "y": 463.953125,
+          "width": 586,
+          "height": 348.625
+        }
+      }
+    },
+    "D19-05": {
+      "before": "Historical selection after event rows with integrity/export adjacent",
+      "after": {
+        "list": {
+          "x": 567.359375,
+          "y": 325.6875,
+          "width": 588.65625,
+          "height": 1763.59375
+        },
+        "side": {
+          "x": 60.796875,
+          "y": 325.6875,
+          "width": 490.5625,
+          "height": 678.765625
+        }
+      }
+    }
+  },
+  "requirements": [
+    {
+      "id": "DE-01",
+      "requirement": "Repository preflight",
+      "result": "git HEAD and clean baseline",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-02",
+      "requirement": "Sidebar proportions",
+      "result": "D19-01",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-03",
+      "requirement": "Wide canvas",
+      "result": "D19-01",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-04",
+      "requirement": "Sticky offsets",
+      "result": "D19-02",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-05",
+      "requirement": "Guide compactness",
+      "result": "D19-03",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-06",
+      "requirement": "Product shortcut focus",
+      "result": "D19-03",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-07",
+      "requirement": "Firewall editor and result relation",
+      "result": "D19-04",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-08",
+      "requirement": "Ledger list and context relation",
+      "result": "D19-05",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-09",
+      "requirement": "Viewport matrix",
+      "result": "Measured 7 sizes × 7 surfaces × 2 themes",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-10",
+      "requirement": "Internal overflow",
+      "result": "Measured for overview at three selected widths",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-11",
+      "requirement": "Keyboard shell navigation",
+      "result": "Rail toggle and destination focus",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-12",
+      "requirement": "Theme toggle",
+      "result": "Real interaction and persistence",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-13",
+      "requirement": "Accessible overview",
+      "result": "axe at 1440px",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-14",
+      "requirement": "Accessible dialogs",
+      "result": "Partial authenticated runs",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-15",
+      "requirement": "Kernel interactions",
+      "result": "Relationship and entitlement navigation observed",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-16",
+      "requirement": "Firewall result",
+      "result": "Explicit check and recorded result",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-17",
+      "requirement": "Risk product",
+      "result": "Deterministic simulation in product journey",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-18",
+      "requirement": "Human Gate levels",
+      "result": "Same-case review journey",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-19",
+      "requirement": "Ledger resource",
+      "result": "Selected event and associated panel",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-20",
+      "requirement": "Secure Chat runtime",
+      "result": "Stub confirmation issue remains open",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-21",
+      "requirement": "Settings",
+      "result": "Both real theme selections",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-22",
+      "requirement": "Seven guide end states",
+      "result": "Seven cycles, four via explicit skip in dedicated gate",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-23",
+      "requirement": "No navigation-triggered writes",
+      "result": "One authorized Firewall check",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-24",
+      "requirement": "No inference in desktop layout",
+      "result": "Zero matched inference calls",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-25",
+      "requirement": "Repeated performance cycles",
+      "result": "Five cycles per product",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-26",
+      "requirement": "Heap",
+      "result": "Finite Chrome samples",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-27",
+      "requirement": "DOM nodes",
+      "result": "Finite Chrome samples",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-28",
+      "requirement": "Event listeners",
+      "result": "Finite Chrome samples",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-29",
+      "requirement": "Long tasks",
+      "result": "Finite Chrome samples",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-30",
+      "requirement": "Layout shifts",
+      "result": "Finite Chrome samples",
+      "status": "VERIFIED CLOSED",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-31",
+      "requirement": "Light and dark visuals",
+      "result": "Representative frames reviewed",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-32",
+      "requirement": "Cross-engine desktop",
+      "result": "Selected compatibility runs at tablet sizes",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-33",
+      "requirement": "Failure recovery",
+      "result": "Partial authorized browser fixtures",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-34",
+      "requirement": "Security boundary",
+      "result": "Isolation and scoped browser evidence",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-35",
+      "requirement": "Release gate",
+      "result": "Local only and incomplete journey acceptance",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    }
+  ]
+}

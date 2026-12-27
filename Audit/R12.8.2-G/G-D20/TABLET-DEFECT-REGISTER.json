@@ -1,0 +1,79 @@
+{
+  "revision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "defects": [
+    {
+      "id": "T-01",
+      "surface": "Ledger",
+      "before": "12px internal overflow at 820px in both themes and input profiles",
+      "after": "Matched control-strip margin to 18px padding and verified internal overflow in the layout matrix",
+      "evidence": [
+        "evidence/gd20/baseline/baseline-results.json",
+        "evidence/gd20/tablet/tablet-results.json"
+      ]
+    },
+    {
+      "id": "T-02",
+      "surface": "Desktop & tablet theme",
+      "before": "Browser color-scheme of body remained light with the dark preference active",
+      "after": "Removed the shell override by inheriting the root setting. Desktop exercised the real toggle, reload and restoration",
+      "evidence": [
+        "evidence/gd20/desktop/desktop-results.json"
+      ]
+    },
+    {
+      "id": "T-03",
+      "surface": "Generated Risk matrix",
+      "before": "Arabic labels wrapped one letter at a time in the narrow grid cell",
+      "after": "Grid spans the available response and retains 44px targets with a named, focusable scroller",
+      "evidence": [
+        "evidence/gd20/tablet/tablet-results.json"
+      ],
+      "latestRuntimeReceipt": true
+    },
+    {
+      "id": "T-04",
+      "surface": "WebKit navigation",
+      "before": "Focus could remain on a product link after closing the navigation overlay",
+      "after": "Restore focus to the navigation opener when the overlay closes",
+      "evidence": [
+        "evidence/gd20/compatibility/compatibility-results.json"
+      ],
+      "latestRuntimeReceipt": true
+    },
+    {
+      "id": "T-05",
+      "surface": "Kernel evidence link",
+      "before": "36 × 44 CSS px in touch landscape",
+      "after": "Minimum inline size of 44px with touch layout rules",
+      "evidence": [
+        "evidence/gd20/tablet/tablet-results.json"
+      ],
+      "latestRuntimeReceipt": true
+    },
+    {
+      "id": "T-06",
+      "surface": "Settings navigation",
+      "before": "The icon was visually lost against the button background. WebKit did not consistently preserve the focused opener on tap.",
+      "after": "The opener inherits the visible navigation ink color; the drawer explicitly restores focus to its sole opener.",
+      "evidence": [
+        "evidence/gd20/compatibility/compatibility-results.json"
+      ],
+      "latestRuntimeReceipt": true
+    },
+    {
+      "id": "T-07",
+      "surface": "Secure Chat governed confirmation",
+      "before": "The conversation header and composer intercepted confirmation at short widths or heights.",
+      "after": "Messages and review have a bounded scroll area in a frame that can grow around them.",
+      "evidence": [
+        "evidence/gd20/tablet/tablet-results.json",
+        "G-D20/TEST-RESULTS.json"
+      ],
+      "latestRuntimeReceipt": true
+    }
+  ]
+}

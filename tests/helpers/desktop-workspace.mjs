@@ -27,8 +27,10 @@ const PERFORMANCE_LIMITS = {
 };
 
 const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
-const INFERENCE_PATH = /\/(?:advisory|secure-chat|capabilities)(?:\/|$)/;
-const FIREWALL_CHECK_PATH = /\/firewall-checks\/?$/;
+// POST operations at the trial dispatch boundary and the equivalent product APIs.
+const TRIAL_INFERENCE_PATH = /^\/app\/api\/trial\/workspace\/(?:ledger\/advisory|risk-advisory|firewall-advisory|approvals\/[^/]+\/(?:advisory|information-requests)|secure-chat|workflows\/[^/]+\/summary|capabilities)\/?$/;
+const PRODUCT_INFERENCE_PATH = /^\/app\/api\/(?:risk-engine\/assist|secure-chat\/messages)\/?$/;
+const FIREWALL_CHECK_PATH = '/app/api/trial/workspace/firewall-checks/';
 
 // DE-F06 — Internal overflow is inspected per surface, not just via
 // document.scrollWidth. Author-clipped text, tables without a scroll wrapper
@@ -123,6 +125,7 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
   await mkdir(directory, { recursive: true });
   const page = await context.newPage();
   const results = [];
+  const layoutFailures = [];
   const cdp = await context.newCDPSession(page);
   await cdp.send('Performance.enable');
   await page.addInitScript(() => {
@@ -145,14 +148,10 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
   const inferenceRequests = [];
   page.on('request', request => {
     const method = request.method();
-    if (!WRITE_METHODS.has(method)) return;
     const url = new URL(request.url());
-    const record = {
-      phase, method, path: url.pathname,
-      body: (request.postData() ?? '').slice(0, 240),
-    };
-    writeRequests.push(record);
-    if (INFERENCE_PATH.test(url.pathname)) inferenceRequests.push(record);
+    const record = { phase, method, path: url.pathname };
+    if (WRITE_METHODS.has(method)) writeRequests.push(record);
+    if (method === 'POST' && (TRIAL_INFERENCE_PATH.test(url.pathname) || PRODUCT_INFERENCE_PATH.test(url.pathname))) inferenceRequests.push(record);
   });
 
   try {
@@ -226,7 +225,7 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
           const current = await page.evaluate(() => document.body.dataset.aigasTheme);
           if (current !== theme) await page.locator('[data-lab-theme-toggle]').click();
         } else {
-          await page.evaluate(theme => { document.body.dataset.aigasTheme = theme; }, theme);
+          await page.locator(`input[name="theme"][value="${theme}"]`).check();
         }
         await waitSettled(page);
         phase = 'layout';
@@ -257,7 +256,7 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
           if (!baseline && (width === 1024 || width === 1440 || (width === 2560 && theme === 'light'))) {
             const report = await collectInternalOverflow(page);
             result.internalOverflow.push({ theme, width, ...report });
-            assert.deepEqual(report.offenders, [], `${product} internal overflow at ${width} ${theme}: ${JSON.stringify(report.offenders)}`);
+            if (report.offenders.length) layoutFailures.push({ product, theme, width, offenders: report.offenders });
           }
           if (!baseline) await page.screenshot({ path: join(directory, `${product}-${width}-${theme}.png`) });
         }
@@ -275,7 +274,7 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
         if (!baseline) {
           // DE-F01 — Hard gate: no unrestricted exception list. Every new
           // accessibility violation blocks the desktop acceptance run.
-          assert.deepEqual(violations, [], `${product} axe violations (${theme}): ${JSON.stringify(violations)}`);
+          if (violations.length) layoutFailures.push({ product, theme, violations });
         }
       }
       if (product !== 'settings') {
@@ -298,6 +297,7 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
         const contentTop = (await destination.boundingBox()).y;
         const bar = await page.locator('.lab-app-top').boundingBox();
         assert.ok(contentTop >= bar.y + bar.height - 1, `${product} anchor behind topbar`);
+        result.jump = { destinationTop: contentTop, topbarBottom: bar.y + bar.height };
         if (product === 'firewall') {
           await page.setViewportSize({ width: 1920, height: 1080 });
           await waitSettled(page);
@@ -305,7 +305,16 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
           const decision = await page.locator('[data-check-result]').boundingBox();
           assert.ok(Math.abs(editor.y - decision.y) < editor.height && editor.x !== decision.x,
             'Desktop editor and enforcement result should occupy neighboring columns');
+          result.inspectionColumns = { editor, decision };
           await page.setViewportSize({ width: 1440, height: 900 });
+        }
+        if (product === 'ledger') {
+          const event = page.locator('[data-ledger-event]').first();
+          await event.click();
+          const list = await page.getByRole('region', { name: 'أحداث الجلسة' }).boundingBox();
+          const side = await page.locator('.ledger-side').boundingBox();
+          assert.ok(list.x !== side.x && Math.abs(list.y - side.y) <= 1, 'Event list and context occupy adjacent columns');
+          result.ledgerColumns = { list, side };
         }
         await page.setViewportSize({ width: 1440, height: 900 });
         await waitSettled(page);
@@ -337,22 +346,27 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
           await story.locator('[data-story-back]').click();
           assert.match(await status.innerText(), /1 من 4/, `${id} returns to step 1`);
           assert.equal(await story.locator('[data-story-next]').isEnabled(), true);
+          if (id === 'sensitive-data') await story.locator('input[type=radio][value=pii]').check();
           await story.locator('[data-story-next]').click();
           assert.match(await status.innerText(), /2 من 4/);
 
           let path = 'skip';
           let resultHref = null;
           if (id === 'sensitive-data') {
-            await story.locator('input[type=radio][value=pii]').check();
             await story.locator('[data-story-transfer]').click();
             const editorText = await page.locator('#check-text').inputValue();
             assert.ok(editorText.length > 0, 'Firewall scenario transfers a synthetic example');
-            await page.locator('#inspectBtn').click();
-            await page.locator('#decisionCard[data-operation-state="complete"]').waitFor({ timeout: 20000 });
-            await story.locator('[data-story-firewall-result]').waitFor({ state: 'visible' });
+            phase = 'firewall-explicit-check';
+            try {
+              await page.locator('#inspectBtn').click();
+              await story.locator('[data-story-firewall-result]').waitFor({ timeout: 20000 });
+            } finally { phase = 'journey'; }
             assert.match(await status.innerText(), /القرار المسجل/, 'Firewall scenario binds the recorded decision');
             resultHref = await story.locator('[data-story-firewall-result]').getAttribute('href');
             assert.match(String(resultHref), /check=/, 'Firewall scenario links to the recorded check');
+            await story.locator('[data-story-next]').click();
+            assert.match(await status.innerText(), /3 من 4/);
+            await story.locator('[data-story-next]').click();
             path = 'full';
           } else {
             // Try to advance using the actual workspace observation; where the
@@ -459,21 +473,20 @@ export async function auditDesktopWorkspace(context, origin, directory, { baseli
       };
       results.push(result);
       await writeFile(join(directory, 'desktop-results.json'), JSON.stringify({
-        results, writeRequests, inferenceRequests,
+        results, writeRequests, inferenceRequests, layoutFailures,
       }, null, 2));
     }
 
     // DE-F02 — Only explicit deterministic Firewall checks may write during a
     // journey; no layout/theme/navigation phase may write or call AI.
-    const layoutWrites = writeRequests.filter(entry => entry.phase !== 'journey');
-    const journeyWrites = writeRequests.filter(entry => entry.phase === 'journey');
-    const unauthorizedJourneyWrites = journeyWrites.filter(entry => !FIREWALL_CHECK_PATH.test(entry.path));
-    assert.deepEqual(layoutWrites, [], `layout/theme writes detected: ${JSON.stringify(layoutWrites)}`);
-    assert.deepEqual(unauthorizedJourneyWrites, [], `unexpected journey writes: ${JSON.stringify(unauthorizedJourneyWrites)}`);
+    const authorized = writeRequests.filter(entry => entry.phase === 'firewall-explicit-check' && entry.method === 'POST' && entry.path === FIREWALL_CHECK_PATH);
+    assert.equal(authorized.length, baseline ? 0 : 1, 'exactly one explicit Firewall check is expected in the active audit');
+    assert.deepEqual(writeRequests, authorized, 'unexpected write during the desktop audit');
     assert.deepEqual(inferenceRequests, [], `inference requests detected: ${JSON.stringify(inferenceRequests)}`);
     await writeFile(join(directory, 'desktop-results.json'), JSON.stringify({
-      results, writeRequests, inferenceRequests,
+      results, writeRequests, inferenceRequests, layoutFailures,
     }, null, 2));
+    assert.deepEqual(layoutFailures, [], 'Desktop accessibility or internal overflow gate failed. See desktop-results.json.');
   } finally {
     await cdp.detach();
     await page.close();

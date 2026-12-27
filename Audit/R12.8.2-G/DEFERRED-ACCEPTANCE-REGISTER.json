@@ -1427,5 +1427,270 @@
     "TA-20",
     "TA-27",
     "TA-38"
+  ],
+  "gd20_outstanding": [
+    {
+      "id": "TE-02",
+      "status": "PARTIAL",
+      "requirement": "Desktop regression gate",
+      "missing_evidence": "Full guided Desktop acceptance remains open.",
+      "dependency": "G-D19/DESKTOP-ACCEPTANCE.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-03",
+      "status": "PARTIAL",
+      "requirement": "Desktop test coverage fixes",
+      "missing_evidence": "Missing full-result desktop binding for four scenarios in the dedicated gate.",
+      "dependency": "G-D19/DESKTOP-ACCEPTANCE.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-10",
+      "status": "PARTIAL",
+      "requirement": "Contextual inspector",
+      "missing_evidence": "Human Gate and Risk inspector modes and session-expiry permutations are incomplete.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-11",
+      "status": "PARTIAL",
+      "requirement": "Firewall tablet",
+      "missing_evidence": "Correct physical keyboard, active result rotation and full failure matrix remain open.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-13",
+      "status": "PARTIAL",
+      "requirement": "Human Gate tablet",
+      "missing_evidence": "More inspector, confirmation and stale-authority state combinations remain.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-15",
+      "status": "PARTIAL",
+      "requirement": "Secure Chat tablet",
+      "missing_evidence": "Physical keyboard and the full delayed-response matrix remain open.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-17",
+      "status": "PARTIAL",
+      "requirement": "Storytelling integration",
+      "missing_evidence": "The dedicated desktop gate skips four operational branches. Complete stage-by-stage tablet bindings require additional fixtures.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-20",
+      "status": "PARTIAL",
+      "requirement": "Interactive visualization",
+      "missing_evidence": "Other interactive chart types and physical zoom lack full coverage.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-21",
+      "status": "PARTIAL",
+      "requirement": "Generative UI",
+      "missing_evidence": "Full structured-runtime interactions across WebKit and Firefox remain open.",
+      "dependency": "G-D20/TEST-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-22",
+      "status": "PARTIAL",
+      "requirement": "Orientation continuity",
+      "missing_evidence": "Rotation during an active delayed Chat response remains open.",
+      "dependency": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-23",
+      "status": "PARTIAL",
+      "requirement": "Context preservation",
+      "missing_evidence": "Every stale-resource and position restoration combination remains open.",
+      "dependency": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-24",
+      "status": "PARTIAL",
+      "requirement": "Virtual keyboard behavior",
+      "missing_evidence": "Physical iPad/Safari keyboard and TalkBack on Android not tested.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-26",
+      "status": "PARTIAL",
+      "requirement": "Visual identity",
+      "missing_evidence": "Full all-state visual review remains open.",
+      "dependency": "G-D20/VISUAL-EVIDENCE-INDEX.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-28",
+      "status": "PARTIAL",
+      "requirement": "Functional motion",
+      "missing_evidence": "Full motion recovery across reachability cases remains open.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-29",
+      "status": "PARTIAL",
+      "requirement": "Accessibility",
+      "missing_evidence": "Hardware screen readers, zoom and all open dialog states remain open.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-31",
+      "status": "PARTIAL",
+      "requirement": "Performance",
+      "missing_evidence": "Initial render and the full product-specific performance benchmark remain incomplete.",
+      "dependency": "G-D20/PERFORMANCE-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-32",
+      "status": "PARTIAL",
+      "requirement": "Memory and listener behavior",
+      "missing_evidence": "No long-duration memory conclusion.",
+      "dependency": "G-D20/PERFORMANCE-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-33",
+      "status": "PARTIAL",
+      "requirement": "State and recovery",
+      "missing_evidence": "All requested recovery/expiry permutations remain open.",
+      "dependency": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-34",
+      "status": "PARTIAL",
+      "requirement": "Security regression",
+      "missing_evidence": "Complete stale-response and stored-content coverage across all tablet routes remains open.",
+      "dependency": "G-D20/TEST-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-35",
+      "status": "PARTIAL",
+      "requirement": "Human authority",
+      "missing_evidence": "Additional decision and session revocation combinations remain.",
+      "dependency": "evidence/gd20/tablet/tablet-results.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-36",
+      "status": "PARTIAL",
+      "requirement": "Authentication and entitlements",
+      "missing_evidence": "Full browser E2E, entitlement permutations and tablet logout/expiry remain open.",
+      "dependency": "G-D20/TEST-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-38",
+      "status": "PARTIAL",
+      "requirement": "Full regression",
+      "missing_evidence": "Read the suite skip reasons, product readiness failure and disposition of each browser journey.",
+      "dependency": "G-D20/TEST-RESULTS.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    },
+    {
+      "id": "TE-39",
+      "status": "PARTIAL",
+      "requirement": "Visual acceptance",
+      "missing_evidence": "Full visual acceptance and all states on physical devices remain open.",
+      "dependency": "G-D20/VISUAL-EVIDENCE-INDEX.json",
+      "assigned_closure_phase": "G-D20 continuation or separately approved handoff"
+    }
+  ],
+  "gd19_outstanding_for_gd20": [
+    {
+      "id": "DE-04",
+      "requirement": "Sticky offsets",
+      "result": "D19-02",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-14",
+      "requirement": "Accessible dialogs",
+      "result": "Partial authenticated runs",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-17",
+      "requirement": "Risk product",
+      "result": "Deterministic simulation in product journey",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-18",
+      "requirement": "Human Gate levels",
+      "result": "Same-case review journey",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-20",
+      "requirement": "Secure Chat runtime",
+      "result": "Stub confirmation issue remains open",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-22",
+      "requirement": "Seven guide end states",
+      "result": "Seven cycles, four via explicit skip in dedicated gate",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-31",
+      "requirement": "Light and dark visuals",
+      "result": "Representative frames reviewed",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-32",
+      "requirement": "Cross-engine desktop",
+      "result": "Selected compatibility runs at tablet sizes",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-33",
+      "requirement": "Failure recovery",
+      "result": "Partial authorized browser fixtures",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-34",
+      "requirement": "Security boundary",
+      "result": "Isolation and scoped browser evidence",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    },
+    {
+      "id": "DE-35",
+      "requirement": "Release gate",
+      "result": "Local only and incomplete journey acceptance",
+      "status": "PARTIAL",
+      "evidence": "evidence/gd20/desktop/desktop-results.json"
+    }
   ]
 }

@@ -1,0 +1,694 @@
+{
+  "status": "PARTIAL",
+  "testedRevision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "statusCounts": {
+    "VERIFIED CLOSED": 17,
+    "PARTIAL": 23
+  },
+  "criteria": [
+    {
+      "id": "TE-01",
+      "requirement": "Repository preflight",
+      "actualSource": "AGENTS.md",
+      "implementation": "Git status and baseline ancestry",
+      "contract": "Repository preflight",
+      "test": "Read HEAD and working tree",
+      "result": "HEAD 11b3d8094fad1af056e0c24c51188a8de32a281a and clean initial tree. cb8e82056 is the parent.",
+      "evidence": "G-D20/TABLET-BASELINE.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Local tracked state only.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-02",
+      "requirement": "Desktop regression gate",
+      "actualSource": "tests/helpers/desktop-workspace.mjs",
+      "implementation": "Desktop sizing, a11y and per-product guide gates",
+      "contract": "Desktop regression gate",
+      "test": "Chrome OAuth fixture, 98 layouts",
+      "result": "Desktop layout gate passed. Four guides used explicit skip while later authenticated test scenarios remain mixed.",
+      "evidence": "G-D19/DESKTOP-ACCEPTANCE.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full guided Desktop acceptance remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-03",
+      "requirement": "Desktop test coverage fixes",
+      "actualSource": "tests/helpers/desktop-workspace.mjs",
+      "implementation": "Real theme control, scoped writes, five cycles and native UI",
+      "contract": "Desktop test coverage fixes",
+      "test": "Desktop gate",
+      "result": "All six mechanisms covered by assertions. Four guides used explicit skip.",
+      "evidence": "G-D19/DESKTOP-ACCEPTANCE.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Missing full-result desktop binding for four scenarios in the dedicated gate.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-04",
+      "requirement": "Authoritative design references",
+      "actualSource": "stitch_bright_ai_design_system/aigas_2_3_768px/code.html",
+      "implementation": "Arabic tablet reading order and shared navigation",
+      "contract": "Authoritative design references",
+      "test": "Read tablet reference and product templates",
+      "result": "Reference title and risk/timeline sections verified.",
+      "evidence": "G-D20/RESPONSIVE-ARCHITECTURE.md",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Local design reference.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-05",
+      "requirement": "Tablet baseline audit",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Baseline captured before layout changes",
+      "contract": "Tablet baseline audit",
+      "test": "Chromium in both input modes, 640 measured layouts",
+      "result": "Ledger internal clipping isolated in both themes at 820px.",
+      "evidence": "evidence/gd20/baseline/baseline-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Theme inheritance experiment in the baseline build documented.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-06",
+      "requirement": "Responsive architecture",
+      "actualSource": "src/features/governance-lab/app/desktop.css",
+      "implementation": "Measured shell inset, Ledger and Kernel container queries, flexible inspection grids",
+      "contract": "Responsive architecture",
+      "test": "Viewport matrix and component reads",
+      "result": "Chrome matrix captured.",
+      "evidence": "G-D20/RESPONSIVE-ARCHITECTURE.md",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Device-dependent behavior tracked separately.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-07",
+      "requirement": "Breakpoint continuity",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Viewport matrix and all 3 sets of breakpoint edges",
+      "contract": "Breakpoint continuity",
+      "test": "Chromium touch and pointer, 640 layouts",
+      "result": "Measured overflow, current-product navigation and mode at all declared edges.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Internal overflow sampled at separate selected widths.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-08",
+      "requirement": "Adaptive workspace shell",
+      "actualSource": "src/styles/lab-app.css",
+      "implementation": "Sidebar and main column, topbar, RTL safety inset",
+      "contract": "Adaptive workspace shell",
+      "test": "Chromium matrix and selected viewport heights",
+      "result": "Measured drawer/rail/expanded layouts and sticky topbar.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Physical safe area requires actual hardware.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-09",
+      "requirement": "Adaptive navigation",
+      "actualSource": "src/scripts/lab-app.ts",
+      "implementation": "One navigation tree, opener focus, real taps and Escape",
+      "contract": "Adaptive navigation",
+      "test": "Chromium and compatibility suite",
+      "result": "Chromium exercised five open/resize/close cycles per authenticated surface.",
+      "evidence": "evidence/gd20/compatibility/compatibility-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+        "kind": "local working tree"
+      },
+      "remainingLimitations": "Engine-specific findings are recorded in the compatibility receipt.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-10",
+      "requirement": "Contextual inspector",
+      "actualSource": "src/features/governance-lab/firewall/controller.ts",
+      "implementation": "Existing responsive inspectors and scoped resource selection",
+      "contract": "Contextual inspector",
+      "test": "Drawer focus, Escape and selected event checks",
+      "result": "Firewall and Chat drawers exercised across orientation. Ledger uses an inline contextual jump.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Human Gate and Risk inspector modes and session-expiry permutations are incomplete.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-11",
+      "requirement": "Firewall tablet",
+      "actualSource": "src/features/governance-lab/firewall/Workspace.astro",
+      "implementation": "Consistent editor → decision → evidence reading order",
+      "contract": "Firewall tablet",
+      "test": "Long draft rotation, inspector, Desktop explicit engine check",
+      "result": "Editor/decision fit side by side in landscape. Explicit check verified in separate fixture.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Correct physical keyboard, active result rotation and full failure matrix remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-12",
+      "requirement": "Risk Engine tablet",
+      "actualSource": "src/features/governance-lab/risk-engine/styles.css",
+      "implementation": "Matrix reachability, adaptive controls and comparison table",
+      "contract": "Risk Engine tablet",
+      "test": "Touch and pointer rotation with deterministic simulation",
+      "result": "Selected matrix cell, result comparison and structured matrix probe.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full sensitivity, mitigation and every linked evidence transition extend beyond this receipt.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-13",
+      "requirement": "Human Gate tablet",
+      "actualSource": "src/features/governance-lab/human-gate/styles.css",
+      "implementation": "Responsive level controls and existing human authority contract",
+      "contract": "Human Gate tablet",
+      "test": "Real case selected, four views and orientation",
+      "result": "Case identifier remained selected in all four views.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "More inspector, confirmation and stale-authority state combinations remain.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-14",
+      "requirement": "Ledger tablet",
+      "actualSource": "src/features/governance-lab/ledger/controller.ts",
+      "implementation": "Selected event link, inline/docked detail and authorized persistent selection",
+      "contract": "Ledger tablet",
+      "test": "Tap, focus, orientation, reload",
+      "result": "Ledger restored the same event from scoped state.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Exact scroll offset restoration was not separately measured.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-15",
+      "requirement": "Secure Chat tablet",
+      "actualSource": "src/features/governance-lab/secure-chat/controller.ts",
+      "implementation": "Conversation navigation continuity, short viewport composer and evidence drawer",
+      "contract": "Secure Chat tablet",
+      "test": "Arabic draft, two sizes, Escape and request monitor",
+      "result": "Draft and evidence drawer survived rotation. Structured Stub confirmation is in the journey diagnostics.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Physical keyboard and the full delayed-response matrix remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-16",
+      "requirement": "Kernel tablet",
+      "actualSource": "src/features/governance-lab/kernel/kernel-ops.css",
+      "implementation": "Workspace-width explorer and operating context",
+      "contract": "Kernel tablet",
+      "test": "Kernel relationship retained after rotation",
+      "result": "Recorded product relationship selection persists.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Only synthetic tenant entitlement configuration exercised.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-17",
+      "requirement": "Storytelling integration",
+      "actualSource": "src/scripts/governance-stories.ts",
+      "implementation": "Existing guided progress and result binding",
+      "contract": "Storytelling integration",
+      "test": "7 stories × 2 input modes plus existing GD18.1 journey",
+      "result": "Rotation and exit retain focus for all seven guides.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "The dedicated desktop gate skips four operational branches. Complete stage-by-stage tablet bindings require additional fixtures.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-18",
+      "requirement": "Touch interaction",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Emulated touch activation, controls and target dimensions",
+      "contract": "Touch interaction",
+      "test": "Touch input profile and rendered control sizes",
+      "result": "Overview and product controls were tapped. Structured matrix target size asserted.",
+      "evidence": "G-D20/TOUCH-INTERACTION-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Physical touch and multitouch are deferred.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-19",
+      "requirement": "Pointer interaction",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Pointer and keyboard independently from touch",
+      "contract": "Pointer interaction",
+      "test": "Fine-pointer profile and RTL tab focus",
+      "result": "Navigation, editor, details and scenarios exercised.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Specialized pointer hardware not tested.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-20",
+      "requirement": "Interactive visualization",
+      "actualSource": "src/scripts/ai-response-renderer.ts",
+      "implementation": "Shared matrix receives full width and an accessible horizontal scroll region",
+      "contract": "Interactive visualization",
+      "test": "Risk matrix cell/sample comparison and Kernel relationship",
+      "result": "Target sizes and basic matrix interaction measured in the Risk journey.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Other interactive chart types and physical zoom lack full coverage.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-21",
+      "requirement": "Generative UI",
+      "actualSource": "src/styles/ai-response.css",
+      "implementation": "Shared aigas-generative-ui-v1 and fallback renderer",
+      "contract": "Generative UI",
+      "test": "Runtime fixture and deterministic Risk presentation",
+      "result": "Existing runtime succeeded with Stub. Latest targeted renderer tests recorded.",
+      "evidence": "G-D20/TEST-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full structured-runtime interactions across WebKit and Firefox remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-22",
+      "requirement": "Orientation continuity",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Resize while draft, navigator, event, guide or review is active",
+      "contract": "Orientation continuity",
+      "test": "Continuity matrix",
+      "result": "Named orientation outcomes are captured by product and input.",
+      "evidence": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Rotation during an active delayed Chat response remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-23",
+      "requirement": "Context preservation",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Field, resource, scenario and focus preservation",
+      "contract": "Context preservation",
+      "test": "Selective resize and reload checks",
+      "result": "Ledger selection, draft values and case identity checked.",
+      "evidence": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Every stale-resource and position restoration combination remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-24",
+      "requirement": "Virtual keyboard behavior",
+      "actualSource": "src/features/governance-lab/secure-chat/styles/workspace.css",
+      "implementation": "Visible editor in 420px-high viewport and browser keyboard hooks",
+      "contract": "Virtual keyboard behavior",
+      "test": "Reduced-height viewport emulation",
+      "result": "Long Arabic input remains reachable after viewport height change.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Physical iPad/Safari keyboard and TalkBack on Android not tested.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-25",
+      "requirement": "RTL",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Arabic RTL layout and logical inline controls",
+      "contract": "RTL",
+      "test": "Chromium direction and clipping assertions",
+      "result": "RTL present on all 640 layouts.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Native spoken text evaluation is separate.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-26",
+      "requirement": "Visual identity",
+      "actualSource": "G-D20/RESPONSIVE-ARCHITECTURE.md",
+      "implementation": "Existing warm ivory, charcoal, teal and Plex Arabic",
+      "contract": "Visual identity",
+      "test": "Representative screenshot review",
+      "result": "Reference and output match the established product palette.",
+      "evidence": "G-D20/VISUAL-EVIDENCE-INDEX.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full all-state visual review remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-27",
+      "requirement": "Light and Dark",
+      "actualSource": "src/styles/aigas/shell.css",
+      "implementation": "Real theme UI, persistence and body color-scheme",
+      "contract": "Light and Dark",
+      "test": "Chrome and CSSOM after real interaction",
+      "result": "Both themes exercised across all eight routes.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Rendering parity in all states on physical devices remains open.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-28",
+      "requirement": "Functional motion",
+      "actualSource": "src/scripts/lab-app.ts",
+      "implementation": "Responsive layout changes without replacing motion system",
+      "contract": "Functional motion",
+      "test": "Reduced-motion browser profile and five repeated overlay cycles",
+      "result": "Existing reveal and reduced motion contracts retained.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full motion recovery across reachability cases remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-29",
+      "requirement": "Accessibility",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Scoped axe and keyboard navigation",
+      "contract": "Accessibility",
+      "test": "16 touch overview axe scans and desktop axe",
+      "result": "Chromium overview covered all routes in both themes.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Hardware screen readers, zoom and all open dialog states remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-30",
+      "requirement": "Browser compatibility",
+      "actualSource": "tests/tablet-browser-compatibility.e2e.mjs",
+      "implementation": "Same SSR and API via the synthetic authenticated bridge",
+      "contract": "Browser compatibility",
+      "test": "WebKit and Firefox, 3 sizes × 2 themes × 8 routes per engine",
+      "result": "Read engine-specific layout and navigation receipt.",
+      "evidence": "evidence/gd20/compatibility/compatibility-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+        "kind": "local working tree"
+      },
+      "remainingLimitations": "Real Safari on iPad remains unverified.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-31",
+      "requirement": "Performance",
+      "actualSource": "tests/helpers/tablet-workspace.mjs",
+      "implementation": "Five cycles and interval summary",
+      "contract": "Performance",
+      "test": "Repeated navigator resize, open and close",
+      "result": "Median/min/max and long tasks/shift samples saved.",
+      "evidence": "G-D20/PERFORMANCE-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Initial render and the full product-specific performance benchmark remain incomplete.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-32",
+      "requirement": "Memory and listener behavior",
+      "actualSource": "tests/helpers/desktop-workspace.mjs",
+      "implementation": "CDP heap, DOM and listeners across repeated interactions",
+      "contract": "Memory and listener behavior",
+      "test": "Five snapshots per product/input",
+      "result": "Final-minus-first sample deltas are recorded.",
+      "evidence": "G-D20/PERFORMANCE-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "No long-duration memory conclusion.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-33",
+      "requirement": "State and recovery",
+      "actualSource": "tests/workspace-authenticated.e2e.mjs",
+      "implementation": "Recoverable reads and delayed-response checks",
+      "contract": "State and recovery",
+      "test": "Risk 403/503, delayed read and state restoration where captured",
+      "result": "Tablet report names verified failure cases.",
+      "evidence": "G-D20/ORIENTATION-CONTINUITY-MATRIX.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "All requested recovery/expiry permutations remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-34",
+      "requirement": "Security regression",
+      "actualSource": "tests/security-isolation.e2e.mjs",
+      "implementation": "Authorization, isolation and layout request monitor",
+      "contract": "Security regression",
+      "test": "Security isolation/smoke and authenticated browser subsets",
+      "result": "Read scenario definitions and exact request counters.",
+      "evidence": "G-D20/TEST-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Complete stale-response and stored-content coverage across all tablet routes remains open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-35",
+      "requirement": "Human authority",
+      "actualSource": "src/features/governance-lab/human-gate/styles.css",
+      "implementation": "Human Gate confirmations remain on the authorized review path",
+      "contract": "Human authority",
+      "test": "Level and case preservation, observed writes",
+      "result": "No layout-triggered decisions in tested journey.",
+      "evidence": "evidence/gd20/tablet/tablet-results.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Additional decision and session revocation combinations remain.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-36",
+      "requirement": "Authentication and entitlements",
+      "actualSource": "tests/workspace-authenticated.e2e.mjs",
+      "implementation": "Real Astro cookies against OAuth fixture and PostgreSQL RLS",
+      "contract": "Authentication and entitlements",
+      "test": "Google fixture and activated workspace; browser trial and HTTP tests",
+      "result": "Protected workspace and entitlement controls rendered for authorized fixture.",
+      "evidence": "G-D20/TEST-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full browser E2E, entitlement permutations and tablet logout/expiry remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-37",
+      "requirement": "SEO protection",
+      "actualSource": "scripts/seo-verify.mjs",
+      "implementation": "Public pages and SEO policy",
+      "contract": "SEO protection",
+      "test": "SEO regression with the built server",
+      "result": "48 tests passed and 83 public routes with zero blockers.",
+      "evidence": "G-D20/TEST-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Production SEO outcomes are outside this local test.",
+      "status": "VERIFIED CLOSED"
+    },
+    {
+      "id": "TE-38",
+      "requirement": "Full regression",
+      "actualSource": "package.json",
+      "implementation": "Mandatory local regression and targeted final-source replay",
+      "contract": "Full regression",
+      "test": "Full and targeted suites, auth and product readiness",
+      "result": "Full-suite counts and terminal browser diagnostics are recorded.",
+      "evidence": "G-D20/TEST-RESULTS.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Read the suite skip reasons, product readiness failure and disposition of each browser journey.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-39",
+      "requirement": "Visual acceptance",
+      "actualSource": "G-D20/VISUAL-EVIDENCE-INDEX.json",
+      "implementation": "Captured overview and selected states for the six workspaces, overview and settings",
+      "contract": "Visual acceptance",
+      "test": "Chromium screenshots, representative review",
+      "result": "Capture and selected visual review linked to runtime outputs.",
+      "evidence": "G-D20/VISUAL-EVIDENCE-INDEX.json",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "remainingLimitations": "Full visual acceptance and all states on physical devices remain open.",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "TE-40",
+      "requirement": "G-D21 handoff",
+      "actualSource": "G-D20/G-D21-HANDOFF.md",
+      "implementation": "Handoff requirements and outstanding acceptance",
+      "contract": "G-D21 handoff",
+      "test": "Read dependency and scope boundaries",
+      "result": "G-D21 documentation delivered.",
+      "evidence": "G-D20/G-D21-HANDOFF.md",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+        "kind": "local working tree"
+      },
+      "remainingLimitations": "Work on the next phase requires authorization.",
+      "status": "VERIFIED CLOSED"
+    }
+  ]
+}

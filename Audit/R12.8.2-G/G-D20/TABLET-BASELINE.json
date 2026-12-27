@@ -1,0 +1,28 @@
+{
+  "revision": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+  "qualification": "Baseline build with the first theme inheritance experiment in lab-app.css. The higher-specificity declaration remained active. Layout changes were applied after this baseline.",
+  "layouts": 640,
+  "errors": [
+    {
+      "label": "touch/ledger/light/820x1180 internal",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     clientWidth: 741,\n+     element: 'div.lab-window',\n+     scrollWidth: 753,\n+     type: 'clipped-x'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "label": "touch/ledger/dark/820x1180 internal",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     clientWidth: 741,\n+     element: 'div.lab-window',\n+     scrollWidth: 753,\n+     type: 'clipped-x'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "label": "pointer/ledger/light/820x1180 internal",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     clientWidth: 741,\n+     element: 'div.lab-window',\n+     scrollWidth: 753,\n+     type: 'clipped-x'\n+   }\n+ ]\n- []\n"
+    },
+    {
+      "label": "pointer/ledger/dark/820x1180 internal",
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     clientWidth: 741,\n+     element: 'div.lab-window',\n+     scrollWidth: 753,\n+     type: 'clipped-x'\n+   }\n+ ]\n- []\n"
+    }
+  ],
+  "evidence": "evidence/gd20/baseline/baseline-results.json",
+  "histories": [
+    "G-D19/DESKTOP-BASELINE.json",
+    "G-D19/DESKTOP-DEFECT-REGISTER.json"
+  ]
+}

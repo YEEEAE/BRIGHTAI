@@ -3,3 +3,7 @@
 .lab-nav-shell [hidden]{display:none!important}
 
 .lab-sidebar .account-panel{inset-block-start:auto;inset-block-end:calc(100% + 8px);inset-inline-end:0}.lab-sidebar .workspace-account{max-width:100%}
+
+.lab-nav-shell :is(.lab-nav-brand, .lab-nav-mobile) button {
+  color: inherit;
+}

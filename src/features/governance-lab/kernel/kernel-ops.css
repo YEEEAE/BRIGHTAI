@@ -4,6 +4,7 @@
    well as colour. */
 
 .kops {
+  container: kernel-ops / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--aigas-space-xl);
@@ -210,9 +211,9 @@
 .kops-main { display: flex; flex-direction: column; gap: var(--aigas-space-xl); min-inline-size: 0; }
 .kops-stack { display: flex; flex-direction: column; gap: var(--aigas-space-xl); min-inline-size: 0; }
 
-@media (min-width: 1280px) {
+@container kernel-ops (min-width: 1000px) {
   .kops-layout { grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); }
-  .kops-inspector { position: sticky; inset-block-start: 72px; max-block-size: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; }
+  .kops-inspector { position: sticky; inset-block-start: var(--lab-sticky-inset, 72px); max-block-size: calc(100dvh - var(--lab-sticky-inset, 72px) - 1rem); overflow-y: auto; overscroll-behavior: contain; }
 }
 
 /* ── Workflow explorer ────────────────────────────────────────────────── */
@@ -228,7 +229,8 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--aigas-space-lg);
 }
-@media (min-width: 960px) {
+.kops-explorer { container: kernel-explorer / inline-size; }
+@container kernel-explorer (min-width: 620px) {
   .kops-explorer__grid { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); }
 }
 
@@ -440,6 +442,7 @@
 .kops-activity-item { display: flex; flex-direction: column; gap: 2px; }
 .kops-evidence-link { align-self: flex-start; color: var(--aigas-primary); font-size: 12px; text-decoration: underline; text-underline-offset: 0.2em; min-block-size: 32px; display: inline-flex; align-items: center; }
 @media (max-width: 1199px), (pointer: coarse) {
+  .kops .kops-evidence-link { min-inline-size: 44px; }
   .kops-evidence-link { min-block-size: 44px; }
 }
 .kops-event-code { color: var(--aigas-ink-subtle); font-size: 11px; }
@@ -452,7 +455,7 @@
 .kops-evidence-timeline:empty,
 .kops-queue:empty { display: none; }
 .kops-two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aigas-space-xl); }
-@media (min-width: 1100px) {
+@container kernel-ops (min-width: 900px) {
   .kops-two-col { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
 .kops-queue { display: flex; flex-direction: column; gap: var(--aigas-space-sm); margin: 0; padding: 0; list-style: none; }

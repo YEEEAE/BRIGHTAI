@@ -13,7 +13,6 @@ if (shell) {
   const status = shell.querySelector<HTMLElement>('[data-nav-trial]')!;
   const lab = document.querySelector<HTMLElement>('[data-trial-content]');
   const media = matchMedia('(max-width: 1279px)');
-  let previousFocus: HTMLElement | null = null;
   let requestVersion = 0;
   const body = document.body;
   try { body.classList.toggle('lab-nav-collapsed', localStorage.getItem('aigas-sidebar-collapsed') === '1'); } catch {}
@@ -31,9 +30,9 @@ if (shell) {
     if (page) page.inert = false;
     sidebar.removeAttribute('role');
     sidebar.removeAttribute('aria-modal');
-    if (restore) previousFocus?.focus();
+    if (restore) open.focus({ preventScroll: true });
   }
-  open.addEventListener('click', () => { previousFocus = document.activeElement as HTMLElement; body.classList.add('lab-nav-open'); backdrop.hidden = false; open.setAttribute('aria-expanded', 'true');
+  open.addEventListener('click', () => { body.classList.add('lab-nav-open'); backdrop.hidden = false; open.setAttribute('aria-expanded', 'true');
     if (page) page.inert = true;
     sidebar.setAttribute('role', 'dialog');
     sidebar.setAttribute('aria-modal', 'true');

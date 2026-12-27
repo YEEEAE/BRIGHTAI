@@ -1,0 +1,1323 @@
+{
+  "revision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "tabletEvidence": "evidence/gd20/tablet/tablet-results.json",
+  "desktopEvidence": "evidence/gd20/desktop/desktop-results.json",
+  "limits": [
+    "Five local repetitions per navigation operation",
+    "Baseline and after timings are affected by concurrent local test load",
+    "The first touch cycle includes a navigation screenshot and is not a clean timing comparison",
+    "Heap, detached-node and listener counters are finite observations",
+    "Per-operation baselines outside the navigation cycle are incomplete"
+  ],
+  "beforeNavigation": [
+    {
+      "product": "",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          249.77,
+          231.86,
+          233.25,
+          233.19,
+          233.18
+        ],
+        "min": 231.86,
+        "median": 233.19,
+        "max": 249.77
+      }
+    },
+    {
+      "product": "kernel",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          279.17,
+          300.35,
+          300.31,
+          299.46,
+          299.88
+        ],
+        "min": 279.17,
+        "median": 299.88,
+        "max": 300.35
+      }
+    },
+    {
+      "product": "firewall",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          230.85,
+          250,
+          249.62,
+          249.98,
+          251.74
+        ],
+        "min": 230.85,
+        "median": 249.98,
+        "max": 251.74
+      }
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          237.29,
+          249.37,
+          284.31,
+          250,
+          251.85
+        ],
+        "min": 237.29,
+        "median": 250,
+        "max": 284.31
+      }
+    },
+    {
+      "product": "human-gate",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          291.29,
+          285.15,
+          298.55,
+          283.28,
+          284.36
+        ],
+        "min": 283.28,
+        "median": 285.15,
+        "max": 298.55
+      }
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          224.16,
+          249.44,
+          250.54,
+          249.85,
+          249.67
+        ],
+        "min": 224.16,
+        "median": 249.67,
+        "max": 250.54
+      }
+    },
+    {
+      "product": "secure-chat",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          272.86,
+          262.77,
+          252.02,
+          266.63,
+          250.12
+        ],
+        "min": 250.12,
+        "median": 262.77,
+        "max": 272.86
+      }
+    },
+    {
+      "product": "",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          137.15,
+          132.77,
+          117.21,
+          132.86,
+          132.84
+        ],
+        "min": 117.21,
+        "median": 132.84,
+        "max": 137.15
+      }
+    },
+    {
+      "product": "kernel",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          220.52,
+          183.3,
+          199.46,
+          183.23,
+          217.3
+        ],
+        "min": 183.23,
+        "median": 199.46,
+        "max": 220.52
+      }
+    },
+    {
+      "product": "firewall",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          170.9,
+          166.17,
+          167.66,
+          184.4,
+          220.79
+        ],
+        "min": 166.17,
+        "median": 170.9,
+        "max": 220.79
+      }
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          154.13,
+          149.94,
+          149.87,
+          149.85,
+          169.06
+        ],
+        "min": 149.85,
+        "median": 149.94,
+        "max": 169.06
+      }
+    },
+    {
+      "product": "human-gate",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          179.77,
+          176.72,
+          262.48,
+          234.2,
+          168.46
+        ],
+        "min": 168.46,
+        "median": 179.77,
+        "max": 262.48
+      }
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          172.04,
+          149.91,
+          148.84,
+          150.31,
+          149.84
+        ],
+        "min": 148.84,
+        "median": 149.91,
+        "max": 172.04
+      }
+    },
+    {
+      "product": "secure-chat",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          137.6,
+          133.05,
+          133.44,
+          133.15,
+          150.32
+        ],
+        "min": 133.05,
+        "median": 133.44,
+        "max": 150.32
+      }
+    }
+  ],
+  "afterNavigation": [
+    {
+      "product": "",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          792.42,
+          502.56,
+          552.33,
+          430.53,
+          393.53
+        ],
+        "min": 393.53,
+        "median": 502.56,
+        "max": 792.42
+      },
+      "counters": [
+        {
+          "JSEventListeners": 71,
+          "Nodes": 1132,
+          "JSHeapUsedSize": 11377600
+        },
+        {
+          "JSEventListeners": 71,
+          "Nodes": 1136,
+          "JSHeapUsedSize": 11740224
+        },
+        {
+          "JSEventListeners": 71,
+          "Nodes": 1138,
+          "JSHeapUsedSize": 12085880
+        },
+        {
+          "JSEventListeners": 71,
+          "Nodes": 1142,
+          "JSHeapUsedSize": 12442780
+        },
+        {
+          "JSEventListeners": 71,
+          "Nodes": 1144,
+          "JSHeapUsedSize": 12793576
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "kernel",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          746.73,
+          419.68,
+          542.27,
+          531.24,
+          554.21
+        ],
+        "min": 419.68,
+        "median": 542.27,
+        "max": 746.73
+      },
+      "counters": [
+        {
+          "JSEventListeners": 184,
+          "Nodes": 5511,
+          "JSHeapUsedSize": 14240116
+        },
+        {
+          "JSEventListeners": 184,
+          "Nodes": 5515,
+          "JSHeapUsedSize": 14826792
+        },
+        {
+          "JSEventListeners": 184,
+          "Nodes": 5517,
+          "JSHeapUsedSize": 15386928
+        },
+        {
+          "JSEventListeners": 184,
+          "Nodes": 5521,
+          "JSHeapUsedSize": 15962348
+        },
+        {
+          "JSEventListeners": 184,
+          "Nodes": 5523,
+          "JSHeapUsedSize": 16522996
+        }
+      ],
+      "longTasks": [
+        55,
+        90
+      ],
+      "layoutShifts": []
+    },
+    {
+      "product": "firewall",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          695.29,
+          471.87,
+          515.97,
+          454.85,
+          601.17
+        ],
+        "min": 454.85,
+        "median": 515.97,
+        "max": 695.29
+      },
+      "counters": [
+        {
+          "JSEventListeners": 120,
+          "Nodes": 2673,
+          "JSHeapUsedSize": 17542496
+        },
+        {
+          "JSEventListeners": 103,
+          "Nodes": 2618,
+          "JSHeapUsedSize": 14914212
+        },
+        {
+          "JSEventListeners": 103,
+          "Nodes": 2630,
+          "JSHeapUsedSize": 15341504
+        },
+        {
+          "JSEventListeners": 103,
+          "Nodes": 2640,
+          "JSHeapUsedSize": 15770600
+        },
+        {
+          "JSEventListeners": 103,
+          "Nodes": 2652,
+          "JSHeapUsedSize": 16184860
+        }
+      ],
+      "longTasks": [
+        56
+      ],
+      "layoutShifts": []
+    },
+    {
+      "product": "risk-engine",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          702.46,
+          599.63,
+          609.69,
+          695.53,
+          466.66
+        ],
+        "min": 466.66,
+        "median": 609.69,
+        "max": 702.46
+      },
+      "counters": [
+        {
+          "JSEventListeners": 153,
+          "Nodes": 2636,
+          "JSHeapUsedSize": 16003768
+        },
+        {
+          "JSEventListeners": 153,
+          "Nodes": 2660,
+          "JSHeapUsedSize": 16445968
+        },
+        {
+          "JSEventListeners": 153,
+          "Nodes": 2682,
+          "JSHeapUsedSize": 16851504
+        },
+        {
+          "JSEventListeners": 153,
+          "Nodes": 2706,
+          "JSHeapUsedSize": 17266620
+        },
+        {
+          "JSEventListeners": 153,
+          "Nodes": 2728,
+          "JSHeapUsedSize": 17680388
+        }
+      ],
+      "longTasks": [
+        56
+      ],
+      "layoutShifts": []
+    },
+    {
+      "product": "human-gate",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          685.66,
+          497.21,
+          668.62,
+          544.71,
+          768.84
+        ],
+        "min": 497.21,
+        "median": 668.62,
+        "max": 768.84
+      },
+      "counters": [
+        {
+          "JSEventListeners": 178,
+          "Nodes": 8898,
+          "JSHeapUsedSize": 20968308
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 8918,
+          "JSHeapUsedSize": 21813908
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 8936,
+          "JSHeapUsedSize": 22633092
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 8956,
+          "JSHeapUsedSize": 23467540
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 8976,
+          "JSHeapUsedSize": 24288896
+        }
+      ],
+      "longTasks": [
+        68
+      ],
+      "layoutShifts": []
+    },
+    {
+      "product": "ledger",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          977.47,
+          501.85,
+          577.36,
+          367.29,
+          436.35
+        ],
+        "min": 367.29,
+        "median": 501.85,
+        "max": 977.47
+      },
+      "counters": [
+        {
+          "JSEventListeners": 169,
+          "Nodes": 2717,
+          "JSHeapUsedSize": 21330548
+        },
+        {
+          "JSEventListeners": 169,
+          "Nodes": 2729,
+          "JSHeapUsedSize": 21777520
+        },
+        {
+          "JSEventListeners": 169,
+          "Nodes": 2741,
+          "JSHeapUsedSize": 22199840
+        },
+        {
+          "JSEventListeners": 169,
+          "Nodes": 2751,
+          "JSHeapUsedSize": 22636804
+        },
+        {
+          "JSEventListeners": 169,
+          "Nodes": 2761,
+          "JSHeapUsedSize": 23059316
+        }
+      ],
+      "longTasks": [
+        57
+      ],
+      "layoutShifts": []
+    },
+    {
+      "product": "secure-chat",
+      "input": "touch",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          591.33,
+          473.39,
+          435.65,
+          539.91,
+          454.64
+        ],
+        "min": 435.65,
+        "median": 473.39,
+        "max": 591.33
+      },
+      "counters": [
+        {
+          "JSEventListeners": 133,
+          "Nodes": 2084,
+          "JSHeapUsedSize": 35106100
+        },
+        {
+          "JSEventListeners": 133,
+          "Nodes": 2100,
+          "JSHeapUsedSize": 35510084
+        },
+        {
+          "JSEventListeners": 133,
+          "Nodes": 2114,
+          "JSHeapUsedSize": 35887720
+        },
+        {
+          "JSEventListeners": 133,
+          "Nodes": 2130,
+          "JSHeapUsedSize": 36280584
+        },
+        {
+          "JSEventListeners": 133,
+          "Nodes": 2144,
+          "JSHeapUsedSize": 36658664
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          287.89,
+          229.07,
+          319.84,
+          504.62,
+          375.11
+        ],
+        "min": 229.07,
+        "median": 319.84,
+        "max": 504.62
+      },
+      "counters": [
+        {
+          "JSEventListeners": 65,
+          "Nodes": 546,
+          "JSHeapUsedSize": 4087672
+        },
+        {
+          "JSEventListeners": 65,
+          "Nodes": 550,
+          "JSHeapUsedSize": 4379436
+        },
+        {
+          "JSEventListeners": 65,
+          "Nodes": 552,
+          "JSHeapUsedSize": 4670200
+        },
+        {
+          "JSEventListeners": 65,
+          "Nodes": 556,
+          "JSHeapUsedSize": 4948196
+        },
+        {
+          "JSEventListeners": 65,
+          "Nodes": 558,
+          "JSHeapUsedSize": 5234824
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "kernel",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          351.1,
+          367.86,
+          399.67,
+          418.03,
+          447.13
+        ],
+        "min": 351.1,
+        "median": 399.67,
+        "max": 447.13
+      },
+      "counters": [
+        {
+          "JSEventListeners": 178,
+          "Nodes": 2749,
+          "JSHeapUsedSize": 5685740
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 2751,
+          "JSHeapUsedSize": 5520412
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 2753,
+          "JSHeapUsedSize": 5998928
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 2755,
+          "JSHeapUsedSize": 5712768
+        },
+        {
+          "JSEventListeners": 178,
+          "Nodes": 2747,
+          "JSHeapUsedSize": 5414668
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "firewall",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          236.95,
+          359.49,
+          370.87,
+          515.33,
+          321.38
+        ],
+        "min": 236.95,
+        "median": 359.49,
+        "max": 515.33
+      },
+      "counters": [
+        {
+          "JSEventListeners": 101,
+          "Nodes": 1290,
+          "JSHeapUsedSize": 7031868
+        },
+        {
+          "JSEventListeners": 101,
+          "Nodes": 1300,
+          "JSHeapUsedSize": 7385752
+        },
+        {
+          "JSEventListeners": 101,
+          "Nodes": 1310,
+          "JSHeapUsedSize": 7748564
+        },
+        {
+          "JSEventListeners": 101,
+          "Nodes": 1322,
+          "JSHeapUsedSize": 8098940
+        },
+        {
+          "JSEventListeners": 101,
+          "Nodes": 1279,
+          "JSHeapUsedSize": 6719596
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "risk-engine",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          185.76,
+          149.49,
+          166.45,
+          147.45,
+          150.38
+        ],
+        "min": 147.45,
+        "median": 150.38,
+        "max": 185.76
+      },
+      "counters": [
+        {
+          "JSEventListeners": 147,
+          "Nodes": 1417,
+          "JSHeapUsedSize": 7979480
+        },
+        {
+          "JSEventListeners": 147,
+          "Nodes": 1439,
+          "JSHeapUsedSize": 8319224
+        },
+        {
+          "JSEventListeners": 147,
+          "Nodes": 1463,
+          "JSHeapUsedSize": 8670876
+        },
+        {
+          "JSEventListeners": 147,
+          "Nodes": 1485,
+          "JSHeapUsedSize": 9007452
+        },
+        {
+          "JSEventListeners": 147,
+          "Nodes": 1507,
+          "JSHeapUsedSize": 9350148
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "human-gate",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          170.44,
+          182.26,
+          165.93,
+          168.27,
+          164.58
+        ],
+        "min": 164.58,
+        "median": 168.27,
+        "max": 182.26
+      },
+      "counters": [
+        {
+          "JSEventListeners": 172,
+          "Nodes": 5007,
+          "JSHeapUsedSize": 10788032
+        },
+        {
+          "JSEventListeners": 172,
+          "Nodes": 4945,
+          "JSHeapUsedSize": 9391972
+        },
+        {
+          "JSEventListeners": 172,
+          "Nodes": 4965,
+          "JSHeapUsedSize": 10103656
+        },
+        {
+          "JSEventListeners": 172,
+          "Nodes": 4983,
+          "JSHeapUsedSize": 10825016
+        },
+        {
+          "JSEventListeners": 172,
+          "Nodes": 5001,
+          "JSHeapUsedSize": 11534612
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "ledger",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          137.31,
+          164.72,
+          149.59,
+          149.21,
+          150.8
+        ],
+        "min": 137.31,
+        "median": 149.59,
+        "max": 164.72
+      },
+      "counters": [
+        {
+          "JSEventListeners": 163,
+          "Nodes": 1430,
+          "JSHeapUsedSize": 10616356
+        },
+        {
+          "JSEventListeners": 163,
+          "Nodes": 1440,
+          "JSHeapUsedSize": 10971680
+        },
+        {
+          "JSEventListeners": 163,
+          "Nodes": 1450,
+          "JSHeapUsedSize": 11336420
+        },
+        {
+          "JSEventListeners": 163,
+          "Nodes": 1462,
+          "JSHeapUsedSize": 11688076
+        },
+        {
+          "JSEventListeners": 163,
+          "Nodes": 1472,
+          "JSHeapUsedSize": 12045596
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    },
+    {
+      "product": "secure-chat",
+      "input": "pointer",
+      "operation": "open, resize, close navigation",
+      "milliseconds": {
+        "samples": [
+          153.59,
+          149.59,
+          150.55,
+          150.65,
+          160.62
+        ],
+        "min": 149.59,
+        "median": 150.65,
+        "max": 160.62
+      },
+      "counters": [
+        {
+          "JSEventListeners": 114,
+          "Nodes": 923,
+          "JSHeapUsedSize": 12146532
+        },
+        {
+          "JSEventListeners": 114,
+          "Nodes": 937,
+          "JSHeapUsedSize": 12461136
+        },
+        {
+          "JSEventListeners": 114,
+          "Nodes": 951,
+          "JSHeapUsedSize": 12785020
+        },
+        {
+          "JSEventListeners": 114,
+          "Nodes": 967,
+          "JSHeapUsedSize": 13096560
+        },
+        {
+          "JSEventListeners": 114,
+          "Nodes": 981,
+          "JSHeapUsedSize": 13413908
+        }
+      ],
+      "longTasks": [],
+      "layoutShifts": []
+    }
+  ],
+  "desktopCycles": [
+    {
+      "product": "kernel",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 16770276,
+          "nodes": 5523,
+          "listeners": 180,
+          "layouts": 154,
+          "layoutDuration": 0.543996,
+          "taskDuration": 4.167494
+        },
+        {
+          "heap": 17133300,
+          "nodes": 5523,
+          "listeners": 180,
+          "layouts": 158,
+          "layoutDuration": 0.552478,
+          "taskDuration": 4.216924
+        },
+        {
+          "heap": 17464660,
+          "nodes": 5525,
+          "listeners": 180,
+          "layouts": 162,
+          "layoutDuration": 0.559991,
+          "taskDuration": 4.258929
+        },
+        {
+          "heap": 17804664,
+          "nodes": 5525,
+          "listeners": 180,
+          "layouts": 166,
+          "layoutDuration": 0.568929,
+          "taskDuration": 4.304911
+        },
+        {
+          "heap": 18137576,
+          "nodes": 5525,
+          "listeners": 180,
+          "layouts": 170,
+          "layoutDuration": 0.576733,
+          "taskDuration": 4.346503
+        }
+      ],
+      "heapGrowth": 1367300,
+      "nodeGrowth": 2,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 6,
+          "nodes": 8796,
+          "jsEventListeners": 484
+        },
+        "after": {
+          "documents": 1,
+          "nodes": 5525,
+          "jsEventListeners": 180
+        }
+      },
+      "listenersChanged": false
+    },
+    {
+      "product": "firewall",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 16031800,
+          "nodes": 2659,
+          "listeners": 103,
+          "layouts": 154,
+          "layoutDuration": 0.461669,
+          "taskDuration": 3.206516
+        },
+        {
+          "heap": 16305392,
+          "nodes": 2661,
+          "listeners": 103,
+          "layouts": 159,
+          "layoutDuration": 0.467431,
+          "taskDuration": 3.249191
+        },
+        {
+          "heap": 16550288,
+          "nodes": 2661,
+          "listeners": 103,
+          "layouts": 163,
+          "layoutDuration": 0.474384,
+          "taskDuration": 3.289772
+        },
+        {
+          "heap": 16863168,
+          "nodes": 2666,
+          "listeners": 103,
+          "layouts": 170,
+          "layoutDuration": 0.483599,
+          "taskDuration": 3.395249
+        },
+        {
+          "heap": 17121432,
+          "nodes": 2672,
+          "listeners": 103,
+          "layouts": 177,
+          "layoutDuration": 0.494996,
+          "taskDuration": 3.483901
+        }
+      ],
+      "heapGrowth": 1089632,
+      "nodeGrowth": 13,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 7,
+          "nodes": 9430,
+          "jsEventListeners": 429
+        },
+        "after": {
+          "documents": 1,
+          "nodes": 2672,
+          "jsEventListeners": 103
+        }
+      },
+      "listenersChanged": false
+    },
+    {
+      "product": "risk-engine",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 28536624,
+          "nodes": 2716,
+          "listeners": 150,
+          "layouts": 121,
+          "layoutDuration": 0.321068,
+          "taskDuration": 2.906316
+        },
+        {
+          "heap": 28811160,
+          "nodes": 2716,
+          "listeners": 150,
+          "layouts": 125,
+          "layoutDuration": 0.327273,
+          "taskDuration": 2.95412
+        },
+        {
+          "heap": 29056292,
+          "nodes": 2728,
+          "listeners": 150,
+          "layouts": 132,
+          "layoutDuration": 0.333931,
+          "taskDuration": 3.021134
+        },
+        {
+          "heap": 29363960,
+          "nodes": 2739,
+          "listeners": 150,
+          "layouts": 139,
+          "layoutDuration": 0.341059,
+          "taskDuration": 3.085722
+        },
+        {
+          "heap": 29681680,
+          "nodes": 2750,
+          "listeners": 150,
+          "layouts": 146,
+          "layoutDuration": 0.347655,
+          "taskDuration": 3.161548
+        }
+      ],
+      "heapGrowth": 1145056,
+      "nodeGrowth": 34,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 5,
+          "nodes": 2676,
+          "jsEventListeners": 250
+        },
+        "after": {
+          "documents": 3,
+          "nodes": 2750,
+          "jsEventListeners": 150
+        }
+      },
+      "listenersChanged": false
+    },
+    {
+      "product": "human-gate",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 36215796,
+          "nodes": 8931,
+          "listeners": 175,
+          "layouts": 150,
+          "layoutDuration": 0.354061,
+          "taskDuration": 4.081885
+        },
+        {
+          "heap": 36782980,
+          "nodes": 8942,
+          "listeners": 175,
+          "layouts": 155,
+          "layoutDuration": 0.363767,
+          "taskDuration": 4.176685
+        },
+        {
+          "heap": 37372408,
+          "nodes": 8953,
+          "listeners": 175,
+          "layouts": 161,
+          "layoutDuration": 0.376805,
+          "taskDuration": 4.301222
+        },
+        {
+          "heap": 37934792,
+          "nodes": 8962,
+          "listeners": 175,
+          "layouts": 166,
+          "layoutDuration": 0.384325,
+          "taskDuration": 4.397403
+        },
+        {
+          "heap": 21186732,
+          "nodes": 8886,
+          "listeners": 174,
+          "layouts": 171,
+          "layoutDuration": 0.391537,
+          "taskDuration": 4.639928
+        }
+      ],
+      "heapGrowth": 0,
+      "nodeGrowth": 0,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 3,
+          "nodes": 3238,
+          "jsEventListeners": 266
+        },
+        "after": {
+          "documents": 1,
+          "nodes": 8886,
+          "jsEventListeners": 174
+        }
+      },
+      "listenersChanged": false
+    },
+    {
+      "product": "ledger",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 26517364,
+          "nodes": 2805,
+          "listeners": 165,
+          "layouts": 193,
+          "layoutDuration": 0.25754,
+          "taskDuration": 2.766638
+        },
+        {
+          "heap": 26858372,
+          "nodes": 2812,
+          "listeners": 165,
+          "layouts": 200,
+          "layoutDuration": 0.265757,
+          "taskDuration": 2.870498
+        },
+        {
+          "heap": 27174156,
+          "nodes": 2816,
+          "listeners": 165,
+          "layouts": 206,
+          "layoutDuration": 0.279254,
+          "taskDuration": 2.973429
+        },
+        {
+          "heap": 27515516,
+          "nodes": 2823,
+          "listeners": 165,
+          "layouts": 214,
+          "layoutDuration": 0.288049,
+          "taskDuration": 3.062422
+        },
+        {
+          "heap": 27804192,
+          "nodes": 2823,
+          "listeners": 165,
+          "layouts": 218,
+          "layoutDuration": 0.296974,
+          "taskDuration": 3.10507
+        }
+      ],
+      "heapGrowth": 1286828,
+      "nodeGrowth": 18,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 7,
+          "nodes": 12138,
+          "jsEventListeners": 520
+        },
+        "after": {
+          "documents": 1,
+          "nodes": 2823,
+          "jsEventListeners": 165
+        }
+      },
+      "listenersChanged": false
+    },
+    {
+      "product": "secure-chat",
+      "cycles": 5,
+      "heapGrowthBytes": 25165824,
+      "domNodeGrowth": 600,
+      "listenerGrowth": 0,
+      "longTaskMaxMs": 0,
+      "longTaskTotalMs": 0,
+      "layoutShiftSum": 0,
+      "samples": [
+        {
+          "heap": 42986276,
+          "nodes": 3865,
+          "listeners": 122,
+          "layouts": 116,
+          "layoutDuration": 0.260987,
+          "taskDuration": 2.540045
+        },
+        {
+          "heap": 43236204,
+          "nodes": 3865,
+          "listeners": 122,
+          "layouts": 120,
+          "layoutDuration": 0.265488,
+          "taskDuration": 2.579873
+        },
+        {
+          "heap": 43520564,
+          "nodes": 3874,
+          "listeners": 122,
+          "layouts": 126,
+          "layoutDuration": 0.272245,
+          "taskDuration": 2.655185
+        },
+        {
+          "heap": 43802732,
+          "nodes": 3881,
+          "listeners": 122,
+          "layouts": 131,
+          "layoutDuration": 0.277641,
+          "taskDuration": 2.723697
+        },
+        {
+          "heap": 44099724,
+          "nodes": 3888,
+          "listeners": 122,
+          "layouts": 136,
+          "layoutDuration": 0.283195,
+          "taskDuration": 2.788184
+        }
+      ],
+      "heapGrowth": 1113448,
+      "nodeGrowth": 23,
+      "longTaskCount": 0,
+      "domCounters": {
+        "before": {
+          "documents": 7,
+          "nodes": 5725,
+          "jsEventListeners": 461
+        },
+        "after": {
+          "documents": 5,
+          "nodes": 3890,
+          "jsEventListeners": 116
+        }
+      },
+      "listenersChanged": false
+    }
+  ]
+}

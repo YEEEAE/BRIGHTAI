@@ -7742,5 +7742,13 @@
     "requirements": "G-D18.1/SCENARIO-RUNTIME-ACCEPTANCE.json",
     "reconciliation": "DEFERRED-ACCEPTANCE-REGISTER.json",
     "report": "G-D18.1/G-D18.1-CLOSURE-REPORT.md"
+  },
+  "G-D20": {
+    "status": "PARTIAL",
+    "baseline": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "requirements": "G-D20/TABLET-ACCEPTANCE.json",
+    "desktop": "G-D19/DESKTOP-ACCEPTANCE.json",
+    "reconciliation": "DEFERRED-ACCEPTANCE-REGISTER.json",
+    "report": "G-D20/G-D20-CLOSURE-REPORT.md"
   }
 }

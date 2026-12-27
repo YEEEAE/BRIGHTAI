@@ -111,7 +111,7 @@
   --ds-card-padding: var(--aigas-panel-pad);
   --ds-field-padding: 8px 12px;
   --ds-tone: var(--aigas-ink-muted);
-  color-scheme: light;
+  color-scheme: inherit;
 }
 
 /* The design-system reference page (`.aigas-ds docs-shell`) shares these aliases. */

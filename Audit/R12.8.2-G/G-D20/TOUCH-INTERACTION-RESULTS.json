@@ -1,0 +1,355 @@
+{
+  "revision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "run": "tablet-closure",
+  "current": true,
+  "touchMeasurements": [
+    {
+      "product": "",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "kernel",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "firewall",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "risk-engine",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "human-gate",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "ledger",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "secure-chat",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "small": []
+    },
+    {
+      "product": "settings",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "small": []
+    }
+  ],
+  "inputProfiles": [
+    "Chromium emulated coarse touch",
+    "Chromium fine-pointer and keyboard"
+  ],
+  "remaining": [
+    "Physical multi-touch and pinch gesture",
+    "Hardware screen reader exploration"
+  ]
+}

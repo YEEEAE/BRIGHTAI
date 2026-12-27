@@ -178,6 +178,16 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   const selection = createSelectionState();
   const narrow = matchMedia('(max-width: 960px)');
   const inspectorNarrow = matchMedia('(max-width: 1319px)');
+  const visualViewport = window.visualViewport;
+
+  function syncVisibleComposerHeight() {
+    // Some tablet browsers resize only the visual viewport for the keyboard.
+    // Preserve browser zoom and leave the ordinary scrolling layout in control.
+    const editing = document.activeElement === input;
+    if (editing && visualViewport && visualViewport.scale === 1 && visualViewport.height < innerHeight - 80) {
+      root.style.setProperty('--sc-visible-height', `${Math.floor(visualViewport.height)}px`);
+    } else root.style.removeProperty('--sc-visible-height');
+  }
 
   let writable = false;
   let tenant: string | null = null;
@@ -916,15 +926,20 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
   }
 
   // ── Wiring ───────────────────────────────────────────────────────────────
+  let conversationNavPreference: boolean | undefined;
   showNav(!narrow.matches);
-  narrow.addEventListener('change', event => showNav(!event.matches));
+  narrow.addEventListener('change', event => showNav(conversationNavPreference ?? !event.matches));
   updateSuggestions();
 
   get('toggleNavBtn').addEventListener('click', () => {
-    showNav(nav.inert);
+    conversationNavPreference = nav.inert;
+    showNav(conversationNavPreference);
     if (!nav.inert && narrow.matches) search.focus();
   });
-  get('collapseNavInnerBtn').addEventListener('click', () => showNav(false));
+  get('collapseNavInnerBtn').addEventListener('click', () => {
+    conversationNavPreference = false;
+    showNav(false);
+  });
   get('toggleEvidenceBtn').addEventListener('click', () => drawer.open ? closeDrawer() : showDrawer());
   get('closeDrawerBtn').addEventListener('click', closeDrawer);
 
@@ -1018,7 +1033,10 @@ export function mountSecureChat(root: HTMLElement, { post, call, openEvidence }:
     sync();
   });
 
+  visualViewport?.addEventListener('resize', syncVisibleComposerHeight);
+  input.addEventListener('blur', syncVisibleComposerHeight);
   input.addEventListener('focus', () => {
+    syncVisibleComposerHeight();
     requestAnimationFrame(() => input.scrollIntoView({ block: 'nearest' }));
   });
 

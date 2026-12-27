@@ -1013,3 +1013,7 @@ The final rebuilt authenticated Chromium journey passed, including exact recorde
 ## G-D18.1 — PARTIAL
 
 Guided discovery is interactive across all seven scenarios. Firewall binds an explicit deterministic check to its recorded result. Risk Engine, Human Gate, Ledger, Secure Chat and Kernel guides reuse current authorized controls and evidence surfaces. The per-scenario authenticated and failure matrices remain open. [G-D18.1 closure](G-D18.1/G-D18.1-CLOSURE-REPORT.md)
+
+## G-D20 — قبول محلي جزئي
+
+تغطي مصفوفة Chromium ثمانية مسارات و640 قياسًا، مع فحوص تكميلية في WebKit وFirefox. تغير تخطيط التابلت والتفاعل مع الفاحص ومساحة المراجعة في Secure Chat. حالة القبول الجزئي تشمل الجهاز الفعلي وقارئ الشاشة والقياسات التشغيلية الكاملة. [تقرير G-D20](G-D20/G-D20-CLOSURE-REPORT.md) · [المصفوفة](G-D20/TABLET-ACCEPTANCE.json)

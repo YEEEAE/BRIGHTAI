@@ -86,8 +86,6 @@ function start(root: HTMLElement) {
     const syncTheme = () => {
       const dark = document.body.dataset.aigasTheme === 'dark';
       themeToggle.setAttribute('aria-pressed', String(dark));
-      themeToggle.textContent = dark ? 'النمط الفاتح' : 'النمط الداكن';
-      themeToggle.setAttribute('aria-label', dark ? 'التبديل إلى النمط الفاتح' : 'التبديل إلى النمط الداكن');
     };
     syncTheme();
     themeToggle.addEventListener('click', () => {
@@ -1159,6 +1157,7 @@ function mountNavigation(shell: HTMLElement) {
     const overlay = mobile || railCompact;
     const focus = document.activeElement;
     const focusInRail = focus instanceof HTMLElement && rail.contains(focus);
+    const previousParent = rail.parentElement;
     const wasOpen = drawer.open;
 
     if (!overlay && wasOpen) drawer.close();
@@ -1181,9 +1180,8 @@ function mountNavigation(shell: HTMLElement) {
     else toggle.removeAttribute('aria-haspopup');
     measureTopbar();
 
-    if (focusInRail) {
-      const target = overlay ? (drawer.open ? focus : toggle)
-        : rail.hidden ? toggle
+    if (focusInRail && (previousParent !== rail.parentElement || rail.hidden || focus === close && close.hidden)) {
+      const target = (rail.parentElement === drawer && !drawer.open) || rail.hidden ? toggle
         : focus === close ? (rail.querySelector<HTMLElement>('[aria-current="page"]') ?? rail.querySelector<HTMLElement>('.lab-app-brand')) : focus;
       target?.focus({ preventScroll: true });
     }
@@ -1206,7 +1204,7 @@ function mountNavigation(shell: HTMLElement) {
     sync();
     if (narrow.matches || railMode.matches) {
       toggle.setAttribute('aria-expanded', 'false');
-      if (document.activeElement === document.body || drawer.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      toggle.focus({ preventScroll: true });
     }
   };
   // The panel fills its dialog box. Only a gesture starting and ending

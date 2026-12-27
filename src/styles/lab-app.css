@@ -98,7 +98,7 @@
   justify-content: space-between;
   gap: 8px 14px;
   min-block-size: 58px;
-  padding-block: 10px max(10px, env(safe-area-inset-top));
+  padding-block: max(10px, env(safe-area-inset-top)) 10px;
   padding-inline-start: max(clamp(14px, 2.5vw, 28px), env(safe-area-inset-right));
   padding-inline-end: max(clamp(14px, 2.5vw, 28px), env(safe-area-inset-left));
   background: color-mix(in srgb, var(--workbench-bar) 92%, transparent);

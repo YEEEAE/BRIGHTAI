@@ -767,11 +767,34 @@
 
     [hidden] { display: none !important; }
     .control-strip { margin: -28px -30px 24px; }
+    @media (max-width: 900px) {
+      .control-strip { margin-inline: -18px; }
+    }
     .split-grid > *, .lab-window { min-inline-size: 0; }
-    .ledger-live { margin-block-start: 24px; }
+    .ledger-live { margin-block-start: 24px; container: ledger-events / inline-size; }
     .ledger-live h2 { margin-block-end: 12px; }
     .ledger-live dd, .kv-table td { overflow-wrap: anywhere; }
     .ledger-live .trial-list { padding-inline-start: 0; }
+    .ledger-live .lab-split { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .ledger-live .event-track { gap: .5rem; }
+    .ledger-context-jump {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: .5rem;
+      color: var(--aigas-primary);
+    }
+    @container ledger-events (min-width: 850px) {
+      .ledger-live .lab-split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+      .ledger-side {
+        position: sticky;
+        inset-block-start: var(--lab-sticky-inset);
+        max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .ledger-context-jump { display: none; }
+    }
     :is(button, input, select, textarea, summary):focus-visible {
       outline: 2px solid #111;
       outline-offset: 3px;

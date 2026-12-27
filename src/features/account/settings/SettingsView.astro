@@ -43,7 +43,13 @@ input:is([type=checkbox], [type=radio]) { inline-size:1.25rem; block-size:1.25re
 input:not([type=checkbox]):not([type=radio]), select, textarea { box-sizing:border-box; width:100%; max-width:100%; min-height:2.75rem; padding:.5rem; background:#fff; color:#111; border:1px solid #777; border-radius:12px; }
 button { min-height:2.75rem; width:fit-content; max-width:100%; padding:.5rem 1rem; cursor:pointer; } button:disabled { cursor:not-allowed; background:#ddd; border-color:#999; color:#444; }
 li { overflow-wrap:anywhere; margin-block:.5rem; } :focus-visible { outline:2px solid Highlight; outline-offset:3px; }
-@media(min-width:1000px) { .settings-grid { display:grid; grid-template-columns:236px minmax(0,1fr); gap:1.5rem; align-items:start; } .settings-nav { position:sticky; inset-block-start:1rem; display:flex; flex-direction:column; overflow:auto; max-height:calc(100dvh - 2rem); } }
+.settings { container: account-settings / inline-size; }
+@container account-settings (min-width: 52rem) { .settings-grid { display:grid; grid-template-columns: minmax(11rem, 14rem) minmax(0,1fr); gap:1.5rem; align-items:start; } .settings-nav { position:sticky; inset-block-start:1rem; display:flex; flex-direction:column; overflow:auto; max-height:calc(100dvh - 2rem); } }
+:global(body[data-aigas-theme='dark']) .settings { color-scheme: dark; color: #efede8; background: #141615; --border-subtle: #53605b; }
+:global(body[data-aigas-theme='dark']) .settings :is(section, input:not([type=checkbox]):not([type=radio]), select, textarea, .settings-nav a) { background: #212423; color: #efede8; }
+:global(body[data-aigas-theme='dark']) .settings :is(header p, a) { color: #c9e7dd; }
+:global(body[data-aigas-theme='dark']) .settings .settings-nav a[aria-current] { background: #0f5b58; color: #fff; }
+:global(body[data-aigas-theme='dark']) .settings input:is([type=checkbox], [type=radio]) { accent-color: #9cddd1; }
 :global(html[data-density='compact']) .settings section { padding:1rem; margin-block:.5rem; }
 :global(html[data-density='compact']) .settings form { gap:.4rem; }
 :global(html[data-text-scale='112']) { font-size:112%; } :global(html[data-text-scale='125']) { font-size:125%; }

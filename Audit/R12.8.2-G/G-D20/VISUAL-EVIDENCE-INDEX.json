@@ -1,0 +1,1506 @@
+{
+  "revision": {
+    "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+    "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+    "kind": "local working tree"
+  },
+  "coverage": "Viewport and state captures in emulation. Representative views inspected.",
+  "images": [
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-lab-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-light-820x1180.png",
+      "sha256": "77acf33c3550fd35be9fbf6a59af419494edd3fa4ba7b624533a3082e913e649",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-lab-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-light-1180x820.png",
+      "sha256": "7d8faca053ec28a6fad0d23b7eea21871fdb6574ecf688624bc3db5cad8a323b",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-lab-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-light-1366x1024.png",
+      "sha256": "fe48f12910cb1a887ae18cda1164e379e701f7e35db0169d8cef9e586779e678",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-lab-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-dark-820x1180.png",
+      "sha256": "5440d955930c3b0e933cae503b012f40f02172f0d62dc1fd87d93112dd5f4928",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-lab-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-dark-1180x820.png",
+      "sha256": "d5066aff1bbada64c1235eadf518c4809b7cfb4b3f6692ced811d15ae32d1b7a",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-lab-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-lab-overview-dark-1366x1024.png",
+      "sha256": "e491bb16aa9aa487622d898455a966f3c3be4cbd77f0b312c79c9229895faa3a",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "lab",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-lab-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-lab-navigation-drawer-dark-820x1180.png",
+      "sha256": "f6ef290d0c4f2a064e27dc8f1335961e6810e67a1158006ca798d3c009cc68c1",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-kernel-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-light-820x1180.png",
+      "sha256": "7ecbef89fe977a9684f372472c795f22dd2cde988c7a7fe8aa20869b684c154d",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-kernel-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-light-1180x820.png",
+      "sha256": "7ddb69ccc115e4420bcc928795f5355cc72d5350a43a4b609bf1f4a0a2d03304",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-kernel-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-light-1366x1024.png",
+      "sha256": "dd8872f3b7adcadd7d5bf95368b556f7b63773e3132cf24defb04918e268b655",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-kernel-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-dark-820x1180.png",
+      "sha256": "ed4f40c7e03f98cac4cc17c07b12a31088f6ff8d86fbb58d784608bf16a7e0fb",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-kernel-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-dark-1180x820.png",
+      "sha256": "361c20ffa5416d7250a937975eb6e8d7803e7dafe0c6de8ed63312539b7ab97c",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-kernel-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-kernel-overview-dark-1366x1024.png",
+      "sha256": "5a53351f7b6ff7c7ab2342161f20929bb1a1baed2ff4ccf53e69d3af3fdb8fb6",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-kernel-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-kernel-navigation-drawer-dark-820x1180.png",
+      "sha256": "d26fb4dbe56cde2486dc75db06ce13afb762e16f381ccbc19a86277997a240c5",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": true,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "kernel",
+      "kind": "scenario-enterprise-use",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-kernel-scenario-enterprise-use-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-kernel-scenario-enterprise-use-dark-1180x820.png",
+      "sha256": "8767fc2e0c0eabcef4da1994ae38a798a5d84944a0a09931d16de856dadd817f",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-firewall-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-light-820x1180.png",
+      "sha256": "902277117a78c28cc32d3ff40660ed7bc26ea0154b58b104db943ae92dd3e40c",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-firewall-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-light-1180x820.png",
+      "sha256": "866ea56d536ae42e614659ac60a7cb7d16b63e556d9e46e9c228cd808d5a8c7a",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": true,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-firewall-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-light-1366x1024.png",
+      "sha256": "7e82b7eb11153c876150eb281bbd5941461f1da9146c296d5d44ca0231a71cff",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-firewall-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-dark-820x1180.png",
+      "sha256": "ad85cd1f0aa0cfe898177b7ae96b0fdd3e61d6d0a97a50dca42852521d34cf26",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-firewall-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-dark-1180x820.png",
+      "sha256": "71c5ddacf0cc7414f62f71fc14b805e5edb57207c4f5c0c75fa0d543f1a7e6ab",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-firewall-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-firewall-overview-dark-1366x1024.png",
+      "sha256": "2c8cab5c6356be7b4f2a8c014408cddd9669ee68f464cbc7a0fe547cae36557e",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-firewall-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-firewall-navigation-drawer-dark-820x1180.png",
+      "sha256": "eb4e85aa04f5a3dee9a0ed6bd3153d470a25771eff0792e90d0e88c4591ded88",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "scenario-sensitive-data",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-firewall-scenario-sensitive-data-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-firewall-scenario-sensitive-data-dark-1180x820.png",
+      "sha256": "cd3f3a37bff7db03d50fc14f39e01497b5bc3dbbb4cf17207595475fb0ae86b0",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "firewall",
+      "kind": "inspector",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-firewall-inspector-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-firewall-inspector-dark-820x1180.png",
+      "sha256": "a0a15d5e3b22a8004db3f7ccfe1ef7bd1c1b3066c5e5fd9839cbc204d4a49e64",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-risk-engine-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-light-820x1180.png",
+      "sha256": "2880c6af102bfaba5d3c27de46754f8ace2eea8de6b266b468a7bba170c403df",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-risk-engine-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-light-1180x820.png",
+      "sha256": "8e86fb78405d63b1dfc4556983f4b639c21a90a0f55a56b736dc2e09af0ba49f",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-risk-engine-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-light-1366x1024.png",
+      "sha256": "24f2ca29d85b049c33f354558b7bc68bb24105f26268b083d6a3ae216775390d",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-risk-engine-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-dark-820x1180.png",
+      "sha256": "ddba5fe3b6a727ea97d324b6c674e56ce26e7c819f6f055ea77964d4d9cb693f",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-risk-engine-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-dark-1180x820.png",
+      "sha256": "6e2c33465ddc3e427c1ca8d0bbfc599c6b3d37b99054de3fc2556390670f95e2",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-risk-engine-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-overview-dark-1366x1024.png",
+      "sha256": "43a34b55587cdea1d232adafe95ab1eeac94944b5663a007fbda3afe12224e2b",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-risk-engine-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-navigation-drawer-dark-820x1180.png",
+      "sha256": "e6182ded7925ab3a0cd360403b8c908c5247527f126b5095f9fe17c7fc0908f4",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "scenario-risk-assessment",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-risk-engine-scenario-risk-assessment-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-scenario-risk-assessment-dark-1180x820.png",
+      "sha256": "0b06ad66568d33245b00319f19b76b828bcbbe488f1fe71508ede1c2aec48738",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "risk-comparison",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-risk-engine-risk-comparison-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-risk-comparison-dark-820x1180.png",
+      "sha256": "3a9c9f0364dc2c6d7448d502ce97e4afc473d5b199c85ee354301f34e4049925",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": true,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "loading",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-risk-engine-loading-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-loading-dark-820x1180.png",
+      "sha256": "1fba395bea862299cdecf0c4cccb9eace28b221c1c5bea9b31ad8e280c9e69b4",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "restricted",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-risk-engine-restricted-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-restricted-dark-1180x820.png",
+      "captureLimit": "Viewport screenshot has a compositor displacement. See risk-403-restricted-component.png for the reviewed capture.",
+      "sha256": "8e38d851db51fb9cb3e3cf35622e20c29bd9c592c87cd8a9e86686000ae9e8a7",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      }
+    },
+    {
+      "input": "touch",
+      "product": "risk-engine",
+      "kind": "failed",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-risk-engine-failed-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-risk-engine-failed-dark-1180x820.png",
+      "sha256": "791296724b64aad9946987dfb4347ca0bc7313dd096968f0bc3466e77bc089d8",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-human-gate-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-light-820x1180.png",
+      "sha256": "42b92ca837fc7fca6c2244ea78ac80528495debb1dc2b37efb66139f1cfc4609",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-human-gate-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-light-1180x820.png",
+      "sha256": "1731fda684c2d236a3b384445c928a9c328debd114ecc0dc2869bb329d365009",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-human-gate-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-light-1366x1024.png",
+      "sha256": "afdbdb08c905e58b629bee9ea6717b53a30386ecbb126fa19809a19d5edfb23f",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-human-gate-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-dark-820x1180.png",
+      "sha256": "6e901e5f4fee86ff91238f126ed3b05c59846ef8eee8e9427c2ba30043f65b49",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-human-gate-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-dark-1180x820.png",
+      "sha256": "e48f811eeae6e51d7943748239d342b0129948670d47c8205475502c18c3c2de",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-human-gate-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-overview-dark-1366x1024.png",
+      "sha256": "4b5f99ce42d20ee8add0a9bf168c3e3a41c2269e4234c484c2cb29e48a2b8233",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-human-gate-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-navigation-drawer-dark-820x1180.png",
+      "sha256": "7cb932cd667d88cf43e01e374677a71e1cbd55b8785fdb135d454400485017ae",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "scenario-human-review",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-human-gate-scenario-human-review-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-scenario-human-review-dark-1180x820.png",
+      "sha256": "ffc8f1ff8c7991d06ba34ee9a24436d99de1ee7655ed74e71b6ad12e74a1995c",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "human-gate",
+      "kind": "decision-context",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-human-gate-decision-context-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-human-gate-decision-context-dark-1180x820.png",
+      "sha256": "c00290282cbfa60b3b98602f82e40cb6062d6fd2a65314536095e729b3a40c40",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": true,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-ledger-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-light-820x1180.png",
+      "sha256": "0e21c7eff29b4cdfef49497d169cb134f9a0a264dd2b75c5e18e71f9496268fa",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-ledger-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-light-1180x820.png",
+      "sha256": "abeb20033711b223bb13d93d779f66ee324c1388936fd60c6808c0fbe7d7223e",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-ledger-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-light-1366x1024.png",
+      "sha256": "5e124fc5e0a3a21eb52757f47947f0bd5f88e9f28a39d18a76a72a61a09c2340",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-ledger-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-dark-820x1180.png",
+      "sha256": "3284d9f27c005b422e8bb6b6c04cc2d1f1f2ee8a6ed917242a1428fd4ee89857",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-ledger-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-dark-1180x820.png",
+      "sha256": "1443a8a799566def007f9d0ac915f960fe665433aa556883c6298ffe73ad843e",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-ledger-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-ledger-overview-dark-1366x1024.png",
+      "sha256": "ca8fb84574d9f9294f30f41224e6946f7abe06a40acbc32e568d36f08b9f3e36",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-ledger-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-ledger-navigation-drawer-dark-820x1180.png",
+      "sha256": "2f14e338c296b353e491f856234127dd7cde6008e2fc43c7d5a54c98106872fd",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "scenario-event-investigation",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-ledger-scenario-event-investigation-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-ledger-scenario-event-investigation-dark-1180x820.png",
+      "sha256": "98ba5c70eb37f5644e16fe5bbba44d065f146ab592cc20965dd229ba904bba9d",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "scenario-decision-trace",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-ledger-scenario-decision-trace-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-ledger-scenario-decision-trace-dark-1180x820.png",
+      "sha256": "05d7155cad3d577c75e65a7037a8d0487e8714d52330c330ecc080ba1c4c0b84",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "ledger",
+      "kind": "selected-event",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-ledger-selected-event-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-ledger-selected-event-dark-820x1180.png",
+      "sha256": "d572e0b9241a09514559d45c505b6f4728fb42c88ac9d6eef3a091f6d314c6c4",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": true,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-secure-chat-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-light-820x1180.png",
+      "sha256": "ec382330a120954313630e22fb7b12dd4c97aa9a16203ae2ac4b31c7f4a12aad",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-secure-chat-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-light-1180x820.png",
+      "sha256": "82a1d86ff36116998e4d5f671d4ecbfe359c8d3b74cf4e02056ce11efdb662df",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-secure-chat-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-light-1366x1024.png",
+      "sha256": "8a26e4c18076245081257ca74ee9b1c3e29fbdc94defbf1507bb9a7deb2c8092",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-secure-chat-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-dark-820x1180.png",
+      "sha256": "f2bc670ac918934db61c6e566927b63d79b09955fee34f568fa592127389b0d6",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-secure-chat-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-dark-1180x820.png",
+      "sha256": "d106ab9522be36d9d15714085e37b2833a032bf98c7ae1d4af03cc1f6a15123a",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-secure-chat-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-overview-dark-1366x1024.png",
+      "sha256": "fc6716f885dab7c1755a3b4d8648aebedf96d3912d0da61cc3ee75ffe88cc1f7",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "navigation-drawer",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-secure-chat-navigation-drawer-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-navigation-drawer-dark-820x1180.png",
+      "sha256": "2101b5d58e4341271ab79b5b6c54741bd4cfb118bbf3916a5bdcd386e0a6a0a0",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "scenario-governed-chat",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-secure-chat-scenario-governed-chat-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-scenario-governed-chat-dark-1180x820.png",
+      "sha256": "e28ec858fc216991865f80d95d2d2c4d85b66a611e572d4e1283229166de3595",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "secure-chat",
+      "kind": "inspector",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-secure-chat-inspector-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-secure-chat-inspector-dark-820x1180.png",
+      "sha256": "f88137802c3202a547aafe2f3d3154efc20f842bfb32b8a526697e4a2198b4e5",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": true
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-settings-overview-light-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-light-820x1180.png",
+      "sha256": "cfba30ba9015a2e5cc59aa542d29a1d0344125021c1ef4afde943117626ec213",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-settings-overview-light-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-light-1180x820.png",
+      "sha256": "1694b4984e1b8cb5d298079cdb4a2f9270a82530cef7d292b637ab514fa7f742",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "light",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-settings-overview-light-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-light-1366x1024.png",
+      "sha256": "397f4179def5322ccf684adc9b5d15f09a03a985024c033f49d0c751830a8bbf",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "filename": "touch-settings-overview-dark-820x1180.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-dark-820x1180.png",
+      "sha256": "497639cf5078dbecba97d7de6b77755cbbe08c866fabda1fabb6426828d7c258",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "filename": "touch-settings-overview-dark-1180x820.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-dark-1180x820.png",
+      "sha256": "f9a4d708d3c4ad2da08b50af4503312cb4df387c7a9592c93b914635c1d83485",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "input": "touch",
+      "product": "settings",
+      "kind": "overview",
+      "theme": "dark",
+      "width": 1366,
+      "height": 1024,
+      "filename": "touch-settings-overview-dark-1366x1024.png",
+      "file": "evidence/gd20/tablet/touch-settings-overview-dark-1366x1024.png",
+      "sha256": "65ff06c4823fc2e3b0220ae001b31b29cd7a9fc637ce2a56369ca7f92a510e51",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "representativeViewReviewed": false,
+      "similarPriorCaptureReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/firewall-1920-light.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "5a053056a298c0e6ea8554419b1aca56869438c5d1ce7b1ebae1f584cf2796be",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/desktop/human-gate-1440-dark.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "2e79b27a5aea5c5733ee7a2d8370aa997ee6d60ee3f24b1b88cb560ec8bd1262",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/kernel-1024-dark.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "33f2b62fdabef7e76c340cb3e2e696dd997b56599c9283334530bf60332b456f",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/kernel-2560-light.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "3770a539bba2f4a00d8f3277732465a248678927764046ad26bc10d290eb9950",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/ledger-1440-light.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "5907224d9aa69f36575e7c5d895a66ac1f1b67538cd14430d27b6ea1c8d164a3",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/risk-engine-1440-light.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "bd3d4d3af0f3c3b420279dd9d11ffc20542a1805e4cd7420d743404374f3e0dc",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/secure-chat-1440-light.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "d6375133bac6525a9319e93119f180ed5f2f654c2c36ad0f63d4ffcfc3f7e6fe",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/desktop/settings-1440-dark.png",
+      "run": "desktop-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "3d2761ae8bd37ef274674d84ea7f4d244240745a1ba1ee59b47bc94357aac128",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/baseline/touch-ledger-overview-light-820x1180.png",
+      "run": "tablet-before",
+      "latestSource": false,
+      "sha256": "d52228b72ad514408215b14e38f2c8c17aa776633b3f5e31ae2542392410ae97",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/baseline/touch-firewall-overview-light-1180x820.png",
+      "run": "tablet-before",
+      "latestSource": false,
+      "sha256": "09f15ae0deffee6c2c5c61ac562ed61d090a7a8e5febcdbbcea642ed4bda120f",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/tablet/secure-chat-structured-after-rotation.png",
+      "run": "tablet-closure",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "4126bde5b987717bc5b131635d7526903046bff4bcd60f415902cabe2e8f5029",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/tablet/chat-probe.png",
+      "run": "chat-probe",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "bf61406a5d4b85234dc38f2b1d2a08fc7524cff418735b8236baddbf77d60025",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/tablet/risk-403-restricted-component.png",
+      "run": "risk-403-restricted-component",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "3336836103584233ff7a9aed422075946a955e01748d06058a49f1713810beac",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/tablet/risk-503-failed-component.png",
+      "run": "risk-503-failed-component",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "6dd6aded5fbf0bf8e75a328a7ad2a5fcd9bd273c67e07b9ac0d05aa7c87b617c",
+        "kind": "local working tree before the final account navigation styling patch"
+      },
+      "sha256": "ac73c36fe65f6bf0f6ea9090dea0ba82721717cf5bfb45e9c8282cb3a7199cdb",
+      "representativeViewReviewed": true
+    },
+    {
+      "file": "evidence/gd20/tablet/firefox-settings-dark-after-navigation.png",
+      "run": "firefox-settings-dark-after-navigation",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+        "kind": "local working tree"
+      },
+      "sha256": "023339fb5e88436ebc60b9cfca6ede868d1e5630cd968a73a6ada3aaf1d9a907",
+      "representativeViewReviewed": false
+    },
+    {
+      "file": "evidence/gd20/tablet/webkit-settings-dark-after-navigation.png",
+      "run": "webkit-settings-dark-after-navigation",
+      "testedRevision": {
+        "base": "11b3d8094fad1af056e0c24c51188a8de32a281a",
+        "sourceDiffSha256": "bb391210b15b679a186f4188aafdeb096edb05909f9f60c1f75eca77bd2349e1",
+        "kind": "local working tree"
+      },
+      "sha256": "72d354e955762552b2592eb5bf6ea7ef25e99d84994946d4d2d1b79ac0e88b09",
+      "representativeViewReviewed": true
+    }
+  ]
+}

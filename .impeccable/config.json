@@ -20,6 +20,33 @@
         ],
         "createdAt": "2026-12-26T22:58:23.101Z",
         "reason": "Agent: example-result and kernel-result are interactive demo outputs; borders distinguish the selected result and demo state."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/governance-lab/firewall/styles/investigation.css"
+        ],
+        "createdAt": "2026-12-27T13:11:14.822Z",
+        "reason": "Agent: the decision card maps its leading border to allow, review, redact, and block, alongside the labeled enforcement outcome."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/workspace.css"
+        ],
+        "createdAt": "2026-12-27T13:11:14.944Z",
+        "reason": "Agent: this rule marks the expanded Human Gate evidence disclosure and groups the open evidence with its trigger."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/ai-response.css"
+        ],
+        "createdAt": "2026-12-27T13:11:15.023Z",
+        "reason": "Agent: the four findings mark risk severity and limitations, done and failed workflow states, and the authority boundary of an advisory response. These are existing semantic markers."
       }
     ]
   }

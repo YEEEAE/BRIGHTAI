@@ -2,12 +2,10 @@
   display: none;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 600px) {
   body .lab-app {
     --lab-sticky-inset: calc(var(--lab-topbar-height, 65px) + 1rem);
   }
-  body .lab-app .lab-app-body { grid-column: 2; grid-row: 1; }
-  body .lab-app.rail-closed .lab-app-body { grid-column: 1; }
 
   .lab-app .lab-app-main {
     max-inline-size: 108rem;
@@ -67,18 +65,11 @@
     max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
   }
 
-  #ledger .ledger-live .lab-split {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 1rem;
-  }
+}
 
-  #ledger .ledger-side {
-    position: sticky;
-    inset-block-start: var(--lab-sticky-inset);
-    max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
+@media (min-width: 1000px) {
+  body .lab-app .lab-app-body { grid-column: 2; grid-row: 1; }
+  body .lab-app.rail-closed .lab-app-body { grid-column: 1; }
 }
 
 /* The expanded sidebar starts at the desktop tier; 1000-1199px uses the
