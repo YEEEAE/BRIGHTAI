@@ -1,0 +1,72 @@
+{
+  "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/docs/ai-governance-saudi-arabia/"
+        ],
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 19
+      },
+      {
+        "keys": [
+          "https://brightai.live/hub/ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 25.375
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/government-ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 48,
+        "ctr": 0,
+        "position": 20.958333333333332
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/manufacturing-ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 24.857142857142858
+      }
+    ],
+    "row_count": 5,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "تنفيذ حوكمة الذكاء الاصطناعي",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

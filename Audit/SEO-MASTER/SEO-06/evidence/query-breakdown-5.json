@@ -1,0 +1,54 @@
+{
+  "query": "سجل الذكاء الاصطناعي",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/products/ledger/"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "keys": [
+          "https://brightai.live/resources/ai-risk-register/"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/ai-audit-trail/"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      }
+    ],
+    "row_count": 3,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "سجل الذكاء الاصطناعي",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

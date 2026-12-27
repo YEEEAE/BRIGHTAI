@@ -1,0 +1,63 @@
+{
+  "query": "حوكمة الذكاء الاصطناعي في المصارف",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/knowledge/ai-governance-financial-sector/"
+        ],
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 12.75
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/banking-ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 11.366666666666667
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/banking-ai-governance/riyadh/"
+        ],
+        "clicks": 0,
+        "impressions": 120,
+        "ctr": 0,
+        "position": 15.975
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/finance/"
+        ],
+        "clicks": 0,
+        "impressions": 29,
+        "ctr": 0,
+        "position": 14.827586206896552
+      }
+    ],
+    "row_count": 4,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "حوكمة الذكاء الاصطناعي في المصارف",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "query": "استشارات حوكمة الذكاء الاصطناعي",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/docs/ai-governance-saudi-arabia/"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 22.333333333333332
+      },
+      {
+        "keys": [
+          "https://brightai.live/hub/ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 23.555555555555557
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/ai-governance-platform/"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/government-ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 59,
+        "ctr": 0,
+        "position": 24.694915254237287
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/government/"
+        ],
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 21.357142857142858
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/manufacturing-ai-governance/"
+        ],
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 22
+      }
+    ],
+    "row_count": 7,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "استشارات حوكمة الذكاء الاصطناعي",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

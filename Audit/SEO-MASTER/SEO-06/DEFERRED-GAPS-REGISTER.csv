@@ -1,0 +1,11 @@
+id,gap,status,reason
+G01,ChatSEO connection,BLOCKED,MCP reports Unknown tool despite recorded connection
+G02,Saudi SERP ranking,PARTIAL,Six desktop queries gl=sa and Saudi footer; only top three web results per query; broad coverage outstanding
+G03,Search volume CPC difficulty,PARTIAL,Free KeywordTool returned no volume metrics in 10 responses
+G04,Backlink analysis,PARTIAL,Ahrefs free DR only; no backlink counts or referring URLs
+G05,AI answer experiments,PARTIAL,Two Perplexity observations; other engines and five-product coverage unavailable
+G06,Sitewide conversion data,BLOCKED,Windsor account limit and Google Analytics insufficient scopes; PostHog not examined
+G07,SEO05 private CDN isolation,NOT RUN,Authenticated independent edge sessions unavailable
+G08,SEO05 503 root cause,PARTIAL,Aggregated evidence cannot establish cause
+G09,SEO05 field CWV,BLOCKED,No field dataset
+G10,SEO05 empty and legacy scenario behavior,PARTIAL,Four product fallbacks verified; Human Gate default has no selected radio

@@ -1,0 +1,15 @@
+{
+  "retrieved_at": "2026-12-27",
+  "tool": "Ahrefs public-domain-rating-free",
+  "response": [
+    {
+      "type": "text",
+      "text": "{\n  \"domain_rating\": {\n    \"targets\": [\n      { \"target\": \"brightai.live/\", \"domain_rating\": 0.2 },\n      { \"target\": \"www.ibm.com/\", \"domain_rating\": 93.0 },\n      { \"target\": \"www.onetrust.com/\", \"domain_rating\": 92.0 },\n      { \"target\": \"www.lakera.ai/\", \"domain_rating\": 75.0 },\n      { \"target\": \"www.credo.ai/\", \"domain_rating\": 71.0 },\n      { \"target\": \"www.cisco.com/\", \"domain_rating\": 92.0 },\n      { \"target\": \"www.saifcheck.ai/\", \"domain_rating\": 41.0 },\n      { \"target\": \"www.bridgegrc.ai/\", \"domain_rating\": 0.6 },\n      { \"target\": \"www.sirar.com.sa/\", \"domain_rating\": 38.0 }\n    ],\n    \"license\": \"http://ahrefs.com/legal/domain-rating-license\"\n  }\n}",
+      "annotations": {}
+    },
+    {
+      "type": "text",
+      "text": "{\"apiUsageCosts\":{\"rows\":1,\"units-cost-row\":0,\"units-cost-total-actual\":0,\"units-cost-total\":0,\"cache\":\"miss\"}}"
+    }
+  ]
+}

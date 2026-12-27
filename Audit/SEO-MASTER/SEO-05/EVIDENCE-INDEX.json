@@ -1,0 +1,37 @@
+{
+  "status": "PARTIAL",
+  "files": [
+    {
+      "path": "PERFORMANCE-BASELINE-BEFORE.json",
+      "exists": true
+    },
+    {
+      "path": "PERFORMANCE-BASELINE-AFTER.json",
+      "exists": true
+    },
+    {
+      "path": "evidence/browser/results.json",
+      "exists": true
+    },
+    {
+      "path": "evidence/BUILD-ARTIFACTS.json",
+      "exists": true
+    },
+    {
+      "path": "evidence/CLOUDFLARE-503-GROUPS.json",
+      "exists": true
+    },
+    {
+      "path": "evidence/CLOUDFLARE-5XX-GROUPS.json",
+      "exists": true
+    },
+    {
+      "path": "evidence/SEO-06-SAMPLE-COMPARISON.csv",
+      "exists": true
+    },
+    {
+      "path": "evidence/GSC-TOTAL.json",
+      "exists": true
+    }
+  ]
+}

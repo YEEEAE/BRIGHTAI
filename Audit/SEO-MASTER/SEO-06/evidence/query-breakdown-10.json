@@ -1,0 +1,36 @@
+{
+  "query": "سجل ai",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/solutions/ai-audit-trail/"
+        ],
+        "clicks": 0,
+        "impressions": 41,
+        "ctr": 0,
+        "position": 6.2439024390243905
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "سجل ai",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "rows": [],
+  "row_count": 0,
+  "truncated": false,
+  "query": {
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-23",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [
+      "searchAppearance"
+    ],
+    "row_limit": 1000,
+    "start_row": 0,
+    "estimated_data_finalized_through": "2026-12-23"
+  }
+}

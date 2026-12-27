@@ -1,0 +1,45 @@
+{
+  "query": "جدار حماية الذكاء الاصطناعي",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/answer/ai-firewall-saudi-ar/"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "keys": [
+          "https://brightai.live/solutions/ai-firewall/"
+        ],
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
+    "row_count": 2,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "جدار حماية الذكاء الاصطناعي",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

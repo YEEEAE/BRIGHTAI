@@ -1,0 +1,329 @@
+{
+  "head": "4e811eb514817c6ce596a3eb3530c2472da0933b",
+  "generated_utc": "2026-12-27T00:02:41.924652+00:00",
+  "sitemap_urls": 83,
+  "keyword_candidates": 200,
+  "first_party_keyword_candidates": 91,
+  "saudi_90d_queries": 70,
+  "query_page_rows": 52,
+  "query_page_queries": 12,
+  "product_counts": {
+    "firewall": 26,
+    "risk-engine": 24,
+    "human-gate": 18,
+    "ledger": 23,
+    "secure-chat": 22,
+    "brand": 87
+  },
+  "candidate_competitors": 7,
+  "serp_saudi_verified": "PARTIAL — six desktop queries with Saudi setting; not representative",
+  "ai_search_tests": 2,
+  "status": "PARTIAL",
+  "notes": [
+    "GSC anonymizes queries; rows not exhaustive",
+    "Candidate categories and matching heuristic not final mapping",
+    "Competitor product overlap is not measured Saudi SERP competition",
+    "Search volume and difficulty unknown"
+  ],
+  "criteria": [
+    {
+      "id": "S06-01",
+      "criterion": "قراءة المراحل السابقة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-02",
+      "criterion": "استكمال نواقص SEO-05 القابلة للإغلاق",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-03",
+      "criterion": "تثبيت أحدث HEAD",
+      "status": "PASS",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-04",
+      "criterion": "توثيق مصادر البيانات",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-05",
+      "criterion": "استخراج أحدث GSC",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-06",
+      "criterion": "عزل بيانات السعودية",
+      "status": "PASS",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-07",
+      "criterion": "تحليل جميع الصفحات العامة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-08",
+      "criterion": "اكتشاف فرص الترتيب الحالية",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-09",
+      "criterion": "اكتشاف فرص CTR",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-10",
+      "criterion": "تحليل السوق السعودي",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-11",
+      "criterion": "تحليل شخصيات المشترين",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-12",
+      "criterion": "بناء Master Keyword Database",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-13",
+      "criterion": "المعالجة الدلالية العربية",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-14",
+      "criterion": "استخبارات العلامة والمنصة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-15",
+      "criterion": "استخبارات AI Firewall",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-16",
+      "criterion": "استخبارات AI Risk Engine",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-17",
+      "criterion": "استخبارات AI Human Gate",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-18",
+      "criterion": "استخبارات AI Ledger",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-19",
+      "criterion": "استخبارات AI Secure Chat",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-20",
+      "criterion": "استخبارات القطاعات",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-21",
+      "criterion": "استخبارات اللوائح والمعايير",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-22",
+      "criterion": "تصنيف نية البحث",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-23",
+      "criterion": "اكتشاف الكلمات التجارية",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-24",
+      "criterion": "اكتشاف المنافسين الفعليين",
+      "status": "PARTIAL",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-25",
+      "criterion": "تحليل نتائج البحث السعودية",
+      "status": "PARTIAL",
+      "note": "6 Google desktop queries gl=sa; 18 selected web results; wider sample missing"
+    },
+    {
+      "id": "S06-26",
+      "criterion": "تحليل نطاقات المنافسين",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-27",
+      "criterion": "تحليل صفحات المنتجات المنافسة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-28",
+      "criterion": "Keyword Gap Analysis",
+      "status": "NOT RUN",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-29",
+      "criterion": "Topical Gap Analysis",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-30",
+      "criterion": "Backlink Intelligence",
+      "status": "PARTIAL",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-31",
+      "criterion": "AI Search Question Bank",
+      "status": "PASS",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-32",
+      "criterion": "تنفيذ اختبارات AI Search المتاحة",
+      "status": "PARTIAL",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-33",
+      "criterion": "تحليل المنافسين في استشهادات AI",
+      "status": "PARTIAL",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-34",
+      "criterion": "تحليل اتجاهات الطلب",
+      "status": "NOT RUN",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-35",
+      "criterion": "إنشاء Opportunity Scoring Engine",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-36",
+      "criterion": "استخراج Quick Wins",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-37",
+      "criterion": "Search Share of Voice",
+      "status": "NOT RUN",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-38",
+      "criterion": "Organic Conversion Intelligence",
+      "status": "BLOCKED",
+      "note": "See follow-up evidence, tool access register, and deferred gaps"
+    },
+    {
+      "id": "S06-39",
+      "criterion": "بطاقات استخبارات المنتجات الخمسة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-40",
+      "criterion": "خريطة فرص جميع الصفحات",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-41",
+      "criterion": "استراتيجية 30–60–90–180 يومًا",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-42",
+      "criterion": "تدقيق جودة البيانات",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-43",
+      "criterion": "التقرير التفاعلي",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-44",
+      "criterion": "تسليم الأدلة",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-45",
+      "criterion": "تسليم SEO-07",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-46",
+      "criterion": "حماية المنتجات والمختبر",
+      "status": "PASS",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-47",
+      "criterion": "عدم اختلاق البيانات",
+      "status": "PARTIAL",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    },
+    {
+      "id": "S06-48",
+      "criterion": "عدم تنفيذ تغييرات خارجية غير مصرح بها",
+      "status": "PASS",
+      "note": "See report and deferred gaps; PASS only for stated scope"
+    }
+  ],
+  "keywordtool_raw_rows": 922,
+  "keywordtool_distinct_exact": 867,
+  "keywordtool_manually_selected": 30,
+  "search_volume_available": 0,
+  "ai_engines": [
+    "Perplexity"
+  ],
+  "question_bank_count": 100,
+  "gsc_refresh_end": "2026-12-24",
+  "serp_saudi_observed_queries": 6,
+  "serp_saudi_observed_rows": 18
+}

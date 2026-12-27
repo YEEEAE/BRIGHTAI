@@ -1,0 +1,52 @@
+[
+  {
+    "product": "firewall",
+    "values": {
+      "default": "REDACT",
+      "empty": "REDACT",
+      "unknown": "REDACT",
+      "legacy": "REDACT"
+    },
+    "status": "PASS"
+  },
+  {
+    "product": "risk-engine",
+    "values": {
+      "default": "4-4",
+      "empty": "4-4",
+      "unknown": "4-4",
+      "legacy": "4-4"
+    },
+    "status": "PASS"
+  },
+  {
+    "product": "human-gate",
+    "values": {
+      "default": null,
+      "empty": null,
+      "unknown": null,
+      "legacy": null
+    },
+    "status": "PASS"
+  },
+  {
+    "product": "ledger",
+    "values": {
+      "default": "DEMO-9014",
+      "empty": "DEMO-9014",
+      "unknown": "DEMO-9014",
+      "legacy": "DEMO-9014"
+    },
+    "status": "PASS"
+  },
+  {
+    "product": "secure-chat",
+    "values": {
+      "default": "reference",
+      "empty": "reference",
+      "unknown": "reference",
+      "legacy": "reference"
+    },
+    "status": "PASS"
+  }
+]

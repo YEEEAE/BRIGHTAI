@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "MOBILE"
+      ],
+      "clicks": 12,
+      "impressions": 584,
+      "ctr": 0.02054794520547945,
+      "position": 13.381849315068493
+    },
+    {
+      "keys": [
+        "DESKTOP"
+      ],
+      "clicks": 6,
+      "impressions": 507,
+      "ctr": 0.011834319526627219,
+      "position": 15.972386587771203
+    },
+    {
+      "keys": [
+        "TABLET"
+      ],
+      "clicks": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 5.761904761904762
+    }
+  ],
+  "row_count": 3,
+  "truncated": false,
+  "query": {
+    "start_date": "2026-11-26",
+    "end_date": "2026-12-23",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [
+      "device"
+    ],
+    "row_limit": 1000,
+    "start_row": 0,
+    "estimated_data_finalized_through": "2026-12-23"
+  }
+}

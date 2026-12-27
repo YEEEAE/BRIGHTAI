@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-16T13:37:22.817Z",
         "reason": "Agent review: existing HEAD .auth-unavailable warning uses a 3px amber leading border to distinguish unavailable registration; role=status and explicit explanatory text remain. This session did not introduce that styling."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles/interior.css"
+        ],
+        "createdAt": "2026-12-26T22:58:23.101Z",
+        "reason": "Agent: example-result and kernel-result are interactive demo outputs; borders distinguish the selected result and demo state."
       }
     ]
   }

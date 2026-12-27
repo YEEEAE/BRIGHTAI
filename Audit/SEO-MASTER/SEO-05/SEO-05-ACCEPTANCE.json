@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL",
+  "head": "4e811eb514817c6ce596a3eb3530c2472da0933b",
+  "checks": {
+    "sample_comparison": "PASS",
+    "direct_asset_budget": "PASS_WITH_LIMITATIONS",
+    "private_local_cache": "PASS_4",
+    "production_private_cache": "NOT_RUN",
+    "scenario_coverage": "PARTIAL — current browser 49 PASS; fallback comparison 4 products, Human Gate null default",
+    "503_root_cause": "UNKNOWN",
+    "field_cwv": "BLOCKED"
+  },
+  "note": "Historical browser evidence is not proof of current production."
+}

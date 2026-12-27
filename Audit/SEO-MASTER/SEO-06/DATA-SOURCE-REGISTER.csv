@@ -1,0 +1,6 @@
+﻿source,type,reference,limitations
+GSC actual,FIRST-PARTY ACTUAL DATA,evidence/gsc-saudi-90-queries.json,Saudi; web; final; 2026-09-25 to 2026-12-23
+GSC landing pages,FIRST-PARTY ACTUAL DATA,evidence/query-breakdown-*.json,all countries; 90d; 12 chosen queries
+User seeds,STRATEGIC HYPOTHESIS,user attachment sections 16–21,not evidence of demand
+Competitor pages,PUBLIC VENDOR CLAIM,COMPETITOR-PRODUCT-PAGE-ANALYSIS.csv,not verified SERP ranking
+Regulatory sources,OFFICIAL PUBLIC DOCUMENT,SAUDI-REGULATORY-SEARCH-MAP.csv,applicability depends on organization

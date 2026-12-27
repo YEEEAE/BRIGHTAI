@@ -1,0 +1,7 @@
+id,gap,status,limitation
+G01,Field CWV,BLOCKED,No field dataset supplied
+G02,CDN authenticated isolation,NOT RUN,Need authorized isolated sessions and edge evidence
+G03,503 root cause,PARTIAL,Grouped counts lack causal evidence
+G04,Dynamic and external asset budget,PARTIAL,Direct HTML references only
+G05,Legacy and empty scenario behavior,PARTIAL,"H1 only for generic values, alias tested for Firewall only"
+G06,SEO-06 market intelligence,NOT RUN,"Research, live GSC and SERP not yet executed"

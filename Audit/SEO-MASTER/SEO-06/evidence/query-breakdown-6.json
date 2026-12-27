@@ -1,0 +1,36 @@
+{
+  "query": "هل البيانات آمنة مع chatgpt",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+        ],
+        "clicks": 4,
+        "impressions": 16,
+        "ctr": 0.25,
+        "position": 16.125
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "هل البيانات آمنة مع chatgpt",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

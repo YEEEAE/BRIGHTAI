@@ -1,0 +1,36 @@
+{
+  "query": "تصنيف مخاطر الذكاء الاصطناعي",
+  "data": {
+    "rows": [
+      {
+        "keys": [
+          "https://brightai.live/solutions/ai-risk-classification/"
+        ],
+        "clicks": 2,
+        "impressions": 4,
+        "ctr": 0.5,
+        "position": 7
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-25",
+      "end_date": "2026-12-23",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "page"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "query",
+          "expression": "تصنيف مخاطر الذكاء الاصطناعي",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-23"
+    }
+  }
+}

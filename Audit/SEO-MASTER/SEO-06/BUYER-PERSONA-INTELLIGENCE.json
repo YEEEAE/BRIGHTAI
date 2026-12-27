@@ -1,0 +1,227 @@
+[
+  {
+    "role": "CEO",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "CIO",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "CTO",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "CISO",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Chief AI Officer",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Chief Data Officer",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "AI Governance Manager",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Risk Manager",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Compliance Manager",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Data Protection Officer",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Internal Audit Manager",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Procurement Manager",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "IT Director",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "AI Engineer",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  },
+  {
+    "role": "Legal and Regulatory Teams",
+    "classification": "STRATEGIC HYPOTHESIS",
+    "problem": "حوكمة استخدام الذكاء الاصطناعي بما يلائم المسؤولية الوظيفية",
+    "purchase_questions": [
+      "ما المشكلة التي يعالجها المنتج؟",
+      "كيف يثبت الفريق النتيجة وحدودها؟"
+    ],
+    "evidence_required": [
+      "الوظائف المثبتة",
+      "حدود البيانات والتكامل",
+      "مسؤولية القرار"
+    ],
+    "validation": "Customer research and observed query evidence required"
+  }
+]

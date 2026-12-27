@@ -1,0 +1,449 @@
+{
+  "request": {
+    "keyword": "human in the loop",
+    "language": "English",
+    "country": "Saudi Arabia",
+    "platform": "google",
+    "type": "suggestions"
+  },
+  "response": {
+    "success": true,
+    "notice": "Guest access: this result returns keyword text only (no cached metrics were available for these keywords). Keyword Tool Pro returns search volume, trend, competition, CPC, and Top of Page Bid on every keyword, with live data for uncached terms.",
+    "data": [
+      {
+        "string": "human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "langgraph human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "what does human in the loop mean",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "langchain human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "n8n human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "google adk human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "adk human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "pydantic ai human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop vs human on the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop ai",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop and human on the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop ai meaning",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop agentic ai",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop adalah",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop approach",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop acronym",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop approach to ai",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop andreas horn",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop ai jobs",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "ai human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "airflow human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "agentic ai human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "ai in the loop vs human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "ai sdk human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "ai human in the loop meaning",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "agentcore human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "agno human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "agent human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop best practices",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop bayesian optimization",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop blog",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop benchmark",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop benefits",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop budget",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop bias",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop botpress",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop bottleneck",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "browser use human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "build an agent with a human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "be the human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "bedrock human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "bedrock agentcore human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "botpress human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "bayesian optimization human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "beyond human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "bcg human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "build an agent with a human in the loop coursera",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop claude code",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop control",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop co to",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop concept",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop company",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop costume",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop claude",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop cartoon",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop community",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop copilot studio",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "copilot studio human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "crewai human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "copilotkit human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "claude human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "claude code human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "claude agent sdk human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "cellpose human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "copilot human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "chainlit human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "continual human in the loop optimization",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop definition",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop design",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop data annotation",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop decision making",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop design pattern",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop deprecated",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop data analytics",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop diagram",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop deutsch",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "define human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "deep agents human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "databricks human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "dspy human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "doctoral student in human in the loop autonomous systems",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "dbos human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "dash data agents systems and human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "deloitte human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "dagster human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop eu ai act",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop examples",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop evaluation",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop emoji",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop escalation",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop explained",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop execution routing",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop economic research",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop engineer",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "human in the loop event",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "eu ai act human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "explain human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "eric brandwine human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "ethan mollick human in the loop",
+        "metrics_status": "requires Pro"
+      },
+      {
+        "string": "examples of human in the loop",
+        "metrics_status": "requires Pro"
+      }
+    ],
+    "total_count": 490,
+    "pagination": {
+      "current_page": 0,
+      "has_more": true,
+      "next_page": 1
+    },
+    "metadata": {
+      "platform": "google",
+      "country": "Saudi Arabia",
+      "language": "English"
+    },
+    "guest_info": {
+      "message": "Guest access: this result returns keyword text only (no cached metrics were available for these keywords). Keyword Tool Pro returns search volume, trend, competition, CPC, and Top of Page Bid on every keyword, with live data for uncached terms.",
+      "limitations": [
+        "First 5 keywords show metrics: volume, trend, competition, CPC (Bing only) and Top of Page Bid (Google only) when cached; on Google Trends the search frequency increase or relative popularity arrives live with the related queries and does not depend on cache",
+        "Remaining keywords show keyword strings only",
+        "google, bing, google-trends, copilot platforms only",
+        "60 requests per hour",
+        "120 requests per day"
+      ]
+    },
+    "upgrade_available": true,
+    "pro_plan": {
+      "name": "Keyword Tool Pro",
+      "benefits": [
+        "Full metrics (volume, trend, competition, CPC, Top of Page Bid) on all keywords - not just the first 5",
+        "Higher rate limits and more requests per day",
+        "Bulk search volume analysis (up to 1,000 keywords)",
+        "Competitor URL keyword analysis",
+        "Live data fetching for uncached keywords"
+      ],
+      "pricing": "From $88/month, or $68/month billed annually",
+      "url": "https://keywordtool.io/pro"
+    }
+  }
+}

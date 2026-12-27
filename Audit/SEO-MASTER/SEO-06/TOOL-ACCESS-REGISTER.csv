@@ -1,0 +1,14 @@
+﻿tool,status,limitation
+ChatSEO list_sites/get_usage,ERROR,MCP -32001 Unknown tool; linked Primary; no conclusion about subscription
+HYPD Search Console,PASS,sc-domain:brightai.live; final web data to 2026-12-23; data anonymized
+Web search,PASS,Public sources and vendor pages; no verified Saudi location or ranks
+Keyword volume providers,NOT VERIFIED,No cost-authorized volume retrieval performed
+GA4/PostHog,NOT RUN,Conversions remain unknown
+AI answer engines,NOT RUN,0 tests; GSC AI scope is aggregate and not citation observation
+KeywordTool guest,PASS,10 Saudi autocomplete calls; 922 rows; zero volume fields; raw contains irrelevant suggestions
+Ahrefs public DR,PASS,free domain rating only; not backlinks counts or SERP
+Perplexity browser,PARTIAL,two questions; account session and region unknown
+Windsor GA4,BLOCKED,read paused: three connected accounts vs one allowed on free plan
+Google Analytics MCP,BLOCKED,403 ACCESS_TOKEN_SCOPE_INSUFFICIENT
+Keyword.com,BLOCKED,trial ended; AI visibility not connected
+OpenSEO,BLOCKED,no matching existing project; no paid-credit lookup

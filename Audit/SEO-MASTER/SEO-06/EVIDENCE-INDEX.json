@@ -1,0 +1,341 @@
+{
+  "status": "PARTIAL",
+  "files": [
+    {
+      "path": "30-60-90-180-DAY-STRATEGY.md",
+      "sha256": "634600d732144af4e2be6d17e7f812cbdacefd3818b27dbc591e15b7b141cf28"
+    },
+    {
+      "path": "AHREFS-DOMAIN-RATING-BASELINE.csv",
+      "sha256": "833013cc4532c8680897236393862c9682375091108276751e1670a8dc4027b7"
+    },
+    {
+      "path": "AI-SEARCH-OBSERVATIONS.csv",
+      "sha256": "3f182b1ecf184d5eace89695e879f2e02bb29ddfd72ff193d5276c4c644fc69f"
+    },
+    {
+      "path": "AI-SEARCH-QUESTION-BANK.csv",
+      "sha256": "7bfd64b4a9686a4e0cbfad397c8221d3257fffdf259a2798c274e496e0b9e4b1"
+    },
+    {
+      "path": "BRAND-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "908988b7d224a5fa6152f4f7c4c1c4903f24b024b473b49ce78734d6f1f5db5c"
+    },
+    {
+      "path": "BUYER-PERSONA-INTELLIGENCE.json",
+      "sha256": "ca5d0ba07106b5dddd00ab2a772cf819a02ae50cdebd7d929637651f54095a81"
+    },
+    {
+      "path": "COMPETITOR-MASTER-REGISTER.csv",
+      "sha256": "e83fee0924b7991331802c9985a1a5123f347f77430485a0b8b4fd94148c193d"
+    },
+    {
+      "path": "COMPETITOR-PRODUCT-PAGE-ANALYSIS.csv",
+      "sha256": "e83fee0924b7991331802c9985a1a5123f347f77430485a0b8b4fd94148c193d"
+    },
+    {
+      "path": "DATA-PROVENANCE-METHODOLOGY.md",
+      "sha256": "250414539df8134050da3a9a7b5e10660a6989608eb20bd55ff1a7996dd73fe3"
+    },
+    {
+      "path": "DATA-SOURCE-REGISTER.csv",
+      "sha256": "60ac85e108c25cb3de214efe5ef17759f1a227c07f4ab5cc59a9d6adcf0d6344"
+    },
+    {
+      "path": "DEFERRED-GAPS-REGISTER.csv",
+      "sha256": "8c2223966dcb4df2684f07f490d231daea95171f405754a5ed3db1ac749a626e"
+    },
+    {
+      "path": "FIREWALL-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "c536e18bed92494659b9f5bdc25b478f52bb979985f979710fad630a3d3a7093"
+    },
+    {
+      "path": "GSC-MASTER-BASELINE.csv",
+      "sha256": "451bdcbf133cf4387c3d8a263677d0a9b8e3e4073c6ede02dfad2ecc50f2fb75"
+    },
+    {
+      "path": "GSC-PAGES-OBSERVED.csv",
+      "sha256": "acf5588490c9caca5d8efe5c93d1a0b878c5f4e00f3af8b5b55ac13efcf4ea5a"
+    },
+    {
+      "path": "GSC-QUERY-PAGE-MATRIX.csv",
+      "sha256": "e0a826eaf76acce2060acf1e66af3e2708c99fd8f1ad10cd700f4c4733546c19"
+    },
+    {
+      "path": "GSC-SAUDI-PAGES.csv",
+      "sha256": "19889e9403de266b153391b40f89431b58f46b298f213810390b0cf9f4fb8a47"
+    },
+    {
+      "path": "GSC-SAUDI-QUERIES.csv",
+      "sha256": "44cc062ceeaad3628cfd17c230368b2afda93cc18cc26fed719d8859c3b25d8c"
+    },
+    {
+      "path": "HUMAN-GATE-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "08955c785c8c28920c519b6347e744cb804f85e0e539948160fe6646b1e27817"
+    },
+    {
+      "path": "KEYWORD-CLUSTER-CANDIDATES.csv",
+      "sha256": "607d4ebc2c9487f329fbf85b8b65ee4f2de77a3080b515bc59a3a95cdf6f0305"
+    },
+    {
+      "path": "KEYWORD-OPPORTUNITY-SCORES.csv",
+      "sha256": "7d7cebaa8615de772260d58f3bec5987815f5f297012c74b91b684e6f71c3e92"
+    },
+    {
+      "path": "KEYWORDTOOL-RELEVANT-CANDIDATES.csv",
+      "sha256": "513c6e9ee591cb9a6b71c1fca438b0209a449f39eb42f192d9a24aea4dac25f7"
+    },
+    {
+      "path": "KEYWORDTOOL-SUGGESTIONS-RAW.csv",
+      "sha256": "6cf1c4091bc6b697e9e4dee6e92133e176abda9900b8c424c4d364ba13b66402"
+    },
+    {
+      "path": "LEDGER-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "2ad9c1fdc700e82b20bdb449bd85d3528b6b95025b8785b77af75fa58e53705d"
+    },
+    {
+      "path": "MASTER-KEYWORD-DATABASE.csv",
+      "sha256": "bea400032bfb435b2c7fd9dca84130d5ff348c3188c9dcd2ff53c10f57ab5bcc"
+    },
+    {
+      "path": "PRODUCT-SEARCH-INTELLIGENCE-SCORECARDS.json",
+      "sha256": "ac6d6c5e0c6d9b386893dab6fdc3c9c5296fe5e534e2c8b525bfcabf5b50efe1"
+    },
+    {
+      "path": "QUICK-WIN-REGISTER.csv",
+      "sha256": "3e8a4aae964787b2a13b3af983a9d8f57d4b1e236481969f65664bcff5104c26"
+    },
+    {
+      "path": "RISK-ENGINE-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "f9a673994a2cb0f1d728dd3d57abf0b83befc4fbb70d5fe16d77e5ed37d84a11"
+    },
+    {
+      "path": "SAUDI-COMPETITOR-CANDIDATES.csv",
+      "sha256": "fa9f234a616b6ecd0e0600dd6ba1e726b3cb43e4d87728a4428a3e493a2fef3d"
+    },
+    {
+      "path": "SAUDI-REGULATORY-SEARCH-MAP.csv",
+      "sha256": "c2b00b2cc989d88e6ab7db1a76492ff3d95c792b0c6b0fba2b4f78c53f1c2e1b"
+    },
+    {
+      "path": "SAUDI-SERP-INTELLIGENCE.csv",
+      "sha256": "db2dd5c81c51b2ee2f0bfb05187f782e82492904a8a7ea35bafaec12e7a66584"
+    },
+    {
+      "path": "SECURE-CHAT-KEYWORD-INTELLIGENCE.csv",
+      "sha256": "44b1f3d8ddff82ec7e48e45314fc303227b57b6316f75dd6f4955a25a2ff885a"
+    },
+    {
+      "path": "SEO-05-GAP-CLOSURE.json",
+      "sha256": "d656de53e324b59c3e3beeee171437d011148cb9e09d6aa5aa9f109cae8dc931"
+    },
+    {
+      "path": "SEO-06-ACCEPTANCE.json",
+      "sha256": "c5abbdce180e35b219bfe788b77ecd1f3653e1ef0ab59b0d2f62ea7f87dfbdc0"
+    },
+    {
+      "path": "SEO-06-EXECUTIVE-SUMMARY.md",
+      "sha256": "71e16735a1bf1b3742a2a52fa951b98367d7af7806a585332d955c0823b80972"
+    },
+    {
+      "path": "SEO-06-INTERACTIVE-REPORT.html",
+      "sha256": "99cbb35b2277622cdafb1a52675a3e9e264a617171d4e5758f8503b829f8d3ae"
+    },
+    {
+      "path": "SEO-06-SAUDI-SEARCH-INTELLIGENCE-REPORT.md",
+      "sha256": "d6f5676879db157d6d17d9e19ceaf6f86ae4aaed4cba3df7e581636f200fceb1"
+    },
+    {
+      "path": "SEO-07-EXECUTION-HANDOFF.md",
+      "sha256": "a98174f1d6395883be72ed1104377ee43fa783057815806f5f8251ba2da620d1"
+    },
+    {
+      "path": "SITEWIDE-SEARCH-PERFORMANCE.csv",
+      "sha256": "b3505b5680ca72718b9cede7d0e11e02d11d81b0d16a231bafbc02647861fe95"
+    },
+    {
+      "path": "TOOL-ACCESS-REGISTER.csv",
+      "sha256": "8088a729996f828574ca8563e2e8c54cf4e36381e4893900901fb521c5758305"
+    },
+    {
+      "path": "evidence/ahrefs-domain-rating-2026-12-27.json",
+      "sha256": "56da9f945d30db19b9bee3dc572681f101016a3549652229cec953f6254b3f24"
+    },
+    {
+      "path": "evidence/gsc-ai-pages.json",
+      "sha256": "da933f3ae652a2bc1214792d4993ef4375094a60e0bb7d57daa9d90e2598f17b"
+    },
+    {
+      "path": "evidence/gsc-appearance.json",
+      "sha256": "616a760817bd82c3e52f858d1d016e1dea392df5ce47da7a328fcfeed98660e8"
+    },
+    {
+      "path": "evidence/gsc-countries.json",
+      "sha256": "4c9eec008f8b56ab77e5617ffcd3956823d003e12657d82154df6a99b26cc6ad"
+    },
+    {
+      "path": "evidence/gsc-daily.json",
+      "sha256": "24e36c56e91ee47fde45ed91515673c574804d90e0cb91dd3307747e0a8c5ba9"
+    },
+    {
+      "path": "evidence/gsc-devices.json",
+      "sha256": "1a0bec9be39cff4aa785b6822f208c611579becaedb9c43feb8d9aab16f03721"
+    },
+    {
+      "path": "evidence/gsc-pages.json",
+      "sha256": "ba9e853f61bc47771ae7205b31c5f7ce19a59cfce9023fd776e421ceb8eca6e6"
+    },
+    {
+      "path": "evidence/gsc-queries.json",
+      "sha256": "9bb2bbe643bbdb46bc7a064794d32b74e334beec8a0c2e3e0b5dccf8c1119373"
+    },
+    {
+      "path": "evidence/gsc-refresh-ai-page-2026-12-27.json",
+      "sha256": "51aba2e5be61b208414c75304549e43e2daa20d634e676bb07a900d709e02774"
+    },
+    {
+      "path": "evidence/gsc-refresh-countries-2026-12-27.json",
+      "sha256": "728c2419d727bf5857b3eb433aba0a5fa01c74d89a4964d61b8204c0a6392aa3"
+    },
+    {
+      "path": "evidence/gsc-refresh-saudi-page-2026-12-27.json",
+      "sha256": "1942d3bc92e38a6fb65235a3b39ebc8ba535df8d011bbc034e79a961c9fdb22a"
+    },
+    {
+      "path": "evidence/gsc-refresh-saudi-query-2026-12-27.json",
+      "sha256": "90dbaa49f77b785a31360bc1ba74531359c48de9f1f0e5deaf7e578f7cd1d027"
+    },
+    {
+      "path": "evidence/gsc-refresh-total-2026-12-27.json",
+      "sha256": "1f9a8ad9ae775a27ee54fd78a3c7ed19ab586c5a7726222a1dc994eaeda685bc"
+    },
+    {
+      "path": "evidence/gsc-saudi-90-queries.json",
+      "sha256": "fa063ed9a56e537229acab72f1cfa53663c9c81a70ffaffdee736baaf1db5077"
+    },
+    {
+      "path": "evidence/gsc-saudi-pages.json",
+      "sha256": "eb430a593a1ef5f3d905d7fddaac82f45f9b445fd383298a20c26bebc7257d2f"
+    },
+    {
+      "path": "evidence/gsc-saudi-queries.json",
+      "sha256": "eff13be394a2b2a5049009142f3fe58500857f7720f58451b6a5b86a7b3c3158"
+    },
+    {
+      "path": "evidence/gsc-total-180.json",
+      "sha256": "f21dc415fd4df51f13a4992c7c70d6fe4a60465be0274655dc53afce3f49b992"
+    },
+    {
+      "path": "evidence/gsc-total-28.json",
+      "sha256": "2f7245269fc4a7c9e1388c8308a199ee57cd483c2f0c6feb443c1614a9fe0fe2"
+    },
+    {
+      "path": "evidence/gsc-total-365.json",
+      "sha256": "c6c3a53e8b7dcce167f9ba5984df69b53c41efa829549b3f1c0a50e849e3e5f6"
+    },
+    {
+      "path": "evidence/gsc-total-7.json",
+      "sha256": "04cb8ed90f14c0f4afd9c62ea2d434b1a679f8bdbd381c19f633cd2a2032c0bb"
+    },
+    {
+      "path": "evidence/gsc-total-90.json",
+      "sha256": "2db4bdf549288dcf86ab101b44036d2dce1ecc74aa6a7b6adb04f676fec3fa14"
+    },
+    {
+      "path": "evidence/keywordtool-arabic-audit.json",
+      "sha256": "4ab53ea5c9721d45b2790c57418823ece702b12e92864482d69a5aa27d8120ea"
+    },
+    {
+      "path": "evidence/keywordtool-arabic-firewall.json",
+      "sha256": "590c52cae5af273d28890766ee7cef49a7fcd9d747b28c1b007f3f794b55c696"
+    },
+    {
+      "path": "evidence/keywordtool-arabic-governance.json",
+      "sha256": "0e6a0fd820ba55023b1294e12bdee192989069a7149de8bd710128d0f56eb372"
+    },
+    {
+      "path": "evidence/keywordtool-arabic-oversight.json",
+      "sha256": "f87bae0a4a08f5de865e029cc836d775ecb01ecb619718ce93929369a8ec978f"
+    },
+    {
+      "path": "evidence/keywordtool-arabic-risk.json",
+      "sha256": "27ba661b65ed4fd93e869e0b71efb2e2114750e4bf9656a48f5624a5005234df"
+    },
+    {
+      "path": "evidence/keywordtool-english-chat.json",
+      "sha256": "08c366777b1d3018531cd08d6175ef2a48bb73da3dfaaff41f56b92b2073353f"
+    },
+    {
+      "path": "evidence/keywordtool-english-firewall.json",
+      "sha256": "a9b84bd36938b23d7b546c49345cae9a15c4df2994ec92cdc0003a3dfca54f45"
+    },
+    {
+      "path": "evidence/keywordtool-english-ledger.json",
+      "sha256": "90dde5dcf806c4e64541a9090986902450d597ae2f8cd1837265a41cf1625f9f"
+    },
+    {
+      "path": "evidence/keywordtool-english-oversight.json",
+      "sha256": "9e6e200641a37e7945d56653288e0c6d091069340eac6f83cb7e5cc60c317b2b"
+    },
+    {
+      "path": "evidence/keywordtool-english-risk.json",
+      "sha256": "5babc3e8043b5983112614c4d38d1792ec921ceae113d2443cd95d61a80d2bbf"
+    },
+    {
+      "path": "evidence/query-breakdown-0.json",
+      "sha256": "a1f33ed00238396408b1d116433fb2d6caeed1a705288ac93c224ef7deaa499d"
+    },
+    {
+      "path": "evidence/query-breakdown-1.json",
+      "sha256": "62f0d91a41e962d1a3e39d7dfdea598f52b5726aeab1426c472f2b6826e1abd4"
+    },
+    {
+      "path": "evidence/query-breakdown-10.json",
+      "sha256": "037ddc8183607e00cc446f3fd35f40772da28082a7fb5a33140b8f396381fc8e"
+    },
+    {
+      "path": "evidence/query-breakdown-11.json",
+      "sha256": "6b71d89e71eefeccbb8216bb263ba993285cf09716e64401675e604583acf9d6"
+    },
+    {
+      "path": "evidence/query-breakdown-2.json",
+      "sha256": "a7071cdf56cffb7b7fdad0f1b3218e1db2aeaee1f3d917c95e8f850fa0237939"
+    },
+    {
+      "path": "evidence/query-breakdown-3.json",
+      "sha256": "e65a7a7811e668de95f83b33f041ec0f0f85679eb01f781019d73880059a5542"
+    },
+    {
+      "path": "evidence/query-breakdown-4.json",
+      "sha256": "dc427decc8bcb1e90b733544a5b711f448faa8a6839775eee51fbd6149136bcc"
+    },
+    {
+      "path": "evidence/query-breakdown-5.json",
+      "sha256": "3753f6a96a99254b7ebd6277b46d68cabf8c7a620fa6112db74fe8543c3a38b3"
+    },
+    {
+      "path": "evidence/query-breakdown-6.json",
+      "sha256": "c4eea19098eb42551947dfc3d424766e5d4dbf9cd98dc67c3dab545e711c8506"
+    },
+    {
+      "path": "evidence/query-breakdown-7.json",
+      "sha256": "dcd93b61fee7bf8373e45d50fd7db87007712a27480523c7e0cc23320521c91c"
+    },
+    {
+      "path": "evidence/query-breakdown-8.json",
+      "sha256": "faa39620c0442311c0f28d7b6e21d38d808dc5d45f85c78ee39869ed85feb3ad"
+    },
+    {
+      "path": "evidence/query-breakdown-9.json",
+      "sha256": "ba9c9a4d36e7054abb59f6515110f91d06f242a0fb0a91f20b310f173b995136"
+    },
+    {
+      "path": "evidence/seo06-followup-summary.json",
+      "sha256": "8772b59ad4c5d06829863a128aff5c3a68d8900f1e761d0e6ababbd1c7cfa281"
+    },
+    {
+      "path": "evidence/web-serp-unlocalized-2026-12-27.txt",
+      "sha256": "03e89dc06cefc6459db330c92ccd9aec0a5b76f647daac1cc2d042dd34dec8f8"
+    }
+  ]
+}

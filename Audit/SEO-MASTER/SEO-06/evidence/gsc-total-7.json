@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {
+      "clicks": 1,
+      "impressions": 251,
+      "ctr": 0.00398406374501992,
+      "position": 13.298804780876495
+    }
+  ],
+  "row_count": 1,
+  "truncated": false,
+  "query": {
+    "start_date": "2026-12-17",
+    "end_date": "2026-12-23",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [],
+    "row_limit": 1000,
+    "start_row": 0,
+    "estimated_data_finalized_through": "2026-12-23"
+  }
+}

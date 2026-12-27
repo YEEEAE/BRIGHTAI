@@ -1,0 +1,71 @@
+{
+  "firewall": {
+    "keyword_candidates": 26,
+    "saudi_observed_candidates": 4,
+    "official_url": "https://brightai.live/products/firewall/",
+    "competitor_candidates": [
+      "Lakera",
+      "Cisco"
+    ],
+    "volume": "UNKNOWN",
+    "backlinks": "UNKNOWN",
+    "conversion": "UNKNOWN",
+    "ai_visibility": "UNKNOWN per product; GSC AI scoped data page-level only",
+    "claim": "Hypothesis, needs product capability verification"
+  },
+  "risk-engine": {
+    "keyword_candidates": 24,
+    "saudi_observed_candidates": 4,
+    "official_url": "https://brightai.live/products/risk-engine/",
+    "competitor_candidates": [
+      "IBM watsonx.governance",
+      "OneTrust"
+    ],
+    "volume": "UNKNOWN",
+    "backlinks": "UNKNOWN",
+    "conversion": "UNKNOWN",
+    "ai_visibility": "UNKNOWN per product; GSC AI scoped data page-level only",
+    "claim": "Hypothesis, needs product capability verification"
+  },
+  "human-gate": {
+    "keyword_candidates": 18,
+    "saudi_observed_candidates": 1,
+    "official_url": "https://brightai.live/products/human-gate/",
+    "competitor_candidates": [
+      "OneTrust",
+      "Credo AI"
+    ],
+    "volume": "UNKNOWN",
+    "backlinks": "UNKNOWN",
+    "conversion": "UNKNOWN",
+    "ai_visibility": "UNKNOWN per product; GSC AI scoped data page-level only",
+    "claim": "Hypothesis, needs product capability verification"
+  },
+  "ledger": {
+    "keyword_candidates": 23,
+    "saudi_observed_candidates": 3,
+    "official_url": "https://brightai.live/products/ledger/",
+    "competitor_candidates": [
+      "OneTrust",
+      "Transvault"
+    ],
+    "volume": "UNKNOWN",
+    "backlinks": "UNKNOWN",
+    "conversion": "UNKNOWN",
+    "ai_visibility": "UNKNOWN per product; GSC AI scoped data page-level only",
+    "claim": "Hypothesis, needs product capability verification"
+  },
+  "secure-chat": {
+    "keyword_candidates": 22,
+    "saudi_observed_candidates": 1,
+    "official_url": "https://brightai.live/products/secure-chat/",
+    "competitor_candidates": [
+      "Microsoft Marketplace AI Guardian"
+    ],
+    "volume": "UNKNOWN",
+    "backlinks": "UNKNOWN",
+    "conversion": "UNKNOWN",
+    "ai_visibility": "UNKNOWN per product; GSC AI scoped data page-level only",
+    "claim": "Hypothesis, needs product capability verification"
+  }
+}

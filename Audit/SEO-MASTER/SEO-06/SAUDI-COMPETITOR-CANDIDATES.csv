@@ -1,0 +1,6 @@
+﻿name,product_overlap,source,observation,type,saudi_rank
+SAIF CHECK,"risk-engine, human-gate, ledger",https://www.saifcheck.ai/solutions,"Vendor describes AI risk evaluation, human oversight and audit reporting",LOCAL VENDOR CLAIM / web search discovery,UNKNOWN
+sirar by stc,"risk-engine, firewall",https://www.sirar.com.sa/en/capabilities/advanced-security-services/trusted-and-secure-ai,Vendor describes AI risk and impact assessment and secure AI services,LOCAL VENDOR CLAIM / web search discovery,UNKNOWN
+AZHA,"human-gate, ledger, risk-engine",https://www.azha.ai/governance.html,"Vendor describes governance assessment, human approvals and audit trails",VENDOR CLAIM / web search discovery,UNKNOWN
+Bridge GRC,governance and compliance,https://www.bridgegrc.ai/,"Vendor describes Saudi GRC, risk and PDPL workflows; AI governance overlap requires validation",LOCAL VENDOR CLAIM / web search discovery,UNKNOWN
+NAZZTEC,"risk-engine, human-gate, ledger",https://www.nazztec.com.sa/ar/products/ai-grc/,"Vendor describes AI registry, risk, oversight and reporting within GRC",LOCAL VENDOR CLAIM / web search discovery,UNKNOWN

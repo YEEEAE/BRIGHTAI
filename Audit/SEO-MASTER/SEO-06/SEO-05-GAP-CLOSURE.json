@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "reference": "../SEO-05/SEO-05-ACCEPTANCE.json",
+  "unchanged_open": [
+    "field CWV",
+    "authenticated shared-cache isolation",
+    "503 cause",
+    "dynamic asset coverage",
+    "legacy and empty scenario behavior"
+  ],
+  "browser_retest": "49 PASS; four product fallback checks PASS; Human Gate default null means semantic fallback remains unverified",
+  "evidence": "../SEO-05/evidence/SEO-06-SCENARIO-EDGE-RESULTS.json"
+}
