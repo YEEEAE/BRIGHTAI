@@ -1,0 +1,20 @@
+{
+  "head": "0c9895ca90643368433c7b1fe55d51497f30e065",
+  "before": {
+    "build": "evidence/baseline-build.log",
+    "html": "evidence/human-gate-before.html",
+    "site_html_archive": "evidence/html-before.tar.gz",
+    "onpage": "evidence/onpage-before.json",
+    "authority": "evidence/authority-before.json"
+  },
+  "after": {
+    "build": "evidence/build.log",
+    "typecheck": "evidence/typecheck.log",
+    "seo_tests": "evidence/seo-tests-local.log",
+    "seo_verify": "evidence/seo-verify-local.log",
+    "human_gate": "evidence/human-measurement-local.log",
+    "authority": "evidence/authority-after.json",
+    "onpage": "evidence/onpage-after.json"
+  },
+  "external": "HUMAN-GATE-GSC-BASELINE.json"
+}

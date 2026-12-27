@@ -1,0 +1,7 @@
+﻿Dependency,Status,Evidence
+GSC,Connected; sparse page data,HUMAN-GATE-GSC-BASELINE.json
+SERP and keyword metrics,Blocked by HYPD plan credits; keyword guest returns text only,HUMAN-GATE-SERP-ANALYSIS.json
+Backlink index,OpenSEO no site project; comprehensive Ahrefs not available,HUMAN-GATE-BACKLINK-AUDIT.csv
+GEO answer engines,Not run,HUMAN-GATE-GEO-BENCHMARK.json
+GA4 conversions,Not verified,HUMAN-GATE-CONVERSION-AUDIT.json
+Field CWV,Not available in GSC connector,post-deployment plan

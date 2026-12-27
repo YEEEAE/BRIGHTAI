@@ -1,0 +1,490 @@
+{
+  "7": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "28": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "90": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-26",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "180": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-06-28",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "365": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country",
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "queries": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "query"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    },
+    "anonymized_queries_note": "Rare queries are anonymised and withheld by Google, so query-level rows never sum to site totals."
+  },
+  "total": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "ai": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country"
+      ],
+      "row_limit": 1000,
+      "scope": "generativeAi",
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    },
+    "generative_ai_note": "Generative AI performance only: AI Overviews and AI Mode in Search, or Discover's generative AI features. Google has this data from 2026-05-18. Rows carry no average position, and a period without AI impressions has no rows."
+  },
+  "brand": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "brandedClassification"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    },
+    "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+  },
+  "pageQueries": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-26",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "query"
+      ],
+      "row_limit": 1000,
+      "filters": [
+        {
+          "dimension": "page",
+          "expression": "https://brightai.live/products/human-gate/",
+          "operator": "equals"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    },
+    "anonymized_queries_note": "Rare queries are anonymised and withheld by Google, so query-level rows never sum to this page's totals."
+  },
+  "period7": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 250,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "period28": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-11-27",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 250,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "period90": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-09-26",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 250,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "period180": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2026-06-28",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 250,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "period365": {
+    "rows": [
+      {
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ],
+    "row_count": 1,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [],
+      "row_limit": 250,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "countries": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "country"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "devices": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "device"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    }
+  },
+  "brand_split": {
+    "rows": [],
+    "row_count": 0,
+    "truncated": false,
+    "query": {
+      "start_date": "2025-12-25",
+      "end_date": "2026-12-24",
+      "search_type": "web",
+      "data_state": "final",
+      "dimensions": [
+        "brandedClassification"
+      ],
+      "row_limit": 1000,
+      "start_row": 0,
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "equals",
+          "expression": "https://brightai.live/products/human-gate/"
+        }
+      ],
+      "estimated_data_finalized_through": "2026-12-24"
+    },
+    "branded_note": "Google classifies branded queries only for domain-level properties with enough traffic, and only from 2026-02-21. An empty or one-sided branded result may mean nothing matched, or that this property or period isn't classified; the API doesn't say which. Report the split as unknown there, not as zero branded traffic."
+  },
+  "historical_or_matching_pages": {
+    "status": "GSC page filter contains human-gate returned only official product URL; no other historical URL row",
+    "query": {
+      "filter": "page contains human-gate",
+      "period": "2025-12-25 through 2026-12-24"
+    },
+    "rows": [
+      {
+        "url": "https://brightai.live/products/human-gate/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 14
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+﻿Claim,Disposition,Evidence,Limit
+مراجعة بشرية لطلب محدد,SUPPORTED WITH SCOPE,core.mjs / transitions,قائمة عمليات محدودة وسياسة لازمة
+الموافقة تُنفذ الإجراء تلقائيًا,NOT SUPPORTED AS GENERAL CLAIM,service.mjs / execution_status,الاستجابة تميز NOT_EXECUTED عن الإذن
+دعم كل الوكلاء والمنصات,UNSUPPORTED,core.mjs / operations,لا يوجد عقد تكامل عام
+طلب معلومات يكافئ الموافقة,FALSE,trial/service.mjs,الاستفسار لا يمنح grant
+عزل جميع المؤسسات مثبت في الجولة,NOT VERIFIED,human-gate-db.test.mjs,لا اختبار قاعدة بيانات نهائي
+المنتج يضمن صحة القرار أو الامتثال,PROHIBITED CLAIM,code and policy scope,لا يضمن القرار البشري الصحة أو الامتثال
+توصية الذكاء الاصطناعي تحسم القرار,FALSE,G-D15 presentation,استشارة للقراءة فقط
+الأسعار والتجربة,"PRESENT, CONTRACT NOT RECHECKED",human-gate.astro / marketing-prices,حُفظت دون تغيير

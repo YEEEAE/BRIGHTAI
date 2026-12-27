@@ -1,0 +1,5 @@
+﻿Source,Target,Anchor,Template,Evidence
+/solutions/finance/,/products/human-gate/,مراجعة القرار البشري وحدود الإذن,False,Evidence: built HTML after change
+/solutions/healthcare/,/products/human-gate/,مسار الإشراف البشري في Human Gate,False,Evidence: built HTML after change
+/governance-lab/approval-review/,/products/human-gate/,ضوابط مراجعة القرار في Human Gate,False,Evidence: built HTML after change
+/governance-lab/approval-information/,/products/human-gate/,مسار القرار وحدود تكامل Human Gate,False,Evidence: built HTML after change

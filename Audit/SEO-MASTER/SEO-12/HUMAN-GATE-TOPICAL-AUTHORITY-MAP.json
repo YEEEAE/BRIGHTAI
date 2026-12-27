@@ -1,0 +1,117 @@
+{
+  "commercial_owner": "/products/human-gate/",
+  "clusters": [
+    {
+      "topic": "Human Oversight Foundations",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "AI Decision Review",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Human-in-the-Loop",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "AI Agent Authorization",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Approval Policies",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Review Routing",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Decision Context",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Evidence Review",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Information Requests",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Risk-based Escalation",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Decision Accountability",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Segregation of Duties",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Decision Records",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Saudi Regulatory Context",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Sector Applications",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    },
+    {
+      "topic": "Implementation and Evaluation",
+      "intent": "mixed; validate",
+      "owner": "/products/human-gate/ if product selection, otherwise existing knowledge/lab page",
+      "gap": "supporting pages and evidence inventory in sources",
+      "source_status": "existing route verification required per term"
+    }
+  ]
+}

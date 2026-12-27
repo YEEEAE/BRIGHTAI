@@ -1,0 +1,23 @@
+{
+  "local_technical_readiness": {
+    "status": "PASS",
+    "evidence": "83 sitemap/rendered; seo:verify no blocking; links; tests"
+  },
+  "editorial_semantic_readiness": {
+    "status": "PARTIAL",
+    "rubric": "0–4 per criterion, not collapsed into unsupported 100 score",
+    "criteria": {
+      "capability_accuracy": 3,
+      "intent_coverage": 3,
+      "answer_clarity": 3,
+      "source_quality": 3,
+      "ownership": 4,
+      "editorial_links": 4
+    }
+  },
+  "measured_external_authority": {
+    "status": "UNKNOWN",
+    "evidence": "GSC 365d 2 impressions, 0 clicks; no keyword volumes/ranks, backlinks, AI citations or leads verified"
+  },
+  "evidence_coverage": "Local build/code/tests strong; database/browser/regulatory legal review/external measurement incomplete"
+}

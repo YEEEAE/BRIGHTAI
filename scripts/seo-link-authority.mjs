@@ -324,4 +324,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(JSON.stringify({ before: before.summary, after: after.summary }));
 }
 
-export { analyse };
+export { analyse, extractNetwork };

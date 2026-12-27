@@ -68,6 +68,8 @@ const faqSchema = {
   </section>
   <section class="block">
     <h2>مراجع التجربة</h2>
+    {guide.slug === 'approval-review' && <p>بعد اختبار فصل المهام، قارن متطلبات مؤسستك مع <a href="/products/human-gate/#decision-authority">ضوابط مراجعة القرار في Human Gate</a> وحدود الإذن المرتبط بالعملية.</p>}
+    {guide.slug === 'approval-information' && <p>لتمييز الاستفسار عن الإذن بالتنفيذ، راجع <a href="/products/human-gate/#decision-authority">مسار القرار وحدود تكامل Human Gate</a> قبل اختيار نقطة الربط.</p>}
     <ul>
       <li><a href={guide.productPath}>قدرات <bdi dir="ltr">{guide.productName}</bdi> وخيارات الوصول</a></li>
       <li><a href={guide.reference[0]}>{guide.reference[1]}</a></li>

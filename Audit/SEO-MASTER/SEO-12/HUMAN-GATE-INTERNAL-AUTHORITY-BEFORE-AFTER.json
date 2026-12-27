@@ -1,0 +1,57 @@
+{
+  "/products/firewall/": {
+    "before_pct": 3.9319,
+    "after_pct": 3.8136,
+    "delta_pp": -0.1183,
+    "before_sources": 25,
+    "after_sources": 25,
+    "before_anchors": 18,
+    "after_anchors": 18,
+    "depth_before": 1,
+    "depth_after": 1
+  },
+  "/products/risk-engine/": {
+    "before_pct": 4.1214,
+    "after_pct": 3.9889,
+    "delta_pp": -0.1325,
+    "before_sources": 27,
+    "after_sources": 27,
+    "before_anchors": 14,
+    "after_anchors": 14,
+    "depth_before": 1,
+    "depth_after": 1
+  },
+  "/products/human-gate/": {
+    "before_pct": 2.9379,
+    "after_pct": 4.553,
+    "delta_pp": 1.615,
+    "before_sources": 19,
+    "after_sources": 23,
+    "before_anchors": 17,
+    "after_anchors": 21,
+    "depth_before": 1,
+    "depth_after": 1
+  },
+  "/products/ledger/": {
+    "before_pct": 3.4916,
+    "after_pct": 3.538,
+    "delta_pp": 0.0464,
+    "before_sources": 21,
+    "after_sources": 21,
+    "before_anchors": 15,
+    "after_anchors": 15,
+    "depth_before": 1,
+    "depth_after": 1
+  },
+  "/products/secure-chat/": {
+    "before_pct": 2.7575,
+    "after_pct": 2.6886,
+    "delta_pp": -0.0689,
+    "before_sources": 17,
+    "after_sources": 17,
+    "before_anchors": 12,
+    "after_anchors": 12,
+    "depth_before": 1,
+    "depth_after": 1
+  }
+}

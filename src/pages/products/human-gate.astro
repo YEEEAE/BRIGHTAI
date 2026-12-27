@@ -1,4 +1,5 @@
 ---
+import HumanGateAuthorityGuide from '../../components/HumanGateAuthorityGuide.astro';
 import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import PageShell from '../../components/PageShell.astro';
@@ -66,6 +67,7 @@ const decisions = [
       </div>
     </section>
     <article class="human-guide"><HumanGateGuide /><FaqAnswers path={path} /></article>
+    <HumanGateAuthorityGuide />
     <section class="human-explain" id="ecosystem">
       <div><h2>الإشراف البشري ومنظومة AIGAS</h2><p>يوفر Kernel هوية المراجع وصلاحياته وسياق الطلب المشترك.</p></div>
       <nav aria-label="منتجات AIGAS">

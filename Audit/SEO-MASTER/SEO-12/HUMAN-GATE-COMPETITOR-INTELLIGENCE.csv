@@ -1,0 +1,9 @@
+﻿Entity,URL,Observed description,Category,Evidence/date,Limit
+AI Guardian,https://aiguardian.sa/,Saudi AI governance advisory/platform candidate,Commercial and institutional authority candidate,"Firecrawl web search result in Saudi Arabia, 2026-12-27",Not verified in Riyadh Google SERP; offer overlap requires page review
+Credo AI,https://www.credo.ai/,AI governance platform; agent-governance product page returned,Commercial competitor candidate,Firecrawl search returned official product URLs,Not a measured Saudi ranking; no claims about direct Human Gate workflow parity
+Holistic AI,https://www.holisticai.com/ai-governance-platform,Enterprise AI governance platform,Commercial adjacent competitor,Firecrawl search returned official page,No Saudi SERP or full product comparison captured
+IBM watsonx.governance,https://www.ibm.com/products/watsonx-governance,Enterprise governance product,Commercial adjacent competitor,Firecrawl search returned official product URL,Broad governance scope; not direct approval-only competitor
+DGA Human-Centered AI,https://dga.gov.sa/en/digital-knowledge/human-centered-AI,"Public knowledge authority, not commercial competitor",Informational / citation context,Firecrawl Saudi query result,"Potential reference context, no link/referral claim"
+VerifyWise,https://verifywise.ai/,AI governance software candidate,Candidate only,Named by task; not validated in captured SERP,No current page evidence in this phase
+OneTrust,https://www.onetrust.com/,Governance / privacy software candidate,Adjacent candidate,Named by task; not validated in captured SERP,Scope differs; no direct competitor claim
+ModelOp,https://www.modelop.com/,AI governance / model operations candidate,Adjacent candidate,Named by task; not validated in captured SERP,No current page evidence in this phase

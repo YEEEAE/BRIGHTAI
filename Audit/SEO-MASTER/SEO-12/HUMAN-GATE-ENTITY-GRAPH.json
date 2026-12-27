@@ -1,0 +1,27 @@
+{
+  "entities": [
+    "BRIGHT AI",
+    "AIGAS",
+    "AIGAS Human Gate",
+    "AIGAS Kernel"
+  ],
+  "relationships": [
+    "BRIGHT AI hasPart AIGAS Human Gate",
+    "AIGAS Human Gate uses shared Kernel identity/permission context"
+  ],
+  "sameAs_added": false,
+  "structured_types": [
+    "Answer",
+    "BreadcrumbList",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "Organization",
+    "Question",
+    "SoftwareApplication",
+    "WebPage",
+    "WebSite"
+  ],
+  "source": "built HTML and src/data/product-entities",
+  "validation": "on-page audit; seo:verify 0 blocking"
+}

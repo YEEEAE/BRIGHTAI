@@ -1,0 +1,18 @@
+{
+  "path": "/products/human-gate/",
+  "types": [
+    "Answer",
+    "BreadcrumbList",
+    "Country",
+    "FAQPage",
+    "ListItem",
+    "Organization",
+    "Question",
+    "SoftwareApplication",
+    "WebPage",
+    "WebSite"
+  ],
+  "status": "PASS local on-page audit; seo:verify 83 pages, 0 blockers",
+  "schema_matches_visible_content": "spot-checked; schema details remain in full onpage audit",
+  "ranking or rich result appearance": "UNKNOWN"
+}

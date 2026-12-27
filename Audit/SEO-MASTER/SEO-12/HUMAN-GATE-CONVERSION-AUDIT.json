@@ -1,0 +1,13 @@
+{
+  "journey": [
+    "Organic landing",
+    "Product understanding",
+    "Synthetic demo",
+    "Trial CTA",
+    "Trial start",
+    "Contact"
+  ],
+  "verified_local": "Product page contains links and demo CTA; analytics contract/privacy tests 102 pass, 1 skipped",
+  "not_verified": "Production GA4 arrival, qualified leads, trial-start server event attributable to this page",
+  "privacy": "Do not send review payload/evidence"
+}

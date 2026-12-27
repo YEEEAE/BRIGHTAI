@@ -1,0 +1,18 @@
+﻿Capability,Status,Source,Test,Limit
+إنشاء طلب مراجعة,IMPLEMENTED AND VERIFIED,src/server/human-gate/service.mjs,human-gate.test.mjs,تتطلب سياسة مفعلة ونوع عملية مسموحًا
+عرض سياق القرار,IMPLEMENTED BUT NOT VERIFIED,src/features/governance-lab/human-gate/presentation.ts,human-gate-gd17-presentation.test.mjs,عرض المختبر لا يثبت اكتمال كل تكامل
+عرض الأدلة,IMPLEMENTED BUT NOT VERIFIED,src/features/governance-lab/human-gate/Workspace.astro,human-gate-gd17-presentation.test.mjs,المادة المقيدة تبقى خاضعة للصلاحية
+الموافقة والرفض,IMPLEMENTED AND VERIFIED,src/server/human-gate/service.mjs,human-gate.test.mjs,الموافقة لا تعني التنفيذ
+طلب معلومات إضافية,IMPLEMENTED AND VERIFIED,src/server/trial/service.mjs,human-gate-agent.test.mjs,مسار طلبات المختبر، يتطلب صلاحية ومهمة نشطة
+تصعيد الطلب,INTEGRATION DEPENDENT,src/server/human-gate/service.mjs,human-gate.test.mjs,يتطلب عملية متكاملة وسياسة الجهة
+صلاحيات المراجع,IMPLEMENTED AND VERIFIED,src/server/human-gate/core.mjs,human-gate-authority.test.mjs,أدوار وسياسة مساحة العمل
+انتهاء صلاحية الطلب,IMPLEMENTED AND VERIFIED,src/server/human-gate/service.mjs,human-gate.test.mjs,مهلة قابلة للضبط وحد تقني
+تسجيل القرار,IMPLEMENTED AND VERIFIED,src/server/human-gate/service.mjs,human-gate.test.mjs,سجل في نطاق Kernel، لا يثبت سجل تدقيق عام
+منع القرار غير المخول,IMPLEMENTED AND VERIFIED,src/server/human-gate/core.mjs,human-gate-authority.test.mjs,فصل الأدوار والأهلية
+عزل المؤسسات,IMPLEMENTED BUT NOT VERIFIED,src/server/human-gate/service.mjs,human-gate-db.test.mjs,اختبار قاعدة البيانات لم يُشغل في هذه الجولة
+مساندة قرار AI,IMPLEMENTED BUT NOT VERIFIED,src/features/governance-lab/human-gate/presentation.ts,human-gate-gd15-presentation.test.mjs,استشاري للقراءة فقط، لا يحسم
+تتبع حالة الطلب,IMPLEMENTED AND VERIFIED,src/server/human-gate/core.mjs,human-gate.test.mjs,"PENDING, APPROVED, REJECTED, EXPIRED, CANCELLED, EXECUTED"
+مراجعة الأدلة,IMPLEMENTED BUT NOT VERIFIED,src/features/governance-lab/human-gate/Workspace.astro,human-gate-gd17-presentation.test.mjs,لا يدعي صحة المصدر تلقائيًا
+حفظ سجل القرار,IMPLEMENTED AND VERIFIED,src/server/human-gate/service.mjs,human-gate.test.mjs,تكامل Ledger اختياري؛ سجل Kernel منفصل
+إدارة الموافقات متعددة المستويات,PLANNED,src/server/human-gate/core.mjs,human-gate.test.mjs,العقد يدعم مستوى مراجعة، لا سير متعدد المستويات عامًا
+إرسال إجراء خارجي عام لوكيل,UNSUPPORTED,src/server/human-gate/core.mjs,human-gate.test.mjs,قائمة عمليات محكومة، لا منصة تكامل عامة

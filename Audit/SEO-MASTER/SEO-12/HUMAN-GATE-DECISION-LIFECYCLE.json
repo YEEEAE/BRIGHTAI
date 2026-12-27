@@ -1,0 +1,17 @@
+{
+  "model": "Request → Policy Evaluation → Review Requirement → Decision Context → Evidence Review → Human Decision → Recorded Outcome → Optional bound execution",
+  "verified_contract": [
+    "request creation requires enabled policy",
+    "review decision APPROVE or REJECT",
+    "APPROVED is not executable by itself",
+    "bound grant consumed once by supported operation",
+    "risk assessment review issues no execution grant",
+    "request expiration and policy/target invalidation",
+    "information request in trial approval flow does not grant approval"
+  ],
+  "not_general": [
+    "universal third-party orchestration",
+    "generic escalation workflow",
+    "all integrations or all status paths"
+  ]
+}

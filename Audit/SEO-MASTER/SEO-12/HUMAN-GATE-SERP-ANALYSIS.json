@@ -1,0 +1,14 @@
+{
+  "الإشراف البشري على الذكاء الاصطناعي": {
+    "plan_required": true,
+    "guidance": "HYPD plan requires credits; lookup did not run"
+  },
+  "نظام الموافقات البشرية للذكاء الاصطناعي": {
+    "plan_required": true,
+    "guidance": "HYPD plan requires credits; lookup did not run"
+  },
+  "AI human oversight platform": {
+    "plan_required": true,
+    "guidance": "HYPD plan requires credits; lookup did not run"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "build": "PASS",
+  "typecheck": "PASS",
+  "test:seo": "BLOCKED in sandbox loopback; 43/48 pass, 5 cancelled; elevated rerun passed 48/48",
+  "test:links": "PASS 20/20",
+  "seo:verify": "PASS, 83 pages, 1191 links, 509 redirects, 7 gone, 0 blockers (local loopback rerun)",
+  "Human Gate & measurement unit": "PASS 102, 1 skip (local loopback rerun; DB-specific cases not included)",
+  "design:check": "PASS 1147 files",
+  "product-marketing-acceptance": "BLOCKED sandbox loopback; user interrupted escalated rerun",
+  "DB integration": "NOT RUN this phase; no PostgreSQL 18 isolated evidence captured",
+  "visual matrix": "NOT RUN post-change",
+  "seo12_content_regression": "PASS 3/3"
+}

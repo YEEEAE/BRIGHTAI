@@ -1,0 +1,9 @@
+﻿Sector,Review need,Example status,Limit
+Government,review authority before service-impacting action,synthetic example,existing scenario; no deployed integration claim
+Finance,separate public copy editing from client-impacting decision,synthetic example,sector review required
+Fintech,"verify workflow, data and delegated authority",candidate,no regulator-specific compliance claim
+Insurance,review consequential claim decisions,candidate,no verified product integration
+Healthcare,distinguish admin text from clinical decision,synthetic example,clinical professional and sector controls required
+Manufacturing,human check before safety/line action,candidate,no OT integration claim
+Enterprise,review external data sharing,existing synthetic demo,supported scope depends on configured integration
+Technology,bind approval to exact tool/action,synthetic example,generic agent platforms unsupported

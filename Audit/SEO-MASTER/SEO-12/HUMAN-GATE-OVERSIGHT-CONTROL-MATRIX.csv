@@ -1,0 +1,6 @@
+﻿Scenario,Risk,Oversight,Authority,Capability,Limit,Evidence
+External data share,High impact,Review before outbound action,Authorized reviewer,Implemented in bounded operation,Target/service binding required,core.mjs; service.mjs
+Agent privileged tool,Unauthorized action,Approval only in registered operation,Policy role,Partial,No general agent connector,core.mjs operations
+Incomplete evidence,Premature approval,Request information in supported trial flow,Review authority,Verified in existing tests; not rerun DB,Response is not approval,trial/service.mjs
+Changed target after approval,Stale grant,Bind version and deny stale grant,Authorized reviewer,Implemented,Only registered operations,core.mjs binding
+Risk acceptance,Confused product scope,Risk Engine owns assessment,Risk authority,Review operation integrated,Human Gate review does not accept residual risk,risk-engine/review.mjs
