@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-08 — تقرير On-Page التفاعلي | BRIGHTAI</title>
+<style>
+:root{--bg:#0d1512;--panel:#12231c;--panel2:#172b22;--text:#eef7f1;--muted:#a8c5b4;--line:#2c4a3b;--accent:#7de2a8;--gold:#f1c96a;--danger:#ff9b8e;--blue:#8fc7ff;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#0b120f 0%,#0f1a15 100%);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;overflow-wrap:anywhere}
+a{color:var(--accent)}code{background:#0b1410;border:1px solid var(--line);border-radius:6px;padding:.1em .35em;font-size:.9em;direction:ltr;display:inline-block}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 60px}.hero{padding:26px 0 12px;border-bottom:1px solid var(--line)}h1{font-size:clamp(1.45rem,3vw,2.3rem);margin:0 0 8px;line-height:1.35}.sub{color:var(--muted);margin:0 0 12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{border:1px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:999px;font-size:.84rem}.badge.ok{border-color:#397a59;color:var(--accent)}.badge.warn{border-color:#7a6739;color:var(--gold)}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.toc a{text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:6px 11px;border-radius:999px;font-size:.9rem}
+section{margin-top:28px;scroll-margin-top:14px}h2{font-size:clamp(1.15rem,2vw,1.5rem);margin:0 0 12px;color:#fff}h3{font-size:1.02rem;margin:20px 0 8px;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px}.kpi b{display:block;font-size:1.45rem;color:var(--accent)}.kpi span{font-size:.86rem;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:12px 0}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:12px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--muted)}input,select,button{font:inherit;background:#0b1410;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0;width:100%}button{cursor:pointer;background:var(--accent);color:#082014;border:0;font-weight:700;width:auto;padding:9px 16px}
+.results{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:8px 0;color:var(--muted);font-size:.92rem}
+.table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel2);color:#fff;position:sticky;top:0}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:.78rem;white-space:nowrap}.p-change,.pri-HIGH,.st-PARTIAL{color:var(--gold);border-color:#7a6739}.p-keep,.pri-LOW{color:var(--muted)}.pri-MEDIUM{color:var(--blue);border-color:#3a5d7a}.st-PASS,.st-READY{color:var(--accent);border-color:#397a59}.st-FAIL,.st-BLOCKED,.st-WEAK{color:var(--danger);border-color:#7a453d}.st-DEVELOPING{color:var(--blue);border-color:#3a5d7a}
+.note{color:var(--muted);font-size:.9rem}.empty{padding:18px;text-align:center;color:var(--gold);display:none}.bar{height:10px;background:#0b1410;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0}.bar>i{display:block;height:100%;background:var(--accent)}
+details{margin:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:700;padding:10px 0}footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.86rem}
+@media (max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.filters button{align-self:stretch}}@media (max-width:520px){.filters{grid-template-columns:1fr}.wrap{padding:12px 10px 44px}.kpi{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>SEO-08 — تقرير On-Page والهندسة الدلالية</h1>
+  <p class="sub">BRIGHTAI / AIGAS · 83 صفحة عامة · تقرير محلي فقط — لا يمثل ترتيب Google ولا نتائج ما بعد النشر.</p>
+  <div class="badges"><span class="badge ok">LOCAL IMPLEMENTATION COMPLETE</span><span class="badge warn">NOT DEPLOYED</span><span class="badge">0 أخطاء On-Page مانعة</span><span class="badge">2 تحذير H1 ناعم</span><span class="badge">RECRAWLED / INDEXED: NO</span></div>
+</header>
+<nav class="toc" aria-label="أقسام التقرير"><a href="#overview">نظرة عامة</a><a href="#pages">الصفحات (83)</a><a href="#products">المنتجات</a><a href="#aeo-geo">AEO/GEO</a><a href="#structured">Structured Data</a><a href="#performance">الأداء والمتصفح</a><a href="#tests">الاختبارات</a><a href="#acceptance">القبول (55)</a><a href="#deferred">النواقص</a></nav>
+
+<section id="overview">
+  <h2>نظرة عامة</h2>
+  <div class="kpis" aria-label="المؤشرات الرئيسية">
+    <div class="kpi"><b>83</b><span>صفحة مفحوصة/مراجعة</span></div><div class="kpi"><b>39</b><span>صفحة تم تحسينها</span></div><div class="kpi"><b>44</b><span>KEEP بمبرر</span></div>
+    <div class="kpi"><b>16</b><span>عنوانًا محسّنًا</span></div><div class="kpi"><b>16</b><span>وصفًا محسّنًا</span></div><div class="kpi"><b>14</b><span>H1 محسّنًا</span></div>
+    <div class="kpi"><b>7</b><span>فجوة محتوى مغلقة</span></div><div class="kpi"><b>0</b><span>Cannibalization مؤكد</span></div><div class="kpi"><b>100</b><span>AEO مغطى (50 مباشر + 50 مكافئ)</span></div>
+    <div class="kpi"><b>30</b><span>FAQPage @id مضاف</span></div><div class="kpi"><b>84.2 → 90.5</b><span>Rubric جودة (83 صفحة)</span></div><div class="kpi"><b>52/55</b><span>PASS في معايير القبول (3 PARTIAL)</span></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>الأساس والنتيجة</h3><p>الخط الأساس: 86 HTML، 83 مفهرسة، 40 تحذيرًا. بعد العمل: <strong>0 أخطاء مانعة</strong> و<strong>2 تحذير ناعم</strong> (H1 الرئيسية السينمائي و/compliance/). التحسن في Rubric الداخلي 84.2→90.5 وWeighted Scorecard 77.8→80.3؛ <strong>0 صفحة متراجعة</strong>.</p><div class="bar" aria-hidden="true"><i style="width:90.5%"></i></div><p class="note">Rubric داخلي 0–100 لأغراض On-Page فقط، وليس Google Ranking Score.</p></div>
+    <div class="panel"><h3>حالة الحدود الخارجية</h3><p><span class="pill st-BLOCKED">BLOCKED</span> Search Volume/CPC/KD، Backlinks، Conversions، Field CWV. <span class="pill st-PARTIAL">NOT RUN</span> Deploy/Recrawl/Index/Ranking/CTR.</p><p class="note">لا توجد أرقام بحث أو ترتيب أو تحويلات مختلقة. راجع قسم النواقص.</p></div>
+  </div>
+</section>
+
+<section id="pages">
+  <h2>سجل الصفحات والبحث والتصفية</h2>
+  <form class="filters" id="filters" role="search" aria-label="تصفية الصفحات">
+    <label>بحث بالمسار أو الكلمة الأساسية<input id="search" type="search" placeholder="مثال: /products/firewall/ أو حوكمة"></label>
+    <label>المنتج/الارتباط<select id="filter-product"><option value="">الكل</option><option value="cross-product">cross-product</option><option value="firewall">firewall</option><option value="risk-engine">risk-engine</option><option value="human-gate">human-gate</option><option value="ledger">ledger</option><option value="secure-chat">secure-chat</option></select></label>
+    <label>القرار<select id="filter-decision"><option value="">الكل</option><option value="CHANGE">CHANGE</option><option value="KEEP">KEEP</option></select></label>
+    <label>نوع الصفحة<select id="filter-type"><option value="">الكل</option><option value="about">about</option><option value="article">article</option><option value="compliance">compliance</option><option value="contact">contact</option><option value="docs-hub">docs-hub</option><option value="editorial">editorial</option><option value="home">home</option><option value="lab">lab</option><option value="legal">legal</option><option value="pillar">pillar</option><option value="pricing">pricing</option><option value="product">product</option><option value="product-index">product-index</option><option value="resource">resource</option><option value="resource-index">resource-index</option><option value="sector">sector</option><option value="sector-index">sector-index</option><option value="services">services</option><option value="topic">topic</option><option value="trust">trust</option></select></label>
+    <button type="button" id="resetFilters">إعادة الضبط</button>
+  </form>
+  <div class="results"><span id="resultCount" aria-live="polite">يعرض 83 من 83 صفحة</span><span>القرار/الوزن/الأولوية للربط (SEO-09)</span></div>
+  <div class="table-wrap"><table id="pagesTable"><thead><tr><th>المسار</th><th>النوع</th><th>المنتج</th><th>القرار</th><th>التغيير</th><th>الكلمة الأساسية</th><th>النتيجة (قبل→بعد)</th><th>الأولوية</th><th>In/Out/Depth</th></tr></thead><tbody id="pageRows"><tr data-slug="/" data-product="cross-product" data-decision="CHANGE" data-type="home" data-priority="LOW" data-changes="content">
+<td><a href="#page--">/</a></td><td>home</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>content</td><td>حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية</td><td>66 → 69</td><td><span class="pill pri-LOW">LOW</span></td><td>82 / 20 / 0</td></tr>
+<tr data-slug="/about/" data-product="cross-product" data-decision="CHANGE" data-type="about" data-priority="LOW" data-changes="description+h1">
+<td><a href="#page--about-">/about/</a></td><td>about</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description+h1</td><td>عن BRIGHTAI</td><td>61 → 69</td><td><span class="pill pri-LOW">LOW</span></td><td>36 / 11 / 2</td></tr>
+<tr data-slug="/authors/" data-product="cross-product" data-decision="CHANGE" data-type="editorial" data-priority="MEDIUM" data-changes="description">
+<td><a href="#page--authors-">/authors/</a></td><td>editorial</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>الناشر والمساهمون</td><td>63 → 63</td><td><span class="pill pri-MEDIUM">MEDIUM</span></td><td>3 / 6 / 3</td></tr>
+<tr data-slug="/authors/brightai-team/" data-product="cross-product" data-decision="CHANGE" data-type="editorial" data-priority="HIGH" data-changes="description">
+<td><a href="#page--authors-brightai-team-">/authors/brightai-team/</a></td><td>editorial</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>فريق التحرير القديم</td><td>67 → 69</td><td><span class="pill pri-HIGH">HIGH</span></td><td>1 / 6 / 4</td></tr>
+<tr data-slug="/authors/yazeed-alshareef/" data-product="cross-product" data-decision="CHANGE" data-type="editorial" data-priority="HIGH" data-changes="description">
+<td><a href="#page--authors-yazeed-alshareef-">/authors/yazeed-alshareef/</a></td><td>editorial</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>ملف المؤلف الشخصي</td><td>67 → 69</td><td><span class="pill pri-HIGH">HIGH</span></td><td>1 / 5 / 4</td></tr>
+<tr data-slug="/compliance/" data-product="cross-product" data-decision="CHANGE" data-type="compliance" data-priority="MEDIUM" data-changes="h1">
+<td><a href="#page--compliance-">/compliance/</a></td><td>compliance</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>حوكمة ومتطلبات الذكاء الاصطناعي</td><td>69 → 69</td><td><span class="pill pri-MEDIUM">MEDIUM</span></td><td>4 / 9 / 3</td></tr>
+<tr data-slug="/contact/" data-product="cross-product" data-decision="CHANGE" data-type="contact" data-priority="LOW" data-changes="h1">
+<td><a href="#page--contact-">/contact/</a></td><td>contact</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>تواصل مع BRIGHTAI</td><td>75 → 79</td><td><span class="pill pri-LOW">LOW</span></td><td>17 / 6 / 2</td></tr>
+<tr data-slug="/data-handling/" data-product="cross-product" data-decision="KEEP" data-type="trust" data-priority="MEDIUM" data-changes="none">
+<td><a href="#page--data-handling-">/data-handling/</a></td><td>trust</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>معالجة بيانات التجربة</td><td>66 → 66</td><td><span class="pill pri-MEDIUM">MEDIUM</span></td><td>6 / 2 / 3</td></tr>
+<tr data-slug="/docs/" data-product="cross-product" data-decision="KEEP" data-type="docs-hub" data-priority="LOW" data-changes="none">
+<td><a href="#page--docs-">/docs/</a></td><td>docs-hub</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>أدلة حوكمة الذكاء الاصطناعي في السعودية</td><td>81 → 81</td><td><span class="pill pri-LOW">LOW</span></td><td>47 / 40 / 1</td></tr>
+<tr data-slug="/docs/topics/ai-data-security/" data-product="cross-product" data-decision="KEEP" data-type="topic" data-priority="LOW" data-changes="none">
+<td><a href="#page--docs-topics-ai-data-security-">/docs/topics/ai-data-security/</a></td><td>topic</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>أمان الذكاء الاصطناعي وحماية بيانات المنشأة</td><td>78 → 78</td><td><span class="pill pri-LOW">LOW</span></td><td>8 / 15 / 2</td></tr>
+<tr data-slug="/docs/topics/ai-governance/" data-product="cross-product" data-decision="CHANGE" data-type="topic" data-priority="LOW" data-changes="description">
+<td><a href="#page--docs-topics-ai-governance-">/docs/topics/ai-governance/</a></td><td>topic</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>حوكمة الذكاء الاصطناعي</td><td>86 → 86</td><td><span class="pill pri-LOW">LOW</span></td><td>10 / 27 / 2</td></tr>
+<tr data-slug="/docs/topics/ai-risk/" data-product="risk-engine" data-decision="CHANGE" data-type="topic" data-priority="LOW" data-changes="description">
+<td><a href="#page--docs-topics-ai-risk-">/docs/topics/ai-risk/</a></td><td>topic</td><td>risk-engine</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>مسار تقييم مخاطر الذكاء الاصطناعي</td><td>66 → 68</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 13 / 2</td></tr>
+<tr data-slug="/governance-lab/" data-product="cross-product" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-">/governance-lab/</a></td><td>lab</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>مختبر حوكمة الذكاء الاصطناعي</td><td>73 → 73</td><td><span class="pill pri-LOW">LOW</span></td><td>13 / 22 / 2</td></tr>
+<tr data-slug="/governance-lab/approval-information/" data-product="human-gate" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-approval-information-">/governance-lab/approval-information/</a></td><td>lab</td><td>human-gate</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي</td><td>75 → 75</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/approval-review/" data-product="human-gate" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-approval-review-">/governance-lab/approval-review/</a></td><td>lab</td><td>human-gate</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>فصل المهام في الموافقة على الذكاء الاصطناعي</td><td>84 → 84</td><td><span class="pill pri-LOW">LOW</span></td><td>12 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/chat-request-review/" data-product="secure-chat" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-chat-request-review-">/governance-lab/chat-request-review/</a></td><td>lab</td><td>secure-chat</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>مراجعة طلب المحادثة قبل الإرسال للنموذج</td><td>78 → 78</td><td><span class="pill pri-LOW">LOW</span></td><td>10 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/chat-response-review/" data-product="secure-chat" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-chat-response-review-">/governance-lab/chat-response-review/</a></td><td>lab</td><td>secure-chat</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>مراجعة إجابة النموذج في المحادثة المؤسسية</td><td>75 → 75</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/evidence-export/" data-product="ledger" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-evidence-export-">/governance-lab/evidence-export/</a></td><td>lab</td><td>ledger</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تصدير أدلة تدقيق الذكاء الاصطناعي</td><td>81 → 81</td><td><span class="pill pri-LOW">LOW</span></td><td>9 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/evidence-verification/" data-product="ledger" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-evidence-verification-">/governance-lab/evidence-verification/</a></td><td>lab</td><td>ledger</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>التحقق من سجل قرارات الذكاء الاصطناعي</td><td>81 → 81</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/input-policy/" data-product="firewall" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-input-policy-">/governance-lab/input-policy/</a></td><td>lab</td><td>firewall</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>اختبار سياسة مدخلات الذكاء الاصطناعي</td><td>78 → 78</td><td><span class="pill pri-LOW">LOW</span></td><td>12 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/output-review/" data-product="firewall" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-output-review-">/governance-lab/output-review/</a></td><td>lab</td><td>firewall</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تنقيح مخرجات الذكاء الاصطناعي</td><td>84 → 84</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/policy-versioning/" data-product="cross-product" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-policy-versioning-">/governance-lab/policy-versioning/</a></td><td>lab</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>إدارة إصدارات سياسات الذكاء الاصطناعي</td><td>75 → 75</td><td><span class="pill pri-LOW">LOW</span></td><td>13 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/risk-matrix/" data-product="risk-engine" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-risk-matrix-">/governance-lab/risk-matrix/</a></td><td>lab</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>مصفوفة مخاطر الذكاء الاصطناعي</td><td>81 → 81</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/risk-treatment/" data-product="risk-engine" data-decision="KEEP" data-type="lab" data-priority="LOW" data-changes="none">
+<td><a href="#page--governance-lab-risk-treatment-">/governance-lab/risk-treatment/</a></td><td>lab</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تقييم الخطر المتبقي للذكاء الاصطناعي</td><td>75 → 75</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 6 / 2</td></tr>
+<tr data-slug="/governance-lab/workspace-access/" data-product="cross-product" data-decision="CHANGE" data-type="lab" data-priority="LOW" data-changes="description">
+<td><a href="#page--governance-lab-workspace-access-">/governance-lab/workspace-access/</a></td><td>lab</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي</td><td>76 → 78</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 6 / 2</td></tr>
+<tr data-slug="/kernel/" data-product="cross-product" data-decision="CHANGE" data-type="lab" data-priority="HIGH" data-changes="title+description+content">
+<td><a href="#page--kernel-">/kernel/</a></td><td>lab</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title+description+content</td><td>حوكمة الذكاء الاصطناعي من السياسة إلى الدليل</td><td>67 → 76</td><td><span class="pill pri-HIGH">HIGH</span></td><td>5 / 7 / 1</td></tr>
+<tr data-slug="/knowledge/ai-audit-trail/" data-product="ledger" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-audit-trail-">/knowledge/ai-audit-trail/</a></td><td>article</td><td>ledger</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل</td><td>79 → 79</td><td><span class="pill pri-LOW">LOW</span></td><td>19 / 12 / 2</td></tr>
+<tr data-slug="/knowledge/ai-bias-fairness/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-ai-bias-fairness-">/knowledge/ai-bias-fairness/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>العدالة والتحيز في أنظمة الذكاء الاصطناعي</td><td>74 → 80</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-contract-clauses/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-contract-clauses-">/knowledge/ai-contract-clauses/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>بنود عقود الذكاء الاصطناعي</td><td>88 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-cybersecurity-nca/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-cybersecurity-nca-">/knowledge/ai-cybersecurity-nca/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>حوكمة الذكاء الاصطناعي وضوابط NCA ECC</td><td>80 → 80</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-data-residency-saudi/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-data-residency-saudi-">/knowledge/ai-data-residency-saudi/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>إقامة بيانات الذكاء الاصطناعي في السعودية</td><td>89 → 89</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-employee-training/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-employee-training-">/knowledge/ai-employee-training/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تدريب الموظفين على الذكاء الاصطناعي</td><td>86 → 86</td><td><span class="pill pri-LOW">LOW</span></td><td>9 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/ai-governance-committee-raci/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-governance-committee-raci-">/knowledge/ai-governance-committee-raci/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI</td><td>80 → 80</td><td><span class="pill pri-LOW">LOW</span></td><td>14 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/ai-governance-financial-sector/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-governance-financial-sector-">/knowledge/ai-governance-financial-sector/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>حوكمة الذكاء الاصطناعي في القطاع المالي السعودي</td><td>88 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/ai-governance-healthcare/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-governance-healthcare-">/knowledge/ai-governance-healthcare/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية</td><td>86 → 86</td><td><span class="pill pri-LOW">LOW</span></td><td>4 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/ai-governance-saudi/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="h1">
+<td><a href="#page--knowledge-ai-governance-saudi-">/knowledge/ai-governance-saudi/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>تنفيذ حوكمة الذكاء الاصطناعي</td><td>78 → 82</td><td><span class="pill pri-LOW">LOW</span></td><td>15 / 22 / 1</td></tr>
+<tr data-slug="/knowledge/ai-hallucinations-controls/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-hallucinations-controls-">/knowledge/ai-hallucinations-controls/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>هلوسة الذكاء الاصطناعي</td><td>85 → 85</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-impact-assessment/" data-product="risk-engine" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-impact-assessment-">/knowledge/ai-impact-assessment/</a></td><td>article</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تقييم أثر الذكاء الاصطناعي</td><td>85 → 85</td><td><span class="pill pri-LOW">LOW</span></td><td>15 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/ai-inventory-register/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-inventory-register-">/knowledge/ai-inventory-register/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>سجل جرد استخدامات الذكاء الاصطناعي</td><td>85 → 85</td><td><span class="pill pri-LOW">LOW</span></td><td>13 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/ai-risk-assessment/" data-product="risk-engine" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-risk-assessment-">/knowledge/ai-risk-assessment/</a></td><td>article</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تقييم مخاطر الذكاء الاصطناعي</td><td>83 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>22 / 13 / 1</td></tr>
+<tr data-slug="/knowledge/ai-use-policy-employees/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-use-policy-employees-">/knowledge/ai-use-policy-employees/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>سياسة استخدام الذكاء الاصطناعي للموظفين</td><td>76 → 76</td><td><span class="pill pri-LOW">LOW</span></td><td>19 / 16 / 1</td></tr>
+<tr data-slug="/knowledge/ai-vendor-assessment/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-ai-vendor-assessment-">/knowledge/ai-vendor-assessment/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تقييم موردي الذكاء الاصطناعي</td><td>79 → 79</td><td><span class="pill pri-LOW">LOW</span></td><td>14 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/choose-ai-governance-platform/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-choose-ai-governance-platform-">/knowledge/choose-ai-governance-platform/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>كيف تختار منصة حوكمة ذكاء اصطناعي</td><td>79 → 79</td><td><span class="pill pri-LOW">LOW</span></td><td>10 / 10 / 1</td></tr>
+<tr data-slug="/knowledge/data-breach-72-hours-ai/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-data-breach-72-hours-ai-">/knowledge/data-breach-72-hours-ai/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تسرب بيانات عبر AI</td><td>80 → 80</td><td><span class="pill pri-LOW">LOW</span></td><td>4 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/data-classification-for-ai/" data-product="firewall" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-data-classification-for-ai-">/knowledge/data-classification-for-ai/</a></td><td>article</td><td>firewall</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي</td><td>80 → 80</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/data-governance-vs-ai-governance/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-data-governance-vs-ai-governance-">/knowledge/data-governance-vs-ai-governance/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>حوكمة البيانات وحوكمة الذكاء الاصطناعي</td><td>86 → 86</td><td><span class="pill pri-LOW">LOW</span></td><td>3 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/deepfake-policy-organizations/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-deepfake-policy-organizations-">/knowledge/deepfake-policy-organizations/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>سياسة التزييف العميق للمنشآت</td><td>79 → 79</td><td><span class="pill pri-LOW">LOW</span></td><td>3 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/iso-42001-saudi/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-iso-42001-saudi-">/knowledge/iso-42001-saudi/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>ISO/IEC 42001 للمنشآت السعودية</td><td>83 → 89</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 23 / 2</td></tr>
+<tr data-slug="/knowledge/nist-ai-rmf-saudi/" data-product="risk-engine" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-nist-ai-rmf-saudi-">/knowledge/nist-ai-rmf-saudi/</a></td><td>article</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي</td><td>83 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 12 / 2</td></tr>
+<tr data-slug="/knowledge/pdpl-and-ai/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title+description">
+<td><a href="#page--knowledge-pdpl-and-ai-">/knowledge/pdpl-and-ai/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title+description</td><td>نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي</td><td>77 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>18 / 12 / 2</td></tr>
+<tr data-slug="/knowledge/prompt-injection/" data-product="firewall" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="description">
+<td><a href="#page--knowledge-prompt-injection-">/knowledge/prompt-injection/</a></td><td>article</td><td>firewall</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>Prompt Injection</td><td>78 → 78</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 11 / 2</td></tr>
+<tr data-slug="/knowledge/protect-company-data-chatgpt/" data-product="secure-chat" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-protect-company-data-chatgpt-">/knowledge/protect-company-data-chatgpt/</a></td><td>article</td><td>secure-chat</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>حماية بيانات المنشأة عند استخدام ChatGPT</td><td>66 → 72</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 13 / 1</td></tr>
+<tr data-slug="/knowledge/saudi-ai-ethics-principles/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-saudi-ai-ethics-principles-">/knowledge/saudi-ai-ethics-principles/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>مبادئ أخلاقيات الذكاء الاصطناعي في السعودية</td><td>83 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 26 / 2</td></tr>
+<tr data-slug="/knowledge/saudi-ai-law-binding-vs-guidance/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="h1">
+<td><a href="#page--knowledge-saudi-ai-law-binding-vs-guidance-">/knowledge/saudi-ai-law-binding-vs-guidance/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>قانون الذكاء الاصطناعي في السعودية</td><td>79 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>8 / 25 / 2</td></tr>
+<tr data-slug="/knowledge/saudi-ai-regulators-map/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-saudi-ai-regulators-map-">/knowledge/saudi-ai-regulators-map/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية</td><td>79 → 85</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 10 / 2</td></tr>
+<tr data-slug="/knowledge/sdaia-ai-adoption-framework/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-sdaia-ai-adoption-framework-">/knowledge/sdaia-ai-adoption-framework/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>إطار تبني الذكاء الاصطناعي من سدايا</td><td>83 → 89</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 21 / 2</td></tr>
+<tr data-slug="/knowledge/sdaia-ai-ethics-self-assessment/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-sdaia-ai-ethics-self-assessment-">/knowledge/sdaia-ai-ethics-self-assessment/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا</td><td>77 → 83</td><td><span class="pill pri-LOW">LOW</span></td><td>3 / 26 / 2</td></tr>
+<tr data-slug="/knowledge/sdaia-generative-ai-guidelines/" data-product="cross-product" data-decision="CHANGE" data-type="article" data-priority="LOW" data-changes="title">
+<td><a href="#page--knowledge-sdaia-generative-ai-guidelines-">/knowledge/sdaia-generative-ai-guidelines/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>مبادئ الذكاء الاصطناعي التوليدي من سدايا</td><td>83 → 89</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 25 / 2</td></tr>
+<tr data-slug="/knowledge/shadow-ai-detection/" data-product="cross-product" data-decision="KEEP" data-type="article" data-priority="LOW" data-changes="none">
+<td><a href="#page--knowledge-shadow-ai-detection-">/knowledge/shadow-ai-detection/</a></td><td>article</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>اكتشاف Shadow AI</td><td>86 → 86</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 11 / 2</td></tr>
+<tr data-slug="/pillars/privacy/" data-product="cross-product" data-decision="CHANGE" data-type="pillar" data-priority="LOW" data-changes="title">
+<td><a href="#page--pillars-privacy-">/pillars/privacy/</a></td><td>pillar</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي</td><td>62 → 68</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 7 / 1</td></tr>
+<tr data-slug="/pillars/safety/" data-product="cross-product" data-decision="CHANGE" data-type="pillar" data-priority="LOW" data-changes="title">
+<td><a href="#page--pillars-safety-">/pillars/safety/</a></td><td>pillar</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>السلامة والموثوقية في حوكمة الذكاء الاصطناعي</td><td>59 → 65</td><td><span class="pill pri-LOW">LOW</span></td><td>4 / 7 / 1</td></tr>
+<tr data-slug="/pillars/transparency/" data-product="cross-product" data-decision="CHANGE" data-type="pillar" data-priority="LOW" data-changes="title">
+<td><a href="#page--pillars-transparency-">/pillars/transparency/</a></td><td>pillar</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title</td><td>الشفافية والمساءلة في حوكمة الذكاء الاصطناعي</td><td>55 → 61</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 6 / 1</td></tr>
+<tr data-slug="/pricing/" data-product="cross-product" data-decision="KEEP" data-type="pricing" data-priority="LOW" data-changes="none">
+<td><a href="#page--pricing-">/pricing/</a></td><td>pricing</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>أسعار حوكمة الذكاء الاصطناعي</td><td>87 → 87</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 8 / 2</td></tr>
+<tr data-slug="/privacy/" data-product="cross-product" data-decision="KEEP" data-type="legal" data-priority="MEDIUM" data-changes="none">
+<td><a href="#page--privacy-">/privacy/</a></td><td>legal</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>الخصوصية</td><td>75 → 75</td><td><span class="pill pri-MEDIUM">MEDIUM</span></td><td>3 / 5 / 3</td></tr>
+<tr data-slug="/products/" data-product="cross-product" data-decision="CHANGE" data-type="product-index" data-priority="HIGH" data-changes="h1">
+<td><a href="#page--products-">/products/</a></td><td>product-index</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>منصة حوكمة الذكاء الاصطناعي</td><td>82 → 90</td><td><span class="pill pri-HIGH">HIGH</span></td><td>29 / 11 / 1</td></tr>
+<tr data-slug="/products/firewall/" data-product="firewall" data-decision="CHANGE" data-type="product" data-priority="HIGH" data-changes="title+description+content">
+<td><a href="#page--products-firewall-">/products/firewall/</a></td><td>product</td><td>firewall</td><td><span class="pill p-change">CHANGE</span></td><td>title+description+content</td><td>جدار حماية الذكاء الاصطناعي</td><td>95 → 95</td><td><span class="pill pri-HIGH">HIGH</span></td><td>29 / 13 / 1</td></tr>
+<tr data-slug="/products/human-gate/" data-product="human-gate" data-decision="CHANGE" data-type="product" data-priority="HIGH" data-changes="title+description+content">
+<td><a href="#page--products-human-gate-">/products/human-gate/</a></td><td>product</td><td>human-gate</td><td><span class="pill p-change">CHANGE</span></td><td>title+description+content</td><td>الرقابة البشرية</td><td>84 → 98</td><td><span class="pill pri-HIGH">HIGH</span></td><td>27 / 13 / 1</td></tr>
+<tr data-slug="/products/ledger/" data-product="ledger" data-decision="CHANGE" data-type="product" data-priority="HIGH" data-changes="description+content">
+<td><a href="#page--products-ledger-">/products/ledger/</a></td><td>product</td><td>ledger</td><td><span class="pill p-change">CHANGE</span></td><td>description+content</td><td>سجل تدقيق الذكاء الاصطناعي</td><td>95 → 95</td><td><span class="pill pri-HIGH">HIGH</span></td><td>26 / 13 / 1</td></tr>
+<tr data-slug="/products/risk-engine/" data-product="risk-engine" data-decision="CHANGE" data-type="product" data-priority="HIGH" data-changes="description+h1+content">
+<td><a href="#page--products-risk-engine-">/products/risk-engine/</a></td><td>product</td><td>risk-engine</td><td><span class="pill p-change">CHANGE</span></td><td>description+h1+content</td><td>إدارة مخاطر الذكاء الاصطناعي</td><td>77 → 91</td><td><span class="pill pri-HIGH">HIGH</span></td><td>31 / 15 / 1</td></tr>
+<tr data-slug="/products/secure-chat/" data-product="secure-chat" data-decision="CHANGE" data-type="product" data-priority="HIGH" data-changes="title+description+content">
+<td><a href="#page--products-secure-chat-">/products/secure-chat/</a></td><td>product</td><td>secure-chat</td><td><span class="pill p-change">CHANGE</span></td><td>title+description+content</td><td>محادثة ذكاء اصطناعي مؤسسية</td><td>86 → 98</td><td><span class="pill pri-HIGH">HIGH</span></td><td>23 / 14 / 1</td></tr>
+<tr data-slug="/resources/" data-product="cross-product" data-decision="KEEP" data-type="resource-index" data-priority="LOW" data-changes="none">
+<td><a href="#page--resources-">/resources/</a></td><td>resource-index</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>أصول حوكمة الذكاء الاصطناعي العربية</td><td>73 → 73</td><td><span class="pill pri-LOW">LOW</span></td><td>4 / 5 / 2</td></tr>
+<tr data-slug="/resources/ai-risk-register/" data-product="risk-engine" data-decision="KEEP" data-type="resource" data-priority="LOW" data-changes="none">
+<td><a href="#page--resources-ai-risk-register-">/resources/ai-risk-register/</a></td><td>resource</td><td>risk-engine</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>سجل مخاطر الذكاء الاصطناعي</td><td>77 → 77</td><td><span class="pill pri-LOW">LOW</span></td><td>19 / 13 / 2</td></tr>
+<tr data-slug="/resources/ai-use-policy/" data-product="cross-product" data-decision="KEEP" data-type="resource" data-priority="LOW" data-changes="none">
+<td><a href="#page--resources-ai-use-policy-">/resources/ai-use-policy/</a></td><td>resource</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>قالب سياسة استخدام الذكاء الاصطناعي</td><td>76 → 76</td><td><span class="pill pri-LOW">LOW</span></td><td>15 / 13 / 2</td></tr>
+<tr data-slug="/resources/responsibility-evidence-matrix/" data-product="cross-product" data-decision="CHANGE" data-type="resource" data-priority="LOW" data-changes="description">
+<td><a href="#page--resources-responsibility-evidence-matrix-">/resources/responsibility-evidence-matrix/</a></td><td>resource</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>description</td><td>مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي</td><td>75 → 77</td><td><span class="pill pri-LOW">LOW</span></td><td>22 / 13 / 2</td></tr>
+<tr data-slug="/services/" data-product="cross-product" data-decision="CHANGE" data-type="services" data-priority="LOW" data-changes="h1">
+<td><a href="#page--services-">/services/</a></td><td>services</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>استشارات حوكمة الذكاء الاصطناعي</td><td>68 → 76</td><td><span class="pill pri-LOW">LOW</span></td><td>7 / 11 / 2</td></tr>
+<tr data-slug="/solutions/" data-product="cross-product" data-decision="KEEP" data-type="sector-index" data-priority="LOW" data-changes="none">
+<td><a href="#page--solutions-">/solutions/</a></td><td>sector-index</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>حلول حوكمة الذكاء الاصطناعي حسب القطاع</td><td>73 → 73</td><td><span class="pill pri-LOW">LOW</span></td><td>5 / 17 / 2</td></tr>
+<tr data-slug="/solutions/enterprise/" data-product="cross-product" data-decision="CHANGE" data-type="sector" data-priority="LOW" data-changes="h1">
+<td><a href="#page--solutions-enterprise-">/solutions/enterprise/</a></td><td>sector</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>حوكمة الذكاء الاصطناعي للشركات</td><td>80 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>12 / 10 / 1</td></tr>
+<tr data-slug="/solutions/finance/" data-product="cross-product" data-decision="CHANGE" data-type="sector" data-priority="LOW" data-changes="h1">
+<td><a href="#page--solutions-finance-">/solutions/finance/</a></td><td>sector</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>حوكمة الذكاء الاصطناعي في المصارف</td><td>84 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>11 / 11 / 1</td></tr>
+<tr data-slug="/solutions/government/" data-product="cross-product" data-decision="CHANGE" data-type="sector" data-priority="LOW" data-changes="h1">
+<td><a href="#page--solutions-government-">/solutions/government/</a></td><td>sector</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>حوكمة الذكاء الاصطناعي للحكومات</td><td>84 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>12 / 10 / 1</td></tr>
+<tr data-slug="/solutions/healthcare/" data-product="cross-product" data-decision="CHANGE" data-type="sector" data-priority="LOW" data-changes="h1">
+<td><a href="#page--solutions-healthcare-">/solutions/healthcare/</a></td><td>sector</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>حوكمة الذكاء الاصطناعي للرعاية الصحية</td><td>87 → 91</td><td><span class="pill pri-LOW">LOW</span></td><td>10 / 11 / 1</td></tr>
+<tr data-slug="/solutions/manufacturing/" data-product="cross-product" data-decision="CHANGE" data-type="sector" data-priority="LOW" data-changes="title+h1">
+<td><a href="#page--solutions-manufacturing-">/solutions/manufacturing/</a></td><td>sector</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>title+h1</td><td>حوكمة الذكاء الاصطناعي للتصنيع</td><td>74 → 88</td><td><span class="pill pri-LOW">LOW</span></td><td>6 / 10 / 2</td></tr>
+<tr data-slug="/terms/" data-product="cross-product" data-decision="KEEP" data-type="legal" data-priority="HIGH" data-changes="none">
+<td><a href="#page--terms-">/terms/</a></td><td>legal</td><td>cross-product</td><td><span class="pill p-keep">KEEP</span></td><td>none</td><td>الشروط وحدود الاستخدام</td><td>72 → 72</td><td><span class="pill pri-HIGH">HIGH</span></td><td>0 / 6 / ORPHAN</td></tr>
+<tr data-slug="/trust/" data-product="cross-product" data-decision="CHANGE" data-type="trust" data-priority="MEDIUM" data-changes="h1">
+<td><a href="#page--trust-">/trust/</a></td><td>trust</td><td>cross-product</td><td><span class="pill p-change">CHANGE</span></td><td>h1</td><td>الثقة والشفافية في حوكمة الذكاء الاصطناعي</td><td>69 → 77</td><td><span class="pill pri-MEDIUM">MEDIUM</span></td><td>9 / 10 / 3</td></tr></tbody></table></div>
+  <div class="empty" id="emptyState">لا توجد نتائج مطابقة للفلاتر الحالية.</div>
+</section>
+
+<section id="products">
+  <h2>نتائج المنتجات الخمسة</h2>
+  <div class="table-wrap"><table><thead><tr><th>المنتج</th><th>الكلمة الأساسية</th><th>الكلمات (قبل→بعد)</th><th>البطاقة (قبل→بعد)</th><th>ملاحظة</th><th>AEO</th></tr></thead><tbody><tr><td><a href="https://brightai.live/products/firewall/" target="_blank" rel="noopener">firewall</a></td><td>جدار حماية الذكاء الاصطناعي</td><td>5900 → <strong>6374</strong></td><td>100 → <strong>100</strong></td><td>جدار حماية الذكاء الاصطناعي</td><td>8 إجابات مباشرة + حدود</td></tr>
+<tr><td><a href="https://brightai.live/products/risk-engine/" target="_blank" rel="noopener">risk-engine</a></td><td>إدارة مخاطر الذكاء الاصطناعي</td><td>5599 → <strong>6055</strong></td><td>73 → <strong>100</strong></td><td>إدارة مخاطر الذكاء الاصطناعي</td><td>8 إجابات مباشرة + حدود</td></tr>
+<tr><td><a href="https://brightai.live/products/human-gate/" target="_blank" rel="noopener">human-gate</a></td><td>الرقابة البشرية</td><td>5532 → <strong>5999</strong></td><td>71 → <strong>100</strong></td><td>الرقابة البشرية</td><td>8 إجابات مباشرة + حدود</td></tr>
+<tr><td><a href="https://brightai.live/products/ledger/" target="_blank" rel="noopener">ledger</a></td><td>سجل تدقيق الذكاء الاصطناعي</td><td>5793 → <strong>6258</strong></td><td>98 → <strong>100</strong></td><td>سجل تدقيق الذكاء الاصطناعي</td><td>8 إجابات مباشرة + حدود</td></tr>
+<tr><td><a href="https://brightai.live/products/secure-chat/" target="_blank" rel="noopener">secure-chat</a></td><td>محادثة ذكاء اصطناعي مؤسسية</td><td>5715 → <strong>6166</strong></td><td>78 → <strong>100</strong></td><td>محادثة ذكاء اصطناعي مؤسسية</td><td>8 إجابات مباشرة + حدود</td></tr></tbody></table></div>
+  <p class="note">الحد الأدنى 5000 كلمة عربية أصلية لكل منتج؛ الأعداد من main المبني عبر `seo-onpage-audit.mjs`. قبول المتصفح: 5 منتجات × 390/1440 = 10/10 PASS، 41 رابطًا، 5 بوابات مختبر.</p>
+</section>
+
+<section id="aeo-geo">
+  <h2>AEO وGEO</h2>
+  <div class="grid2">
+    <div class="panel"><h3>تغطية AEO (100 سؤال)</h3><p><strong>50</strong> إجابة عربية مباشرة عبر <code>#answer-brief</code> + <strong>50</strong> إجابة مكافئة بالعربية. <span class="pill st-PARTIAL">PARTIAL</span> لا نسخة إنجليزية مستقلة (SEO08-05).</p><div class="bar" aria-hidden="true"><i style="width:100%"></i></div></div>
+    <div class="panel"><h3>التنافس الداخلي (30 حالة)</h3><div>Navigational Overlap: <strong>6</strong></div><div>Historical Redirect Overlap: <strong>9</strong></div><div>Potential Cannibalization — differentiated: <strong>4</strong></div><div>Healthy Overlap: <strong>10</strong></div><div>Insufficient Evidence: <strong>1</strong></div><p class="note">0 مؤكد؛ 5 للمراقبة بعد النشر.</p></div>
+  </div>
+  <h3>جاهزية GEO (83 صفحة — المتوسط 60.3)</h3>
+  <div class="table-wrap"><table><thead><tr><th>المسار</th><th>الكلمة الأساسية</th><th>الكلمات</th><th>Answer/FAQ</th><th>مراجع خارجية</th><th>الدرجة</th><th>الحالة</th></tr></thead><tbody><tr><td><code>/</code></td><td>حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية</td><td>621</td><td>0 / 0</td><td>0</td><td>33</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/about/</code></td><td>عن BRIGHTAI</td><td>416</td><td>0 / 0</td><td>0</td><td>40</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/authors/</code></td><td>الناشر والمساهمون</td><td>127</td><td>0 / 0</td><td>0</td><td>15</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/authors/brightai-team/</code></td><td>فريق التحرير القديم</td><td>134</td><td>0 / 0</td><td>0</td><td>20</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/authors/yazeed-alshareef/</code></td><td>ملف المؤلف الشخصي</td><td>141</td><td>0 / 0</td><td>0</td><td>20</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/compliance/</code></td><td>حوكمة ومتطلبات الذكاء الاصطناعي</td><td>510</td><td>0 / 0</td><td>3</td><td>45</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/contact/</code></td><td>تواصل مع BRIGHTAI</td><td>350</td><td>0 / 0</td><td>1</td><td>43</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/data-handling/</code></td><td>معالجة بيانات التجربة</td><td>288</td><td>0 / 0</td><td>0</td><td>22</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/docs/</code></td><td>أدلة حوكمة الذكاء الاصطناعي في السعودية</td><td>1764</td><td>0 / 0</td><td>0</td><td>45</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/docs/topics/ai-data-security/</code></td><td>أمان الذكاء الاصطناعي وحماية بيانات المنشأة</td><td>412</td><td>0 / 0</td><td>1</td><td>48</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/docs/topics/ai-governance/</code></td><td>حوكمة الذكاء الاصطناعي</td><td>883</td><td>0 / 3</td><td>1</td><td>68</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/docs/topics/ai-risk/</code></td><td>مسار تقييم مخاطر الذكاء الاصطناعي</td><td>255</td><td>0 / 0</td><td>1</td><td>30</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/</code></td><td>مختبر حوكمة الذكاء الاصطناعي</td><td>439</td><td>0 / 0</td><td>0</td><td>40</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/approval-information/</code></td><td>طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي</td><td>401</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/approval-review/</code></td><td>فصل المهام في الموافقة على الذكاء الاصطناعي</td><td>376</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/chat-request-review/</code></td><td>مراجعة طلب المحادثة قبل الإرسال للنموذج</td><td>390</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/chat-response-review/</code></td><td>مراجعة إجابة النموذج في المحادثة المؤسسية</td><td>371</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/evidence-export/</code></td><td>تصدير أدلة تدقيق الذكاء الاصطناعي</td><td>370</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/evidence-verification/</code></td><td>التحقق من سجل قرارات الذكاء الاصطناعي</td><td>372</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/input-policy/</code></td><td>اختبار سياسة مدخلات الذكاء الاصطناعي</td><td>485</td><td>0 / 3</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/output-review/</code></td><td>تنقيح مخرجات الذكاء الاصطناعي</td><td>408</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/policy-versioning/</code></td><td>إدارة إصدارات سياسات الذكاء الاصطناعي</td><td>368</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/risk-matrix/</code></td><td>مصفوفة مخاطر الذكاء الاصطناعي</td><td>377</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/risk-treatment/</code></td><td>تقييم الخطر المتبقي للذكاء الاصطناعي</td><td>391</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/governance-lab/workspace-access/</code></td><td>صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي</td><td>373</td><td>0 / 2</td><td>0</td><td>49</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/kernel/</code></td><td>حوكمة الذكاء الاصطناعي من السياسة إلى الدليل</td><td>482</td><td>0 / 1</td><td>0</td><td>57</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/knowledge/ai-audit-trail/</code></td><td>سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل</td><td>1112</td><td>3 / 2</td><td>3</td><td>83</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-bias-fairness/</code></td><td>العدالة والتحيز في أنظمة الذكاء الاصطناعي</td><td>836</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-contract-clauses/</code></td><td>بنود عقود الذكاء الاصطناعي</td><td>835</td><td>0 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-cybersecurity-nca/</code></td><td>حوكمة الذكاء الاصطناعي وضوابط NCA ECC</td><td>821</td><td>0 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-data-residency-saudi/</code></td><td>إقامة بيانات الذكاء الاصطناعي في السعودية</td><td>937</td><td>1 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-employee-training/</code></td><td>تدريب الموظفين على الذكاء الاصطناعي</td><td>835</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-governance-committee-raci/</code></td><td>لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI</td><td>1122</td><td>3 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-governance-financial-sector/</code></td><td>حوكمة الذكاء الاصطناعي في القطاع المالي السعودي</td><td>989</td><td>1 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-governance-healthcare/</code></td><td>حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية</td><td>966</td><td>1 / 2</td><td>3</td><td>83</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-governance-saudi/</code></td><td>تنفيذ حوكمة الذكاء الاصطناعي</td><td>2008</td><td>3 / 2</td><td>7</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-hallucinations-controls/</code></td><td>هلوسة الذكاء الاصطناعي</td><td>953</td><td>1 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-impact-assessment/</code></td><td>تقييم أثر الذكاء الاصطناعي</td><td>847</td><td>0 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-inventory-register/</code></td><td>سجل جرد استخدامات الذكاء الاصطناعي</td><td>837</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-risk-assessment/</code></td><td>تقييم مخاطر الذكاء الاصطناعي</td><td>1344</td><td>3 / 0</td><td>3</td><td>80</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-use-policy-employees/</code></td><td>سياسة استخدام الذكاء الاصطناعي للموظفين</td><td>1363</td><td>1 / 0</td><td>5</td><td>72</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/ai-vendor-assessment/</code></td><td>تقييم موردي الذكاء الاصطناعي</td><td>825</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/choose-ai-governance-platform/</code></td><td>كيف تختار منصة حوكمة ذكاء اصطناعي</td><td>1049</td><td>2 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/data-breach-72-hours-ai/</code></td><td>تسرب بيانات عبر AI</td><td>868</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/data-classification-for-ai/</code></td><td>تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي</td><td>849</td><td>0 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/data-governance-vs-ai-governance/</code></td><td>حوكمة البيانات وحوكمة الذكاء الاصطناعي</td><td>1098</td><td>3 / 2</td><td>3</td><td>83</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/deepfake-policy-organizations/</code></td><td>سياسة التزييف العميق للمنشآت</td><td>833</td><td>0 / 2</td><td>1</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/iso-42001-saudi/</code></td><td>ISO/IEC 42001 للمنشآت السعودية</td><td>3559</td><td>0 / 5</td><td>4</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/nist-ai-rmf-saudi/</code></td><td>NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي</td><td>1372</td><td>2 / 3</td><td>3</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/pdpl-and-ai/</code></td><td>نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي</td><td>2278</td><td>2 / 4</td><td>5</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/prompt-injection/</code></td><td>Prompt Injection</td><td>951</td><td>3 / 0</td><td>2</td><td>73</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/protect-company-data-chatgpt/</code></td><td>حماية بيانات المنشأة عند استخدام ChatGPT</td><td>1180</td><td>4 / 0</td><td>1</td><td>73</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/saudi-ai-ethics-principles/</code></td><td>مبادئ أخلاقيات الذكاء الاصطناعي في السعودية</td><td>3564</td><td>2 / 5</td><td>3</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/saudi-ai-law-binding-vs-guidance/</code></td><td>قانون الذكاء الاصطناعي في السعودية</td><td>3573</td><td>2 / 5</td><td>10</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/saudi-ai-regulators-map/</code></td><td>الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية</td><td>865</td><td>0 / 2</td><td>3</td><td>83</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/sdaia-ai-adoption-framework/</code></td><td>إطار تبني الذكاء الاصطناعي من سدايا</td><td>3495</td><td>1 / 5</td><td>3</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/sdaia-ai-ethics-self-assessment/</code></td><td>التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا</td><td>3401</td><td>0 / 5</td><td>3</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/sdaia-generative-ai-guidelines/</code></td><td>مبادئ الذكاء الاصطناعي التوليدي من سدايا</td><td>3380</td><td>0 / 5</td><td>5</td><td>85</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/knowledge/shadow-ai-detection/</code></td><td>اكتشاف Shadow AI</td><td>880</td><td>0 / 2</td><td>2</td><td>78</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/pillars/privacy/</code></td><td>الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي</td><td>247</td><td>0 / 0</td><td>0</td><td>27</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/pillars/safety/</code></td><td>السلامة والموثوقية في حوكمة الذكاء الاصطناعي</td><td>233</td><td>0 / 0</td><td>0</td><td>27</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/pillars/transparency/</code></td><td>الشفافية والمساءلة في حوكمة الذكاء الاصطناعي</td><td>223</td><td>0 / 0</td><td>0</td><td>27</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/pricing/</code></td><td>أسعار حوكمة الذكاء الاصطناعي</td><td>745</td><td>0 / 1</td><td>1</td><td>65</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/privacy/</code></td><td>الخصوصية</td><td>1305</td><td>0 / 0</td><td>0</td><td>37</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/products/</code></td><td>منصة حوكمة الذكاء الاصطناعي</td><td>1148</td><td>0 / 3</td><td>1</td><td>68</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/products/firewall/</code></td><td>جدار حماية الذكاء الاصطناعي</td><td>6374</td><td>0 / 4</td><td>2</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/products/human-gate/</code></td><td>الرقابة البشرية</td><td>5999</td><td>0 / 2</td><td>1</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/products/ledger/</code></td><td>سجل تدقيق الذكاء الاصطناعي</td><td>6258</td><td>0 / 4</td><td>2</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/products/risk-engine/</code></td><td>إدارة مخاطر الذكاء الاصطناعي</td><td>6055</td><td>0 / 3</td><td>1</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/products/secure-chat/</code></td><td>محادثة ذكاء اصطناعي مؤسسية</td><td>6166</td><td>0 / 3</td><td>1</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/resources/</code></td><td>أصول حوكمة الذكاء الاصطناعي العربية</td><td>289</td><td>0 / 0</td><td>1</td><td>35</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/resources/ai-risk-register/</code></td><td>سجل مخاطر الذكاء الاصطناعي</td><td>721</td><td>0 / 0</td><td>1</td><td>45</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/resources/ai-use-policy/</code></td><td>قالب سياسة استخدام الذكاء الاصطناعي</td><td>756</td><td>0 / 0</td><td>1</td><td>45</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/resources/responsibility-evidence-matrix/</code></td><td>مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي</td><td>748</td><td>0 / 0</td><td>1</td><td>45</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/services/</code></td><td>استشارات حوكمة الذكاء الاصطناعي</td><td>552</td><td>0 / 0</td><td>0</td><td>40</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/solutions/</code></td><td>حلول حوكمة الذكاء الاصطناعي حسب القطاع</td><td>407</td><td>0 / 0</td><td>0</td><td>40</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/solutions/enterprise/</code></td><td>حوكمة الذكاء الاصطناعي للشركات</td><td>715</td><td>0 / 3</td><td>1</td><td>65</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/solutions/finance/</code></td><td>حوكمة الذكاء الاصطناعي في المصارف</td><td>837</td><td>0 / 5</td><td>2</td><td>68</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/solutions/government/</code></td><td>حوكمة الذكاء الاصطناعي للحكومات</td><td>753</td><td>0 / 4</td><td>2</td><td>65</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/solutions/healthcare/</code></td><td>حوكمة الذكاء الاصطناعي للرعاية الصحية</td><td>743</td><td>0 / 3</td><td>1</td><td>65</td><td><span class="pill st-DEVELOPING">DEVELOPING</span></td></tr>
+<tr><td><code>/solutions/manufacturing/</code></td><td>حوكمة الذكاء الاصطناعي للتصنيع</td><td>742</td><td>0 / 3</td><td>3</td><td>70</td><td><span class="pill st-READY">READY</span></td></tr>
+<tr><td><code>/terms/</code></td><td>الشروط وحدود الاستخدام</td><td>352</td><td>0 / 0</td><td>0</td><td>32</td><td><span class="pill st-WEAK">WEAK</span></td></tr>
+<tr><td><code>/trust/</code></td><td>الثقة والشفافية في حوكمة الذكاء الاصطناعي</td><td>903</td><td>0 / 0</td><td>0</td><td>35</td><td><span class="pill st-WEAK">WEAK</span></td></tr></tbody></table></div>
+</section>
+
+<section id="structured">
+  <h2>Structured Data والوسائط والروابط</h2>
+  <div class="grid2">
+    <div class="panel"><h3>JSON-LD</h3><p>83 صفحة · 113 كتلة · 0 parse errors · 0 missing @id · 55 FAQPage. أُضيف <strong>@id</strong> لـ30 FAQPage.</p><pre dir="ltr" style="overflow:auto;font-size:.8rem;color:var(--muted)">{
+ &quot;Organization&quot;: 83,
+ &quot;WebSite&quot;: 83,
+ &quot;WebPage&quot;: 72,
+ &quot;AboutPage&quot;: 1,
+ &quot;BreadcrumbList&quot;: 82,
+ &quot;CollectionPage&quot;: 9,
+ &quot;ContactPage&quot;: 1,
+ &quot;FAQPage&quot;: 55,
+ &quot;Article&quot;: 33,
+ &quot;SoftwareApplication&quot;: 10,
+ &quot;CreativeWork&quot;: 3,
+ &quot;Service&quot;: 1
+}</pre></div>
+    <div class="panel"><h3>Media وLinks</h3><p>8 أصول وسائط: Alt/أبعاد/تحميل سليمة؛ 0 صورة بلا Alt؛ 0 تغيير أصول؛ OG 1303×1207/904KB مؤجل.</p><p>1187 رابطًا داخليًا؛ 0 مكسور؛ 0 رابط إلى مصدر تحويل؛ 509 تحويلًا؛ Orphan: <code>/terms/</code>؛ Weak: <code>/authors/brightai-team/</code> <code>/authors/yazeed-alshareef/</code>.</p></div>
+  </div>
+</section>
+
+<section id="performance">
+  <h2>الأداء وحماية التصميم</h2>
+  <div class="grid2">
+    <div class="panel"><h3>الميزانية المحلية</h3><p>83 صفحة · 0 تجاوز · متوسط HTML gzip 10338→10435.9 بايت (+0.9%).</p><p class="note">قياس مباشر للملفات المشار إليها من HTML، وليس Field CWV.</p><p><span class="pill st-BLOCKED">CWV ميداني BLOCKED</span></p></div>
+    <div class="panel"><h3>التصميم/المتصفح</h3><p>22/22 فحص متصفح PASS (11 صفحة × 390/1440): RTL، H1 واحد، main، 0 Overflow، 0 أخطاء صفحة. 10/10 فحوص منتجات. 0 إعادة تصميم؛ Hero والحركة محفوظان.</p><p>لقطات: 24 لقطة عامة + 20 لقطة قبول منتج.</p></div>
+  </div>
+</section>
+
+<section id="tests">
+  <h2>نتائج الاختبارات</h2>
+  <div class="table-wrap"><table><thead><tr><th>الأمر/الفحص</th><th>الحالة</th><th>الدليل</th></tr></thead><tbody><tr><td><code>npm run build</code></td><td><span class="pill st-PASS">PASS</span></td><td>Astro build output (83 public routes + server)</td></tr>
+<tr><td><code>npm run test:seo</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/test-seo.log</td></tr>
+<tr><td><code>npm run seo:verify</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/seo-verify.log</td></tr>
+<tr><td><code>npm run test:links</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/test-links.log</td></tr>
+<tr><td><code>npm run typecheck</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/typecheck.log</td></tr>
+<tr><td><code>node scripts/seo-performance-verify.mjs --out &lt;tmp&gt;/perf.json</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/perf-verify.log; PERFORMANCE-REGRESSION.json</td></tr>
+<tr><td><code>node scripts/seo-onpage-audit.mjs --label after --out Audit/SEO-MASTER/SEO-08/AFTER-AUDIT.json</code></td><td><span class="pill st-PASS">PASS</span></td><td>AFTER-AUDIT.json (0 blocking, 2 soft H1 warnings)</td></tr>
+<tr><td><code>node --test &lt;24 product/commercial test files&gt;</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/product-tests.log</td></tr>
+<tr><td><code>PRODUCT_ACCEPTANCE_EVIDENCE=... node tests/product-marketing-acceptance.mjs</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/product-marketing-acceptance.log</td></tr>
+<tr><td><code>npm run test:security:smoke</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/security-smoke.log</td></tr>
+<tr><td><code>npm run test:accessibility:smoke</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/accessibility-smoke.log</td></tr>
+<tr><td><code>node &lt;browser-check.mjs&gt; (Playwright Chromium)</code></td><td><span class="pill st-PASS">PASS</span></td><td>evidence/tests/browser-check.stdout.json; VISUAL-REGRESSION.json</td></tr></tbody></table></div>
+</section>
+
+<section id="acceptance">
+  <h2>معايير القبول (S08-01..S08-55)</h2>
+  <p>52 PASS · 3 PARTIAL · 0 FAIL. كل معيار مرتبط بدليل محدد في <code>SEO-08-ACCEPTANCE.json</code>.</p>
+  <details open><summary>عرض جدول القبول الكامل (55)</summary><div class="table-wrap"><table style="min-width:960px"><thead><tr><th>المعيار</th><th>الوصف</th><th>الحالة</th><th>الدليل</th><th>ملاحظة</th></tr></thead><tbody><tr><td><code>S08-01</code></td><td>تثبيت Baseline</td><td><span class="pill st-PASS">PASS</span></td><td><code>BASELINE-FREEZE.json</code> <code>baseline/baseline-html.tar.gz</code></td><td>86 HTML artifacts، 83 مفهرسة، 3 noindex، 40 تحذيرًا؛ أرشيف 708609 بايت.</td></tr>
+<tr><td><code>S08-02</code></td><td>مراجعة المراحل السابقة</td><td><span class="pill st-PASS">PASS</span></td><td><code>SEO-07-GAP-CLOSURE.json</code> <code>SEO-06-INHERITED-GAPS.json</code> <code>SEO-05-INHERITED-GAPS.json</code></td><td>مراجعة SEO-07 وSEO-06 وSEO-05 وتوثيق الموروث دون إعادة فتح ما هو خارجي.</td></tr>
+<tr><td><code>S08-03</code></td><td>استكمال نواقص SEO-07 المؤثرة</td><td><span class="pill st-PARTIAL">PARTIAL</span></td><td><code>CANNIBALIZATION-REVIEW.csv</code> <code>VALIDATED-KEYWORD-MAPPING.csv</code> <code>PAGE-EXECUTION-REGISTER.csv</code> <code>DEFERRED-GAPS-REGISTER.csv</code></td><td>نواقص On-Page أُغلقت؛ حجم البحث/Backlinks/التحويلات تبقى BLOCKED خارجيًا (SEO08-01/02).</td></tr>
+<tr><td><code>S08-04</code></td><td>مراجعة حالات التداخل الثلاثين</td><td><span class="pill st-PASS">PASS</span></td><td><code>CANNIBALIZATION-REVIEW.csv</code> <code>SEO-07-GAP-CLOSURE.json</code></td><td>30/30 مراجعة؛ 0 مؤكد؛ التصنيف: Navigational Overlap=6، Historical Redirect Overlap=9، Potential Cannibalization — differentiated=4، Healthy Overlap=10، Insufficient Evidence=1.</td></tr>
+<tr><td><code>S08-05</code></td><td>التحقق من Keyword Mapping</td><td><span class="pill st-PASS">PASS</span></td><td><code>VALIDATED-KEYWORD-MAPPING.csv</code> <code>AFTER-AUDIT.json</code></td><td>83/83 كلمة أساسية فريدة في 83 عنوانًا فريدًا؛ 53 VERIFIED بالمعيار الصارم، 30 PARTIAL (28 صياغة دلالية للوصف + استثناءا H1 تصميميان).</td></tr>
+<tr><td><code>S08-06</code></td><td>مراجعة جميع الصفحات العامة</td><td><span class="pill st-PASS">PASS</span></td><td><code>SITEWIDE-ONPAGE-AUDIT.csv</code> <code>AFTER-AUDIT.json</code></td><td>83/83 صفحة مفهرسة روجعت من HTML المبني + السجل + GSC 90 يومًا.</td></tr>
+<tr><td><code>S08-07</code></td><td>توثيق قرار كل صفحة</td><td><span class="pill st-PASS">PASS</span></td><td><code>PAGE-EXECUTION-REGISTER.csv</code></td><td>39 CHANGE و44 KEEP مع مبرر لكل صفحة.</td></tr>
+<tr><td><code>S08-08</code></td><td>تحسين الصفحة الرئيسية</td><td><span class="pill st-PASS">PASS</span></td><td><code>BEFORE-AFTER-PAGE-COMPARISON.csv</code> <code>src/pages/index.astro</code></td><td>أُضيف تعريف مؤسسي مرئي (593→621 كلمة) مع الحفاظ على Hero السينمائي والعنوان التصميمي.</td></tr>
+<tr><td><code>S08-09</code></td><td>تحسين صفحة المنتجات</td><td><span class="pill st-PASS">PASS</span></td><td><code>BEFORE-AFTER-PAGE-COMPARISON.csv</code> <code>PAGE-EXECUTION-REGISTER.csv</code></td><td>H1 يضمّن «منصة حوكمة الذكاء الاصطناعي» مع الحفاظ على عبارة منتجات حوكمة وأمان الذكاء الاصطناعي؛ الوصف مُحسَّن.</td></tr>
+<tr><td><code>S08-10</code></td><td>تحسين Firewall</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>PRODUCT-ONPAGE-SCORECARDS.json</code></td><td>5900→6374 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 100/100.</td></tr>
+<tr><td><code>S08-11</code></td><td>تحسين Risk Engine</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>PRODUCT-ONPAGE-SCORECARDS.json</code></td><td>5599→6055 كلمة؛ H1 والوصف وإجابات مباشرة؛ 73→100.</td></tr>
+<tr><td><code>S08-12</code></td><td>تحسين Human Gate</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>PRODUCT-ONPAGE-SCORECARDS.json</code></td><td>5532→5999 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 71→100.</td></tr>
+<tr><td><code>S08-13</code></td><td>تحسين Ledger</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>PRODUCT-ONPAGE-SCORECARDS.json</code></td><td>5793→6258 كلمة؛ الوصف وإجابات مباشرة مع إبقاء العنوان/H1 المحميين؛ 98→100.</td></tr>
+<tr><td><code>S08-14</code></td><td>تحسين Secure Chat</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>PRODUCT-ONPAGE-SCORECARDS.json</code></td><td>5715→6166 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 78→100.</td></tr>
+<tr><td><code>S08-15</code></td><td>التحقق من عمق محتوى المنتجات</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CONTENT-WORD-COUNTS.json</code> <code>evidence/tests/product-marketing-acceptance.log</code></td><td>كل المنتجات ≥5999 كلمة في main المبني (5000 حد أدنى)؛ قبول المتصفح يعدّ 5011–5049 كلمة عربية في قسم الدليل لكل منتج.</td></tr>
+<tr><td><code>S08-16</code></td><td>التحقق من الادعاءات التجارية</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-CLAIM-VERIFICATION.csv</code> <code>evidence/tests/product-tests.log</code></td><td>25 ادعاءً/سطر تحقق: VERIFIED AVAILABLE=12، NOT VERIFIED=3، LIMITED=2، CONFIGURATION DEPENDENT=4، UNSUPPORTED=4؛ الحدود والإتاحة مصرّح بها.</td></tr>
+<tr><td><code>S08-17</code></td><td>تحسين صفحات القطاعات</td><td><span class="pill st-PASS">PASS</span></td><td><code>SECTOR-OPTIMIZATION.csv</code></td><td>مراجعة 6 مسارات قطاعية؛ 5 عُدّلت عناوين/H1/وصف و1 KEEP مبرر.</td></tr>
+<tr><td><code>S08-18</code></td><td>تحسين الحلول والخدمات</td><td><span class="pill st-PASS">PASS</span></td><td><code>SECTOR-OPTIMIZATION.csv</code> <code>CONVERSION-COPY-REGISTER.csv</code></td><td>/solutions/ و/services/ روجعت؛ H1 الخدمات يضمّن «استشارات حوكمة الذكاء الاصطناعي وورش العمل».</td></tr>
+<tr><td><code>S08-19</code></td><td>تحسين مركز المعرفة</td><td><span class="pill st-PASS">PASS</span></td><td><code>KNOWLEDGE-BLOG-OPTIMIZATION.csv</code></td><td>34 مدخلًا (مركز + /docs/) روجعت؛ 11 تغييرًا في العنوان/الوصف/H1/المحتوى.</td></tr>
+<tr><td><code>S08-20</code></td><td>تحسين المقالات</td><td><span class="pill st-PASS">PASS</span></td><td><code>KNOWLEDGE-BLOG-OPTIMIZATION.csv</code> <code>TITLE-OPTIMIZATION-REGISTER.csv</code> <code>DESCRIPTION-OPTIMIZATION-REGISTER.csv</code></td><td>33 مقالًا معرفيًا روجعت؛ تحسينات metadata وإزالة الصيغ المتكررة.</td></tr>
+<tr><td><code>S08-21</code></td><td>تحسين الوثائق العامة</td><td><span class="pill st-PASS">PASS</span></td><td><code>DOCUMENTATION-OPTIMIZATION.csv</code></td><td>22 مسار وثائق/مختبر/موارد روجعت؛ 5 تغييرات metadata/H1/محتوى.</td></tr>
+<tr><td><code>S08-22</code></td><td>تحسين أدلة المختبر العامة</td><td><span class="pill st-PASS">PASS</span></td><td><code>DOCUMENTATION-OPTIMIZATION.csv</code> <code>evidence/tests/seo-verify.log</code></td><td>14 دليل مختبر عامًا ضمن 83 صفحة؛ لا تغيير وظائف المختبر؛ اختبار الأمان وقبول المنتجات PASS.</td></tr>
+<tr><td><code>S08-23</code></td><td>تحسين صفحة الأسعار</td><td><span class="pill st-PASS">PASS</span></td><td><code>CONVERSION-COPY-REGISTER.csv</code> <code>PRODUCT-CLAIM-VERIFICATION.csv</code></td><td>KEEP: الأسعار 488/1999 والشروط غير المعتمدة كما هي؛ لا تعديل تجاري.</td></tr>
+<tr><td><code>S08-24</code></td><td>تحسين Titles</td><td><span class="pill st-PASS">PASS</span></td><td><code>TITLE-OPTIMIZATION-REGISTER.csv</code> <code>AFTER-AUDIT.json</code></td><td>16 عنوانًا محسّنًا؛ 83 عنوانًا فريدًا؛ 0 تحذير طول/كلمة مفتاحية في العنوان.</td></tr>
+<tr><td><code>S08-25</code></td><td>تحسين Descriptions</td><td><span class="pill st-PASS">PASS</span></td><td><code>DESCRIPTION-OPTIMIZATION-REGISTER.csv</code> <code>AFTER-AUDIT.json</code></td><td>16 وصفًا محسّنًا؛ 0 تكرار؛ الطول 120–158؛ 0 تحذير طول.</td></tr>
+<tr><td><code>S08-26</code></td><td>تحسين Heading Architecture</td><td><span class="pill st-PASS">PASS</span></td><td><code>HEADING-VALIDATION.csv</code> <code>AFTER-AUDIT.json</code></td><td>14 H1 محسّن؛ 83/83 H1 واحد وتسلسل سليم؛ تحذيران ناعمان H1 تصميميان مقبولان.</td></tr>
+<tr><td><code>S08-27</code></td><td>تحسين Search Intent Alignment</td><td><span class="pill st-PASS">PASS</span></td><td><code>VALIDATED-KEYWORD-MAPPING.csv</code> <code>BEFORE-AFTER-PAGE-COMPARISON.csv</code></td><td>كل الصفحات مصنفة intent من السجل؛ التحقق الخارجي لـSERP غير متاح ومُعلن.</td></tr>
+<tr><td><code>S08-28</code></td><td>تحسين Semantic Coverage</td><td><span class="pill st-PASS">PASS</span></td><td><code>SEMANTIC-CONTENT-GAPS.csv</code> <code>CONTENT-IMPROVEMENT-REGISTER.csv</code></td><td>7 فجوات محتوى مغلقة (رئيسية، 5 منتجات، Kernel)؛ Kernel 210→482 كلمة.</td></tr>
+<tr><td><code>S08-29</code></td><td>معالجة التكرار الضار</td><td><span class="pill st-PASS">PASS</span></td><td><code>CONTENT-DUPLICATION-REGISTER.csv</code> <code>CANNIBALIZATION-REVIEW.csv</code></td><td>14 صف تكرار/تشابه روجعت؛ لا تكرار عناوين/أوصاف؛ 0 Cannibalization مؤكد.</td></tr>
+<tr><td><code>S08-30</code></td><td>تحسين الإجابات المباشرة</td><td><span class="pill st-PASS">PASS</span></td><td><code>AEO-ANSWER-COVERAGE.csv</code> <code>src/data/product-answer-briefs.ts</code> <code>VISUAL-REGRESSION.json</code></td><td>40 إجابة مباشرة جديدة (5 منتجات × 8) + وحدات إجابة/FAQ قائمة؛ #answer-brief ظاهر في 10 لقطات متصفح.</td></tr>
+<tr><td><code>S08-31</code></td><td>مراجعة أسئلة AEO</td><td><span class="pill st-PASS">PASS</span></td><td><code>AEO-ANSWER-COVERAGE.csv</code> <code>DEFERRED-GAPS-REGISTER.csv</code></td><td>100 سؤالًا: 50 إجابة عربية مباشرة + 50 مكافئة بالعربية؛ لا نسخة إنجليزية مستقلة (SEO08-05).</td></tr>
+<tr><td><code>S08-32</code></td><td>تحسين جاهزية GEO</td><td><span class="pill st-PASS">PASS</span></td><td><code>GEO-CITATION-READINESS.csv</code> <code>BEFORE-AFTER-PAGE-COMPARISON.csv</code></td><td>83 صفحة مُقيّمة، المتوسط 60.3؛ التوزيع {&quot;WEAK&quot;:36,&quot;DEVELOPING&quot;:8,&quot;READY&quot;:39}؛ 30 FAQPage @id أُضيفت.</td></tr>
+<tr><td><code>S08-33</code></td><td>التحقق من المصادر التنظيمية</td><td><span class="pill st-PARTIAL">PARTIAL</span></td><td><code>REGULATORY-CLAIM-REGISTER.csv</code></td><td>91 جملة/إشارة روجعت؛ 0 Riskية/ادعاء مطلق؛ التحقق القانوني المتخصص غير منفّذ.</td></tr>
+<tr><td><code>S08-34</code></td><td>تحسين إشارات المصداقية الحقيقية</td><td><span class="pill st-PASS">PASS</span></td><td><code>src/pages/authors/[author].astro</code> <code>PRODUCT-CLAIM-VERIFICATION.csv</code> <code>REGULATORY-CLAIM-REGISTER.csv</code></td><td>لا شهادات/سير مختلقة؛ صفحات المؤلف/الثقة تُصرّح بالحدود؛ الإشارات مبنية على أدلة قائمة.</td></tr>
+<tr><td><code>S08-35</code></td><td>التحقق من Structured Data</td><td><span class="pill st-PASS">PASS</span></td><td><code>STRUCTURED-DATA-VALIDATION.json</code></td><td>83 صفحة، 113 كتلة، 0 parse errors، 0 missing @id؛ 30 FAQPage @id أُضيفت.</td></tr>
+<tr><td><code>S08-36</code></td><td>تحسين Media SEO</td><td><span class="pill st-PARTIAL">PARTIAL</span></td><td><code>MEDIA-SEO-REGISTER.csv</code> <code>DEFERRED-GAPS-REGISTER.csv</code></td><td>8 أصول روجعت؛ Alt/أبعاد/تحميل سليمة؛ 0 تعديل أصل؛ OG 1303×1207/904KB مؤجل (SEO08-06).</td></tr>
+<tr><td><code>S08-37</code></td><td>معالجة الروابط المتأثرة</td><td><span class="pill st-PASS">PASS</span></td><td><code>INTERNAL-LINK-OPPORTUNITIES.csv</code> <code>evidence/tests/seo-verify.log</code> <code>evidence/tests/test-links.log</code></td><td>1187 رابطًا، 0 مكسور، 0 رابط إلى مصدر تحويل، 509 تحويلًا، 83/83 استجابة 200.</td></tr>
+<tr><td><code>S08-38</code></td><td>تحسين أساس CTR</td><td><span class="pill st-PASS">PASS</span></td><td><code>CTR-CHANGE-REGISTER.csv</code> <code>TITLE-OPTIMIZATION-REGISTER.csv</code> <code>DESCRIPTION-OPTIMIZATION-REGISTER.csv</code></td><td>16 عنوانًا +16 وصفًا مُحسّنين؛ 27 صف CTR؛ لا ادعاء تحسن CTR دون إعادة زحف وقياس.</td></tr>
+<tr><td><code>S08-39</code></td><td>تحسين وضوح CTA</td><td><span class="pill st-PASS">PASS</span></td><td><code>CONVERSION-COPY-REGISTER.csv</code> <code>BEFORE-AFTER-PAGE-COMPARISON.csv</code></td><td>تحسين H1/وصف /products/ و/services/ و/contact/؛ CTA وHero الرئيسية والأسعار محفوظة.</td></tr>
+<tr><td><code>S08-40</code></td><td>حماية الكلمات ذات الترتيب الجيد</td><td><span class="pill st-PASS">PASS</span></td><td><code>RANKING-PROTECTION-REGISTER.csv</code></td><td>29 مرشحًا محميًا؛ Firewall تغيير عنوان محكوم مع H1/محتوى محفوظين (SEO08-08)؛ Ledger محفوظ.</td></tr>
+<tr><td><code>S08-41</code></td><td>حماية المحتوى والتصميم</td><td><span class="pill st-PASS">PASS</span></td><td><code>VISUAL-REGRESSION.json</code> <code>evidence/screenshots/</code></td><td>22 فحص متصفح (11 صفحة ×2) 0 فشل؛ 10 فحوص منتجات؛ لا إعادة تصميم ولا تغيير Hero/الحركة.</td></tr>
+<tr><td><code>S08-42</code></td><td>حماية الأداء</td><td><span class="pill st-PASS">PASS</span></td><td><code>PERFORMANCE-REGRESSION.json</code> <code>evidence/tests/perf-verify.log</code></td><td>83 صفحة، 0 فشل ميزانية؛ متوسط HTML gzip 10338→10435.9 بايت (+0.9%)؛ CWV ميداني BLOCKED.</td></tr>
+<tr><td><code>S08-43</code></td><td>حماية المسارات الخاصة</td><td><span class="pill st-PASS">PASS</span></td><td><code>evidence/tests/security-smoke.log</code> <code>evidence/tests/product-marketing-acceptance.log</code></td><td>PASS: 87 مستندًا، Auth/App/Secure Chat/API؛ 5 بوابات مختبر 302+noindex؛ 0 مسار خاص في Sitemap.</td></tr>
+<tr><td><code>S08-44</code></td><td>توسيع On-Page Quality Gate</td><td><span class="pill st-PASS">PASS</span></td><td><code>scripts/seo-onpage-audit.mjs</code> <code>tests/seo-onpage-quality.test.mjs</code> <code>evidence/tests/test-seo.log</code></td><td>بوابة --check مضافة إلى test:seo؛ 38/38 PASS؛ 0 أخطاء مانعة و2 تحذير ناعم موثق.</td></tr>
+<tr><td><code>S08-45</code></td><td>تنفيذ Regression Tests</td><td><span class="pill st-PASS">PASS</span></td><td><code>REGRESSION-TEST-RESULTS.json</code> <code>evidence/tests/</code></td><td>SEO 38/38، Verify 83، Links 9/9، Typecheck 0، Product 143 PASS/2 SKIP، Security/A11y/Browser PASS.</td></tr>
+<tr><td><code>S08-46</code></td><td>مقارنة Before/After</td><td><span class="pill st-PASS">PASS</span></td><td><code>BEFORE-AFTER-PAGE-COMPARISON.csv</code> <code>ONPAGE-SCORECARDS.csv</code></td><td>83 صفحة؛ Rubric متوسط 84.2→90.5؛ Weighted 77.8→80.3؛ 0 صفحة متراجعة.</td></tr>
+<tr><td><code>S08-47</code></td><td>إعداد Scorecards</td><td><span class="pill st-PASS">PASS</span></td><td><code>PRODUCT-ONPAGE-SCORECARDS.json</code> <code>ONPAGE-SCORECARDS.csv</code></td><td>5 بطاقات منتجات + 83 بطاقة موزونة 9 فئات (0–100) مع Evidence Confidence منفصل.</td></tr>
+<tr><td><code>S08-48</code></td><td>إعداد التقرير التفاعلي</td><td><span class="pill st-PASS">PASS</span></td><td><code>SEO-08-INTERACTIVE-REPORT.html</code> <code>evidence/tests/interactive-report-check.json</code></td><td>تقرير HTML عربي RTL بفلاتر بحث ومنتج وقرار ونوع؛ اختُبر على 390 و1440: 0 أخطاء JS، 0 Overflow، الفلاتر تعمل (83→5→44→83).</td></tr>
+<tr><td><code>S08-49</code></td><td>توثيق التغييرات الفعلية</td><td><span class="pill st-PASS">PASS</span></td><td><code>CHANGED-FILES.md</code> <code>PAGE-EXECUTION-REGISTER.csv</code></td><td>قائمة الملفات المعدلة والجديدة والمولدة + قرار كل صفحة.</td></tr>
+<tr><td><code>S08-50</code></td><td>تسليم الأدلة</td><td><span class="pill st-PASS">PASS</span></td><td><code>EVIDENCE-INDEX.json</code> <code>evidence/tests/</code> <code>evidence/screenshots/</code> <code>baseline/baseline-html.tar.gz</code></td><td>فهرس أدلة بالهاش والحجم لكل الملفات واللقطات والسجلات.</td></tr>
+<tr><td><code>S08-51</code></td><td>توثيق النواقص الخارجية</td><td><span class="pill st-PASS">PASS</span></td><td><code>DEFERRED-GAPS-REGISTER.csv</code> <code>REGRESSION-TEST-RESULTS.json</code></td><td>10 نواقص مؤجلة/محجوبة موثقة بأدلة وسبب وخطوة تالية.</td></tr>
+<tr><td><code>S08-52</code></td><td>تسليم SEO-09</td><td><span class="pill st-PASS">PASS</span></td><td><code>SEO-09-EXECUTION-HANDOFF.md</code> <code>INTERNAL-LINK-OPPORTUNITIES.csv</code></td><td>83 صفحة مع الملكية والعناقيد وربط المنتجات والروابط والعمق والمراسي والأولويات وحماية الترتيب.</td></tr>
+<tr><td><code>S08-53</code></td><td>عدم اختلاق البيانات</td><td><span class="pill st-PASS">PASS</span></td><td><code>DEFERRED-GAPS-REGISTER.csv</code> <code>REGRESSION-TEST-RESULTS.json</code></td><td>لا أرقام بحث/ترتيب/تحويلات/Backlinks مختلقة؛ كل غير المتحقق موسوم UNKNOWN/BLOCKED.</td></tr>
+<tr><td><code>S08-54</code></td><td>عدم تغيير الوظائف التجارية أو الأمنية</td><td><span class="pill st-PASS">PASS</span></td><td><code>CHANGED-FILES.md</code> <code>evidence/tests/product-tests.log</code> <code>evidence/tests/security-smoke.log</code></td><td>لا تغيير في منطق المختبر/التسعير/الأمان؛ اختبارات المنتج والأمان PASS.</td></tr>
+<tr><td><code>S08-55</code></td><td>عدم تنفيذ تغييرات خارجية غير مصرح بها</td><td><span class="pill st-PASS">PASS</span></td><td><code>git status (uncommitted)</code> <code>CHANGED-FILES.md</code></td><td>لا commit/push/deploy ولا DNS/Cloudflare/Render/Neon/GSC mutations؛ العمل محلي فقط.</td></tr></tbody></table></div></details>
+</section>
+
+<section id="deferred">
+  <h2>النواقص المؤجلة والمحجوبة</h2>
+  <div class="table-wrap"><table style="min-width:860px"><thead><tr><th>#</th><th>البند</th><th>الحالة</th><th>الدليل/السبب</th><th>الخطوة التالية</th></tr></thead><tbody><tr><td><code>SEO08-01</code></td><td>Search Volume / CPC / KD external data</td><td><span class="pill st-BLOCKED">BLOCKED</span></td><td>OpenSEO list_projects=[]؛ Ahrefs insufficient plan؛ Semrush غير متصل؛ Google Keyword Planner/Trends غير متاحين ببيانات حية</td><td>يبقى UNKNOWN ولا يُستنتج من ظهور GSC</td></tr>
+<tr><td><code>SEO08-02</code></td><td>Backlinks and organic conversions</td><td><span class="pill st-BLOCKED">BLOCKED</span></td><td>لا مصدر backlinks موثوق؛ PostHog Default غير مثبت لـBRIGHT AI (ingested_event=false)؛ GA4 غير متاح</td><td>يتطلب ربطًا موثقًا وتحققًا من الهوية</td></tr>
+<tr><td><code>SEO08-03</code></td><td>Field Core Web Vitals</td><td><span class="pill st-BLOCKED">BLOCKED</span></td><td>لا بيانات ميدانية؛ فحص الأداء المحلي يغطي الميزانية المباشرة فقط</td><td>لا يُعاد تسميته كـCWV</td></tr>
+<tr><td><code>SEO08-04</code></td><td>Production deploy / recrawl / ranking / CTR / conversions</td><td><span class="pill st-NOT">NOT RUN — OUT OF SCOPE</span></td><td>SEO-08 محلي فقط (ممنوع commit/push/deploy/فهرسة)</td><td>الحالة: LOCAL IMPLEMENTATION ONLY</td></tr>
+<tr><td><code>SEO08-05</code></td><td>English-language answer parity for Q051–Q100</td><td><span class="pill st-PARTIAL">PARTIAL</span></td><td>الإجابات الجوهرية لصفحات المنتجات متاحة بالعربية عبر #answer-brief؛ لا نسخة إنجليزية مستقلة ولا صفحات EN</td><td>50 سؤالًا إنجليزيًا مغطى مكافئًا بالعربية في AEO-ANSWER-COVERAGE.csv</td></tr>
+<tr><td><code>SEO08-06</code></td><td>OG image dimensions/weight</td><td><span class="pill st-DEFERRED">DEFERRED</span></td><td>/images/brightai-logo.png بقياس 1303x1207 وحجم 904KB بينما 1200x630 أخف للمشاركة؛ تغيير الأصل البصري خارج نطاق On-Page/لا إعادة تصميم</td><td>يُعرض كفرصة Media في SEO-09/تحسين أصول لاحق بموافقة</td></tr>
+<tr><td><code>SEO08-07</code></td><td>Pilot and production availability for AIGAS products</td><td><span class="pill st-NOT">NOT VERIFIED</span></td><td>readinessManifest.pilot/production = null؛ pages تعرض demo فقط</td><td>قرار مالك موثق ونطاق تقييم</td></tr>
+<tr><td><code>SEO08-08</code></td><td>Firewall title shortened (controlled) after ranking protection review</td><td><span class="pill st-MONITOR">MONITOR</span></td><td>عنوان /products/firewall/ أزال «للمنشآت السعودية» وأبقى «جدار حماية الذكاء الاصطناعي | AIGAS Firewall»؛ H1 والمحتوى الأساسي محفوظان</td><td>مراقبة GSC بعد النشر</td></tr>
+<tr><td><code>SEO08-09</code></td><td>Weak main-content internal links / depth</td><td><span class="pill st-OPEN">OPEN — SEO-09</span></td><td>/terms/ بلا روابط واردة من main (متاح عبر التذييل)؛ /authors/* عمق 4؛ /trust/ /compliance/ /privacy/ /data-handling/ عمق 3</td><td>INTERNAL-LINK-OPPORTUNITIES.csv وSEO-09-EXECUTION-HANDOFF.md</td></tr>
+<tr><td><code>SEO08-10</code></td><td>Two accepted soft H1 keyword warnings</td><td><span class="pill st-ACCEPTED">ACCEPTED — KEEP</span></td><td>الرئيسية: H1 سينمائي محمي؛ /compliance/: H1 يجيب اختبار التركيب «حوكمة الذكاء الاصطناعي» والكلمة المركبة «حوكمة ومتطلبات الذكاء الاصطناعي» في العنوان والوصف</td><td>لا إجراء؛ تحذير ناعم غير مانع</td></tr></tbody></table></div>
+</section>
+
+<footer>SEO-08 — BRIGHTAI / AIGAS · محلي فقط · لا نشر ولا تغيير إنتاجي أو GSC · التفاصيل في SEO-08-MASTER-ONPAGE-REPORT.md وEVIDENCE-INDEX.json.</footer>
+</div>
+<script>
+(() => {
+  const search = document.getElementById('search');
+  const product = document.getElementById('filter-product');
+  const decision = document.getElementById('filter-decision');
+  const type = document.getElementById('filter-type');
+  const rows = [...document.querySelectorAll('#pageRows tr')];
+  const count = document.getElementById('resultCount');
+  const empty = document.getElementById('emptyState');
+  const reset = document.getElementById('resetFilters');
+  const normalize = s => (s || '').trim().toLowerCase();
+  function apply() {
+    const q = normalize(search.value);
+    let shown = 0;
+    for (const row of rows) {
+      const hay = normalize(row.textContent + ' ' + row.dataset.slug);
+      const ok = (!q || hay.includes(q)) && (!product.value || row.dataset.product === product.value) && (!decision.value || row.dataset.decision === decision.value) && (!type.value || row.dataset.type === type.value);
+      row.hidden = !ok; row.style.display = ok ? '' : 'none';
+      if (ok) shown += 1;
+    }
+    count.textContent = 'يعرض ' + shown + ' من ' + rows.length + ' صفحة';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  search.addEventListener('input', apply);
+  product.addEventListener('change', apply);
+  decision.addEventListener('change', apply);
+  type.addEventListener('change', apply);
+  reset.addEventListener('click', () => { search.value = ''; product.value = ''; decision.value = ''; type.value = ''; apply(); search.focus(); });
+  apply();
+})();
+</script>
+</body>
+</html>

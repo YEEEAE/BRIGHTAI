@@ -1,0 +1,82 @@
+{
+  "method": "main-content whitespace tokens from built HTML dist/client via scripts/seo-onpage-audit.mjs; Arabic editorial minimum 5000 per product page",
+  "generatedAt": "2026-12-27T01:48:19.774Z",
+  "source": "dist/client/**/index.html (built from working tree)",
+  "products": {
+    "firewall": {
+      "path": "/products/firewall/",
+      "beforeWords": 5900,
+      "afterWords": 6374,
+      "delta": 474,
+      "minimumRequired": 5000,
+      "status": "PASS",
+      "h2": 17,
+      "h3": 50,
+      "faqEntries": 4,
+      "answerBriefAdded": true,
+      "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+      "h1": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي كل طلب يمر عبر سياسة واضحة",
+      "primaryKeyword": "جدار حماية الذكاء الاصطناعي"
+    },
+    "risk-engine": {
+      "path": "/products/risk-engine/",
+      "beforeWords": 5599,
+      "afterWords": 6055,
+      "delta": 456,
+      "minimumRequired": 5000,
+      "status": "PASS",
+      "h2": 18,
+      "h3": 41,
+      "faqEntries": 3,
+      "answerBriefAdded": true,
+      "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+      "h1": "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي المخاطر ليست مجهولة عندما تستطيع قياسها",
+      "primaryKeyword": "إدارة مخاطر الذكاء الاصطناعي"
+    },
+    "human-gate": {
+      "path": "/products/human-gate/",
+      "beforeWords": 5532,
+      "afterWords": 5999,
+      "delta": 467,
+      "minimumRequired": 5000,
+      "status": "PASS",
+      "h2": 19,
+      "h3": 42,
+      "faqEntries": 2,
+      "answerBriefAdded": true,
+      "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+      "h1": "AIGAS Human Gate · الرقابة البشرية عندما يصبح القرار مهمًا، يتدخل الإنسان",
+      "primaryKeyword": "الرقابة البشرية"
+    },
+    "ledger": {
+      "path": "/products/ledger/",
+      "beforeWords": 5793,
+      "afterWords": 6258,
+      "delta": 465,
+      "minimumRequired": 5000,
+      "status": "PASS",
+      "h2": 19,
+      "h3": 47,
+      "faqEntries": 4,
+      "answerBriefAdded": true,
+      "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "h1": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه",
+      "primaryKeyword": "سجل تدقيق الذكاء الاصطناعي"
+    },
+    "secure-chat": {
+      "path": "/products/secure-chat/",
+      "beforeWords": 5715,
+      "afterWords": 6166,
+      "delta": 451,
+      "minimumRequired": 5000,
+      "status": "PASS",
+      "h2": 19,
+      "h3": 35,
+      "faqEntries": 3,
+      "answerBriefAdded": true,
+      "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+      "h1": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية ذكاء اصطناعي يعمل داخل حدود مؤسستك",
+      "primaryKeyword": "محادثة ذكاء اصطناعي مؤسسية"
+    }
+  }
+}

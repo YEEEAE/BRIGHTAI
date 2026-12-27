@@ -36,13 +36,14 @@ const collection = {
       '@type': 'ListItem',
       position: index + 1,
       name,
-      url: new URL(guidePath(slug), Astro.site).href,
+      url: new URL(guidePath(slug), 'https://brightai.live').href,
     })),
   },
 };
 const faqSchema = faqs.length ? {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: faqs.map(item => ({
     '@type': 'Question', name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer },

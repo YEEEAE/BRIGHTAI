@@ -1,0 +1,850 @@
+{
+  "phase": "SEO-08",
+  "generatedAt": "2026-12-27T01:57:43.395Z",
+  "scope": "Audit/SEO-MASTER/SEO-08 (local evidence set; no secrets; no external mutations)",
+  "summary": {
+    "totalFilesExcludingIndex": 99,
+    "totalBytes": 9522853,
+    "categories": {
+      "deliverable": 42,
+      "baseline": 1,
+      "evidence": 56
+    },
+    "requiredDeliverables": 40,
+    "missingRequired": [],
+    "screenshots": 44,
+    "testLogs": 12
+  },
+  "requiredDeliverables": [
+    {
+      "file": "SEO-08-EXECUTIVE-SUMMARY.md",
+      "exists": true,
+      "bytes": 5246
+    },
+    {
+      "file": "SEO-08-MASTER-ONPAGE-REPORT.md",
+      "exists": true,
+      "bytes": 10712
+    },
+    {
+      "file": "SEO-08-INTERACTIVE-REPORT.html",
+      "exists": true,
+      "bytes": 104343
+    },
+    {
+      "file": "BASELINE-FREEZE.json",
+      "exists": true,
+      "bytes": 718207
+    },
+    {
+      "file": "SEO-07-GAP-CLOSURE.json",
+      "exists": true,
+      "bytes": 1797
+    },
+    {
+      "file": "SEO-06-INHERITED-GAPS.json",
+      "exists": true,
+      "bytes": 2823
+    },
+    {
+      "file": "SEO-05-INHERITED-GAPS.json",
+      "exists": true,
+      "bytes": 2169
+    },
+    {
+      "file": "SITEWIDE-ONPAGE-AUDIT.csv",
+      "exists": true,
+      "bytes": 76604
+    },
+    {
+      "file": "PAGE-EXECUTION-REGISTER.csv",
+      "exists": true,
+      "bytes": 26882
+    },
+    {
+      "file": "VALIDATED-KEYWORD-MAPPING.csv",
+      "exists": true,
+      "bytes": 22185
+    },
+    {
+      "file": "CANNIBALIZATION-REVIEW.csv",
+      "exists": true,
+      "bytes": 22459
+    },
+    {
+      "file": "TITLE-OPTIMIZATION-REGISTER.csv",
+      "exists": true,
+      "bytes": 30215
+    },
+    {
+      "file": "DESCRIPTION-OPTIMIZATION-REGISTER.csv",
+      "exists": true,
+      "bytes": 60344
+    },
+    {
+      "file": "HEADING-VALIDATION.csv",
+      "exists": true,
+      "bytes": 15879
+    },
+    {
+      "file": "SEMANTIC-CONTENT-GAPS.csv",
+      "exists": true,
+      "bytes": 20527
+    },
+    {
+      "file": "CONTENT-IMPROVEMENT-REGISTER.csv",
+      "exists": true,
+      "bytes": 2376
+    },
+    {
+      "file": "PRODUCT-CONTENT-WORD-COUNTS.json",
+      "exists": true,
+      "bytes": 3290
+    },
+    {
+      "file": "PRODUCT-CLAIM-VERIFICATION.csv",
+      "exists": true,
+      "bytes": 8732
+    },
+    {
+      "file": "PRODUCT-ONPAGE-SCORECARDS.json",
+      "exists": true,
+      "bytes": 8029
+    },
+    {
+      "file": "SECTOR-OPTIMIZATION.csv",
+      "exists": true,
+      "bytes": 3744
+    },
+    {
+      "file": "KNOWLEDGE-BLOG-OPTIMIZATION.csv",
+      "exists": true,
+      "bytes": 21052
+    },
+    {
+      "file": "DOCUMENTATION-OPTIMIZATION.csv",
+      "exists": true,
+      "bytes": 6821
+    },
+    {
+      "file": "AEO-ANSWER-COVERAGE.csv",
+      "exists": true,
+      "bytes": 44522
+    },
+    {
+      "file": "GEO-CITATION-READINESS.csv",
+      "exists": true,
+      "bytes": 29809
+    },
+    {
+      "file": "REGULATORY-CLAIM-REGISTER.csv",
+      "exists": true,
+      "bytes": 42481
+    },
+    {
+      "file": "STRUCTURED-DATA-VALIDATION.json",
+      "exists": true,
+      "bytes": 27251
+    },
+    {
+      "file": "MEDIA-SEO-REGISTER.csv",
+      "exists": true,
+      "bytes": 1581
+    },
+    {
+      "file": "INTERNAL-LINK-OPPORTUNITIES.csv",
+      "exists": true,
+      "bytes": 37319
+    },
+    {
+      "file": "CTR-CHANGE-REGISTER.csv",
+      "exists": true,
+      "bytes": 24403
+    },
+    {
+      "file": "CONVERSION-COPY-REGISTER.csv",
+      "exists": true,
+      "bytes": 5339
+    },
+    {
+      "file": "CONTENT-DUPLICATION-REGISTER.csv",
+      "exists": true,
+      "bytes": 6032
+    },
+    {
+      "file": "RANKING-PROTECTION-REGISTER.csv",
+      "exists": true,
+      "bytes": 14644
+    },
+    {
+      "file": "BEFORE-AFTER-PAGE-COMPARISON.csv",
+      "exists": true,
+      "bytes": 139441
+    },
+    {
+      "file": "PERFORMANCE-REGRESSION.json",
+      "exists": true,
+      "bytes": 21247
+    },
+    {
+      "file": "VISUAL-REGRESSION.json",
+      "exists": true,
+      "bytes": 16801
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "exists": true,
+      "bytes": 5733
+    },
+    {
+      "file": "CHANGED-FILES.md",
+      "exists": true,
+      "bytes": 2566
+    },
+    {
+      "file": "DEFERRED-GAPS-REGISTER.csv",
+      "exists": true,
+      "bytes": 2827
+    },
+    {
+      "file": "SEO-08-ACCEPTANCE.json",
+      "exists": true,
+      "bytes": 20806
+    },
+    {
+      "file": "SEO-09-EXECUTION-HANDOFF.md",
+      "exists": true,
+      "bytes": 51487
+    }
+  ],
+  "keyEvidence": {
+    "baseline": "baseline/baseline-html.tar.gz (86 HTML artifacts) + BASELINE-FREEZE.json",
+    "afterAudit": "AFTER-AUDIT.json (0 blocking, 2 soft warnings)",
+    "tests": "evidence/tests/ (test-seo.log, seo-verify.log, test-links.log, typecheck.log, perf-verify.log, product-tests.log, product-marketing-acceptance.log, security-smoke.log, accessibility-smoke.log, browser-check.*, interactive-report-check.json)",
+    "browserScreenshots": "evidence/screenshots/ (22 public-page screenshots + 2 interactive report screenshots)",
+    "productAcceptanceScreenshots": "evidence/product-acceptance/ (10 product screenshots)",
+    "structuredData": "STRUCTURED-DATA-VALIDATION.json",
+    "seo09": "SEO-09-EXECUTION-HANDOFF.md"
+  },
+  "files": [
+    {
+      "path": "AEO-ANSWER-COVERAGE.csv",
+      "category": "deliverable",
+      "bytes": 44522,
+      "rows": 100,
+      "sha256": "b812542f027ceb2e1052aaa1a4fb0fa68df3ea2075d016e3ce29c9069babf5e9"
+    },
+    {
+      "path": "AFTER-AUDIT.json",
+      "category": "deliverable",
+      "bytes": 720571,
+      "sha256": "efe99350d3831969bd7c4c17be1a19ba77984f2183d396bd889caf6b6c3c3e9a"
+    },
+    {
+      "path": "baseline/baseline-html.tar.gz",
+      "category": "baseline",
+      "bytes": 708609,
+      "sha256": "d1a6921a25dc49085844b9ef9fe643b434ab3fe1ed86736b27bcaf246bc7bad2"
+    },
+    {
+      "path": "BASELINE-FREEZE.json",
+      "category": "deliverable",
+      "bytes": 718207,
+      "sha256": "c5b8e510ae23211974e1494221f2445f2d3d68eb00b29362538dba89296ce8b2"
+    },
+    {
+      "path": "BEFORE-AFTER-PAGE-COMPARISON.csv",
+      "category": "deliverable",
+      "bytes": 139441,
+      "rows": 83,
+      "sha256": "2b8e6d2f10b8fc36c754346f34ac0cbaca6700902b4487f7cf959afbd0430a2d"
+    },
+    {
+      "path": "CANNIBALIZATION-REVIEW.csv",
+      "category": "deliverable",
+      "bytes": 22459,
+      "rows": 30,
+      "sha256": "5617a479b339faa1398b5ce0f1b551c40367a0f1d1da66ec4efc46c8cc15a7c3"
+    },
+    {
+      "path": "CHANGED-FILES.md",
+      "category": "deliverable",
+      "bytes": 2566,
+      "sha256": "ec5e6fd1af59a389ada467bc1fc51966d2f0bc2ffefbc317c2103140951d3531"
+    },
+    {
+      "path": "CONTENT-DUPLICATION-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 6032,
+      "rows": 14,
+      "sha256": "1641e0c20ae71e0b528c12ca78a5addc9a5d715947f2ea49b31f0da72fc7b3b1"
+    },
+    {
+      "path": "CONTENT-IMPROVEMENT-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 2376,
+      "rows": 7,
+      "sha256": "232959a99e0f419167839129f83afc7c22d52f58955f6b71a212b930f7f2a0f5"
+    },
+    {
+      "path": "CONVERSION-COPY-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 5339,
+      "rows": 10,
+      "sha256": "4dd5a87244302c2f7e419be08373ac29d4259afd8c7856b837468680d9fc6a89"
+    },
+    {
+      "path": "CTR-CHANGE-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 24403,
+      "rows": 27,
+      "sha256": "345b39e7603057af30cc0bae6150b80cf9ff22a2e26b22d532691a8ef49f5478"
+    },
+    {
+      "path": "DEFERRED-GAPS-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 2827,
+      "rows": 10,
+      "sha256": "acd168e78aff2bd79b6e2c33768088e1f6462b8b012fbfa9d731d4c01c510d88"
+    },
+    {
+      "path": "DESCRIPTION-OPTIMIZATION-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 60344,
+      "rows": 83,
+      "sha256": "79346602f2fa5297a0ebe0f07c6a523ee244f23f2f3e8c99f6ad13f04338f359"
+    },
+    {
+      "path": "DOCUMENTATION-OPTIMIZATION.csv",
+      "category": "deliverable",
+      "bytes": 6821,
+      "rows": 22,
+      "sha256": "4cf9ea49644d959aae986045ccbd45e3f04dec3a775a12669e92c16c53aa3b8e"
+    },
+    {
+      "path": "evidence/product-acceptance/firewall-1440.png",
+      "category": "evidence",
+      "bytes": 186435,
+      "sha256": "f948df2f5b1f866d287c37d09fc7d8b364616e60337b283946465409d93da478"
+    },
+    {
+      "path": "evidence/product-acceptance/firewall-390.png",
+      "category": "evidence",
+      "bytes": 107408,
+      "sha256": "0cb8cf6ed6df195757b76b7e65560929e84a4667220ce0a8991ad0a69926c0b8"
+    },
+    {
+      "path": "evidence/product-acceptance/firewall-workbench-1440.png",
+      "category": "evidence",
+      "bytes": 186435,
+      "sha256": "f948df2f5b1f866d287c37d09fc7d8b364616e60337b283946465409d93da478"
+    },
+    {
+      "path": "evidence/product-acceptance/firewall-workbench-390.png",
+      "category": "evidence",
+      "bytes": 107238,
+      "sha256": "2c8c463ab2b3a474e9aff704bf09073812fa1ecf4d2a71c62c40156b16ce0fc9"
+    },
+    {
+      "path": "evidence/product-acceptance/human-gate-1440.png",
+      "category": "evidence",
+      "bytes": 184043,
+      "sha256": "6758f078abcaa419c66a040216f0782d79bc5b905ca86e65428ff980b315ef7e"
+    },
+    {
+      "path": "evidence/product-acceptance/human-gate-390.png",
+      "category": "evidence",
+      "bytes": 101122,
+      "sha256": "f46a96a3666bb12a8b5e88e05528155825a3822843e4ce5b4cc44a8579bbeac2"
+    },
+    {
+      "path": "evidence/product-acceptance/human-gate-workbench-1440.png",
+      "category": "evidence",
+      "bytes": 184031,
+      "sha256": "5aca125f9789d896d6c67b13e687bec2aa9b21a3fcbddf5e15f89541fb160a8a"
+    },
+    {
+      "path": "evidence/product-acceptance/human-gate-workbench-390.png",
+      "category": "evidence",
+      "bytes": 101122,
+      "sha256": "f46a96a3666bb12a8b5e88e05528155825a3822843e4ce5b4cc44a8579bbeac2"
+    },
+    {
+      "path": "evidence/product-acceptance/ledger-1440.png",
+      "category": "evidence",
+      "bytes": 159709,
+      "sha256": "279d2da6f1a4ab0003320a314f1481c5b86e0ef8d8051d2c6acedd87db79bd0b"
+    },
+    {
+      "path": "evidence/product-acceptance/ledger-390.png",
+      "category": "evidence",
+      "bytes": 95128,
+      "sha256": "c772ffcc343e886b4366517d24751eec7348a4481862b86e68405d5b79a543c1"
+    },
+    {
+      "path": "evidence/product-acceptance/ledger-workbench-1440.png",
+      "category": "evidence",
+      "bytes": 79246,
+      "sha256": "14c8ccea5496ef6ccb3d275ea05dc3683449322d9de847df919a2b76ea7b95c5"
+    },
+    {
+      "path": "evidence/product-acceptance/ledger-workbench-390.png",
+      "category": "evidence",
+      "bytes": 95128,
+      "sha256": "c772ffcc343e886b4366517d24751eec7348a4481862b86e68405d5b79a543c1"
+    },
+    {
+      "path": "evidence/product-acceptance/risk-engine-1440.png",
+      "category": "evidence",
+      "bytes": 284066,
+      "sha256": "b48501057084db0f3950e48e61d3efa75d92af5d6bd15ba58863b239a3de2438"
+    },
+    {
+      "path": "evidence/product-acceptance/risk-engine-390.png",
+      "category": "evidence",
+      "bytes": 127117,
+      "sha256": "ab1e00d9ecc826bc2a35d50bcaa533a7abf51ca53f6f8a405813f4d323903189"
+    },
+    {
+      "path": "evidence/product-acceptance/risk-engine-workbench-1440.png",
+      "category": "evidence",
+      "bytes": 118477,
+      "sha256": "788c4c455eaa3315cf760120681eace985a0670ff8355938834503d1e39605dd"
+    },
+    {
+      "path": "evidence/product-acceptance/risk-engine-workbench-390.png",
+      "category": "evidence",
+      "bytes": 78229,
+      "sha256": "7d70bb4c66272be1f135b6bb3d4ed17d86153cda9a0ac5328a2038b92b6baae3"
+    },
+    {
+      "path": "evidence/product-acceptance/secure-chat-1440.png",
+      "category": "evidence",
+      "bytes": 158526,
+      "sha256": "bf577273d135b3ae1c37feeaa9ea8ef47e3acd8a17b40c6b815d7eefd651c264"
+    },
+    {
+      "path": "evidence/product-acceptance/secure-chat-390.png",
+      "category": "evidence",
+      "bytes": 103409,
+      "sha256": "31371df638866068b2faf40144eccb8ab9f946863247445137e71bd5b067c7cb"
+    },
+    {
+      "path": "evidence/product-acceptance/secure-chat-workbench-1440.png",
+      "category": "evidence",
+      "bytes": 82771,
+      "sha256": "30414ba28b32299956b14658b1444fead4af89012dc33c78bcc8243be456e9d6"
+    },
+    {
+      "path": "evidence/product-acceptance/secure-chat-workbench-390.png",
+      "category": "evidence",
+      "bytes": 103409,
+      "sha256": "31371df638866068b2faf40144eccb8ab9f946863247445137e71bd5b067c7cb"
+    },
+    {
+      "path": "evidence/screenshots/home-1440.png",
+      "category": "evidence",
+      "bytes": 328204,
+      "sha256": "be46105704f81efcc6f2facc3222603ca76f10454b7e54dbd24c3625f6b61fa6"
+    },
+    {
+      "path": "evidence/screenshots/home-390.png",
+      "category": "evidence",
+      "bytes": 173066,
+      "sha256": "e378f27eeb5832217fe788b88866f509453cdec46d5c410d48c19efd4209b1be"
+    },
+    {
+      "path": "evidence/screenshots/interactive-report-1440.png",
+      "category": "evidence",
+      "bytes": 174197,
+      "sha256": "fdce97c14a9738d6ad7b8ff191f7fb90f26f142e95175d603f1a163f1258a36d"
+    },
+    {
+      "path": "evidence/screenshots/interactive-report-390.png",
+      "category": "evidence",
+      "bytes": 64316,
+      "sha256": "9f13c2a0424d2c5ef9c738ac2f186ed3a29e1fc70245632eddcf329cb2c55f29"
+    },
+    {
+      "path": "evidence/screenshots/kernel-1440.png",
+      "category": "evidence",
+      "bytes": 168296,
+      "sha256": "6571984f07504689bff32deebf67c678f47ddb0b815c6a1bedd2bfac71f4b653"
+    },
+    {
+      "path": "evidence/screenshots/kernel-390.png",
+      "category": "evidence",
+      "bytes": 99297,
+      "sha256": "697dddbb8b06761e61dc30adb4c4c55ad470e2fcec2c8b5db73904be4de980f5"
+    },
+    {
+      "path": "evidence/screenshots/knowledge-ai-governance-saudi-1440.png",
+      "category": "evidence",
+      "bytes": 172872,
+      "sha256": "4bf2f73ec0f163a9358ca98214ffc2b0ade61b1d97caec03027c14a038d852bc"
+    },
+    {
+      "path": "evidence/screenshots/knowledge-ai-governance-saudi-390.png",
+      "category": "evidence",
+      "bytes": 101211,
+      "sha256": "4acf0fe2bd89fbee64dc77060d60fa8a5f00e787680e60083d2cb1c84e20c6d0"
+    },
+    {
+      "path": "evidence/screenshots/pricing-1440.png",
+      "category": "evidence",
+      "bytes": 160456,
+      "sha256": "cd15ac3f45c637918ddc30045ff86ce0d5353457310188fe8da4ae28775c4cf9"
+    },
+    {
+      "path": "evidence/screenshots/pricing-390.png",
+      "category": "evidence",
+      "bytes": 87986,
+      "sha256": "60d71c850e1fcdd0d3be113aebe1b44ebba79d9d4b4396ef76757feb4087526e"
+    },
+    {
+      "path": "evidence/screenshots/products-1440.png",
+      "category": "evidence",
+      "bytes": 181571,
+      "sha256": "508426a6e0d3c10dd66a831621599cb638b15ffad59899a066d53f9b639255ba"
+    },
+    {
+      "path": "evidence/screenshots/products-390.png",
+      "category": "evidence",
+      "bytes": 91060,
+      "sha256": "a567d5261765831d9126cee46a6c5e44db86b07ff2199182a78c3efc94f5bf66"
+    },
+    {
+      "path": "evidence/screenshots/products-firewall-1440.png",
+      "category": "evidence",
+      "bytes": 186435,
+      "sha256": "f948df2f5b1f866d287c37d09fc7d8b364616e60337b283946465409d93da478"
+    },
+    {
+      "path": "evidence/screenshots/products-firewall-390.png",
+      "category": "evidence",
+      "bytes": 107408,
+      "sha256": "0cb8cf6ed6df195757b76b7e65560929e84a4667220ce0a8991ad0a69926c0b8"
+    },
+    {
+      "path": "evidence/screenshots/products-human-gate-1440.png",
+      "category": "evidence",
+      "bytes": 184043,
+      "sha256": "6758f078abcaa419c66a040216f0782d79bc5b905ca86e65428ff980b315ef7e"
+    },
+    {
+      "path": "evidence/screenshots/products-human-gate-390.png",
+      "category": "evidence",
+      "bytes": 101122,
+      "sha256": "f46a96a3666bb12a8b5e88e05528155825a3822843e4ce5b4cc44a8579bbeac2"
+    },
+    {
+      "path": "evidence/screenshots/products-ledger-1440.png",
+      "category": "evidence",
+      "bytes": 159872,
+      "sha256": "3cacdb88ed5705f0896f21e4b2dcb9b642aac1d1e661fcc7dfb6a3e40f0938dd"
+    },
+    {
+      "path": "evidence/screenshots/products-ledger-390.png",
+      "category": "evidence",
+      "bytes": 95128,
+      "sha256": "c772ffcc343e886b4366517d24751eec7348a4481862b86e68405d5b79a543c1"
+    },
+    {
+      "path": "evidence/screenshots/products-risk-engine-1440.png",
+      "category": "evidence",
+      "bytes": 284066,
+      "sha256": "b48501057084db0f3950e48e61d3efa75d92af5d6bd15ba58863b239a3de2438"
+    },
+    {
+      "path": "evidence/screenshots/products-risk-engine-390.png",
+      "category": "evidence",
+      "bytes": 127117,
+      "sha256": "ab1e00d9ecc826bc2a35d50bcaa533a7abf51ca53f6f8a405813f4d323903189"
+    },
+    {
+      "path": "evidence/screenshots/products-secure-chat-1440.png",
+      "category": "evidence",
+      "bytes": 158526,
+      "sha256": "bf577273d135b3ae1c37feeaa9ea8ef47e3acd8a17b40c6b815d7eefd651c264"
+    },
+    {
+      "path": "evidence/screenshots/products-secure-chat-390.png",
+      "category": "evidence",
+      "bytes": 103409,
+      "sha256": "31371df638866068b2faf40144eccb8ab9f946863247445137e71bd5b067c7cb"
+    },
+    {
+      "path": "evidence/screenshots/solutions-finance-1440.png",
+      "category": "evidence",
+      "bytes": 158661,
+      "sha256": "f775223d72caa99e10c8b6767319de2a695884cc33b2e95a1b13796e43b5853b"
+    },
+    {
+      "path": "evidence/screenshots/solutions-finance-390.png",
+      "category": "evidence",
+      "bytes": 87512,
+      "sha256": "1af6d7642ff909a25aa660c132f6bc1027181663eb65f58646fb648ea6e582e9"
+    },
+    {
+      "path": "evidence/tests/accessibility-smoke.log",
+      "category": "evidence",
+      "bytes": 126912,
+      "sha256": "64f748dbafada57ca9a55b52463139db92dcc3cbc97f4a39e724757f37258f10"
+    },
+    {
+      "path": "evidence/tests/browser-check.stderr.txt",
+      "category": "evidence",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/tests/browser-check.stdout.json",
+      "category": "evidence",
+      "bytes": 35,
+      "sha256": "87be51015054ed414c4fe19ecd4e916fbdd57780b78fd0b95df886cf97bff49d"
+    },
+    {
+      "path": "evidence/tests/interactive-report-check.json",
+      "category": "evidence",
+      "bytes": 1042,
+      "sha256": "8db78dbbc093a4945139e71d5c410384a3d7559f17565069f91606cc5eb1c294"
+    },
+    {
+      "path": "evidence/tests/perf-verify.log",
+      "category": "evidence",
+      "bytes": 41,
+      "sha256": "7626841dc7be8fbeea64f3699be8f51a2eba41693c62f6c68e40bb05e248279f"
+    },
+    {
+      "path": "evidence/tests/product-marketing-acceptance.log",
+      "category": "evidence",
+      "bytes": 878,
+      "sha256": "2fd9f5270d528e0c8d73e24a1ba1b02ea7c31d189a928ce40399d11ba8d78135"
+    },
+    {
+      "path": "evidence/tests/product-tests.log",
+      "category": "evidence",
+      "bytes": 29731,
+      "sha256": "ce5d7fa5b42c9b6e116db6e86b8cdbbc8aa70aa6fa99aed0d4ec45007366054c"
+    },
+    {
+      "path": "evidence/tests/security-smoke.log",
+      "category": "evidence",
+      "bytes": 358,
+      "sha256": "d30753b639410783589aa36956f563d773c4e6ce4590b32fb755731a3c252340"
+    },
+    {
+      "path": "evidence/tests/seo-verify.log",
+      "category": "evidence",
+      "bytes": 7508,
+      "sha256": "71bd58147bc9830808230268af917273c795355de9cbb99e6296f2e48c3328a1"
+    },
+    {
+      "path": "evidence/tests/test-links.log",
+      "category": "evidence",
+      "bytes": 2009,
+      "sha256": "d52ad266b8086d08c8bf6a29f18df373ce5a001671df5d6aa3a22c360396c3b6"
+    },
+    {
+      "path": "evidence/tests/test-seo.log",
+      "category": "evidence",
+      "bytes": 16298,
+      "sha256": "136e002344a375d5c0a260e82bee93fdf654e82f05dd03392a51995aed5d66fc"
+    },
+    {
+      "path": "evidence/tests/typecheck.log",
+      "category": "evidence",
+      "bytes": 6548,
+      "sha256": "130e335dd5dfd2ed20ba40ef722c3dbaf7422ada04ee67f3ad5d078371bd2145"
+    },
+    {
+      "path": "GEO-CITATION-READINESS.csv",
+      "category": "deliverable",
+      "bytes": 29809,
+      "rows": 83,
+      "sha256": "d8f99b94c72fdcbf5bd1dc04de69eee6fce41110412af680bb28b9fd4effaa53"
+    },
+    {
+      "path": "HEADING-VALIDATION.csv",
+      "category": "deliverable",
+      "bytes": 15879,
+      "rows": 83,
+      "sha256": "52e3eff5ca7e6116226c47ff27edb5784480abf30a85446a2f02a643aedfceab"
+    },
+    {
+      "path": "INTERNAL-LINK-OPPORTUNITIES.csv",
+      "category": "deliverable",
+      "bytes": 37319,
+      "rows": 83,
+      "sha256": "1b252f4cb1b3adcb3dca67d3b25406d0e84f466bfbac9e95d20692ce680672bd"
+    },
+    {
+      "path": "KNOWLEDGE-BLOG-OPTIMIZATION.csv",
+      "category": "deliverable",
+      "bytes": 21052,
+      "rows": 34,
+      "sha256": "453f7380eca7cdca06a025828a683837ea8847e05d98f8b97170579c530a24e4"
+    },
+    {
+      "path": "MEDIA-SEO-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 1581,
+      "rows": 8,
+      "sha256": "934526ac5a16827e421ca533c1b3fec11040c10b2090a4a682737df7ba0db86c"
+    },
+    {
+      "path": "ONPAGE-SCORECARDS.csv",
+      "category": "deliverable",
+      "bytes": 34708,
+      "rows": 83,
+      "sha256": "3522a0fb724b503e0033aee9f4e5af6474bb8d3aeaa5bc0e86967c4ed74018f3"
+    },
+    {
+      "path": "PAGE-EXECUTION-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 26882,
+      "rows": 83,
+      "sha256": "cdf9321c7a165ee2d10779bb3f5a97dba191b6ee54ce9bc62f25dc1f1e5902a3"
+    },
+    {
+      "path": "PERFORMANCE-REGRESSION.json",
+      "category": "deliverable",
+      "bytes": 21247,
+      "sha256": "872db0212b4a403155e13119dce5d914b7b31d5d2bd47e011a1a6b87d73bb644"
+    },
+    {
+      "path": "PRODUCT-CLAIM-VERIFICATION.csv",
+      "category": "deliverable",
+      "bytes": 8732,
+      "rows": 25,
+      "sha256": "ad4ba51636d1709bac984c2847568fdf5f6e94a02bf1b232ea3a0b9b3e23a434"
+    },
+    {
+      "path": "PRODUCT-CONTENT-WORD-COUNTS.json",
+      "category": "deliverable",
+      "bytes": 3290,
+      "sha256": "faf49615fd5e3b5c43eab88c18de8f3163249022b906abd97f6c1e72b0e20d67"
+    },
+    {
+      "path": "PRODUCT-ONPAGE-SCORECARDS.json",
+      "category": "deliverable",
+      "bytes": 8029,
+      "sha256": "db73df424ad7c92baaf0dd83e204507b1c18f17f605147b93cc5d1e39e56a75c"
+    },
+    {
+      "path": "RANKING-PROTECTION-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 14644,
+      "rows": 29,
+      "sha256": "d6e815b45d3af59ff8f591dc107526987dbb650f4b2f1a42af3bf63aa7af4a92"
+    },
+    {
+      "path": "REGRESSION-TEST-RESULTS.json",
+      "category": "deliverable",
+      "bytes": 5733,
+      "sha256": "d4990d1d6858cf78472789d15f40445f61fd268917c11cb4e13a6cd5a6d85648"
+    },
+    {
+      "path": "REGULATORY-CLAIM-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 42481,
+      "rows": 91,
+      "sha256": "3ab208510461f9cc66e4f2b62a639d852763296f5433a37f8f82a7a0de8fd8b6"
+    },
+    {
+      "path": "SECTOR-OPTIMIZATION.csv",
+      "category": "deliverable",
+      "bytes": 3744,
+      "rows": 6,
+      "sha256": "d87b2ae0e7f7f8f51f55d9a5134cb7b2c493dc55ce02991df57041be144faacf"
+    },
+    {
+      "path": "SEMANTIC-CONTENT-GAPS.csv",
+      "category": "deliverable",
+      "bytes": 20527,
+      "rows": 83,
+      "sha256": "5448387ee53a19e56e8fd0ac2cec0b78c3b8a02b387fa28006ae18c29b18e875"
+    },
+    {
+      "path": "SEO-05-INHERITED-GAPS.json",
+      "category": "deliverable",
+      "bytes": 2169,
+      "sha256": "5b1fd676c8dd1455f858eb380d9f19a5483476fe273c2e83537f3a4450e26dec"
+    },
+    {
+      "path": "SEO-06-INHERITED-GAPS.json",
+      "category": "deliverable",
+      "bytes": 2823,
+      "sha256": "a7092c3ad642807f9a8188274caf1376583dfa8dd018242fddebdc31851d8709"
+    },
+    {
+      "path": "SEO-07-GAP-CLOSURE.json",
+      "category": "deliverable",
+      "bytes": 1797,
+      "sha256": "cba18bd7f2f341e73bcd1430db77f3c91d632994e438b876ba52329e26c00d60"
+    },
+    {
+      "path": "SEO-08-ACCEPTANCE.json",
+      "category": "deliverable",
+      "bytes": 20806,
+      "sha256": "e7e6d4f05430abc93202b38c7457c3637a3bd18844d3381bb981d941519f83da"
+    },
+    {
+      "path": "SEO-08-EXECUTIVE-SUMMARY.md",
+      "category": "deliverable",
+      "bytes": 5246,
+      "sha256": "e5c685577bb879a68e9db7bb3b6cf110afa47e5bf2c0932f428dc161054b092f"
+    },
+    {
+      "path": "SEO-08-INTERACTIVE-REPORT.html",
+      "category": "deliverable",
+      "bytes": 104343,
+      "sha256": "b75bb7e267e9e81762a5badcb45b6e0700900a376a3f89e40de2e5dc4ab5d10e"
+    },
+    {
+      "path": "SEO-08-MASTER-ONPAGE-REPORT.md",
+      "category": "deliverable",
+      "bytes": 10712,
+      "sha256": "8f056c58132f640b3ef2afb1810633e76a394968e2e33e4f4f40b1df2d029068"
+    },
+    {
+      "path": "SEO-09-EXECUTION-HANDOFF.md",
+      "category": "deliverable",
+      "bytes": 51487,
+      "sha256": "314656f3b0cf6c364c87b6d4778ecc06dc20d44e8f18e4a5daa978414b8c2132"
+    },
+    {
+      "path": "SITEWIDE-ONPAGE-AUDIT.csv",
+      "category": "deliverable",
+      "bytes": 76604,
+      "rows": 86,
+      "sha256": "35c9c1452c3be5c6b542d0dee0898b279c6a4f1dfd07b36a72824a67c01f2aa8"
+    },
+    {
+      "path": "STRUCTURED-DATA-VALIDATION.json",
+      "category": "deliverable",
+      "bytes": 27251,
+      "sha256": "684e4ab80e299518cf122d86c2e7b11ec19d938faeb000e28318951b851878d3"
+    },
+    {
+      "path": "TITLE-OPTIMIZATION-REGISTER.csv",
+      "category": "deliverable",
+      "bytes": 30215,
+      "rows": 83,
+      "sha256": "b363071f336e99af512712324c3a43d50cecae2b278255732f338933cbe8c398"
+    },
+    {
+      "path": "VALIDATED-KEYWORD-MAPPING.csv",
+      "category": "deliverable",
+      "bytes": 22185,
+      "rows": 83,
+      "sha256": "089159dfcdcb2bf848a825db90be7413fe6ffabfe467f3af3d5ed95ef974299e"
+    },
+    {
+      "path": "VISUAL-REGRESSION.json",
+      "category": "deliverable",
+      "bytes": 16801,
+      "sha256": "7084b5c0075193141c5f6c8ddaf966df2266357a324beb48b264b3322a0ef8c2"
+    }
+  ]
+}

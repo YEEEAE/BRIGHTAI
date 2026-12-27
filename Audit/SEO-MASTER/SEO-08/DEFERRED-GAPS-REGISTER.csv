@@ -1,0 +1,11 @@
+﻿id,gap,status,evidence,next_step
+SEO08-01,Search Volume / CPC / KD external data,BLOCKED,OpenSEO list_projects=[]؛ Ahrefs insufficient plan؛ Semrush غير متصل؛ Google Keyword Planner/Trends غير متاحين ببيانات حية,يبقى UNKNOWN ولا يُستنتج من ظهور GSC
+SEO08-02,Backlinks and organic conversions,BLOCKED,لا مصدر backlinks موثوق؛ PostHog Default غير مثبت لـBRIGHT AI (ingested_event=false)؛ GA4 غير متاح,يتطلب ربطًا موثقًا وتحققًا من الهوية
+SEO08-03,Field Core Web Vitals,BLOCKED,لا بيانات ميدانية؛ فحص الأداء المحلي يغطي الميزانية المباشرة فقط,لا يُعاد تسميته كـCWV
+SEO08-04,Production deploy / recrawl / ranking / CTR / conversions,NOT RUN — OUT OF SCOPE,SEO-08 محلي فقط (ممنوع commit/push/deploy/فهرسة),الحالة: LOCAL IMPLEMENTATION ONLY
+SEO08-05,English-language answer parity for Q051–Q100,PARTIAL,الإجابات الجوهرية لصفحات المنتجات متاحة بالعربية عبر #answer-brief؛ لا نسخة إنجليزية مستقلة ولا صفحات EN,50 سؤالًا إنجليزيًا مغطى مكافئًا بالعربية في AEO-ANSWER-COVERAGE.csv
+SEO08-06,OG image dimensions/weight,DEFERRED,/images/brightai-logo.png بقياس 1303x1207 وحجم 904KB بينما 1200x630 أخف للمشاركة؛ تغيير الأصل البصري خارج نطاق On-Page/لا إعادة تصميم,يُعرض كفرصة Media في SEO-09/تحسين أصول لاحق بموافقة
+SEO08-07,Pilot and production availability for AIGAS products,NOT VERIFIED,readinessManifest.pilot/production = null؛ pages تعرض demo فقط,قرار مالك موثق ونطاق تقييم
+SEO08-08,Firewall title shortened (controlled) after ranking protection review,MONITOR,عنوان /products/firewall/ أزال «للمنشآت السعودية» وأبقى «جدار حماية الذكاء الاصطناعي | AIGAS Firewall»؛ H1 والمحتوى الأساسي محفوظان,مراقبة GSC بعد النشر
+SEO08-09,Weak main-content internal links / depth,OPEN — SEO-09,/terms/ بلا روابط واردة من main (متاح عبر التذييل)؛ /authors/* عمق 4؛ /trust/ /compliance/ /privacy/ /data-handling/ عمق 3,INTERNAL-LINK-OPPORTUNITIES.csv وSEO-09-EXECUTION-HANDOFF.md
+SEO08-10,Two accepted soft H1 keyword warnings,ACCEPTED — KEEP,الرئيسية: H1 سينمائي محمي؛ /compliance/: H1 يجيب اختبار التركيب «حوكمة الذكاء الاصطناعي» والكلمة المركبة «حوكمة ومتطلبات الذكاء الاصطناعي» في العنوان والوصف,لا إجراء؛ تحذير ناعم غير مانع

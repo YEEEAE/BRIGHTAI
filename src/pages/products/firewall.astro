@@ -2,6 +2,7 @@
 import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductAnswerBrief from '../../components/ProductAnswerBrief.astro';
 import { Content as FirewallGuide } from '../../content/product-marketing/firewall.md';
 import FaqAnswers from '../../components/FaqAnswers.astro';
 import { faqsFor, faqSchema } from '../../data/paa-faqs';
@@ -36,7 +37,7 @@ const examples = {
 };
 
 ---
-<PageShell title="جدار حماية الذكاء الاصطناعي للمنشآت السعودية | AIGAS Firewall" description="تحكّم في الطلبات والمخرجات التي تمر عبر تطبيقات الذكاء الاصطناعي، واستكشف قرارات الحماية والتنقيح والتصعيد مع AIGAS Firewall." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Firewall' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('firewall')]}>
+<PageShell title="جدار حماية الذكاء الاصطناعي | AIGAS Firewall" description="AIGAS Firewall جدار حماية الذكاء الاصطناعي: يفحص طلبات ومخرجات النماذج وفق سياسة منشأتك ويسجّل قرار الحماية. جرّب المختبر ببيانات اصطناعية وراجع سعر البداية." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Firewall' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('firewall')]}>
   <div class="firewall-marketing">
     <section class="firewall-intro" id="product-details">
       <div>
@@ -156,6 +157,7 @@ const examples = {
     </section>
   </div>
   <GovernanceScenarios product="firewall" />
+  <ProductAnswerBrief slug="firewall" />
 </PageShell>
 
 <script>

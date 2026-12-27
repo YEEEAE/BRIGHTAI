@@ -3,7 +3,7 @@ import PageShell from '../../components/PageShell.astro';
 import { articleStructuredData } from '../../data/structured-data';
 
 export const prerender = true;
-const title = 'ISO 42001 السعودية: نظام إدارة الذكاء الاصطناعي';
+const title = 'ISO/IEC 42001 للمنشآت السعودية: دليل AIMS';
 const description = 'دليل ISO/IEC 42001:2023 للمنشآت السعودية يشرح نظام إدارة الذكاء الاصطناعي، متطلبات AIMS وضوابط Annex A، رحلة الشهادة والفرق عن ISO 27001 وNIST AI RMF.';
 const headline = 'ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟';
 const article = articleStructuredData(headline, description, Astro.url.pathname);
@@ -14,7 +14,7 @@ const faqItems = [
   { q: 'كم يأخذ الحصول على الشهادة؟', a: 'لا توجد مدة واحدة تصلح لكل منشأة. تتغير المدة بحسب حجم النطاق وعدد المواقع والاستخدامات القائمة ونضج الوثائق والضوابط وتوفر الأدلة والموارد، إضافة إلى جدول جهة التدقيق. اطلب تقديراً مبنياً على نطاق مكتوب وتحليل فجوات؛ وأي مدة عامة بلا هذه التفاصيل تبقى تخميناً.' },
   { q: 'من يمنح الشهادة؟', a: 'تجري جهة منح شهادات مؤهلة تدقيق نظام الإدارة وتقرر إصدار الشهادة ضمن نطاق محدد. ISO تضع المعيار ولا تصدر شهادة للمنشأة. افحص اعتماد جهة المنح ونطاق اعتماده وصلاحية الشهادة مباشرة لدى جهة الاعتماد وجهة المنح قبل الاعتماد عليها.' },
 ];
-const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`, mainEntity: faqItems.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const phases = [
   { label: 'خطّط', latin: 'PLAN', detail: 'افهم سياق المنشأة وحدود النطاق، وثبّت القيادة والسياسة والمسؤوليات، ثم حدّد المخاطر والفرص وأهداف نظام الإدارة.' },
   { label: 'نفّذ', latin: 'DO', detail: 'حوّل القرارات إلى عمليات وموارد وكفاءات وضوابط تشغيلية. وثّق كيف تُدار دورة حياة الاستخدامات، ومتى تتدخل الأدوار البشرية.' },

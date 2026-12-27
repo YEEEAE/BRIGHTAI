@@ -17,6 +17,7 @@ const article = {
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: [
     {
       '@type': 'Question',
@@ -47,7 +48,7 @@ const faq = {
 };
 ---
 <PageShell
-  title="إطار تبني الذكاء الاصطناعي سدايا: دليل المنشآت"
+  title="إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI"
   description={description}
   crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'إطار تبني الذكاء الاصطناعي' }]}
   ogType="article"

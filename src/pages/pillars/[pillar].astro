@@ -10,7 +10,7 @@ export const pillars = [
 export function getStaticPaths() { return pillars.map(({ slug, ...props }) => ({ params: { pillar: slug }, props })); }
 const { no, title, intro, practice, labPractice, prompts, products } = Astro.props;
 ---
-<PageShell title={`${title} | حوكمة الذكاء الاصطناعي — BRIGHTAI`} description={intro} crumbs={[{ name: 'الأركان', href: '/#principles' }, { name: title }]}>
+<PageShell title={`${title} في حوكمة الذكاء الاصطناعي | BRIGHTAI`} description={intro} crumbs={[{ name: 'الأركان', href: '/#principles' }, { name: title }]}>
   <div class="pillar-manifesto"><span class="pillar-number" aria-hidden="true">{no}</span><div><p class="eyebrow">ركن من أركان الحوكمة</p><h1>{title} في حوكمة الذكاء الاصطناعي</h1><p class="lead">{intro}</p></div></div>
   <p class="note">هذه مبادئ توجيهية لا تثبت تطبيقها بواسطة منتج. يتطلب تشغيل منتجات AIGAS صلاحيات حساب وتوفر الخدمة. قيّم كل حالة وفق متطلبات الجهة المختصة.</p>
   <section class="block review-questions"><h2>حوّل المبدأ<br/>إلى أسئلة عملية.</h2><p>{practice}</p><ol>{prompts.map((question: string) => <li>{question}</li>)}</ol></section>

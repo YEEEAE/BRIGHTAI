@@ -16,18 +16,18 @@ export const sectors = [
 export function getStaticPaths() { return sectors.map(({ slug, ...props }) => ({ params: { sector: slug }, props: {...props, slug} })); }
 const { title, label, intro, questions, slug } = Astro.props;
 const headings: Record<string, string> = {
-  government: 'حوكمة الذكاء الاصطناعي في الجهات الحكومية',
-  finance: 'حوكمة الذكاء الاصطناعي في القطاع المالي والمصارف',
-  healthcare: 'حوكمة الذكاء الاصطناعي في الرعاية الصحية',
-  enterprise: 'حوكمة الذكاء الاصطناعي في المنشآت والشركات',
-  manufacturing: 'حوكمة الذكاء الاصطناعي في التصنيع',
+  government: 'حوكمة الذكاء الاصطناعي للحكومات: الخدمة والقرار والمراجعة',
+  finance: 'حوكمة الذكاء الاصطناعي في المصارف: بيانات العملاء والقرار',
+  healthcare: 'حوكمة الذكاء الاصطناعي للرعاية الصحية: البيانات والمراجعة المهنية',
+  enterprise: 'حوكمة الذكاء الاصطناعي للشركات: الأدوات والبيانات والمراجعة',
+  manufacturing: 'حوكمة الذكاء الاصطناعي للتصنيع: التشغيل والقرار البشري',
 };
 const pageTitles: Record<string, string> = {
   government: 'حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI',
   finance: 'حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI',
   healthcare: 'حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI',
   enterprise: 'حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI',
-  manufacturing: 'حوكمة الذكاء الاصطناعي في التصنيع | BRIGHTAI',
+  manufacturing: 'حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI',
 };
 const pagePath = `/solutions/${slug}/`;
 const pageFaq = faqSchema(pagePath, faqsFor(pagePath));

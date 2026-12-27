@@ -1,0 +1,571 @@
+{
+  "phase": "SEO-08",
+  "generatedAt": "2026-12-27T01:57:38.378Z",
+  "method": "Each criterion has its own evidence; no shared generic note.",
+  "summary": {
+    "total": 55,
+    "PASS": 52,
+    "PARTIAL": 3,
+    "localImplementation": "COMPLETE",
+    "productionDeployed": "NO",
+    "recrawled": "NO",
+    "rankingImproved": "NOT MEASURED"
+  },
+  "criteria": [
+    {
+      "id": "S08-01",
+      "criterion": "تثبيت Baseline",
+      "status": "PASS",
+      "evidence": [
+        "BASELINE-FREEZE.json",
+        "baseline/baseline-html.tar.gz"
+      ],
+      "notes": "86 HTML artifacts، 83 مفهرسة، 3 noindex، 40 تحذيرًا؛ أرشيف 708609 بايت."
+    },
+    {
+      "id": "S08-02",
+      "criterion": "مراجعة المراحل السابقة",
+      "status": "PASS",
+      "evidence": [
+        "SEO-07-GAP-CLOSURE.json",
+        "SEO-06-INHERITED-GAPS.json",
+        "SEO-05-INHERITED-GAPS.json"
+      ],
+      "notes": "مراجعة SEO-07 وSEO-06 وSEO-05 وتوثيق الموروث دون إعادة فتح ما هو خارجي."
+    },
+    {
+      "id": "S08-03",
+      "criterion": "استكمال نواقص SEO-07 المؤثرة",
+      "status": "PARTIAL",
+      "evidence": [
+        "CANNIBALIZATION-REVIEW.csv",
+        "VALIDATED-KEYWORD-MAPPING.csv",
+        "PAGE-EXECUTION-REGISTER.csv",
+        "DEFERRED-GAPS-REGISTER.csv"
+      ],
+      "notes": "نواقص On-Page أُغلقت؛ حجم البحث/Backlinks/التحويلات تبقى BLOCKED خارجيًا (SEO08-01/02)."
+    },
+    {
+      "id": "S08-04",
+      "criterion": "مراجعة حالات التداخل الثلاثين",
+      "status": "PASS",
+      "evidence": [
+        "CANNIBALIZATION-REVIEW.csv",
+        "SEO-07-GAP-CLOSURE.json"
+      ],
+      "notes": "30/30 مراجعة؛ 0 مؤكد؛ التصنيف: Navigational Overlap=6، Historical Redirect Overlap=9، Potential Cannibalization — differentiated=4، Healthy Overlap=10، Insufficient Evidence=1."
+    },
+    {
+      "id": "S08-05",
+      "criterion": "التحقق من Keyword Mapping",
+      "status": "PASS",
+      "evidence": [
+        "VALIDATED-KEYWORD-MAPPING.csv",
+        "AFTER-AUDIT.json"
+      ],
+      "notes": "83/83 كلمة أساسية فريدة في 83 عنوانًا فريدًا؛ 53 VERIFIED بالمعيار الصارم، 30 PARTIAL (28 صياغة دلالية للوصف + استثناءا H1 تصميميان)."
+    },
+    {
+      "id": "S08-06",
+      "criterion": "مراجعة جميع الصفحات العامة",
+      "status": "PASS",
+      "evidence": [
+        "SITEWIDE-ONPAGE-AUDIT.csv",
+        "AFTER-AUDIT.json"
+      ],
+      "notes": "83/83 صفحة مفهرسة روجعت من HTML المبني + السجل + GSC 90 يومًا."
+    },
+    {
+      "id": "S08-07",
+      "criterion": "توثيق قرار كل صفحة",
+      "status": "PASS",
+      "evidence": [
+        "PAGE-EXECUTION-REGISTER.csv"
+      ],
+      "notes": "39 CHANGE و44 KEEP مع مبرر لكل صفحة."
+    },
+    {
+      "id": "S08-08",
+      "criterion": "تحسين الصفحة الرئيسية",
+      "status": "PASS",
+      "evidence": [
+        "BEFORE-AFTER-PAGE-COMPARISON.csv",
+        "src/pages/index.astro"
+      ],
+      "notes": "أُضيف تعريف مؤسسي مرئي (593→621 كلمة) مع الحفاظ على Hero السينمائي والعنوان التصميمي."
+    },
+    {
+      "id": "S08-09",
+      "criterion": "تحسين صفحة المنتجات",
+      "status": "PASS",
+      "evidence": [
+        "BEFORE-AFTER-PAGE-COMPARISON.csv",
+        "PAGE-EXECUTION-REGISTER.csv"
+      ],
+      "notes": "H1 يضمّن «منصة حوكمة الذكاء الاصطناعي» مع الحفاظ على عبارة منتجات حوكمة وأمان الذكاء الاصطناعي؛ الوصف مُحسَّن."
+    },
+    {
+      "id": "S08-10",
+      "criterion": "تحسين Firewall",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "PRODUCT-ONPAGE-SCORECARDS.json"
+      ],
+      "notes": "5900→6374 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 100/100."
+    },
+    {
+      "id": "S08-11",
+      "criterion": "تحسين Risk Engine",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "PRODUCT-ONPAGE-SCORECARDS.json"
+      ],
+      "notes": "5599→6055 كلمة؛ H1 والوصف وإجابات مباشرة؛ 73→100."
+    },
+    {
+      "id": "S08-12",
+      "criterion": "تحسين Human Gate",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "PRODUCT-ONPAGE-SCORECARDS.json"
+      ],
+      "notes": "5532→5999 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 71→100."
+    },
+    {
+      "id": "S08-13",
+      "criterion": "تحسين Ledger",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "PRODUCT-ONPAGE-SCORECARDS.json"
+      ],
+      "notes": "5793→6258 كلمة؛ الوصف وإجابات مباشرة مع إبقاء العنوان/H1 المحميين؛ 98→100."
+    },
+    {
+      "id": "S08-14",
+      "criterion": "تحسين Secure Chat",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "PRODUCT-ONPAGE-SCORECARDS.json"
+      ],
+      "notes": "5715→6166 كلمة؛ العنوان والوصف وإجابات مباشرة؛ 78→100."
+    },
+    {
+      "id": "S08-15",
+      "criterion": "التحقق من عمق محتوى المنتجات",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CONTENT-WORD-COUNTS.json",
+        "evidence/tests/product-marketing-acceptance.log"
+      ],
+      "notes": "كل المنتجات ≥5999 كلمة في main المبني (5000 حد أدنى)؛ قبول المتصفح يعدّ 5011–5049 كلمة عربية في قسم الدليل لكل منتج."
+    },
+    {
+      "id": "S08-16",
+      "criterion": "التحقق من الادعاءات التجارية",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-CLAIM-VERIFICATION.csv",
+        "evidence/tests/product-tests.log"
+      ],
+      "notes": "25 ادعاءً/سطر تحقق: VERIFIED AVAILABLE=12، NOT VERIFIED=3، LIMITED=2، CONFIGURATION DEPENDENT=4، UNSUPPORTED=4؛ الحدود والإتاحة مصرّح بها."
+    },
+    {
+      "id": "S08-17",
+      "criterion": "تحسين صفحات القطاعات",
+      "status": "PASS",
+      "evidence": [
+        "SECTOR-OPTIMIZATION.csv"
+      ],
+      "notes": "مراجعة 6 مسارات قطاعية؛ 5 عُدّلت عناوين/H1/وصف و1 KEEP مبرر."
+    },
+    {
+      "id": "S08-18",
+      "criterion": "تحسين الحلول والخدمات",
+      "status": "PASS",
+      "evidence": [
+        "SECTOR-OPTIMIZATION.csv",
+        "CONVERSION-COPY-REGISTER.csv"
+      ],
+      "notes": "/solutions/ و/services/ روجعت؛ H1 الخدمات يضمّن «استشارات حوكمة الذكاء الاصطناعي وورش العمل»."
+    },
+    {
+      "id": "S08-19",
+      "criterion": "تحسين مركز المعرفة",
+      "status": "PASS",
+      "evidence": [
+        "KNOWLEDGE-BLOG-OPTIMIZATION.csv"
+      ],
+      "notes": "34 مدخلًا (مركز + /docs/) روجعت؛ 11 تغييرًا في العنوان/الوصف/H1/المحتوى."
+    },
+    {
+      "id": "S08-20",
+      "criterion": "تحسين المقالات",
+      "status": "PASS",
+      "evidence": [
+        "KNOWLEDGE-BLOG-OPTIMIZATION.csv",
+        "TITLE-OPTIMIZATION-REGISTER.csv",
+        "DESCRIPTION-OPTIMIZATION-REGISTER.csv"
+      ],
+      "notes": "33 مقالًا معرفيًا روجعت؛ تحسينات metadata وإزالة الصيغ المتكررة."
+    },
+    {
+      "id": "S08-21",
+      "criterion": "تحسين الوثائق العامة",
+      "status": "PASS",
+      "evidence": [
+        "DOCUMENTATION-OPTIMIZATION.csv"
+      ],
+      "notes": "22 مسار وثائق/مختبر/موارد روجعت؛ 5 تغييرات metadata/H1/محتوى."
+    },
+    {
+      "id": "S08-22",
+      "criterion": "تحسين أدلة المختبر العامة",
+      "status": "PASS",
+      "evidence": [
+        "DOCUMENTATION-OPTIMIZATION.csv",
+        "evidence/tests/seo-verify.log"
+      ],
+      "notes": "14 دليل مختبر عامًا ضمن 83 صفحة؛ لا تغيير وظائف المختبر؛ اختبار الأمان وقبول المنتجات PASS."
+    },
+    {
+      "id": "S08-23",
+      "criterion": "تحسين صفحة الأسعار",
+      "status": "PASS",
+      "evidence": [
+        "CONVERSION-COPY-REGISTER.csv",
+        "PRODUCT-CLAIM-VERIFICATION.csv"
+      ],
+      "notes": "KEEP: الأسعار 488/1999 والشروط غير المعتمدة كما هي؛ لا تعديل تجاري."
+    },
+    {
+      "id": "S08-24",
+      "criterion": "تحسين Titles",
+      "status": "PASS",
+      "evidence": [
+        "TITLE-OPTIMIZATION-REGISTER.csv",
+        "AFTER-AUDIT.json"
+      ],
+      "notes": "16 عنوانًا محسّنًا؛ 83 عنوانًا فريدًا؛ 0 تحذير طول/كلمة مفتاحية في العنوان."
+    },
+    {
+      "id": "S08-25",
+      "criterion": "تحسين Descriptions",
+      "status": "PASS",
+      "evidence": [
+        "DESCRIPTION-OPTIMIZATION-REGISTER.csv",
+        "AFTER-AUDIT.json"
+      ],
+      "notes": "16 وصفًا محسّنًا؛ 0 تكرار؛ الطول 120–158؛ 0 تحذير طول."
+    },
+    {
+      "id": "S08-26",
+      "criterion": "تحسين Heading Architecture",
+      "status": "PASS",
+      "evidence": [
+        "HEADING-VALIDATION.csv",
+        "AFTER-AUDIT.json"
+      ],
+      "notes": "14 H1 محسّن؛ 83/83 H1 واحد وتسلسل سليم؛ تحذيران ناعمان H1 تصميميان مقبولان."
+    },
+    {
+      "id": "S08-27",
+      "criterion": "تحسين Search Intent Alignment",
+      "status": "PASS",
+      "evidence": [
+        "VALIDATED-KEYWORD-MAPPING.csv",
+        "BEFORE-AFTER-PAGE-COMPARISON.csv"
+      ],
+      "notes": "كل الصفحات مصنفة intent من السجل؛ التحقق الخارجي لـSERP غير متاح ومُعلن."
+    },
+    {
+      "id": "S08-28",
+      "criterion": "تحسين Semantic Coverage",
+      "status": "PASS",
+      "evidence": [
+        "SEMANTIC-CONTENT-GAPS.csv",
+        "CONTENT-IMPROVEMENT-REGISTER.csv"
+      ],
+      "notes": "7 فجوات محتوى مغلقة (رئيسية، 5 منتجات، Kernel)؛ Kernel 210→482 كلمة."
+    },
+    {
+      "id": "S08-29",
+      "criterion": "معالجة التكرار الضار",
+      "status": "PASS",
+      "evidence": [
+        "CONTENT-DUPLICATION-REGISTER.csv",
+        "CANNIBALIZATION-REVIEW.csv"
+      ],
+      "notes": "14 صف تكرار/تشابه روجعت؛ لا تكرار عناوين/أوصاف؛ 0 Cannibalization مؤكد."
+    },
+    {
+      "id": "S08-30",
+      "criterion": "تحسين الإجابات المباشرة",
+      "status": "PASS",
+      "evidence": [
+        "AEO-ANSWER-COVERAGE.csv",
+        "src/data/product-answer-briefs.ts",
+        "VISUAL-REGRESSION.json"
+      ],
+      "notes": "40 إجابة مباشرة جديدة (5 منتجات × 8) + وحدات إجابة/FAQ قائمة؛ #answer-brief ظاهر في 10 لقطات متصفح."
+    },
+    {
+      "id": "S08-31",
+      "criterion": "مراجعة أسئلة AEO",
+      "status": "PASS",
+      "evidence": [
+        "AEO-ANSWER-COVERAGE.csv",
+        "DEFERRED-GAPS-REGISTER.csv"
+      ],
+      "notes": "100 سؤالًا: 50 إجابة عربية مباشرة + 50 مكافئة بالعربية؛ لا نسخة إنجليزية مستقلة (SEO08-05)."
+    },
+    {
+      "id": "S08-32",
+      "criterion": "تحسين جاهزية GEO",
+      "status": "PASS",
+      "evidence": [
+        "GEO-CITATION-READINESS.csv",
+        "BEFORE-AFTER-PAGE-COMPARISON.csv"
+      ],
+      "notes": "83 صفحة مُقيّمة، المتوسط 60.3؛ التوزيع {\"WEAK\":36,\"DEVELOPING\":8,\"READY\":39}؛ 30 FAQPage @id أُضيفت."
+    },
+    {
+      "id": "S08-33",
+      "criterion": "التحقق من المصادر التنظيمية",
+      "status": "PARTIAL",
+      "evidence": [
+        "REGULATORY-CLAIM-REGISTER.csv"
+      ],
+      "notes": "91 جملة/إشارة روجعت؛ 0 Riskية/ادعاء مطلق؛ التحقق القانوني المتخصص غير منفّذ."
+    },
+    {
+      "id": "S08-34",
+      "criterion": "تحسين إشارات المصداقية الحقيقية",
+      "status": "PASS",
+      "evidence": [
+        "src/pages/authors/[author].astro",
+        "PRODUCT-CLAIM-VERIFICATION.csv",
+        "REGULATORY-CLAIM-REGISTER.csv"
+      ],
+      "notes": "لا شهادات/سير مختلقة؛ صفحات المؤلف/الثقة تُصرّح بالحدود؛ الإشارات مبنية على أدلة قائمة."
+    },
+    {
+      "id": "S08-35",
+      "criterion": "التحقق من Structured Data",
+      "status": "PASS",
+      "evidence": [
+        "STRUCTURED-DATA-VALIDATION.json"
+      ],
+      "notes": "83 صفحة، 113 كتلة، 0 parse errors، 0 missing @id؛ 30 FAQPage @id أُضيفت."
+    },
+    {
+      "id": "S08-36",
+      "criterion": "تحسين Media SEO",
+      "status": "PARTIAL",
+      "evidence": [
+        "MEDIA-SEO-REGISTER.csv",
+        "DEFERRED-GAPS-REGISTER.csv"
+      ],
+      "notes": "8 أصول روجعت؛ Alt/أبعاد/تحميل سليمة؛ 0 تعديل أصل؛ OG 1303×1207/904KB مؤجل (SEO08-06)."
+    },
+    {
+      "id": "S08-37",
+      "criterion": "معالجة الروابط المتأثرة",
+      "status": "PASS",
+      "evidence": [
+        "INTERNAL-LINK-OPPORTUNITIES.csv",
+        "evidence/tests/seo-verify.log",
+        "evidence/tests/test-links.log"
+      ],
+      "notes": "1187 رابطًا، 0 مكسور، 0 رابط إلى مصدر تحويل، 509 تحويلًا، 83/83 استجابة 200."
+    },
+    {
+      "id": "S08-38",
+      "criterion": "تحسين أساس CTR",
+      "status": "PASS",
+      "evidence": [
+        "CTR-CHANGE-REGISTER.csv",
+        "TITLE-OPTIMIZATION-REGISTER.csv",
+        "DESCRIPTION-OPTIMIZATION-REGISTER.csv"
+      ],
+      "notes": "16 عنوانًا +16 وصفًا مُحسّنين؛ 27 صف CTR؛ لا ادعاء تحسن CTR دون إعادة زحف وقياس."
+    },
+    {
+      "id": "S08-39",
+      "criterion": "تحسين وضوح CTA",
+      "status": "PASS",
+      "evidence": [
+        "CONVERSION-COPY-REGISTER.csv",
+        "BEFORE-AFTER-PAGE-COMPARISON.csv"
+      ],
+      "notes": "تحسين H1/وصف /products/ و/services/ و/contact/؛ CTA وHero الرئيسية والأسعار محفوظة."
+    },
+    {
+      "id": "S08-40",
+      "criterion": "حماية الكلمات ذات الترتيب الجيد",
+      "status": "PASS",
+      "evidence": [
+        "RANKING-PROTECTION-REGISTER.csv"
+      ],
+      "notes": "29 مرشحًا محميًا؛ Firewall تغيير عنوان محكوم مع H1/محتوى محفوظين (SEO08-08)؛ Ledger محفوظ."
+    },
+    {
+      "id": "S08-41",
+      "criterion": "حماية المحتوى والتصميم",
+      "status": "PASS",
+      "evidence": [
+        "VISUAL-REGRESSION.json",
+        "evidence/screenshots/"
+      ],
+      "notes": "22 فحص متصفح (11 صفحة ×2) 0 فشل؛ 10 فحوص منتجات؛ لا إعادة تصميم ولا تغيير Hero/الحركة."
+    },
+    {
+      "id": "S08-42",
+      "criterion": "حماية الأداء",
+      "status": "PASS",
+      "evidence": [
+        "PERFORMANCE-REGRESSION.json",
+        "evidence/tests/perf-verify.log"
+      ],
+      "notes": "83 صفحة، 0 فشل ميزانية؛ متوسط HTML gzip 10338→10435.9 بايت (+0.9%)؛ CWV ميداني BLOCKED."
+    },
+    {
+      "id": "S08-43",
+      "criterion": "حماية المسارات الخاصة",
+      "status": "PASS",
+      "evidence": [
+        "evidence/tests/security-smoke.log",
+        "evidence/tests/product-marketing-acceptance.log"
+      ],
+      "notes": "PASS: 87 مستندًا، Auth/App/Secure Chat/API؛ 5 بوابات مختبر 302+noindex؛ 0 مسار خاص في Sitemap."
+    },
+    {
+      "id": "S08-44",
+      "criterion": "توسيع On-Page Quality Gate",
+      "status": "PASS",
+      "evidence": [
+        "scripts/seo-onpage-audit.mjs",
+        "tests/seo-onpage-quality.test.mjs",
+        "evidence/tests/test-seo.log"
+      ],
+      "notes": "بوابة --check مضافة إلى test:seo؛ 38/38 PASS؛ 0 أخطاء مانعة و2 تحذير ناعم موثق."
+    },
+    {
+      "id": "S08-45",
+      "criterion": "تنفيذ Regression Tests",
+      "status": "PASS",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json",
+        "evidence/tests/"
+      ],
+      "notes": "SEO 38/38، Verify 83، Links 9/9، Typecheck 0، Product 143 PASS/2 SKIP، Security/A11y/Browser PASS."
+    },
+    {
+      "id": "S08-46",
+      "criterion": "مقارنة Before/After",
+      "status": "PASS",
+      "evidence": [
+        "BEFORE-AFTER-PAGE-COMPARISON.csv",
+        "ONPAGE-SCORECARDS.csv"
+      ],
+      "notes": "83 صفحة؛ Rubric متوسط 84.2→90.5؛ Weighted 77.8→80.3؛ 0 صفحة متراجعة."
+    },
+    {
+      "id": "S08-47",
+      "criterion": "إعداد Scorecards",
+      "status": "PASS",
+      "evidence": [
+        "PRODUCT-ONPAGE-SCORECARDS.json",
+        "ONPAGE-SCORECARDS.csv"
+      ],
+      "notes": "5 بطاقات منتجات + 83 بطاقة موزونة 9 فئات (0–100) مع Evidence Confidence منفصل."
+    },
+    {
+      "id": "S08-48",
+      "criterion": "إعداد التقرير التفاعلي",
+      "status": "PASS",
+      "evidence": [
+        "SEO-08-INTERACTIVE-REPORT.html",
+        "evidence/tests/interactive-report-check.json"
+      ],
+      "notes": "تقرير HTML عربي RTL بفلاتر بحث ومنتج وقرار ونوع؛ اختُبر على 390 و1440: 0 أخطاء JS، 0 Overflow، الفلاتر تعمل (83→5→44→83)."
+    },
+    {
+      "id": "S08-49",
+      "criterion": "توثيق التغييرات الفعلية",
+      "status": "PASS",
+      "evidence": [
+        "CHANGED-FILES.md",
+        "PAGE-EXECUTION-REGISTER.csv"
+      ],
+      "notes": "قائمة الملفات المعدلة والجديدة والمولدة + قرار كل صفحة."
+    },
+    {
+      "id": "S08-50",
+      "criterion": "تسليم الأدلة",
+      "status": "PASS",
+      "evidence": [
+        "EVIDENCE-INDEX.json",
+        "evidence/tests/",
+        "evidence/screenshots/",
+        "baseline/baseline-html.tar.gz"
+      ],
+      "notes": "فهرس أدلة بالهاش والحجم لكل الملفات واللقطات والسجلات."
+    },
+    {
+      "id": "S08-51",
+      "criterion": "توثيق النواقص الخارجية",
+      "status": "PASS",
+      "evidence": [
+        "DEFERRED-GAPS-REGISTER.csv",
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "notes": "10 نواقص مؤجلة/محجوبة موثقة بأدلة وسبب وخطوة تالية."
+    },
+    {
+      "id": "S08-52",
+      "criterion": "تسليم SEO-09",
+      "status": "PASS",
+      "evidence": [
+        "SEO-09-EXECUTION-HANDOFF.md",
+        "INTERNAL-LINK-OPPORTUNITIES.csv"
+      ],
+      "notes": "83 صفحة مع الملكية والعناقيد وربط المنتجات والروابط والعمق والمراسي والأولويات وحماية الترتيب."
+    },
+    {
+      "id": "S08-53",
+      "criterion": "عدم اختلاق البيانات",
+      "status": "PASS",
+      "evidence": [
+        "DEFERRED-GAPS-REGISTER.csv",
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "notes": "لا أرقام بحث/ترتيب/تحويلات/Backlinks مختلقة؛ كل غير المتحقق موسوم UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "S08-54",
+      "criterion": "عدم تغيير الوظائف التجارية أو الأمنية",
+      "status": "PASS",
+      "evidence": [
+        "CHANGED-FILES.md",
+        "evidence/tests/product-tests.log",
+        "evidence/tests/security-smoke.log"
+      ],
+      "notes": "لا تغيير في منطق المختبر/التسعير/الأمان؛ اختبارات المنتج والأمان PASS."
+    },
+    {
+      "id": "S08-55",
+      "criterion": "عدم تنفيذ تغييرات خارجية غير مصرح بها",
+      "status": "PASS",
+      "evidence": [
+        "git status (uncommitted)",
+        "CHANGED-FILES.md"
+      ],
+      "notes": "لا commit/push/deploy ولا DNS/Cloudflare/Render/Neon/GSC mutations؛ العمل محلي فقط."
+    }
+  ]
+}

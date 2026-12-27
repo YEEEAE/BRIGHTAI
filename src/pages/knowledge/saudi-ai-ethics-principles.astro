@@ -18,6 +18,7 @@ const article = {
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: [
     {
       '@type': 'Question',

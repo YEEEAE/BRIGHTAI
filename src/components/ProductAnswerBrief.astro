@@ -1,0 +1,30 @@
+---
+import { productAnswerBrief } from '../data/product-answer-briefs';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const brief = productAnswerBrief(slug);
+---
+{brief && <section class="block product-answer-brief" id="answer-brief" aria-labelledby={`answer-brief-${brief.slug}`}>
+  <h2 id={`answer-brief-${brief.slug}`}>إجابات مباشرة عن {brief.label}: التقييم والحدود</h2>
+  <p class="brief-note">إجابات مختصرة مبنية على ما توثقه هذه الصفحة. المختبر متاح ببيانات اصطناعية بعد تسجيل الدخول، وإتاحة التقييم المؤسسي أو التشغيل الإنتاجي غير مثبتة هنا.</p>
+  <div class="brief-list">
+    {brief.answers.map(item => <article class="brief-item">
+      <h3>{item.question}</h3>
+      <p>{item.answer}</p>
+      <p class="brief-scope"><strong>النطاق والحدود:</strong> {item.scope}</p>
+    </article>)}
+  </div>
+</section>}
+<style>
+  .product-answer-brief { overflow-wrap: anywhere; }
+  .product-answer-brief .brief-note { color: inherit; opacity: .78; max-inline-size: 74ch; }
+  .brief-list { display: grid; gap: 18px; margin-block-start: 24px; }
+  .brief-item { border: 1px solid var(--edge, #2c2e27); background: var(--surface, transparent); padding: clamp(14px, 2.4vw, 24px); }
+  .brief-item h3 { margin-block: 0 10px; font-size: 1.08rem; line-height: 1.6; }
+  .brief-item p { margin-block: 0 8px; max-inline-size: 78ch; line-height: 1.9; }
+  .brief-scope { font-size: .93rem; opacity: .82; }
+  @media (min-width: 900px) {
+    .brief-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brief-list .brief-item:first-child { grid-column: 1 / -1; }
+  }
+</style>

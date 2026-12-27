@@ -1,0 +1,23 @@
+﻿path,type,primary_keyword,old_title,new_title,h1_decision,description_decision,decision,old_words,new_words,faq_count,internal_links,heading_sequence_valid
+/docs/,docs-hub,أدلة حوكمة الذكاء الاصطناعي في السعودية,أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI,أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI,KEEP,KEEP,KEEP,1764,1764,0,76,true
+/docs/topics/ai-data-security/,topic,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI,أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI,KEEP,KEEP,KEEP,412,412,0,22,true
+/docs/topics/ai-governance/,topic,حوكمة الذكاء الاصطناعي,حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI,حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI,KEEP,CHANGED,CHANGE,883,883,3,33,true
+/docs/topics/ai-risk/,topic,مسار تقييم مخاطر الذكاء الاصطناعي,مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI,مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI,KEEP,CHANGED,CHANGE,255,255,0,17,true
+/governance-lab/,lab,مختبر حوكمة الذكاء الاصطناعي,مختبر حوكمة الذكاء الاصطناعي | أدلة تجربة AIGAS — BRIGHTAI,مختبر حوكمة الذكاء الاصطناعي | أدلة تجربة AIGAS — BRIGHTAI,KEEP,KEEP,KEEP,439,439,0,24,true
+/governance-lab/approval-information/,lab,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي | BRIGHTAI,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,401,401,2,9,true
+/governance-lab/approval-review/,lab,فصل المهام في الموافقة على الذكاء الاصطناعي,فصل المهام في الموافقة على الذكاء الاصطناعي | BRIGHTAI,فصل المهام في الموافقة على الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,376,376,2,9,true
+/governance-lab/chat-request-review/,lab,مراجعة طلب المحادثة قبل الإرسال للنموذج,مراجعة طلب المحادثة قبل الإرسال للنموذج | BRIGHTAI,مراجعة طلب المحادثة قبل الإرسال للنموذج | BRIGHTAI,KEEP,KEEP,KEEP,390,390,2,9,true
+/governance-lab/chat-response-review/,lab,مراجعة إجابة النموذج في المحادثة المؤسسية,مراجعة إجابة النموذج في المحادثة المؤسسية | BRIGHTAI,مراجعة إجابة النموذج في المحادثة المؤسسية | BRIGHTAI,KEEP,KEEP,KEEP,371,371,2,9,true
+/governance-lab/evidence-export/,lab,تصدير أدلة تدقيق الذكاء الاصطناعي,تصدير أدلة تدقيق الذكاء الاصطناعي | BRIGHTAI,تصدير أدلة تدقيق الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,370,370,2,9,true
+/governance-lab/evidence-verification/,lab,التحقق من سجل قرارات الذكاء الاصطناعي,التحقق من سجل قرارات الذكاء الاصطناعي | BRIGHTAI,التحقق من سجل قرارات الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,372,372,2,9,true
+/governance-lab/input-policy/,lab,اختبار سياسة مدخلات الذكاء الاصطناعي,اختبار سياسة مدخلات الذكاء الاصطناعي | BRIGHTAI,اختبار سياسة مدخلات الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,485,485,3,9,true
+/governance-lab/output-review/,lab,تنقيح مخرجات الذكاء الاصطناعي,تنقيح مخرجات الذكاء الاصطناعي | BRIGHTAI,تنقيح مخرجات الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,408,408,2,9,true
+/governance-lab/policy-versioning/,lab,إدارة إصدارات سياسات الذكاء الاصطناعي,إدارة إصدارات سياسات الذكاء الاصطناعي | BRIGHTAI,إدارة إصدارات سياسات الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,368,368,2,9,true
+/governance-lab/risk-matrix/,lab,مصفوفة مخاطر الذكاء الاصطناعي,مصفوفة مخاطر الذكاء الاصطناعي | BRIGHTAI,مصفوفة مخاطر الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,377,377,2,9,true
+/governance-lab/risk-treatment/,lab,تقييم الخطر المتبقي للذكاء الاصطناعي,تقييم الخطر المتبقي للذكاء الاصطناعي | BRIGHTAI,تقييم الخطر المتبقي للذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,391,391,2,9,true
+/governance-lab/workspace-access/,lab,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي | BRIGHTAI,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي | BRIGHTAI,KEEP,CHANGED,CHANGE,373,373,2,9,true
+/kernel/,lab,حوكمة الذكاء الاصطناعي من السياسة إلى الدليل,AIGAS Kernel | حوكمة الذكاء الاصطناعي | BRIGHTAI,حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel,KEEP,CHANGED,CHANGE,210,482,1,12,true
+/resources/,resource-index,أصول حوكمة الذكاء الاصطناعي العربية,أصول حوكمة الذكاء الاصطناعي العربية | BRIGHTAI,أصول حوكمة الذكاء الاصطناعي العربية | BRIGHTAI,KEEP,KEEP,KEEP,289,289,0,9,true
+/resources/ai-risk-register/,resource,سجل مخاطر الذكاء الاصطناعي,سجل مخاطر الذكاء الاصطناعي | BRIGHTAI,سجل مخاطر الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,721,721,0,17,true
+/resources/ai-use-policy/,resource,قالب سياسة استخدام الذكاء الاصطناعي,قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI,قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI,KEEP,KEEP,KEEP,756,756,0,17,true
+/resources/responsibility-evidence-matrix/,resource,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي | BRIGHTAI,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي | BRIGHTAI,KEEP,CHANGED,CHANGE,748,748,0,17,true

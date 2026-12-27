@@ -8,7 +8,7 @@ const team = Astro.params.author === 'brightai-team';
 const title = team ? 'حالة ملف فريق التحرير القديم' : 'حالة ملف المؤلف الشخصي القديم';
 const description = team
   ? 'بيان حالة ملف فريق التحرير القديم في BRIGHTAI وحدود نسبة الأدلة والمراجعات الحالية إلى الفريق.'
-  : 'بيان حالة ملف مؤلف شخصي قديم في BRIGHTAI، وحدود إثبات الهوية والمؤهلات ونسبة التأليف أو المراجعة.';
+  : 'بيان BRIGHTAI عن ملف المؤلف الشخصي القديم: حدود إثبات الهوية والمؤهلات ونسبة التأليف أو المراجعة، وما لا يثبته اسم المسار.';
 ---
 <PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{name: 'الناشر والمساهمون', href: '/authors/'}, {name: title}]}>
 <h1>{title}</h1>

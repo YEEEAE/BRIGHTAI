@@ -5,6 +5,7 @@ import { faqsFor, faqSchema } from '../../data/paa-faqs';
 import { aigasPlatformEntity, productApplicationEntity } from '../../data/product-entities';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductAnswerBrief from '../../components/ProductAnswerBrief.astro';
 import { Content as RiskGuide } from '../../content/product-marketing/risk-engine.md';
 import { MARKETING_STARTING_PRICES } from '../../data/marketing-prices.mjs';
 
@@ -21,10 +22,10 @@ const assessmentStages = [
   { heading: 'مراجعة الخطر المتبقي', copy: 'تقلل المراجعة البشرية أثر الخطأ قبل الاستبعاد. يراجع المسؤول الأدلة والمتبقي قبل قبول الاستخدام.', value: 9 },
 ];
 ---
-<PageShell title="إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine" description="قيّم حالات استخدام الذكاء الاصطناعي، وقارن الخطر الأولي والمتبقي، واربط الضوابط ومسؤوليات المعالجة مع AIGAS Risk Engine." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Risk Engine' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('risk-engine')]}>
+<PageShell title="إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine" description="AIGAS Risk Engine لإدارة مخاطر الذكاء الاصطناعي: قدّر الاحتمال والأثر، واربط الضوابط والمعالجة، وراجع الخطر المتبقي. جرّب المختبر ببيانات اصطناعية." crumbs={[{ name: 'المنتجات', href: '/products/' }, { name: 'AIGAS Risk Engine' }]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('risk-engine')]}>
   <div data-risk-marketing class="risk-marketing">
     <section id="product-details" class="risk-intro">
-      <h1><span class="accent product-eyebrow"><bdi>AIGAS Risk Engine</bdi> · تقييم مخاطر الذكاء الاصطناعي</span> المخاطر ليست مجهولة عندما <em>تستطيع قياسها</em></h1>
+      <h1><span class="accent product-eyebrow"><bdi>AIGAS Risk Engine</bdi> · إدارة مخاطر الذكاء الاصطناعي</span> المخاطر ليست مجهولة عندما <em>تستطيع قياسها</em></h1>
       <p>اربط كل حالة استخدام بأثرها المحتمل، وشوف كيف يتغير التقييم عندما تطبق ضابطًا وتراجع دليله.</p>
       <nav aria-label="فصول Risk Engine"><a href="#risk-sim">محاكاة الضوابط</a><a href="#standards">المواءمة المعيارية</a><a href="#lab">المختبر والأسعار</a></nav>
     </section>
@@ -116,6 +117,7 @@ const assessmentStages = [
     </section>
   </div>
   <GovernanceScenarios product="risk-engine" />
+  <ProductAnswerBrief slug="risk-engine" />
 </PageShell>
 
 <script>

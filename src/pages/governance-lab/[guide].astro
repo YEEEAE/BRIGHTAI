@@ -13,6 +13,7 @@ const related = labGuides.filter(item => item.product === guide.product && item.
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: guide.faqs.map((item: { question: string; answer: string }) => ({
     '@type': 'Question',
     name: item.question,

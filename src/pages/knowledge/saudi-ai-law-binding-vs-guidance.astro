@@ -44,6 +44,7 @@ const faqItems = [
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: faqItems.map(({ q, a }) => ({
     '@type': 'Question',
     name: q,
@@ -188,7 +189,7 @@ const timeline = [
     <header class="sl-hero">
       <div class="sl-hero-main">
         <p class="sl-eyebrow"><span aria-hidden="true">▤</span> الحوكمة · طبقات الالتزام</p>
-        <h1>هل في السعودية قانون للذكاء الاصطناعي؟ الملزم مقابل الإرشادي</h1>
+        <h1>قانون الذكاء الاصطناعي في السعودية: الملزم مقابل الإرشادي</h1>
         <p class="sl-lead">سؤال يتكرر في كل اجتماع: «وش وضع قانون الذكاء الاصطناعي في السعودية؟» الجواب المختصر: ما فيه نظام مستقل صادر باسمه، لكن فيه أنظمة ملزمة تنطبق عليه، ووثائق إرشادية من سدايا، ومسودات قيد النقاش. هذا الدليل يفصل الطبقات ويعطيك طريقة تتصرف بها اليوم، بدون انتظار قانون قادم.</p>
         <ul class="sl-badges" aria-label="بيانات الدليل">
           <li>الحوكمة</li>

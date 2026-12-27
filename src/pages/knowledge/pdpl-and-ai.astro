@@ -5,7 +5,7 @@ import AnswerUnits from '../../components/AnswerUnits.astro';
 import PageShell from '../../components/PageShell.astro';
 import ProductContext from '../../components/ProductContext.astro';
 export const prerender = true;
-const description = 'دليل عملي يشرح متى ينطبق نظام حماية البيانات الشخصية على إدخال البيانات في أدوات الذكاء الاصطناعي، وموقعك من المتحكم والمعالج، والأسئلة الست قبل أي إدخال.';
+const description = 'دليل عملي يشرح متى ينطبق نظام حماية البيانات الشخصية على إدخال البيانات في أدوات الذكاء الاصطناعي، وموقعك من المتحكم والمعالج، والأسئلة الست قبل أي إدخال للبيانات.';
 const path = Astro.url.pathname;
 const article = {
   ...articleStructuredData('نظام حماية البيانات الشخصية (PDPL) والذكاء الاصطناعي: متى يصبح إدخال البيانات في أداة معالجة خاضعة للنظام؟', description, Astro.url.pathname),
@@ -17,7 +17,7 @@ const article = {
   ],
 };
 const faqs = [{"question": "هل أستطيع إدخال بيانات عميل في أداة AI؟", "answer": "لا تحسم ذلك من اسم الأداة أو الحساب. وثّق نوع البيانات والغرض والدور والمسوغ والعقد والنقل والاحتفاظ، واعرض ما لم يُحسم على الخصوصية قبل الإدخال. هذا مسار مراجعة، وليس إذنًا عامًا بالمعالجة.", "source": "law", "locator": "النظام، المواد 1 و2 و5 و6 و8 و29"}, {"question": "هل حذف الأسماء يجعل البيانات خارج النظام؟", "answer": "لا يكفي وحده؛ قد يبقى التعرف غير المباشر ممكنًا. افحص الفرق بين الترميز وإخفاء الهوية وفعالية الإخفاء مع المختص.", "source": "regulation", "locator": "اللائحة التنفيذية، المادة 1 والمادة 9"}, {"question": "هل أحتاج موافقة صريحة في كل حالة؟", "answer": "ابدأ بتحديد المسوغ؛ المادة 6 من النظام تتضمن حالات لا تخضع للموافقة بشروطها. وعند الاعتماد على الموافقة، تراجع شروطها وحالات صراحتها في المادة 11 من اللائحة. لا تختزل المسوغ إلى توقيع عام.", "source": "regulation", "locator": "النظام م.5–6؛ اللائحة التنفيذية م.11؛ راجع قسم الأساس أدناه"}, {"question": "هل الحساب المؤسسي أو إيقاف التدريب يكفي؟", "answer": "لا؛ هما إعدادان محتملان ضمن تقييم الخدمة. تحقق من أغراض المورد ودوره والضمانات والعقد الفعلي، ثم افحص النقل والاحتفاظ والحقوق.", "source": "law", "locator": "النظام م.8؛ اللائحة التنفيذية م.17"}];
-const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) };
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`, mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) };
 const checkpoints = [
   {
     id: 'cp-1',
@@ -82,7 +82,7 @@ const checkpoints = [
 ];
 ---
 <PageShell
-  title="PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟"
+  title="نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI"
   description={description}
   crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'PDPL والذكاء الاصطناعي' }]}
   ogType="article"

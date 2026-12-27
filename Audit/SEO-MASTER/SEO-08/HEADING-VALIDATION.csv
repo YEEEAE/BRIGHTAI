@@ -1,0 +1,84 @@
+﻿path,h1,h1_count,h2_count,h3_count,h4_plus,sequence_valid,primary_in_h1,decision,notes,h2_check
+/,ذكاء اصطناعي تثق به ... وتحاسبه,1,8,20,0,true,false,KEEP,H1 تصميمي/عبارة مقصودة؛ الكلمة الأساسية في العنوان والوصف والمقدمة,ok
+/about/,عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي,1,7,0,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/authors/,الناشر والمساهمون,1,2,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/authors/brightai-team/,حالة ملف فريق التحرير القديم,1,2,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/authors/yazeed-alshareef/,حالة ملف المؤلف الشخصي القديم,1,2,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/compliance/,حوكمة الذكاء الاصطناعي ومتطلباته: تبدأ من نطاق الاستخدام,1,5,0,0,true,false,CHANGED,H1 تصميمي/عبارة مقصودة؛ الكلمة الأساسية في العنوان والوصف والمقدمة,ok
+/contact/,تواصل مع BRIGHTAI: ما القرار الذي تحتاج مساعدة فيه؟,1,4,1,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/data-handling/,معالجة بيانات التجربة,1,6,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/docs/,أدلة حوكمة الذكاء الاصطناعي في السعودية.,1,39,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/docs/topics/ai-data-security/,أمان الذكاء الاصطناعي وحماية بيانات المنشأة,1,6,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/docs/topics/ai-governance/,حوكمة الذكاء الاصطناعي والرقابة البشرية,1,10,3,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/docs/topics/ai-risk/,مسار تقييم مخاطر الذكاء الاصطناعي,1,5,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/,مختبر حوكمة الذكاء الاصطناعي,1,10,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/approval-information/,طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/approval-review/,فصل المهام في الموافقة على الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/chat-request-review/,مراجعة طلب المحادثة قبل الإرسال للنموذج,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/chat-response-review/,مراجعة إجابة النموذج في المحادثة المؤسسية,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/evidence-export/,تصدير أدلة تدقيق الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/evidence-verification/,التحقق من سجل قرارات الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/input-policy/,اختبار سياسة مدخلات الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/output-review/,تنقيح مخرجات الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/policy-versioning/,إدارة إصدارات سياسات الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/risk-matrix/,مصفوفة مخاطر الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/risk-treatment/,تقييم الخطر المتبقي للذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/governance-lab/workspace-access/,صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي,1,11,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/kernel/,حوكمة الذكاء الاصطناعي من السياسة إلى الدليل,1,5,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-audit-trail/,سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟,1,12,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-bias-fairness/,العدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-contract-clauses/,بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-cybersecurity-nca/,حوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-data-residency-saudi/,إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟,1,11,9,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-employee-training/,تدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك,1,10,9,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-governance-committee-raci/,لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات,1,11,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-governance-financial-sector/,حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,1,11,10,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-governance-healthcare/,حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية,1,11,10,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-governance-saudi/,تنفيذ حوكمة الذكاء الاصطناعي في السعودية,1,16,16,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-hallucinations-controls/,هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات,1,11,9,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-impact-assessment/,تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-inventory-register/,سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-risk-assessment/,تقييم مخاطر الذكاء الاصطناعي,1,12,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-use-policy-employees/,سياسة استخدام الذكاء الاصطناعي للموظفين,1,13,12,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/ai-vendor-assessment/,تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/choose-ai-governance-platform/,كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟,1,11,10,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/data-breach-72-hours-ai/,تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/data-classification-for-ai/,تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/data-governance-vs-ai-governance/,حوكمة البيانات وحوكمة الذكاء الاصطناعي: الفرق والتكامل,1,11,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/deepfake-policy-organizations/,سياسة التزييف العميق للمنشآت: الصوت والصورة والتحقق,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/iso-42001-saudi/,ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟,1,14,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/nist-ai-rmf-saudi/,NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي في السعودية: دليل المنشآت,1,12,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/pdpl-and-ai/,نظام حماية البيانات الشخصية (PDPL) والذكاء الاصطناعي: متى يصبح إدخال البيانات في أداة معالجة خاضعة للنظام؟,1,15,18,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/prompt-injection/,Prompt Injection: افصل التعليمات الموثوقة عن المحتوى,1,8,11,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/protect-company-data-chatgpt/,حماية بيانات المنشأة عند استخدام ChatGPT,1,10,10,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/saudi-ai-ethics-principles/,مبادئ أخلاقيات الذكاء الاصطناعي في السعودية: من المبدأ إلى الضابط العملي,1,16,24,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/saudi-ai-law-binding-vs-guidance/,قانون الذكاء الاصطناعي في السعودية: الملزم مقابل الإرشادي,1,15,26,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/knowledge/saudi-ai-regulators-map/,خريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية,1,10,8,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/sdaia-ai-adoption-framework/,إطار تبني الذكاء الاصطناعي من سدايا: ماذا يعني لمنشأتك؟,1,18,32,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/sdaia-ai-ethics-self-assessment/,أداة التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا: كيف تستعد قبل استخدامها؟,1,15,12,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/sdaia-generative-ai-guidelines/,مبادئ الذكاء الاصطناعي التوليدي من سدايا: نسخة العموم مقابل نسخة الجهات الحكومية,1,14,26,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/knowledge/shadow-ai-detection/,اكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة,1,10,9,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/pillars/privacy/,الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي,1,3,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/pillars/safety/,السلامة والموثوقية في حوكمة الذكاء الاصطناعي,1,3,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/pillars/transparency/,الشفافية والمساءلة في حوكمة الذكاء الاصطناعي,1,3,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/pricing/,أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر,1,9,3,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/privacy/,الخصوصية,1,8,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/products/,منصة حوكمة الذكاء الاصطناعي AIGAS : منتجات حوكمة وأمان الذكاء الاصطناعي,1,15,8,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/products/firewall/,AIGAS Firewall · جدار حماية الذكاء الاصطناعي كل طلب يمر عبر سياسة واضحة,1,17,50,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/products/human-gate/,AIGAS Human Gate · الرقابة البشرية عندما يصبح القرار مهمًا، يتدخل الإنسان,1,19,42,2,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/products/ledger/,AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه,1,19,47,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/products/risk-engine/,AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي المخاطر ليست مجهولة عندما تستطيع قياسها,1,18,41,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/products/secure-chat/,AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية ذكاء اصطناعي يعمل داخل حدود مؤسستك,1,19,35,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/resources/,أصول حوكمة الذكاء الاصطناعي العربية,1,5,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/resources/ai-risk-register/,سجل مخاطر الذكاء الاصطناعي,1,7,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/resources/ai-use-policy/,قالب سياسة استخدام الذكاء الاصطناعي,1,7,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/resources/responsibility-evidence-matrix/,مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,1,7,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/services/,استشارات حوكمة الذكاء الاصطناعي وورش العمل,1,6,2,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/solutions/,حلول حوكمة الذكاء الاصطناعي حسب القطاع والسياق.,1,5,5,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/solutions/enterprise/,حوكمة الذكاء الاصطناعي للشركات: الأدوات والبيانات والمراجعة,1,9,3,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/solutions/finance/,حوكمة الذكاء الاصطناعي في المصارف: بيانات العملاء والقرار,1,9,5,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/solutions/government/,حوكمة الذكاء الاصطناعي للحكومات: الخدمة والقرار والمراجعة,1,9,4,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/solutions/healthcare/,حوكمة الذكاء الاصطناعي للرعاية الصحية: البيانات والمراجعة المهنية,1,9,3,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/solutions/manufacturing/,حوكمة الذكاء الاصطناعي للتصنيع: التشغيل والقرار البشري,1,9,3,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok
+/terms/,الشروط وحدود الاستخدام,1,5,0,0,true,true,KEEP,H1 يطابق الكلمة الأساسية,ok
+/trust/,الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة,1,9,8,0,true,true,CHANGED,H1 يطابق الكلمة الأساسية,ok

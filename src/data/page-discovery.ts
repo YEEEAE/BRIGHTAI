@@ -7,19 +7,19 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/knowledge/choose-ai-governance-platform/", label: "قارن معايير اختيار منصة الحوكمة قبل بدء التقييم" },
   },
   "/about/": {
-    description: "تعرّف على BRIGHTAI ومجال عملها في حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية، وكيف ترتبط أدلتها العربية بتجربة AIGAS.",
+    description: "BRIGHTAI مؤسسة عربية متخصصة في حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية. اقرأ نطاق عملها وعلاقة أدلتها العربية بتجربة AIGAS.",
     next: { href: "/knowledge/choose-ai-governance-platform/", label: "راجع معايير تقييم المنصة ضمن نطاق عمل BRIGHTAI" },
   },
   "/authors/": {
-    description: "تعرّف على ناشر أدلة BRIGHTAI وكيف توثّق الصفحات نسبة التأليف والمراجعة التخصصية، وما الذي تثبته ملفات المساهمين المنشورة.",
+    description: "ناشر أدلة BRIGHTAI مؤسسة مُشرقة، وتوضح الصفحات نسبة التأليف والمراجعة التخصصية وما تثبته ملفات المساهمين المنشورة وحدود ذلك.",
     next: { href: "/compliance/", label: "راجع نطاق المواد التوعوية المنشورة ومتى تحتاج مراجعة مختصة" },
   },
   "/authors/brightai-team/": {
-    description: "اطّلع على حالة ملف فريق التحرير القديم لدى BRIGHTAI وحدود استخدامه لإسناد تأليف دليل أو مراجعة تخصصية حالية.",
+    description: "بيان حالة ملف فريق التحرير القديم في BRIGHTAI، وحدود استخدامه لإسناد تأليف دليل أو مراجعة تخصصية حالية، وما يلزم لإثبات النسبة.",
     next: { href: "/knowledge/saudi-ai-ethics-principles/", label: "اطّلع على طريقة الاستناد إلى وثائق سدايا في دليل الأخلاقيات" },
   },
   "/authors/yazeed-alshareef/": {
-    description: "اطّلع على بيان BRIGHTAI بشأن ملف المؤلف الشخصي القديم وحدود التحقق من الهوية والمؤهلات ونسبة مواد الموقع إليه.",
+    description: "بيان BRIGHTAI عن ملف المؤلف الشخصي القديم: حدود إثبات الهوية والمؤهلات ونسبة التأليف أو المراجعة، وما لا يثبته اسم المسار.",
     next: { href: "/trust/", label: "فرّق بين نسبة التأليف وحدود الأدلة التشغيلية المنشورة" },
   },
   "/compliance/": {
@@ -43,11 +43,11 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/governance-lab/input-policy/", label: "اختبر أثر تصنيف المدخلات على قرار السماح أو التنقيح" },
   },
   "/docs/topics/ai-governance/": {
-    description: "تعرّف على حوكمة الذكاء الاصطناعي من النضج والسياسة إلى الرقابة البشرية ودليل القرار. اختر دليلًا يناسب دور فريقك في المنشأة السعودية.",
+    description: "مسار حوكمة الذكاء الاصطناعي من النضج والسياسة إلى الرقابة البشرية ودليل القرار. اختر دليلًا يناسب دور فريقك في المنشأة السعودية.",
     next: { href: "/governance-lab/workspace-access/", label: "طبّق فصل الأدوار على مساحة عمل اصطناعية" },
   },
   "/docs/topics/ai-risk/": {
-    description: "اتبع مسار تقييم مخاطر الذكاء الاصطناعي من وصف حالة الاستخدام وتقييم الأثر إلى فحص فعالية الضوابط ومراجعة أدلة المورد.",
+    description: "اتبع مسار تقييم مخاطر الذكاء الاصطناعي من وصف حالة الاستخدام وتقييم الأثر إلى فحص فعالية الضوابط ومراجعة أدلة المورد قبل الاعتماد.",
     next: { href: "/governance-lab/risk-treatment/", label: "قارن الخطر الأولي بالخطر المتبقي في المختبر" },
   },
   "/governance-lab/": {
@@ -99,11 +99,11 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/knowledge/nist-ai-rmf-saudi/", label: "اربط معالجة الخطر بوظائف إطار NIST AI RMF" },
   },
   "/governance-lab/workspace-access/": {
-    description: "راجع صلاحيات مساحة عمل AIGAS في Kernel. ابدأ بقائمة مهام لكل دور واختبر حدود العضوية والوصول قبل اعتماد خطة القبول.",
+    description: "راجع صلاحيات مساحة عمل AIGAS في Kernel: ابدأ بقائمة مهام لكل دور، واختبر حدود العضوية والوصول، وسجّل نتيجة الاختبار قبل اعتماد خطة القبول.",
     next: { href: "/governance-lab/approval-review/", label: "اختبر الفصل بين الطالب والمعتمد بعد تحديد الأدوار" },
   },
   "/kernel/": {
-    description: "تعرّف على AIGAS Kernel، طبقة الحوكمة المشتركة بين منتجات AIGAS. تتبّع الأدوار والسياسات والأدلة في مختبر ببيانات اصطناعية.",
+    description: "AIGAS Kernel هي طبقة الحوكمة المشتركة بين منتجات AIGAS: تتبّع الأدوار والسياسات والأدلة في مختبر ببيانات اصطناعية بعد تسجيل الدخول.",
     next: { href: "/governance-lab/policy-versioning/", label: "راجع أثر إصدار السياسة على القرار في تمرين النواة" },
   },
   "/knowledge/ai-audit-trail/": {
@@ -199,11 +199,11 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/governance-lab/risk-treatment/", label: "جرّب وظيفة المعالجة على أصل اصطناعي" },
   },
   "/knowledge/pdpl-and-ai/": {
-    description: "تعرّف متى ينطبق نظام حماية البيانات الشخصية PDPL على استخدام الذكاء الاصطناعي، وحدّد دور المتحكم والمعالج قبل إدخال أي بيانات.",
+    description: "دليل عملي: متى ينطبق نظام حماية البيانات الشخصية PDPL على إدخال البيانات في أدوات الذكاء الاصطناعي؟ حدّد دورك بين المتحكم والمعالج، والأسئلة الست قبل الإدخال.",
     next: { href: "/governance-lab/input-policy/", label: "حوّل قرار مشاركة البيانات إلى تمرين اصطناعي قابل للفحص" },
   },
   "/knowledge/prompt-injection/": {
-    description: "تعرّف على حقن التعليمات Prompt Injection وأثر المدخلات غير الموثوقة على التطبيق. راجع حدود طبقات الحماية ومواضع فحص المدخل والمخرج.",
+    description: "حقن التعليمات Prompt Injection يوجّه النموذج عبر مدخلات غير موثوقة. راجع طبقات الحماية ومواضع فحص المدخل والمخرج وحدودها العملية.",
     next: { href: "/governance-lab/output-review/", label: "راجع أين يدخل فحص المخرج ضمن ضوابط التطبيق" },
   },
   "/knowledge/protect-company-data-chatgpt/": {
@@ -263,23 +263,23 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/knowledge/choose-ai-governance-platform/", label: "طابق المنتج مع متطلبات التكامل والقبول في منشأتك" },
   },
   "/products/firewall/": {
-    description: "تعرّف على جدار حماية الذكاء الاصطناعي AIGAS Firewall للجهات السعودية، وحدود فحص الطلبات ضمن تكامل محدد. ادخل المختبر ببيانات اصطناعية وراجع سعر البداية.",
+    description: "AIGAS Firewall جدار حماية الذكاء الاصطناعي: يفحص طلبات ومخرجات النماذج وفق سياسة منشأتك ويسجّل قرار الحماية. جرّب المختبر ببيانات اصطناعية وراجع سعر البداية.",
     next: { href: "/governance-lab/chat-request-review/", label: "قارن قرار الفحص بتجربة الموظف في المحادثة المؤسسية" },
   },
   "/products/human-gate/": {
-    description: "تعرّف على المراجعة البشرية والموافقة قبل إجراء الذكاء الاصطناعي في AIGAS Human Gate. افحص الصلاحية والسياق وحدود الجاهزية، وادخل المختبر ببيانات اصطناعية.",
+    description: "AIGAS Human Gate ينظّم الرقابة البشرية على إجراءات الذكاء الاصطناعي: السياق والصلاحية والدليل قبل التنفيذ. جرّب المختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/evidence-verification/", label: "اتبع قرار الاعتماد إلى أثره القابل للمراجعة" },
   },
   "/products/ledger/": {
-    description: "تعرّف على سجل تدقيق الذكاء الاصطناعي AIGAS Ledger ومبادئ ربط القرار بالدليل. راجع حدود الاحتفاظ والوصول، وادخل المختبر ببيانات اصطناعية.",
+    description: "AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/policy-versioning/", label: "اربط حدث التدقيق بمرجع السياسة السارية" },
   },
   "/products/risk-engine/": {
-    description: "تعرّف على تقييم مخاطر الذكاء الاصطناعي في AIGAS Risk Engine: حالة الاستخدام والضرر والضوابط والمراجعة. ادخل المختبر ببيانات اصطناعية، دون ادعاء منهج معتمد.",
+    description: "AIGAS Risk Engine لإدارة مخاطر الذكاء الاصطناعي: قدّر الاحتمال والأثر، واربط الضوابط والمعالجة، وراجع الخطر المتبقي. جرّب المختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/approval-review/", label: "حدّد نقطة التصعيد لمراجع بشري عند ارتفاع الخطر" },
   },
   "/products/secure-chat/": {
-    description: "تعرّف على محادثة الذكاء الاصطناعي المؤسسية AIGAS Secure Chat وحدود اعتماد النموذج والبيانات والمورد. ادخل المختبر ببيانات اصطناعية وراجع سعر البداية.",
+    description: "AIGAS Secure Chat محادثة ذكاء اصطناعي مؤسسية محكومة بسياسات البيانات والوصول ومراجعة الطلبات والإجابات. افحص المعاينة والمختبر ببيانات اصطناعية.",
     next: { href: "/governance-lab/output-review/", label: "قارن مراجعة المحادثة بفحص سياسة مخرجات النموذج" },
   },
   "/resources/": {
@@ -295,7 +295,7 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/governance-lab/policy-versioning/", label: "وثّق النسخة السارية من السياسة في تمرين النواة" },
   },
   "/resources/responsibility-evidence-matrix/": {
-    description: "نزّل مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي. عيّن من ينفذ ومن يعتمد وحدد الدليل اللازم لإغلاق كل ضابط.",
+    description: "نزّل مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي، وعيّن من ينفذ ومن يعتمد، وحدّد الدليل اللازم لإغلاق كل ضابط ومتى يُراجع.",
     next: { href: "/governance-lab/approval-review/", label: "اختبر عمليًا فصل التنفيذ عن سلطة الاعتماد" },
   },
   "/services/": {

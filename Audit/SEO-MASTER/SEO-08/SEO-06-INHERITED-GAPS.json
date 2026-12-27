@@ -1,0 +1,63 @@
+{
+  "phase": "SEO-08",
+  "source": "Audit/SEO-MASTER/SEO-07/SEO-06-GAP-CLOSURE.json",
+  "generatedAt": "2026-12-27T01:53:36.664Z",
+  "items": [
+    {
+      "id": "SEO06-01",
+      "gap": "Query-page coverage",
+      "status": "PARTIAL",
+      "evidence": "94 queries and 180 query-page rows; all countries 90d; Saudi/device/time-specific relationships not extracted; Google anonymizes queries",
+      "seo08Action": "لا تغيير في SEO-08؛ أُعيد استخدام البيانات المرصودة فقط",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO06-02",
+      "gap": "Autocomplete relevance",
+      "status": "PARTIAL",
+      "evidence": "All raw literals retained; 30 historical manual candidates; remainder needs manual semantic review",
+      "seo08Action": "لا تغيير في SEO-08؛ أُعيد استخدام البيانات المرصودة فقط",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO06-03",
+      "gap": "Saudi SERP / competitive keyword gap / demand / difficulty",
+      "status": "PARTIAL",
+      "evidence": "6 historical localized queries, 3 visible links each; additional web search not Saudi verified; volume/CPC/KD UNKNOWN",
+      "seo08Action": "لا تغيير في SEO-08؛ أُعيد استخدام البيانات المرصودة فقط",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO06-04",
+      "gap": "Backlinks and conversions",
+      "status": "BLOCKED",
+      "evidence": "Existing sources lack backlink details; PostHog accessible Default project has ingested_event=false and cannot be identified as BRIGHT AI; GA4 previously blocked",
+      "seo08Action": "لم يفتح؛ لا مصادر خارجية جديدة في SEO-08",
+      "seo08Status": "BLOCKED"
+    },
+    {
+      "id": "SEO06-05",
+      "gap": "ChatSEO",
+      "status": "PARTIAL",
+      "evidence": "list_sites/get_usage/get_site/list_site_actions now succeed; linked GSC, saved actions empty; no credit-consuming analysis run",
+      "seo08Action": "لا تغيير في SEO-08؛ أُعيد استخدام البيانات المرصودة فقط",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO06-06",
+      "gap": "Trend / search share of voice",
+      "status": "NOT RUN",
+      "evidence": "Comparable Saudi SERP and market demand measurements unavailable",
+      "seo08Action": "لا تغيير في SEO-08؛ أُعيد استخدام البيانات المرصودة فقط",
+      "seo08Status": "NOT RUN"
+    },
+    {
+      "id": "SEO08-05",
+      "gap": "English-language answer parity Q051–Q100",
+      "status": "PARTIAL",
+      "evidence": "50/50 answered in Arabic via #answer-brief; no English page",
+      "seo08Action": "موثّق في DEFERRED-GAPS وAEO-ANSWER-COVERAGE",
+      "seo08Status": "PARTIAL"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "phase": "SEO-08",
+  "generatedAt": "2026-12-27T01:57:08.283Z",
+  "environment": "local macOS working tree; no commit/push/deploy",
+  "summary": {
+    "status": "PASS_LOCAL",
+    "build": "PASS — Astro build 83 public routes + server",
+    "testSeo": {
+      "status": "PASS",
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "includesNewOnPageGate": true
+    },
+    "seoVerify": {
+      "status": "PASS",
+      "routes": 83,
+      "served200": 83,
+      "sitemap": 83,
+      "robots": 12,
+      "links": 1187,
+      "redirects": 509,
+      "gone": 7,
+      "rendered": 83,
+      "products": 5,
+      "blocking": 0,
+      "issueTypes": {}
+    },
+    "testLinks": {
+      "status": "PASS",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "typecheck": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "hints": 21
+    },
+    "performanceBudget": {
+      "status": "PASS",
+      "pages": 83,
+      "failures": 0
+    },
+    "productCommercialTests": {
+      "status": "PASS",
+      "tests": 145,
+      "pass": 143,
+      "fail": 0,
+      "skipped": 2,
+      "note": "2 skips are PostgreSQL/atomic-metadata environment-dependent tests; not failures."
+    },
+    "productMarketingAcceptance": {
+      "status": "PASS",
+      "checks": 10,
+      "internalHrefsChecked": 41,
+      "labGates": 5,
+      "note": "5 products × 2 viewports: 200, one H1, canonical, no noindex, RTL, no overflow, lab link, ≥5000 Arabic words, interactive demo controls, lab 302+noindex."
+    },
+    "securitySmoke": {
+      "status": "PASS",
+      "evidenceLine": "PASS: 87 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting"
+    },
+    "accessibilitySmoke": {
+      "status": "PASS",
+      "pages": 10,
+      "axeViolations": 0,
+      "failures": 0
+    },
+    "structuredData": {
+      "status": "PASS",
+      "indexablePages": 83,
+      "pagesWithJsonLd": 83,
+      "totalBlocks": 113,
+      "parseErrors": 0,
+      "missingIds": 0,
+      "faqIssues": 0,
+      "typeCounts": {
+        "Organization": 83,
+        "WebSite": 83,
+        "WebPage": 72,
+        "AboutPage": 1,
+        "BreadcrumbList": 82,
+        "CollectionPage": 9,
+        "ContactPage": 1,
+        "FAQPage": 55,
+        "Article": 33,
+        "SoftwareApplication": 10,
+        "CreativeWork": 3,
+        "Service": 1
+      },
+      "detailFile": "STRUCTURED-DATA-VALIDATION.json"
+    },
+    "browserVisual": {
+      "status": "PASS",
+      "checks": 22,
+      "failures": 0,
+      "detailFile": "VISUAL-REGRESSION.json"
+    }
+  },
+  "notRunOrBlocked": [
+    {
+      "item": "Field Core Web Vitals",
+      "status": "BLOCKED",
+      "reason": "No CrUX/PageSpeed field dataset; local budget cannot substitute."
+    },
+    {
+      "item": "Production deploy / recrawl / indexation / ranking / CTR / conversions",
+      "status": "NOT RUN — OUT OF SCOPE",
+      "reason": "SEO-08 is local-only; no deploy, GSC mutation, or publish allowed."
+    },
+    {
+      "item": "Authenticated shared-cache isolation",
+      "status": "NOT RUN",
+      "reason": "Cannot be proven by local build tests; inherited SEO-05 gap."
+    },
+    {
+      "item": "503 root cause",
+      "status": "PARTIAL",
+      "reason": "Historical evidence only; no production network validation in this scope."
+    },
+    {
+      "item": "Dynamic asset coverage beyond directly referenced JS/CSS",
+      "status": "PARTIAL",
+      "reason": "Existing performance verifier checks files referenced directly from HTML; runtime-loaded fonts/workers are not covered."
+    },
+    {
+      "item": "Legacy/empty Human Gate default browser scenarios",
+      "status": "NOT RUN",
+      "reason": "SEO-08 browser tests cover public pages and product demos/lab gates, not every authenticated scenario."
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "evidence": "Astro build output (83 public routes + server)"
+    },
+    {
+      "command": "npm run test:seo",
+      "status": "PASS",
+      "evidence": "evidence/tests/test-seo.log"
+    },
+    {
+      "command": "npm run seo:verify",
+      "status": "PASS",
+      "evidence": "evidence/tests/seo-verify.log"
+    },
+    {
+      "command": "npm run test:links",
+      "status": "PASS",
+      "evidence": "evidence/tests/test-links.log"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "evidence": "evidence/tests/typecheck.log"
+    },
+    {
+      "command": "node scripts/seo-performance-verify.mjs --out <tmp>/perf.json",
+      "status": "PASS",
+      "evidence": "evidence/tests/perf-verify.log; PERFORMANCE-REGRESSION.json"
+    },
+    {
+      "command": "node scripts/seo-onpage-audit.mjs --label after --out Audit/SEO-MASTER/SEO-08/AFTER-AUDIT.json",
+      "status": "PASS",
+      "evidence": "AFTER-AUDIT.json (0 blocking, 2 soft H1 warnings)"
+    },
+    {
+      "command": "node --test <24 product/commercial test files>",
+      "status": "PASS",
+      "evidence": "evidence/tests/product-tests.log"
+    },
+    {
+      "command": "PRODUCT_ACCEPTANCE_EVIDENCE=... node tests/product-marketing-acceptance.mjs",
+      "status": "PASS",
+      "evidence": "evidence/tests/product-marketing-acceptance.log"
+    },
+    {
+      "command": "npm run test:security:smoke",
+      "status": "PASS",
+      "evidence": "evidence/tests/security-smoke.log"
+    },
+    {
+      "command": "npm run test:accessibility:smoke",
+      "status": "PASS",
+      "evidence": "evidence/tests/accessibility-smoke.log"
+    },
+    {
+      "command": "node <browser-check.mjs> (Playwright Chromium)",
+      "status": "PASS",
+      "evidence": "evidence/tests/browser-check.stdout.json; VISUAL-REGRESSION.json"
+    }
+  ]
+}

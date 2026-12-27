@@ -40,6 +40,7 @@ const faqs = [
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  '@id': `${new URL(Astro.url.pathname, 'https://brightai.live').href.replace(/\/$/, '')}/#faq`,
   mainEntity: faqs.map((item) => ({
     '@type': 'Question',
     name: item.q,
@@ -50,7 +51,7 @@ import ProductContext from '../../components/ProductContext.astro';
 ---
 
 <PageShell
-  title="مبادئ الذكاء الاصطناعي التوليدي سدايا: نسختان | BRIGHTAI"
+  title="مبادئ الذكاء الاصطناعي التوليدي من سدايا | BRIGHTAI"
   description={description}
   crumbs={[{ name: 'مركز المعرفة', href: '/docs/' }, { name: 'إرشادات الذكاء الاصطناعي التوليدي' }]}
   ogType="article"

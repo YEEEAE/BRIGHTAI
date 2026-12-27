@@ -2,6 +2,7 @@
 import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductAnswerBrief from '../../components/ProductAnswerBrief.astro';
 import FaqAnswers from '../../components/FaqAnswers.astro';
 import { Content as HumanGateGuide } from '../../content/product-marketing/human-gate.md';
 import { faqsFor, faqSchema } from '../../data/paa-faqs';
@@ -17,7 +18,7 @@ const decisions = [
   { label: 'رفض الطلب', message: 'ينتهي الطلب دون إرسال البيانات، ويسجل سبب الرفض في سياق المراجعة.' },
 ];
 ---
-<PageShell title="الموافقة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate" description="نظّم الإشراف البشري على إجراءات الذكاء الاصطناعي، واجمع سياق القرار وأدلته قبل أن يوافق المخوّل على التنفيذ." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Human Gate'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('human-gate')]}>
+<PageShell title="الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate" description="AIGAS Human Gate ينظّم الرقابة البشرية على إجراءات الذكاء الاصطناعي: السياق والصلاحية والدليل قبل التنفيذ. جرّب المختبر ببيانات اصطناعية." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Human Gate'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('human-gate')]}>
   <div class="human-marketing">
     <section class="human-hero" id="product-details">
       <h1><span class="human-accent product-eyebrow"><bdi>AIGAS Human Gate</bdi> · الرقابة البشرية</span> عندما يصبح القرار مهمًا، <em>يتدخل الإنسان</em></h1>
@@ -82,6 +83,7 @@ const decisions = [
     </section>
   </div>
   <GovernanceScenarios product="human-gate" />
+  <ProductAnswerBrief slug="human-gate" />
 </PageShell>
 
 <script>

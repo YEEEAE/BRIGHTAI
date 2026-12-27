@@ -3,6 +3,7 @@ import GovernanceScenarios from '../../components/GovernanceScenarios.astro';
 import ProductJourneyLinks from '../../components/ProductJourneyLinks.astro';
 import ProductStageStory from '../../components/ProductStageStory.astro';
 import PageShell from '../../components/PageShell.astro';
+import ProductAnswerBrief from '../../components/ProductAnswerBrief.astro';
 import FaqAnswers from '../../components/FaqAnswers.astro';
 import { Content as LedgerGuide } from '../../content/product-marketing/ledger.md';
 import { faqsFor, faqSchema } from '../../data/paa-faqs';
@@ -25,7 +26,7 @@ const events = [
   { id: 'DEMO-9019', time: '14:30:12', product: 'Risk Engine', title: 'إعادة تقييم أثر مشاركة المستند', policy: 'مراجعة المخاطر · النسخة ٤', action: 'REASSESS', correlation: 'CASE-DEMO-021', access: 'مالك تقييم المخاطر' },
 ];
 ---
-<PageShell title="سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger" description="تتبّع قرارات الذكاء الاصطناعي وموافقاته، واربط السياق والسياسة والأدلة في سجل يمكن للمراجع المخول الرجوع إليه." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Ledger'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('ledger')]}>
+<PageShell title="سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger" description="AIGAS Ledger سجل تدقيق الذكاء الاصطناعي يربط القرارات بأدلتها ونسخة السياسة والصلاحيات. افحص سجل التدقيق في المختبر ببيانات اصطناعية." crumbs={[{name:'المنتجات',href:'/products/'},{name:'AIGAS Ledger'}]} structuredData={[faqSchema(path, faqsFor(path)), aigasPlatformEntity, productApplicationEntity('ledger')]}>
   <div class="ledger-marketing">
     <section class="ledger-hero" id="product-details">
       <div>
@@ -85,6 +86,7 @@ const events = [
     </section>
   </div>
   <GovernanceScenarios product="ledger" />
+  <ProductAnswerBrief slug="ledger" />
 </PageShell>
 
 <script>

@@ -1,0 +1,9 @@
+﻿asset,type,pages_using,format,dimensions,alt_text,alt_status,loading,role,weight_bytes,decision_notes
+/images/brightai-logo.webp,img (header/footer),66,WebP,384x384,BRIGHTAI,PASS,eager (header) / lazy (footer),شعار العلامة في كل الصفحات العامة,12994,أبعاد صريحة تمنع CLS؛ alt وصفي قصير
+/media/brightai-hero-poster.jpg,img (hero poster),1,JPEG,1280x960,""""" (decorative)",PASS — DECORATIVE,fetchpriority=high,خلفية Hero زخرفية في الرئيسية,32928,alt فارغ مقصود لعنصر زخرفي؛ النص البديل عبر H1 والوصف
+/media/brightai-hero.webm,video,1,WebM,,aria-hidden / tabindex=-1,PASS,preload=none (data-src),فيديو خلفية Hero,721125,لا يُحمّل إلا بعد شرط الأداء؛ poster بديل
+/media/brightai-hero.mp4,video,1,MP4,,aria-hidden / tabindex=-1,PASS,fallback,بديل فيديو الخلفية,5361462,fallback فقط
+/images/brightai-logo.png,og:image / twitter:image,42,PNG,1303x1207 + meta 1303x1207,BRIGHTAI (og:image:alt),PASS WITH LIMITATION,—,صورة المشاركة الاجتماعية,925531,موروث: 904KB وأبعاد غير 1200x630؛ لا تغيير تصميم في SEO-08 (DEFERRED SEO08-06)
+/media/governance-signal.png,CSS background,0,PNG,96x24 tile,decorative CSS,PASS,—,زخرفة قسم الرئيسية,142,زخرفي بلا دلالة محتوى
+/favicon.png,icon,45,PNG,192x192,—,PASS,—,أيقونة الموقع,29526,—
+/apple-touch-icon.png,touch icon,57,PNG,180x180,—,PASS,—,أيقونة iOS,23570,—

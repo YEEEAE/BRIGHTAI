@@ -1,0 +1,545 @@
+{
+  "phase": "SEO-08",
+  "generatedAt": "2026-12-27T01:57:08.280Z",
+  "browser": "Playwright Chromium channel=chrome",
+  "public_page_checks": {
+    "paths": [
+      "/",
+      "/products/",
+      "/products/firewall/",
+      "/products/risk-engine/",
+      "/products/human-gate/",
+      "/products/ledger/",
+      "/products/secure-chat/",
+      "/kernel/",
+      "/pricing/",
+      "/solutions/finance/",
+      "/knowledge/ai-governance-saudi/"
+    ],
+    "viewports": [
+      390,
+      1440
+    ],
+    "checks": 22,
+    "failures": 0,
+    "results": [
+      {
+        "path": "/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/products/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/products/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/products/firewall/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/firewall/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/risk-engine/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/risk-engine/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/human-gate/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/human-gate/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/ledger/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/ledger/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/secure-chat/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/products/secure-chat/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+        "brief": true,
+        "errors": []
+      },
+      {
+        "path": "/kernel/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/kernel/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/pricing/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/pricing/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/solutions/finance/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/solutions/finance/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/knowledge/ai-governance-saudi/",
+        "width": 390,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "تنفيذ حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      },
+      {
+        "path": "/knowledge/ai-governance-saudi/",
+        "width": 1440,
+        "status": 200,
+        "overflow": false,
+        "h1": 1,
+        "dir": "rtl",
+        "main": true,
+        "title": "تنفيذ حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+        "brief": false,
+        "errors": []
+      }
+    ]
+  },
+  "product_page_checks": {
+    "command": "PRODUCT_ACCEPTANCE_EVIDENCE=Audit/SEO-MASTER/SEO-08/evidence/product-acceptance node tests/product-marketing-acceptance.mjs",
+    "status": "PASS",
+    "renderChecks": 10,
+    "widths": [
+      390,
+      1440
+    ],
+    "products": [
+      "/products/firewall/",
+      "/products/risk-engine/",
+      "/products/human-gate/",
+      "/products/ledger/",
+      "/products/secure-chat/"
+    ],
+    "summary": "41 internal hrefs collected, public destinations checked, and all five lab gates verified.",
+    "log": "evidence/tests/product-marketing-acceptance.log",
+    "productWordCountsInBrowser": [
+      "firewall 390px: 5011 Arabic words, route, layout, links and interaction PASS",
+      "firewall 1440px: 5011 Arabic words, route, layout, links and interaction PASS",
+      "risk-engine 390px: 5022 Arabic words, route, layout, links and interaction PASS",
+      "risk-engine 1440px: 5022 Arabic words, route, layout, links and interaction PASS",
+      "human-gate 390px: 5049 Arabic words, route, layout, links and interaction PASS",
+      "human-gate 1440px: 5049 Arabic words, route, layout, links and interaction PASS",
+      "ledger 390px: 5031 Arabic words, route, layout, links and interaction PASS",
+      "ledger 1440px: 5031 Arabic words, route, layout, links and interaction PASS",
+      "secure-chat 390px: 5038 Arabic words, route, layout, links and interaction PASS",
+      "secure-chat 1440px: 5038 Arabic words, route, layout, links and interaction PASS"
+    ]
+  },
+  "design_protection": {
+    "redesign": false,
+    "hero_immersive_unchanged": true,
+    "animations_unchanged": true,
+    "rtl_checks": true,
+    "horizontal_overflow_checks": 0,
+    "page_errors": [],
+    "answer_brief_visible_in_browser": 10
+  },
+  "screenshots": [
+    {
+      "file": "evidence/screenshots/home-1440.png",
+      "bytes": 328204,
+      "sha256": "be46105704f81efcc6f2facc3222603ca76f10454b7e54dbd24c3625f6b61fa6"
+    },
+    {
+      "file": "evidence/screenshots/home-390.png",
+      "bytes": 173066,
+      "sha256": "e378f27eeb5832217fe788b88866f509453cdec46d5c410d48c19efd4209b1be"
+    },
+    {
+      "file": "evidence/screenshots/interactive-report-1440.png",
+      "bytes": 174197,
+      "sha256": "fdce97c14a9738d6ad7b8ff191f7fb90f26f142e95175d603f1a163f1258a36d"
+    },
+    {
+      "file": "evidence/screenshots/interactive-report-390.png",
+      "bytes": 64316,
+      "sha256": "9f13c2a0424d2c5ef9c738ac2f186ed3a29e1fc70245632eddcf329cb2c55f29"
+    },
+    {
+      "file": "evidence/screenshots/kernel-1440.png",
+      "bytes": 168296,
+      "sha256": "6571984f07504689bff32deebf67c678f47ddb0b815c6a1bedd2bfac71f4b653"
+    },
+    {
+      "file": "evidence/screenshots/kernel-390.png",
+      "bytes": 99297,
+      "sha256": "697dddbb8b06761e61dc30adb4c4c55ad470e2fcec2c8b5db73904be4de980f5"
+    },
+    {
+      "file": "evidence/screenshots/knowledge-ai-governance-saudi-1440.png",
+      "bytes": 172872,
+      "sha256": "4bf2f73ec0f163a9358ca98214ffc2b0ade61b1d97caec03027c14a038d852bc"
+    },
+    {
+      "file": "evidence/screenshots/knowledge-ai-governance-saudi-390.png",
+      "bytes": 101211,
+      "sha256": "4acf0fe2bd89fbee64dc77060d60fa8a5f00e787680e60083d2cb1c84e20c6d0"
+    },
+    {
+      "file": "evidence/screenshots/pricing-1440.png",
+      "bytes": 160456,
+      "sha256": "cd15ac3f45c637918ddc30045ff86ce0d5353457310188fe8da4ae28775c4cf9"
+    },
+    {
+      "file": "evidence/screenshots/pricing-390.png",
+      "bytes": 87986,
+      "sha256": "60d71c850e1fcdd0d3be113aebe1b44ebba79d9d4b4396ef76757feb4087526e"
+    },
+    {
+      "file": "evidence/screenshots/products-1440.png",
+      "bytes": 181571,
+      "sha256": "508426a6e0d3c10dd66a831621599cb638b15ffad59899a066d53f9b639255ba"
+    },
+    {
+      "file": "evidence/screenshots/products-390.png",
+      "bytes": 91060,
+      "sha256": "a567d5261765831d9126cee46a6c5e44db86b07ff2199182a78c3efc94f5bf66"
+    },
+    {
+      "file": "evidence/screenshots/products-firewall-1440.png",
+      "bytes": 186435,
+      "sha256": "f948df2f5b1f866d287c37d09fc7d8b364616e60337b283946465409d93da478"
+    },
+    {
+      "file": "evidence/screenshots/products-firewall-390.png",
+      "bytes": 107408,
+      "sha256": "0cb8cf6ed6df195757b76b7e65560929e84a4667220ce0a8991ad0a69926c0b8"
+    },
+    {
+      "file": "evidence/screenshots/products-human-gate-1440.png",
+      "bytes": 184043,
+      "sha256": "6758f078abcaa419c66a040216f0782d79bc5b905ca86e65428ff980b315ef7e"
+    },
+    {
+      "file": "evidence/screenshots/products-human-gate-390.png",
+      "bytes": 101122,
+      "sha256": "f46a96a3666bb12a8b5e88e05528155825a3822843e4ce5b4cc44a8579bbeac2"
+    },
+    {
+      "file": "evidence/screenshots/products-ledger-1440.png",
+      "bytes": 159872,
+      "sha256": "3cacdb88ed5705f0896f21e4b2dcb9b642aac1d1e661fcc7dfb6a3e40f0938dd"
+    },
+    {
+      "file": "evidence/screenshots/products-ledger-390.png",
+      "bytes": 95128,
+      "sha256": "c772ffcc343e886b4366517d24751eec7348a4481862b86e68405d5b79a543c1"
+    },
+    {
+      "file": "evidence/screenshots/products-risk-engine-1440.png",
+      "bytes": 284066,
+      "sha256": "b48501057084db0f3950e48e61d3efa75d92af5d6bd15ba58863b239a3de2438"
+    },
+    {
+      "file": "evidence/screenshots/products-risk-engine-390.png",
+      "bytes": 127117,
+      "sha256": "ab1e00d9ecc826bc2a35d50bcaa533a7abf51ca53f6f8a405813f4d323903189"
+    },
+    {
+      "file": "evidence/screenshots/products-secure-chat-1440.png",
+      "bytes": 158526,
+      "sha256": "bf577273d135b3ae1c37feeaa9ea8ef47e3acd8a17b40c6b815d7eefd651c264"
+    },
+    {
+      "file": "evidence/screenshots/products-secure-chat-390.png",
+      "bytes": 103409,
+      "sha256": "31371df638866068b2faf40144eccb8ab9f946863247445137e71bd5b067c7cb"
+    },
+    {
+      "file": "evidence/screenshots/solutions-finance-1440.png",
+      "bytes": 158661,
+      "sha256": "f775223d72caa99e10c8b6767319de2a695884cc33b2e95a1b13796e43b5853b"
+    },
+    {
+      "file": "evidence/screenshots/solutions-finance-390.png",
+      "bytes": 87512,
+      "sha256": "1af6d7642ff909a25aa660c132f6bc1027181663eb65f58646fb648ea6e582e9"
+    }
+  ],
+  "product_acceptance_screenshots": [
+    {
+      "file": "evidence/product-acceptance/firewall-1440.png",
+      "bytes": 186435
+    },
+    {
+      "file": "evidence/product-acceptance/firewall-390.png",
+      "bytes": 107408
+    },
+    {
+      "file": "evidence/product-acceptance/firewall-workbench-1440.png",
+      "bytes": 186435
+    },
+    {
+      "file": "evidence/product-acceptance/firewall-workbench-390.png",
+      "bytes": 107238
+    },
+    {
+      "file": "evidence/product-acceptance/human-gate-1440.png",
+      "bytes": 184043
+    },
+    {
+      "file": "evidence/product-acceptance/human-gate-390.png",
+      "bytes": 101122
+    },
+    {
+      "file": "evidence/product-acceptance/human-gate-workbench-1440.png",
+      "bytes": 184031
+    },
+    {
+      "file": "evidence/product-acceptance/human-gate-workbench-390.png",
+      "bytes": 101122
+    },
+    {
+      "file": "evidence/product-acceptance/ledger-1440.png",
+      "bytes": 159709
+    },
+    {
+      "file": "evidence/product-acceptance/ledger-390.png",
+      "bytes": 95128
+    },
+    {
+      "file": "evidence/product-acceptance/ledger-workbench-1440.png",
+      "bytes": 79246
+    },
+    {
+      "file": "evidence/product-acceptance/ledger-workbench-390.png",
+      "bytes": 95128
+    },
+    {
+      "file": "evidence/product-acceptance/risk-engine-1440.png",
+      "bytes": 284066
+    },
+    {
+      "file": "evidence/product-acceptance/risk-engine-390.png",
+      "bytes": 127117
+    },
+    {
+      "file": "evidence/product-acceptance/risk-engine-workbench-1440.png",
+      "bytes": 118477
+    },
+    {
+      "file": "evidence/product-acceptance/risk-engine-workbench-390.png",
+      "bytes": 78229
+    },
+    {
+      "file": "evidence/product-acceptance/secure-chat-1440.png",
+      "bytes": 158526
+    },
+    {
+      "file": "evidence/product-acceptance/secure-chat-390.png",
+      "bytes": 103409
+    },
+    {
+      "file": "evidence/product-acceptance/secure-chat-workbench-1440.png",
+      "bytes": 82771
+    },
+    {
+      "file": "evidence/product-acceptance/secure-chat-workbench-390.png",
+      "bytes": 103409
+    }
+  ],
+  "limitations": [
+    "Public visual check covers 11 representative public pages × 2 viewports (22 checks), not all 83 pages.",
+    "No pixel-diff against archived PNG screenshots was performed; layout invariants (no overflow, single H1, RTL, no page error) were checked.",
+    "Authenticated app/lab flows beyond product page lab gates are outside SEO-08 visual scope."
+  ],
+  "evidence": [
+    "evidence/tests/browser-check.stdout.json",
+    "evidence/tests/browser-check.stderr.txt",
+    "evidence/tests/product-marketing-acceptance.log"
+  ]
+}

@@ -1,0 +1,8 @@
+﻿id,path,change,source_files,units_added,words_before,words_after,delta_words,purpose,status
+CI-firewall,/products/firewall/,إضافة قسم «إجابات مباشرة عن ...: التقييم والحدود» (8 إجابات قصيرة + نطاق/حدود لكل إجابة),src/data/product-answer-briefs.ts; src/components/ProductAnswerBrief.astro,8,5900,6374,474,AEO/GEO + وضوح المشتري + إفصاح الحدود,CLOSED
+CI-risk-engine,/products/risk-engine/,إضافة قسم «إجابات مباشرة عن ...: التقييم والحدود» (8 إجابات قصيرة + نطاق/حدود لكل إجابة),src/data/product-answer-briefs.ts; src/components/ProductAnswerBrief.astro,8,5599,6055,456,AEO/GEO + وضوح المشتري + إفصاح الحدود,CLOSED
+CI-human-gate,/products/human-gate/,إضافة قسم «إجابات مباشرة عن ...: التقييم والحدود» (8 إجابات قصيرة + نطاق/حدود لكل إجابة),src/data/product-answer-briefs.ts; src/components/ProductAnswerBrief.astro,8,5532,5999,467,AEO/GEO + وضوح المشتري + إفصاح الحدود,CLOSED
+CI-ledger,/products/ledger/,إضافة قسم «إجابات مباشرة عن ...: التقييم والحدود» (8 إجابات قصيرة + نطاق/حدود لكل إجابة),src/data/product-answer-briefs.ts; src/components/ProductAnswerBrief.astro,8,5793,6258,465,AEO/GEO + وضوح المشتري + إفصاح الحدود,CLOSED
+CI-secure-chat,/products/secure-chat/,إضافة قسم «إجابات مباشرة عن ...: التقييم والحدود» (8 إجابات قصيرة + نطاق/حدود لكل إجابة),src/data/product-answer-briefs.ts; src/components/ProductAnswerBrief.astro,8,5715,6166,451,AEO/GEO + وضوح المشتري + إفصاح الحدود,CLOSED
+CI-kernel,/kernel/,إضافة ثلاثة أقسام دلالية: تعريف Kernel، متى يلزم الربط، حدود الاختبار,src/pages/kernel.astro,3,210,482,272,سَدّ فجوة التعريف/العلاقات/الحدود (210→482),CLOSED
+CI-home,/,إضافة فقرة تعريف مؤسسي مرئية: BRIGHTAI، AIGAS، Kernel، المنتجات الخمسة، والمختبر الاصطناعي,src/pages/index.astro,1,593,621,28,تعريف الكيان والعلاقة بالمنتجات دون تغيير Hero/CTA,CLOSED

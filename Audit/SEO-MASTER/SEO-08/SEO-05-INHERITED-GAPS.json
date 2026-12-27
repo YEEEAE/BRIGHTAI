@@ -1,0 +1,47 @@
+{
+  "phase": "SEO-08",
+  "source": "Audit/SEO-MASTER/SEO-07/SEO-05-INHERITED-GAPS.json",
+  "generatedAt": "2026-12-27T01:53:36.664Z",
+  "items": [
+    {
+      "id": "SEO05-01",
+      "gap": "Field CWV",
+      "status": "BLOCKED",
+      "evidence": "No field data this run; local direct-asset budget is not field CWV",
+      "seo08Action": "لم يُعد فتحه في SEO-08 (محلي فقط)؛ أدلة الأداء الحالية في PERFORMANCE-REGRESSION.json وREGRESSION-TEST-RESULTS.json",
+      "seo08Status": "BLOCKED"
+    },
+    {
+      "id": "SEO05-02",
+      "gap": "Authenticated shared-cache isolation",
+      "status": "NOT RUN",
+      "evidence": "Two independent authenticated sessions and shared CDN evidence absent",
+      "seo08Action": "لم يُعد فتحه في SEO-08 (محلي فقط)؛ أدلة الأداء الحالية في PERFORMANCE-REGRESSION.json وREGRESSION-TEST-RESULTS.json",
+      "seo08Status": "NOT RUN"
+    },
+    {
+      "id": "SEO05-03",
+      "gap": "503 root cause",
+      "status": "PARTIAL",
+      "evidence": "Historical aggregate status does not establish causal mechanism",
+      "seo08Action": "لم يُعد فتحه في SEO-08 (محلي فقط)؛ أدلة الأداء الحالية في PERFORMANCE-REGRESSION.json وREGRESSION-TEST-RESULTS.json",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO05-04",
+      "gap": "Dynamic asset budget",
+      "status": "PARTIAL",
+      "evidence": "Local verifier only checks direct HTML references",
+      "seo08Action": "لم يُعد فتحه في SEO-08 (محلي فقط)؛ أدلة الأداء الحالية في PERFORMANCE-REGRESSION.json وREGRESSION-TEST-RESULTS.json",
+      "seo08Status": "PARTIAL"
+    },
+    {
+      "id": "SEO05-05",
+      "gap": "Legacy, empty and Human Gate default scenarios",
+      "status": "PARTIAL",
+      "evidence": "Prior browser evidence incomplete; no new browser scenario test in this run",
+      "seo08Action": "لم يُعد فتحه في SEO-08 (محلي فقط)؛ أدلة الأداء الحالية في PERFORMANCE-REGRESSION.json وREGRESSION-TEST-RESULTS.json",
+      "seo08Status": "PARTIAL"
+    }
+  ]
+}
