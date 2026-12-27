@@ -1,0 +1,6 @@
+product,content_in_before,content_in_after,top_anchor_before,top_anchor_after,top_share_before,top_share_after
+firewall,26,27,جدار حماية الذكاء الاصطناعي,جدار حماية الذكاء الاصطناعي,0.359,0.35
+risk-engine,28,30,تقييم مخاطر الذكاء الاصطناعي,تقييم مخاطر الذكاء الاصطناعي,0.222,0.211
+human-gate,25,26,Human Gate,Human Gate,0.237,0.231
+ledger,24,25,سجل تدقيق الذكاء الاصطناعي,سجل تدقيق الذكاء الاصطناعي,0.235,0.229
+secure-chat,19,21,Secure Chat,Secure Chat,0.296,0.31

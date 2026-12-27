@@ -54,8 +54,9 @@ const collectionSchema = {
       <header class="kc-heading"><div><p class="kc-kicker">ابحث. افهم. طبّق.</p><h1>أدلة حوكمة الذكاء الاصطناعي<br/><em>في السعودية.</em></h1><p>أدلة عربية لقرارات أوضح في حوكمة وأمان الذكاء الاصطناعي.</p></div><div class="kc-total"><b>{articles.length}</b><span>دليلًا من محتوى الموقع<br/>للفهم والتطبيق</span></div></header>
       <nav aria-label="مسارات المعرفة" class="kc-notice">
         <h2>مسارات المعرفة</h2>
-          <p>ابدأ من أدلة الذكاء الاصطناعي التي تناسب مهمة فريقك: الحوكمة لتوزيع المسؤوليات، و<a href="/docs/topics/ai-risk/">إدارة المخاطر</a> لتقييم الاستخدام، وأمن البيانات لتحديد المعلومات التي يمكن مشاركتها مع الأدوات.</p>
+          <p>ابدأ من أدلة الذكاء الاصطناعي التي تناسب مهمة فريقك: الحوكمة لتوزيع المسؤوليات، و<a href="/docs/topics/ai-risk/">إدارة المخاطر</a> لتقييم الاستخدام، وأمن البيانات لتحديد المعلومات التي يمكن مشاركتها مع الأدوات. وتوضح <a href="/authors/">صفحة الناشر والمساهمين</a> نسبة التأليف والمراجعة التخصصية وما يثبته ملف المساهمين.</p>
         <ul>{knowledgeHubs.map(hub => <li><a href={hubPath(hub.slug)}>{hub.title}</a></li>)}</ul>
+        <p>وترتبط مسارات المعرفة بمنتجات منظومة <bdi>AIGAS</bdi>: <a href="/products/firewall/">فحص الطلبات والمخرجات</a>، و<a href="/products/risk-engine/">تقدير المخاطر والأثر</a>، و<a href="/products/human-gate/">الموافقة البشرية قبل التنفيذ</a>، و<a href="/products/ledger/">سجل أدلة القرار</a>، و<a href="/products/secure-chat/">المحادثة المؤسسية المحكومة</a>.</p>
       </nav>
       <section aria-label="البحث وتصفية الأدلة" class="kc-controls" role="search">
         <div class="kc-search">
@@ -88,7 +89,7 @@ const collectionSchema = {
         <aside id="kc-preview" class="kc-preview" aria-label="معاينة الدليل" tabindex="-1"><div class="kc-preview-top"><span>معاينة سريعة</span><button type="button" data-close-preview hidden aria-label="إغلاق المعاينة">×</button></div><div data-preview-content><div class="kc-preview-art"><Icon kind="guide"/></div><h2>خذ نظرة قبل القراءة</h2><p>اختر «معاينة سريعة» من أي دليل لعرض وصفه وأقسامه الفعلية هنا.</p><span class="kc-label">العناوين من المقال الأصلي</span></div></aside>
       </div>
       <noscript><p class="kc-notice">كل الأدلة وروابطها متاحة. فعّل JavaScript لاستخدام البحث والفلاتر والمعاينة.</p></noscript>
-      <p class="kc-notice">المواد توعوية ولا تمثل استشارة قانونية أو اعتمادًا تنظيميًا. راجع المصدر الرسمي الساري قبل اتخاذ قرار مؤسسي.</p>
+      <p class="kc-notice">المواد توعوية ولا تمثل استشارة قانونية أو اعتمادًا تنظيميًا. راجع المصدر الرسمي الساري، و<a href="/terms/">الشروط وحدود الاستخدام</a>، و<a href="/trust/">مركز الثقة</a>، و<a href="/compliance/">نطاق المتطلبات</a> قبل اتخاذ قرار مؤسسي.</p>
     </div>
     <script type="application/json" id="kc-data" set:html={JSON.stringify(articles).replace(/</g, '\\u003c')}/>
   </div>

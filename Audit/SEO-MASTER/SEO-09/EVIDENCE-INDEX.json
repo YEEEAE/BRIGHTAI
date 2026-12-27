@@ -1,0 +1,86 @@
+{
+  "phase": "SEO-09",
+  "status": "PARTIAL",
+  "files": [
+    {
+      "path": "INTERNAL-LINK-GRAPH-AFTER.json",
+      "bytes": 749080,
+      "sha256": "ae7b123e36e3ece69d1b9d58e4dc10a56e5d24c8fd56667587682b2850fb2bdc"
+    },
+    {
+      "path": "INTERNAL-LINK-GRAPH-BEFORE.json",
+      "bytes": 741376,
+      "sha256": "7edb041a6b4c58202fbe3b9c524bd01447b5954960fc192a9fe0ae602cf3ed22"
+    },
+    {
+      "path": "PAGE-LINK-COMPARISON.csv",
+      "bytes": 4056,
+      "sha256": "5d67ce61a2fcaefd6bd51830833495a3f4e95f072e8687d08389b32cd4c36317"
+    },
+    {
+      "path": "PRODUCT-LINK-SCORECARD.csv",
+      "bytes": 614,
+      "sha256": "4112f5ac5244e64d22a6eab7e5da73351253c849309b7a325ba793c579a6436c"
+    },
+    {
+      "path": "SEO-08-MISSING-EVIDENCE.json",
+      "bytes": 3117,
+      "sha256": "3a4aebc6484cca3c0992b61b794dfab924621a8020373e112ca27750ca287de8"
+    },
+    {
+      "path": "SEO-09-EXECUTIVE-SUMMARY.md",
+      "bytes": 3560,
+      "sha256": "3fcc77f7aa16ef3162751d2f38ec2ab4710a330c16602b041dd6969dac74b757"
+    },
+    {
+      "path": "SEO-10-HANDOFF.md",
+      "bytes": 795,
+      "sha256": "2f784ea29e0f9952618ca6b5391b2088393c2e129dff257eda4841872e54d74f"
+    },
+    {
+      "path": "evidence/tests/link-gate.log",
+      "bytes": 948,
+      "sha256": "8777a7664c05c909e779ca99b94c2ca7dba6d33c730320f5e02920eca6b8a863"
+    },
+    {
+      "path": "evidence/tests/product-acceptance.log",
+      "bytes": 1169,
+      "sha256": "e9861095990f63baeaeccddee454eece5270ce5ff617159c072f6f9ac06c27fe"
+    },
+    {
+      "path": "evidence/tests/seo-performance-verify.log",
+      "bytes": 134,
+      "sha256": "d1a00e8aad8d36fe57e10808ebd4b9d36646b27f2957e5bc351a7e2c3e9e40fd"
+    },
+    {
+      "path": "evidence/tests/seo-verify.log",
+      "bytes": 7507,
+      "sha256": "dc5841625d75eaf606d06ad3065209d7cf5417be044305011276e098649500f3"
+    },
+    {
+      "path": "evidence/tests/test-accessibility-smoke.log",
+      "bytes": 126962,
+      "sha256": "4f46ecf173f78b17fc010ba58695c0f9d7e3054352804ec083f03e16f927c2f4"
+    },
+    {
+      "path": "evidence/tests/test-links.log",
+      "bytes": 3299,
+      "sha256": "4dea1d2d6955ba2c0d36cab67725254a8f4364a26e1f8af867885c00efac0455"
+    },
+    {
+      "path": "evidence/tests/test-security-smoke.log",
+      "bytes": 358,
+      "sha256": "d30753b639410783589aa36956f563d773c4e6ce4590b32fb755731a3c252340"
+    },
+    {
+      "path": "evidence/tests/test-seo.log",
+      "bytes": 17575,
+      "sha256": "c7d7f72adac5adf9155d557fa5ea764d21862ff13b5c92a25fc6bb80ebbf8dbf"
+    },
+    {
+      "path": "evidence/tests/typecheck.log",
+      "bytes": 6548,
+      "sha256": "9e10526ba4a065f5aeab761e2e64b88a238b45fc4a2c34d2817b858b418795e9"
+    }
+  ]
+}
