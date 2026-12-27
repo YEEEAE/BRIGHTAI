@@ -1,5 +1,5 @@
 {
-  "status": "PASS LOCAL HTML parsing and SEO checks",
+  "status": "PASS LOCAL",
   "documents": [
     {
       "@context": "https://schema.org",
@@ -183,5 +183,5 @@
       ]
     }
   ],
-  "evidence": "evidence/verify.log"
+  "evidence": "../SEO-11.1/REGRESSION-TEST-RESULTS.json"
 }

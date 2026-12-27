@@ -1,0 +1,41 @@
+stage,destination,question,priority
+تحديد,/knowledge/ai-risk-assessment/,كيف أحدد أصلًا يحتاج تقييمًا؟,candidate
+تحديد,/knowledge/ai-risk-assessment/,ما أثر تغير المورد؟,candidate
+تحديد,/knowledge/ai-risk-assessment/,كيف أميز التحيز عن الهلوسة؟,candidate
+تحديد,/knowledge/ai-risk-assessment/,من يتأثر بخطأ الفرز؟,candidate
+تحديد,/knowledge/ai-risk-assessment/,متى أراجع نسخة النموذج؟,candidate
+تقييم,/products/risk-engine/,ماذا يشتري فريق المخاطر وكيف يختبره؟,P1
+تقييم,/products/risk-engine/,هل يصلح المحرك لإدارة مخاطر شركة سعودية؟,candidate
+تقييم,/products/risk-engine/,ما البيانات اللازمة للتجربة؟,candidate
+تقييم,/products/risk-engine/,ما دور Kernel في التقييم؟,candidate
+تقييم,/products/risk-engine/,متى يفيد التحليل الاستشاري؟,candidate
+درجة,/products/risk-engine/,كيف تُحسب درجة الخطر في المختبر؟,P1
+درجة,/products/risk-engine/,هل الاحتمال نسبة مئوية؟,candidate
+درجة,/products/risk-engine/,ما معنى الدرجة ستة؟,candidate
+درجة,/products/risk-engine/,لماذا تختلف المحاكاة عن المختبر؟,candidate
+درجة,/products/risk-engine/,كيف أفسر تقديرين مختلفين؟,candidate
+ضبط,/governance-lab/risk-matrix/,كيف أختبر أثر المراجعة؟,candidate
+ضبط,/governance-lab/risk-matrix/,هل تنخفض الدرجة بإضافة ضابط؟,candidate
+ضبط,/governance-lab/risk-matrix/,كيف أفصل الاحتمال عن الأثر؟,candidate
+ضبط,/governance-lab/risk-matrix/,كيف أوثّق فشل الضابط؟,candidate
+ضبط,/governance-lab/risk-matrix/,متى أستخدم Firewall؟,candidate
+متبق,/governance-lab/risk-treatment/,كيف أحسب المتبقي؟,candidate
+متبق,/governance-lab/risk-treatment/,هل يحتفظ الفريق بالتقدير الأولي؟,candidate
+متبق,/governance-lab/risk-treatment/,متى يكفي دليل الاختبار؟,candidate
+متبق,/governance-lab/risk-treatment/,ماذا لو لم يتغير الأثر؟,candidate
+متبق,/governance-lab/risk-treatment/,كيف أراجع فعالية ضابط سابق؟,candidate
+معالجة,/resources/ai-risk-register/,كيف أعد خطة معالجة؟,candidate
+معالجة,/resources/ai-risk-register/,من يملك الإجراء؟,candidate
+معالجة,/resources/ai-risk-register/,متى أوقف الاستخدام؟,candidate
+معالجة,/resources/ai-risk-register/,كيف أوثق البدائل؟,candidate
+معالجة,/resources/ai-risk-register/,ما الحقول المطلوبة في السجل؟,candidate
+قبول,/products/risk-engine/,هل يكفي انخفاض درجة الخطر لقبول الاستخدام؟,P1
+قبول,/products/risk-engine/,من يملك القبول؟,candidate
+قبول,/products/risk-engine/,ما الفرق بين قبول الخطر والموافقة على إجراء؟,candidate
+قبول,/products/risk-engine/,كيف أحدد مدة الاستثناء؟,candidate
+قبول,/products/risk-engine/,هل يحقق التقييم الامتثال؟,candidate
+متابعة,/knowledge/nist-ai-rmf-saudi/,متى يعاد فتح القرار؟,candidate
+متابعة,/knowledge/nist-ai-rmf-saudi/,كيف أراقب تغير المدخلات؟,candidate
+متابعة,/knowledge/nist-ai-rmf-saudi/,ماذا أراجع بعد حادثة؟,candidate
+متابعة,/knowledge/nist-ai-rmf-saudi/,كيف أربط المراجعة بإطار NIST؟,candidate
+متابعة,/knowledge/nist-ai-rmf-saudi/,ما مرجع التقييم الدوري؟,candidate

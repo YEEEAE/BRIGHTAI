@@ -4,6 +4,8 @@ const assets = new Set(['ai-use-policy','ai-risk-register','responsibility-evide
 export function publicEvent(name, properties) {
   if (!properties || typeof properties !== 'object' || Array.isArray(properties)) return null;
   const keys = Object.keys(properties).sort().join(',');
+  if (['product_engaged','product_demo_used','trial_cta_clicked','product_contact_clicked'].includes(name)
+      && keys === 'product' && ['firewall','risk-engine'].includes(properties.product)) return {...properties};
   if (name === 'trial_page_opened' && keys === '') return {};
   if (name === 'lab_started' && keys === 'product' && products.has(properties.product)) return {...properties};
   if (name === 'scenario_completed' && keys === 'evidence_level,product,scenario_code' && products.has(properties.product) && properties.evidence_level === 'demo_client' && properties.scenario_code === 'guided-demo-v1') return {...properties};

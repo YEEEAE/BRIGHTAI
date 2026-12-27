@@ -1,0 +1,373 @@
+{
+  "head": "13af34e932aed7bf6563ab8bb6c47504020f26e0",
+  "status": "PARTIAL",
+  "LOCAL_EXECUTION_GATE": "PASS",
+  "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+  "counts": {
+    "PASS": 29,
+    "PARTIAL": 10,
+    "BLOCKED": 1
+  },
+  "criteria": [
+    {
+      "id": "S10-01",
+      "criterion": "مراجعة المرجعية السابقة.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/SEO-10-VERIFICATION-GATE.json",
+      "finding": "Local evidence only — SEO-10-VERIFICATION-GATE.json"
+    },
+    {
+      "id": "S10-02",
+      "criterion": "إغلاق النواقص المحلية المؤثرة.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/LOCAL-BLOCKERS-REGISTER.json",
+      "finding": "Local evidence only — LOCAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "id": "S10-03",
+      "criterion": "التحقق من قدرات المنتج.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-PRODUCT-CAPABILITY-MATRIX.csv",
+      "finding": "Local evidence only — FIREWALL-PRODUCT-CAPABILITY-MATRIX.csv"
+    },
+    {
+      "id": "S10-04",
+      "criterion": "تحديد التموضع التجاري.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-05",
+      "criterion": "استخراج بيانات البحث السعودية.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Saudi query samples only; volume and difficulty unavailable"
+    },
+    {
+      "id": "S10-06",
+      "criterion": "بناء خط أساس GSC.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-GSC-BASELINE.json",
+      "finding": "GSC totals and dimension rows do not reconcile; no imputation"
+    },
+    {
+      "id": "S10-07",
+      "criterion": "تحليل المنافسين الفعليين.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Riyadh search and named vendor samples, not controlled Google ranks"
+    },
+    {
+      "id": "S10-08",
+      "criterion": "بناء Keyword Universe.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-KEYWORD-UNIVERSE.csv",
+      "finding": "Editorial ownership mapped, demand not quantified"
+    },
+    {
+      "id": "S10-09",
+      "criterion": "حماية ملكية الكلمات.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-KEYWORD-OWNERSHIP.csv",
+      "finding": "Local evidence only — FIREWALL-KEYWORD-OWNERSHIP.csv"
+    },
+    {
+      "id": "S10-10",
+      "criterion": "حماية الترتيب الحالي.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-RANKING-PROTECTION.json",
+      "finding": "29 protected metadata checks passed; live position unknown"
+    },
+    {
+      "id": "S10-11",
+      "criterion": "بناء Topical Authority Map.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-TOPICAL-AUTHORITY-MAP.json",
+      "finding": "Local evidence only — FIREWALL-TOPICAL-AUTHORITY-MAP.json"
+    },
+    {
+      "id": "S10-12",
+      "criterion": "تحسين صفحة المنتج.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-13",
+      "criterion": "تحسين Search Snippets.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-CTR-OPTIMIZATION.csv",
+      "finding": "KEEP protected snippet. No measured uplift."
+    },
+    {
+      "id": "S10-14",
+      "criterion": "تحسين المحتوى التقني.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-15",
+      "criterion": "توثيق التهديدات والضوابط.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-THREAT-CONTROL-MATRIX.csv",
+      "finding": "Local evidence only — FIREWALL-THREAT-CONTROL-MATRIX.csv"
+    },
+    {
+      "id": "S10-16",
+      "criterion": "دقة السياق التنظيمي السعودي.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-REGULATORY-MAPPING.csv",
+      "finding": "Official source mapping only; applicability requires owner review"
+    },
+    {
+      "id": "S10-17",
+      "criterion": "تحسين الاستهداف القطاعي.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/components/SectorContentExtension.astro",
+      "finding": "Local evidence only — SectorContentExtension.astro"
+    },
+    {
+      "id": "S10-18",
+      "criterion": "تحسين السلطة الداخلية.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "finding": "Local evidence only — FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json"
+    },
+    {
+      "id": "S10-19",
+      "criterion": "إغلاق فجوات المحتوى المهمة.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S10-20",
+      "criterion": "إعداد الأصول القابلة للاستشهاد.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-21",
+      "criterion": "تحليل الروابط الخلفية المتاحة.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Public mentions only; no backlink inventory"
+    },
+    {
+      "id": "S10-22",
+      "criterion": "تحديد فرص الروابط الخارجية.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/LINK-OPPORTUNITIES.csv",
+      "finding": "Local evidence only — LINK-OPPORTUNITIES.csv"
+    },
+    {
+      "id": "S10-23",
+      "criterion": "تحسين AEO.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-24",
+      "criterion": "إجراء اختبارات GEO المتاحة.",
+      "previous": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "No generated response or citation obtained"
+    },
+    {
+      "id": "S10-25",
+      "criterion": "تحسين قابلية الاستشهاد.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-26",
+      "criterion": "تحسين Entity SEO.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S10-27",
+      "criterion": "التحقق من Structured Data.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S10-28",
+      "criterion": "تحسين المصداقية والأدلة.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/firewall.md",
+      "finding": "Local evidence only — firewall.md"
+    },
+    {
+      "id": "S10-29",
+      "criterion": "تحسين رحلة التحويل.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S10-30",
+      "criterion": "التحقق من القياس والتحليلات.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local transport and independent database event passed. Production funnel unknown."
+    },
+    {
+      "id": "S10-31",
+      "criterion": "المحافظة على Technical SEO.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S10-32",
+      "criterion": "المحافظة على التصميم والأداء.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S10-33",
+      "criterion": "تنفيذ الفرص الأعلى أولوية.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S10-34",
+      "criterion": "إعداد Authority Scorecard.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S10-35",
+      "criterion": "التنفيذ البرمجي الفعلي.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S10-36",
+      "criterion": "نجاح اختبارات الانحدار.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S10-37",
+      "criterion": "اكتمال المخرجات.",
+      "previous": "PARTIAL",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/CHANGED-FILES.md",
+      "finding": "Original output completeness not independently established"
+    },
+    {
+      "id": "S10-38",
+      "criterion": "سلامة الأدلة.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/EVIDENCE-INDEX.json",
+      "finding": "Local evidence only — EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S10-39",
+      "criterion": "حماية المختبر والمسارات الخاصة.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S10-40",
+      "criterion": "تسليم المرحلة التالية.",
+      "previous": "PARTIAL",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/SEO-11-EXECUTION-HANDOFF.md",
+      "finding": "Local evidence only — SEO-11-EXECUTION-HANDOFF.md"
+    }
+  ]
+}

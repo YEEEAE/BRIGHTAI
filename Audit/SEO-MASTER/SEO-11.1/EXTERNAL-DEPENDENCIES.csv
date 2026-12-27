@@ -1,0 +1,6 @@
+area,status,reason,needed
+search metrics,PARTIAL,"VibeSEO plan unavailable. Google guest text only. Trends returned no suggestions. SEO Tools availability only. ChatSEO linked, audit rejected by auto-review due to usage and external action plan.","SA volume, difficulty, CPC and device-specific Google SERPs"
+links,BLOCKED,"Ahrefs insufficient plan, Semrush no API units, OpenSEO credit action rejected by auto-review",authorized referring URL export
+GEO,BLOCKED,HYPD tool credits unavailable; generativeAi rows empty,record generated answers and citations separately
+GSC,PARTIAL,Page totals differ from dimension subsets. No inference for suppressed rows.,recheck legacy and canonical after recrawl
+outcomes,PARTIAL,Local GA spy only. No live identity or session stitching.,"GA4 organic conversion, leads, CTR, rank, CWV after deployment and observation"

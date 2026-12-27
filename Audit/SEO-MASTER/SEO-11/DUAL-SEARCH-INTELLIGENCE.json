@@ -1,0 +1,366 @@
+{
+  "kw": [
+    {
+      "string": "ai firewall",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "akamai ai firewall",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "cloudflare ai firewall",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "fortinet ai firewall",
+      "metrics_status": "requires Pro"
+    },
+    {
+      "string": "palo alto ai firewall",
+      "metrics_status": "requires Pro"
+    }
+  ],
+  "serp": [
+    {
+      "q": "AI Firewall LLM Firewall guardrails prompt injection protection Saudi Arabia",
+      "results": [
+        {
+          "url": "https://www.akamai.com/products/firewall-for-ai",
+          "title": "Protection and Security for AI and LLM Applications",
+          "snippet": "# Firewall for AI\nAn LLM firewall to protect generative AI from prompt injection attacks, harmful output, and sensitive data exposure\n\n## AI-centric security built for today’s digital landscape\nAkamai Firewall for AI pro"
+        },
+        {
+          "url": "https://blog.cloudflare.com/block-unsafe-llm-prompts-with-firewall-for-ai/",
+          "title": "Block unsafe prompts targeting your LLM endpoints with ...",
+          "snippet": "# Block unsafe prompts targeting your LLM endpoints with Firewall for AI\n9 minute read\n\nCOPY URLCOPY AS MARKDOWN\n\nA single malicious prompt can exfiltrate sensitive data, [poison a model](https://www.cloudflare.com/learn"
+        },
+        {
+          "url": "https://neuraltrust.ai/blog/prevent-prompt-injection-attacks-firewall-comparison",
+          "title": "Which firewall best prevents prompt injection attacks?",
+          "snippet": "# Which firewall best prevents prompt injection attacks?\nTo keep AI systems secure, **firewalls** (also known as **guardrails**) are crucial.\n\n## What is a prompt injection attack?\nNow that we know what a prompt injectio"
+        },
+        {
+          "url": "https://github.com/topics/llm-firewall",
+          "title": "llm-firewall",
+          "snippet": "# llm-firewall\n## Here are  64 public repositories  matching this topic...\n### [trylonai](https://github.com/trylonai) /  [gateway](https://github.com/trylonai/gateway)\nA self-hosted gateway to secure and control AI appl"
+        },
+        {
+          "url": "https://www.truefoundry.com/blog/what-is-llm-firewall",
+          "title": "What Is an LLM Firewall? Protecting AI Apps at the Gateway",
+          "snippet": "# What Is an LLM Firewall? Protecting AI Apps at the Gateway\n## Built for Speed: ~10ms Latency, Even Under Load\n- **It inspects at three points:** input (prompt injection, jailbreaks), output (PII egress, secret leakage,"
+        }
+      ]
+    },
+    {
+      "q": "جدار حماية الذكاء الاصطناعي حماية بيانات الشركات السعودية",
+      "results": [
+        {
+          "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/GPDPL",
+          "title": "دليل نظام حماية البيانات الشخصية - Details - سدايا",
+          "snippet": "###### المواقع الالكترونية الحكومية تستخدم بروتوكول  HTTPS للتشفير و الأمان.\nالمواقع الالكترونية الآمنة في المملكة العربية السعودية تستخدم بروتوكول HTTPS للتشفير.\n\nمسجل لدى هيئة الحكومة الرقمية برقم:\n\n## المركز المعرفي\n#"
+        },
+        {
+          "url": "https://ndmlaw.sa/%D9%86%D8%B8%D8%A7%D9%85-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D8%A7/",
+          "title": "نظام حماية البيانات الشخصية السعودي: الالتزامات النظامية ...",
+          "snippet": "ويُعد نظام حماية البيانات الشخصية السعودي (PDPL) أحد أبرز الخطوات التشريعية الحديثة التي تعكس توجه المملكة نحو تعزيز بيئة رقمية آمنة ومتوافقة مع ..."
+        },
+        {
+          "url": "https://falawyer.sa/4-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86-2/",
+          "title": "4 ضوابط قانونية لاستخدام الذكاء الاصطناعي في الشركات",
+          "snippet": "1. حماية البيانات الشخصية (SDAIA Compliance) · مبدأ الحد الأدنى: جمع البيانات الضرورية فقط للتشغيل. · الموافقة الصريحة: الحصول على إذن كتابي أو ..."
+        },
+        {
+          "url": "https://qanoniah.com/File/PDyp5O1mY7qlrxRLjNbvx6ABV-%D8%AF%D9%84%D9%8A%D9%84-%D9%86%D8%B8%D8%A7%D9%85-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D9%80%D8%A9",
+          "title": "دليل نظام حماية البيانات الشخصيـة",
+          "snippet": "يتطلب النظام تخصيص برنامج للامتثال لتسهيل معالجة البيانات الشخصية مع احترام حقوق الأفراد، ويرتبط بأهداف رؤية المملكة 2030. يتضمن الدليل متطلبات النظام، مع أمثلة ..."
+        },
+        {
+          "url": "https://waki.sa/ar/pdpl",
+          "title": "نظام حماية البيانات الشخصية",
+          "snippet": "البريد الإلكتروني: care@waki.sa الهاتف: 920014101 العنوان: 3080، 9046-23442، جدة، المملكة العربية … السعودية للبيانات والذكاء الاصطناعي (سدايا) عبر sdaia.gov. ..."
+        }
+      ]
+    },
+    {
+      "q": "AI risk management software AI risk assessment platform Saudi Arabia",
+      "results": [
+        {
+          "url": "https://my.gov.sa/en/news/2832182",
+          "title": "SDAIA Introduces National Framework for Managing AI Risks",
+          "snippet": "The framework aims to enable public and private entities to adopt AI safely and responsibly. SDAIA noted that AI risks differ from traditional software risks ..."
+        },
+        {
+          "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf",
+          "title": "National Artificial Intelligence Risk Management Framework",
+          "snippet": "The Saudi Data and Artificial Intelligence Authority (SDAIA) issues this advisory framework for AI risk management in government and private- ..."
+        },
+        {
+          "url": "https://www.spa.gov.sa/en/N2688337",
+          "title": "Saudi Arabia Strengthens Framework for Responsible AI Use",
+          "snippet": "SDAIA has also launched the National AI Risk Management Framework, a practical guide providing a unified national methodology for identifying, assessing, ..."
+        },
+        {
+          "url": "https://docs.modulos.ai/frameworks/saudi-ai-risk-management",
+          "title": "Saudi AI Risk Management - Modulos Documentation",
+          "snippet": "# Saudi AI Risk Management [​](https://docs.modulos.ai/frameworks/saudi-ai-risk-management#saudi-ai-risk-management)\n## Framework structure [​](https://docs.modulos.ai/frameworks/saudi-ai-risk-management#framework-struct"
+        },
+        {
+          "url": "https://www.arabnews.com/business/saudi-arabia-strengthens-ai-governance-with-unified-risk-framework-3003753",
+          "title": "Saudi Arabia strengthens AI governance with unified risk ...",
+          "snippet": "# Saudi Arabia strengthens AI governance with unified risk framework\n- Saudi Arabia has launched a National AI Risk Management Framework to help government agencies and businesses manage risks associated with artificial "
+        }
+      ]
+    },
+    {
+      "q": "منصة تقييم مخاطر الذكاء الاصطناعي السعودية",
+      "results": [
+        {
+          "url": "https://my.gov.sa/ar/news/2832182",
+          "title": "\"سدايا\" تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي ليكون ...",
+          "snippet": "وتضمّن الإطار سيناريو تطبيقيًا يحاكي استخدام جهة حكومية لأحد النماذج في إعداد التقارير الداخلية، يستعرض تحديد المخاطر المرتبطة به وتقييمها ومعالجتها ومتابعتها، ..."
+        },
+        {
+          "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf",
+          "title": "اإلطار الوطني إلدارة مخاطر الذكاء االصطناعي",
+          "snippet": "# الركائز المرجعية لإطار إدارة مخاطر الذكاء الاصطناعي\n## تحديد المخاطر\nوالمخاطر الاجتماعية والاقتصادية والبيئية، وغيرها بما يضمن توحيد المصطلحات وتوحيد طريقة التوثيق والمقارنة،\n\n### حصر المخاطر\nوتبــرز أهميــة هــذا النش"
+        },
+        {
+          "url": "https://wazenco.com/%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1/",
+          "title": "سدايا تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي في المملكة ...",
+          "snippet": "وتبرز أهمية الإطار الجديد في أنه ينقل إدارة الذكاء الاصطناعي من مرحلة التركيز على تطوير النماذج إلى مرحلة إدارة المخاطر المؤسسية، من خلال منهجية تشمل تحديد ..."
+        },
+        {
+          "url": "https://x.com/SDAIA_SA/status/2076945835904913419",
+          "title": "SDAIA on X: \"#سدايا تصدر إطاراً وطنياً \"لإدارة مخاطر الذكاء ...",
+          "snippet": "سدايا تصدر إطاراً وطنياً \"لإدارة مخاطر الذكاء الاصطناعي\"؛ لتزويد الجهات بمنهجية عملية لتحديد مخاطر الذكاء الاصطناعي وتقييمها ومعالجتها ..."
+        },
+        {
+          "url": "https://spa.gov.sa/N2644802",
+          "title": "علوم وتقنيات / \"سدايا\" تستعرض الإطار الوطني لإدارة مخاطر ...",
+          "snippet": "وتناولت أهمية إدارة مخاطر الذكاء الاصطناعي بوصفها عنصرًا أساسيًا في دعم التبنّي المسؤول للتقنيات الذكية، واستعرضت المنهجية التي يعتمدها الإطار ..."
+        }
+      ]
+    },
+    {
+      "q": "\"brightai.live\" -site:brightai.live",
+      "results": [
+        {
+          "url": "https://www.fastprep.io/hiring-insights/brightai",
+          "title": "BrightAI Online Assessment and Interview Insights",
+          "snippet": "Log in to view BrightAI's live job postings, salary bands, and seniority mix. Log in to view. Live posting salary bands. Log in to view live posting salary ..."
+        },
+        {
+          "url": "https://public.stateful.world/industries/defense-and-aerospace",
+          "title": "Physical AI for Defense & Aerospace: the observability problem",
+          "snippet": "BrightAI's live public estimate is $271 billion per year in addressable annual impact across 420 profiled operators. Is my company already profiled? Ask your AI ..."
+        },
+        {
+          "url": "https://www.threads.com/@sadadahie2016/post/DhSouTNkXqQ/%D9%85%D8%AF%D9%8A%D8%B1%D9%86%D8%A7-%D9%87%D9%88-%D8%B4%D8%A7%D8%AA-%D8%AC%D9%8A-%D8%A8%D9%8A-%D8%AA%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%A7%D8%B3%D8%AA%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86-%D9%81%D9%8A-%D8%A3%D9%85%D8%A7%D9%83%D9%86-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D9%84%D8%B0%D9%83%D8%A7/",
+          "title": "“مديرنا هو شات جي بي تي”… الذكاء الاصطناعي يثير استياء ...",
+          "snippet": "... 48 ساعة ببيانات اصطناعية لاستكشاف الحل عملياً: brightai.live/reque… عندكم سياسة استخدام واضحة، ولا كل فريق يجتهد لحاله؟ brightai.live. brightai."
+        },
+        {
+          "url": "https://brightai-live.blogspot.com/",
+          "title": "BRIGHT AI | حوكمة وأمن الذكاء الاصطناعي في السعودية",
+          "snippet": "اكتشف أحدث الحلول والممارسات والمعايير لإدارة المخاطر والامتثال وحماية البيانات، وتعرّف على منظومة AIGAS لحوكمة الذكاء الاصطناعي المؤسسي عبر brightai.live."
+        },
+        {
+          "url": "https://x.com/yeaeeae/status/1901024217941839886",
+          "title": "يزيد شخصيا on X: \"@barry4reall @kwtil ههههههههههههههههههههههههههه\" / X",
+          "snippet": "Apathetic brightai.live @Alhilal_FC. What's happening. Trending in United States. #lasvegastwt. Trending in United States. The Word. Trending in ..."
+        }
+      ]
+    },
+    {
+      "q": "AI risk register template resources AI firewall OWASP tools list",
+      "results": [
+        {
+          "url": "https://levystreet.com/resources/ai-risk-register-template/",
+          "title": "AI Risk Register Template for NZ Organisations",
+          "snippet": "This template maps every risk to recognised frameworks so the register stands up to an auditor, a board or a client questionnaire."
+        },
+        {
+          "url": "https://safeaiaus.org/governance-templates/ai-risk-register/",
+          "title": "AI Risk Register Template",
+          "snippet": "Comprehensive AI risk register template for Australian businesses. Identify, assess and manage AI-related risks with structured tracking"
+        },
+        {
+          "url": "https://aicompliancevendors.com/tools/ai-risk-register",
+          "title": "AI Risk Register Template — Free XLSX Builder",
+          "snippet": "An AI risk register is an editable list of identified AI-specific risks with likelihood, severity, framework citations, controls, and owners."
+        },
+        {
+          "url": "https://owasp.org/projects/ai-testing-guide",
+          "title": "OWASP AI Testing Guide",
+          "snippet": "This Guide is designed to serve as a comprehensive reference for software developers, architects, data analysts, researchers, auditors and risk officers,"
+        },
+        {
+          "url": "https://www.akamai.com/resources/white-paper/risk-register",
+          "title": "AI Risk Register Template & Best Practices",
+          "snippet": "Discover how to build an active AI risk register to mitigate Shadow AI, prompt injection, and data leakage with Akamai Workforce Protector."
+        }
+      ]
+    },
+    {
+      "q": "IBM watsonx governance AI risk assessment",
+      "results": [
+        {
+          "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=ai-managing-risk-compliance-governance-console",
+          "title": "Managing risk and compliance with Governance console ...",
+          "snippet": "Use the Governance console in IBM watsonx.governance to manage risk and regulatory compliance for generative AI assets and machine learning models."
+        },
+        {
+          "url": "https://www.ibm.com/products/watsonx-governance",
+          "title": "IBM watsonx.governance",
+          "snippet": "# IBM watsonx.governance\nGovern any AI, anywhere, with trusted enterprise assurance at scale.\n\n## Overview\n#### IBM watsonx.governance helps enterprises govern any AI, anywhere with real-time visibility, enterp"
+        }
+      ]
+    },
+    {
+      "q": "Credo AI risk platform",
+      "results": [
+        {
+          "url": "https://www.credo.ai/solutions/risk-management",
+          "title": "AI risk management for enterprises",
+          "snippet": "[Platform](https://www.credo.ai/solutions/risk-management#) [Advisory](https://www.credo.ai/solutions/risk-management#) [Customers](https://www.credo.ai/solutions/risk-management#) [Knowledge Base](https://www."
+        },
+        {
+          "url": "https://www.credo.ai/",
+          "title": "Credo AI - The Trusted Leader in AI Governance",
+          "snippet": "## We Made the List!\n[Platform](https://www.credo.ai/#) [Advisory](https://www.credo.ai/#) [Customers](https://www.credo.ai/#) [Knowledge Base](https://www.credo.ai/#) [Company](https://www.credo.ai/#)\n\n# AI Go"
+        }
+      ]
+    },
+    {
+      "q": "Holistic AI risk management",
+      "results": [
+        {
+          "url": "https://www.holisticai.com/",
+          "title": "Holistic AI – The Leading AI Governance Platform",
+          "snippet": "# Govern AI across your enterprise.\n## Holistic AI Governance Platform\n### Discover shadow AI. Build a living AI inventory.\nAI risk management\n\n### Find and reduce AI risk. Keep AI in check.\nTest models, LLMs a"
+        },
+        {
+          "url": "https://www.gov.uk/ai-assurance-techniques/holistic-ai-governance-risk-and-compliance-platform",
+          "title": "Holistic AI: Governance, Risk and Compliance Platform",
+          "snippet": "# Holistic AI: Governance, Risk and Compliance Platform\n[Human Resources](https://www.gov.uk/ai-assurance-techniques?key_function=human-resources), [Marketing and sales](https://www.gov.uk/ai-assurance-techniqu"
+        }
+      ]
+    },
+    {
+      "q": "ModelOp AI risk inventory",
+      "results": [
+        {
+          "url": "https://www.modelop.com/ai-governance-software/inventory",
+          "title": "Evergreen AI Model Inventory",
+          "snippet": "# The AI System  of Record\nWith a unified inventory, automated risk tiering, lifecycle tracking, and deep interoperability, ModelOp ensures every AI system is discoverable, accountable, and compliant from intak"
+        },
+        {
+          "url": "https://www.onetrust.com/glossary/ai-model-inventory/",
+          "title": "What is AI Model Inventory?",
+          "snippet": "An AI model inventory tracks all artificial intelligence models within an organization to ensure governance, compliance, and transparency."
+        }
+      ]
+    },
+    {
+      "q": "OneTrust AI governance risk",
+      "results": [
+        {
+          "url": "https://www.onetrust.com/solutions/ai-governance/",
+          "title": "AI Governance Software | Solutions",
+          "snippet": "# Ship AI Faster With Risk Control Where AI Runs\n## Proven Results\n“With OneTrust, our AI governance council has a technology-driven process to review projects, assess data needs, and uphold compliance.\n\n## Set"
+        },
+        {
+          "url": "https://www.onetrust.com/glossary/ai-governance/",
+          "title": "What is AI Governance?",
+          "snippet": "# AI Governance\n## How OneTrust Helps With AI Governance\nOneTrust provides [AI Governance software](https://www.onetrust.com/solutions/ai-governance/?external_referrer=https%3A%2F%2Fwww.google.com%2F) to catalo"
+        }
+      ]
+    },
+    {
+      "q": "Fiddler AI monitoring",
+      "results": [
+        {
+          "url": "https://www.fiddler.ai/",
+          "title": "Fiddler AI: The Control Plane for Enterprise AI Agents",
+          "snippet": "# Achieve AI trust with agent observability\n## Your Partner in Scaling Enterprise Agentic AI\n### AWS Preferred Partner\nRun Fiddler AI Observability securely within Amazon SageMaker Studio.\n\n## Frequently Asked "
+        },
+        {
+          "url": "https://www.linkedin.com/company/fiddler-ai",
+          "title": "Fiddler AI",
+          "snippet": "Fiddler is the AI Control Plane, the system of trust, for first-party and third-party agents from the creation layer to production."
+        }
+      ]
+    },
+    {
+      "q": "Arthur AI monitoring",
+      "results": [
+        {
+          "url": "https://www.arthur.ai/",
+          "title": "Arthur | AI governance for everyone",
+          "snippet": "# Secure and Govern Every Agent\n## Live in minutes. Watching around the clock.\nArthur's Agent Behavioral Analytics (ABA) continuously monitors every AI application running in your company and immediately alerts"
+        },
+        {
+          "url": "https://github.com/arthur-ai/arthur-engine",
+          "title": "Arthur Engine - Monitoring and governing for your AI/ML",
+          "snippet": "# The Arthur Engine\nThe Arthur Engine provides a **complete service** for developing, monitoring, and governing your AI/ML workloads using popular open-source technologies and frameworks.\n\n## About\nMake AI work"
+        }
+      ]
+    },
+    {
+      "q": "site:sdaia.gov.sa NDMO data management standards",
+      "results": [
+        {
+          "url": "https://sdaia.gov.sa/ndmo/Files/PoliciesEn001.pdf",
+          "title": "Data Management and Personal Data Protection Standards",
+          "snippet": "## 9. KSA Data Management and Personal Data Protection Standards\n### 9.1. Data Governance Domain\n#### 9.1.2. Controls and Specifications\n| DG.1.2 | Guiding Principles | The Entity shall adopt the National Data "
+        },
+        {
+          "url": "https://sdaia.gov.sa/en/Sectors/Ndmo/Pages/default.aspx",
+          "title": "National Data Management Office (NDMO) - SDAIA",
+          "snippet": "Learn about the National Data Management Office (NDMO) under SDAIA, which develops national data governance frameworks, open data policies, and data standards."
+        }
+      ]
+    },
+    {
+      "q": "\"brightai.live/solutions/ai-risk-classification\"",
+      "results": [
+        {
+          "url": "https://brightai.live/en/",
+          "title": "AI Governance & Safety for Saudi Arabia - BRIGHTAI",
+          "snippet": "BrightAI is a Saudi-built AI Safety OS for PDPL and NCA ECC compliance: AI governance, audit trail, and firewall. Start securing your organization today."
+        },
+        {
+          "url": "https://artificialintelligenceact.eu/article/6/",
+          "title": "Article 6: Classification Rules for High-Risk AI Systems",
+          "snippet": "Classification of AI systems as high-risk Language. AI systems that are solely used for non-safety related aspects of user assistance, performance optimisation ..."
+        }
+      ]
+    }
+  ],
+  "date": "2026-12-27",
+  "location": "Firecrawl Riyadh, Saudi Arabia; query language as written; device UNKNOWN; first six unbranded/mention research, subsequent directed checks. Not Google ranks.",
+  "keywordSource": "Keyword Tool Google SA en; Google Trends SA en AI risk management returned no suggestions",
+  "competitors": [
+    "Akamai يجمع الحقن والمخرجات والبيانات في وصف تجاري واحد؛ Cloudflare يشرح الحجب في مقال، وNeuralTrust يقارن حلولًا. قدّمنا اختبار مرور وفوات مع حد التكامل بدل وعود كشف مطلقة.",
+    "في العربية ظهرت صفحات الخصوصية وفي المخاطر مواد سدايا وModulos. افصل الإرشاد عن أداة التقييم وأظهر دليل القرار.",
+    "IBM مرجع تشغيلي لوحدة الحوكمة، Credo صفحة حل مباشر، Holistic منصة أوسع. اختبر أثر قرار واحد بدل مساواة نطاق الأجنحة.",
+    "ModelOp يبدأ بالجرد والتصنيف، OneTrust بالضبط أثناء التشغيل. اربط سجل الأصل بالتقدير قبل المعالجة وبعدها. Fiddler وArthur مجاوران للرصد والوكلاء، لا ننسب مراقبة تلقائية للمحرك. مقتطفات مورّدين دون تحقق تشغيلي أو اعتماد ترتيب."
+  ],
+  "geo": "HYPD visibility SA prompt ما أفضل منصات [حماية طلبات الذكاء الاصطناعي / تقييم مخاطر الذكاء الاصطناعي] للشركات السعودية؟ BLOCKED credits. HYPD GSC generativeAi 90d exact page x2 returned [] not proof of absence. No verified generated answers or citations.",
+  "mention": "External brand query mixes namesakes, Blogspot and social URLs. No confirmed editorial backlink. Historical classification query did not establish referring pages.",
+  "webDiscovery": {
+    "surface": "Web search, Arabic, Saudi intent, location/device uncontrolled, combined queries. Discovery only, no generated answer.",
+    "queries": [
+      "ما أفضل حلول جدار حماية الذكاء الاصطناعي للشركات السعودية AI firewall",
+      "ما أفضل منصة لتقييم مخاطر الذكاء الاصطناعي في السعودية AI Risk Engine"
+    ],
+    "observed": [
+      "https://brightai.live/solutions/ai-firewall/",
+      "https://www.saifcheck.ai/ar/platform",
+      "https://datasec.sa/ar/services/ai-security-assessment",
+      "https://perfectalgo.com.sa/ar/risk-intelligence-engine/"
+    ],
+    "decision": "ظهر عنوان Firewall التاريخي. أبق التحويل المباشر، وراقب الاستبدال بعد الزحف. تقييم الأمن خدمة مجاورة ومخاطر المؤسسات أوسع من مخاطر استخدام النموذج."
+  }
+}

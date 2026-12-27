@@ -1,0 +1,6 @@
+threat,risk,control,verified,limitation,evidence
+حقن,تغيير المهمة,مطابقة قاعدة,حتمي,فوات وإنذار كاذب,tests/firewall-agent.test.mjs
+معرف,كشف للمرسل إليه,تنقيح,REDACT,حسب النمط والمعنى,tests/firewall.test.mjs
+رد حساس,عرض غير مصرح,فحص المخرج,قرار مستقل,قبل العرض فقط,tests/firewall-output.test.mjs
+تجاوز المسار,اتصال مباشر,قيد التنفيذ,اشتراط قرار مسموح للمسار المحكوم,فرض الشبكة خارج النطاق,tests/firewall-provider-negative.test.mjs
+تعارض,قرار خاطئ,أولوية السياسة,قرار حتمي,التحليل الاستشاري لا يمنح إذنًا,tests/firewall-db.test.mjs

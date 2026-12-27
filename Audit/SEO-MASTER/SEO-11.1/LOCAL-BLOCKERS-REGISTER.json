@@ -1,0 +1,10 @@
+{
+  "LOCAL_EXECUTION_GATE": "PASS",
+  "open": [],
+  "resolved": [
+    "window.location for test and browser environments",
+    "PostgreSQL 18 isolated roles, serialized fixtures",
+    "static failure dialog asserted before contact",
+    "explicit distinction between public example and governed matrix"
+  ]
+}

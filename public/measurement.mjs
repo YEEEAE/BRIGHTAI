@@ -56,6 +56,24 @@ if (!window.__brightaiMeasurementInstalled) {
     } finally { checking = false; }
   }
   if (!(/^\/(?:app|auth|api)(?:\/|$)/i.test(window.location.pathname) && !/^\/app\/lab\//i.test(window.location.pathname))) {
+    const product = window.location.pathname.match(/^\/products\/(firewall|risk-engine)\/$/)?.[1];
+    if (product) {
+      let engaged = false;
+      const record = name => track(name, {product}, crypto.randomUUID());
+      const engage = () => { if (!engaged) engaged = record('product_engaged'); };
+      document.addEventListener('change', event => {
+        if (!event.isTrusted || !enabled() || !event.target.matches?.('#inspection input[type=radio], #risk-sim input[type=checkbox]')) return;
+        engage();
+        record('product_demo_used');
+      });
+      document.addEventListener('click', event => {
+        if (!event.isTrusted || !enabled()) return;
+        if (event.target.closest?.('main a, main summary, main button')) engage();
+        const href = event.target.closest?.('a')?.getAttribute('href');
+        if (href === '/app/lab/' + product + '/') record('trial_cta_clicked');
+        if (href === '/contact/' || href?.startsWith('/request-access/')) record('product_contact_clicked');
+      }, {capture:true});
+    }
     const controlSelector = 'a[href],area[href],button,summary,input[type="button"],input[type="submit"],input[type="reset"],input[type="image"],[role="button"],[role="link"]';
     const trackClick = event => {
       if (!event.isTrusted || !enabled()) return;

@@ -1,0 +1,6 @@
+source,context,target,rationale,status
+https://neuraltrust.ai/blog/prevent-prompt-injection-attacks-firewall-comparison,مقارنة حلول الحقن,/products/firewall/,اختبار عربي للفوات والإنذار الخاطئ,candidate only
+https://www.truefoundry.com/blog/what-is-llm-firewall,دليل تقني,/products/firewall/,توضيح الفرق بين حجب الطلب وفحص الرد,candidate only
+https://levystreet.com/resources/ai-risk-register-template/,قالب سجل,/products/risk-engine/,ورقة قبول عربية بعد تسجيل الخطر,candidate only
+https://safeaiaus.org/governance-templates/ai-risk-register/,قوالب الحوكمة,/downloads/risk-acceptance.md,فصل القبول عن الموافقة,candidate only
+https://wazenco.com/%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1/,شرح الإطار السعودي,/products/risk-engine/,مثال حساب غير تنظيمي,candidate only

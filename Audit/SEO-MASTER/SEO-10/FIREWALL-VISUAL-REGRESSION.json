@@ -1,15 +1,41 @@
 {
-  "currentChecks": "PASS",
-  "widths": [
-    320,
-    390,
-    768,
-    1440,
-    1920
-  ],
-  "formalPixelComparison": "NOT RUN",
-  "logs": [
-    "evidence/marketing.log",
-    "evidence/visual.log"
+  "method": "BEFORE_DIST=<clean dist/client> node tests/product-search-journey.mjs. Chrome static interception, enabled status fixture, gtag spy, real controls, OAuth unavailable dialog, stop and contact. First viewport downsample 320x200, channel delta >15, not full page or human approval. HTTP gates separately via marketing. No authenticated GA or live attribution.",
+  "results": [
+    {
+      "product": "firewall",
+      "width": 320,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 390,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 768,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1024,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1440,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1920,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    }
   ]
 }

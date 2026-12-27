@@ -1,0 +1,175 @@
+{
+  "parity": {
+    "cells": [
+      {
+        "score": 1,
+        "risk_level": "LOW",
+        "risk_label": "منخفض",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 1,
+        "impact": 1,
+        "explanation": "الاحتمال 1 × الأثر 1 = 1؛ التصنيف منخفض. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 2,
+        "risk_level": "LOW",
+        "risk_label": "منخفض",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 1,
+        "impact": 2,
+        "explanation": "الاحتمال 1 × الأثر 2 = 2؛ التصنيف منخفض. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 3,
+        "risk_level": "MEDIUM",
+        "risk_label": "متوسط",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 1,
+        "impact": 3,
+        "explanation": "الاحتمال 1 × الأثر 3 = 3؛ التصنيف متوسط. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 2,
+        "risk_level": "LOW",
+        "risk_label": "منخفض",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 2,
+        "impact": 1,
+        "explanation": "الاحتمال 2 × الأثر 1 = 2؛ التصنيف منخفض. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 4,
+        "risk_level": "MEDIUM",
+        "risk_label": "متوسط",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 2,
+        "impact": 2,
+        "explanation": "الاحتمال 2 × الأثر 2 = 4؛ التصنيف متوسط. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 6,
+        "risk_level": "HIGH",
+        "risk_label": "مرتفع",
+        "requires_human_review": true,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 2,
+        "impact": 3,
+        "explanation": "الاحتمال 2 × الأثر 3 = 6؛ التصنيف مرتفع. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 3,
+        "risk_level": "MEDIUM",
+        "risk_label": "متوسط",
+        "requires_human_review": false,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 3,
+        "impact": 1,
+        "explanation": "الاحتمال 3 × الأثر 1 = 3؛ التصنيف متوسط. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 6,
+        "risk_level": "HIGH",
+        "risk_label": "مرتفع",
+        "requires_human_review": true,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 3,
+        "impact": 2,
+        "explanation": "الاحتمال 3 × الأثر 2 = 6؛ التصنيف مرتفع. الضوابط لا تخفض الدرجة."
+      },
+      {
+        "score": 9,
+        "risk_level": "HIGH",
+        "risk_label": "مرتفع",
+        "requires_human_review": true,
+        "method_version": "draft-likelihood-impact-v1",
+        "methodology_state": "DRAFT_NOT_APPROVED",
+        "methodology_operational": false,
+        "calibration": "NOT_CALIBRATED",
+        "controls_adjustment": "NONE",
+        "likelihood": 3,
+        "impact": 3,
+        "explanation": "الاحتمال 3 × الأثر 3 = 9؛ التصنيف مرتفع. الضوابط لا تخفض الدرجة."
+      }
+    ],
+    "redirects": [
+      {
+        "final": "https://brightai.live/products/firewall/",
+        "chain": [
+          {
+            "source": "/solutions/ai-firewall/",
+            "destination": "https://brightai.live/products/firewall/"
+          }
+        ],
+        "loop": false
+      },
+      {
+        "final": "https://brightai.live/products/risk-engine/",
+        "chain": [
+          {
+            "source": "/solutions/ai-risk-classification/",
+            "destination": "https://brightai.live/products/risk-engine/"
+          }
+        ],
+        "loop": false
+      }
+    ]
+  },
+  "method": "src/engines/governance/index.mjs evaluateRisk vs src/server/risk-engine/core.mjs evaluate; compared score, risk_level, requires_human_review, method_version, controls_adjustment for all nine cells",
+  "verified": [
+    "Registry and assessment history, versioned treatment, residual decision and export via tests/risk-engine-db.test.mjs and tests/risk-engine-residual-db.test.mjs",
+    "Kernel tenant and audit context via src/server/risk-engine/service.mjs. ACCEPTED requires future review date; high risk requires independent owner."
+  ],
+  "limits": [
+    "Draft 3x3, not calibrated. No automatic control effectiveness discount. 5x5 illustrative only.",
+    "AI assist advisory; provider not tested live. Calibrated method conditional on approval. Autonomous acceptance and continuous model monitoring not verified."
+  ],
+  "taxonomy": [
+    "تشغيل",
+    "أمن",
+    "خصوصية",
+    "تحيز",
+    "موثوقية",
+    "هلوسة",
+    "طرف ثالث",
+    "نموذج"
+  ],
+  "resourceDecision": "Existing assessment guide, register, matrix and treatment labs retained. Add offline acceptance checklist for scope, evidence, delegation and expiry.",
+  "regulatory": "ISO 31000 and 23894 guidance, 42001 management system standard; NIST voluntary. PDPL law, NCA controls according to applicability. SDAIA/NDMO scope needs entity review. See product links and DUAL-SEARCH-INTELLIGENCE.json queries 2, 3, 4, 14."
+}

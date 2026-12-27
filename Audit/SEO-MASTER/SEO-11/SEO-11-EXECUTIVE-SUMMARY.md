@@ -1,3 +1,7 @@
-# SEO-11 — نتيجة بوابة SEO-10
+# SEO-11 — risk-engine
 
-راجع التدقيق المعايير الأربعين بعد وصول التكليف الأصلي. ظلت البوابة معلقة، راجع ../SEO-10/SEO-10-EXECUTIVE-SUMMARY.md.
+LOCAL_EXECUTION_GATE = PASS · EXTERNAL_MEASUREMENT_STATUS = PARTIAL
+
+{'PASS': 31, 'PARTIAL': 10, 'BLOCKED': 1}
+
+راجع SEO-11-ACCEPTANCE.json و../SEO-11.1/SEO-11.1-EXECUTIVE-SUMMARY.md. الأدلة السابقة داخل evidence تاريخية.

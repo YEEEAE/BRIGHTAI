@@ -1,15 +1,43 @@
 [
   {
+    "path": "DEFERRED-GAPS-REGISTER.csv",
+    "sha256": "095e40e625167485513f3b2edb878c9fed2b5590776b66eaaaef94c2911511fb"
+  },
+  {
+    "path": "DUAL-SEARCH-INTELLIGENCE.json",
+    "sha256": "0d4c637953ce3cb69d29cc4790cf1323d6d0caae8b39185f02edfb25c381deaf"
+  },
+  {
+    "path": "LINK-OPPORTUNITIES.csv",
+    "sha256": "03238ee3c203875e41ea9f54ec660b39032c6b481a6ce31f8fd742d1d901f04a"
+  },
+  {
+    "path": "RISK-ENGINE-AEO-QUESTION-BANK.csv",
+    "sha256": "d1ffeea45852d326c5642dc482f406db009201c12f5064c20ddd39dcb0a71b1b"
+  },
+  {
+    "path": "RISK-ENGINE-GSC-BASELINE.json",
+    "sha256": "882370bbd708e1e206157d30af39399455ded6eabf62d2e900fd02ec711cfeab"
+  },
+  {
+    "path": "RISK-ENGINE-KEYWORD-OWNERSHIP.csv",
+    "sha256": "1703a0c457a598fe65b7a181b7e1a33e3d423a08b60f5d51b749303a68f5f242"
+  },
+  {
+    "path": "RISK-ENGINE-PRODUCT-INTELLIGENCE.json",
+    "sha256": "ab17a2d71ff17e44d2fb154278f8e0612a436e82c8bed5f1385ee31f980e14fd"
+  },
+  {
     "path": "SEO-10-VERIFICATION-GATE.json",
-    "sha256": "24e903c8e3a387df274247373660f37cc82db326f870d58024ffbddd73decf53"
+    "sha256": "2949ba6704987affc632c1a1cb772bc99f54b2c13bb3d9126256eb963f1f46a0"
   },
   {
     "path": "SEO-11-ACCEPTANCE.json",
-    "sha256": "c63bd3b743bd304a47a981758b57a993ed439993542b1f709ae53e258dbfee99"
+    "sha256": "aa258ea2432c1266394485cfcae20db17d76864015400c9db695aa914c5e7463"
   },
   {
     "path": "SEO-11-EXECUTIVE-SUMMARY.md",
-    "sha256": "71a4014c3a7bd3fe8396d22a049d91254210fc4e45cae17027527452b125141a"
+    "sha256": "aa3bb32aa435c27e5b0b1a4a0bbbab198fe23ecf2e510a17c58af7255bf5c767"
   },
   {
     "path": "evidence/local-checks.json",

@@ -1,28 +1,12 @@
 criterion,finding,status
-S10-02,أضيف مسار التقييم، وحصة Firewall السياقية تراجعت,PARTIAL
-S10-05,قياس GSC؛ حجم البحث وCPC وصعوبة الكلمات غير مقاسة,PARTIAL
-S10-06,الفترات والتقسيمات منفذة ولم ترجع تقسيمات العلامة صفوفًا,PARTIAL
-S10-07,عينة عامة بإشارات سعودية دون ضبط المكان والجهاز,PARTIAL
-S10-08,قاموس مرشحات مع صفوف GSC المتاحة؛ حجم الطلب مفقود,PARTIAL
-S10-10,29/29 تحققت محليًا؛ مراتب الإنتاج غير مقاسة,PARTIAL
-S10-11,ملاك موضوعات محليون؛ فرص الاستشهاد غير كاملة,PARTIAL
-S10-12,تحقق 5011 كلمة وصفحة المنتج موروثة؛ التعديل الجديد في الدليل الداعم,PARTIAL
-S10-13,الإبقاء على العنوان المحمي؛ لا دليل CTR كافٍ للتعديل,PARTIAL
-S10-15,قدرات وحدود؛ مصفوفة ربط تهديدات كاملة غير موجودة,PARTIAL
-S10-16,تصنيف أولي؛ بعض المصادر تحيل إلى بوابة الجهة,PARTIAL
-S10-17,لم تُعدّل الصفحات القطاعية,NOT RUN
-S10-18,تراجعت حصة السياق في المحاكاة,PARTIAL
-S10-19,فجوة التقييم مغلقة؛ بحث الفجوات الخارجي غير كامل,PARTIAL
-S10-21,لم يُستخرج جرد backlinks,NOT RUN
-S10-22,لا فرص تواصل مراجعة,NOT RUN
-S10-23,40 سؤالًا بين مرئي ومرشح,PARTIAL
-S10-24,الاختبارات المستقلة لم تنفذ,NOT RUN
-S10-25,قائمة مرئية، مع أدلة الاستشهاد خارجية مؤجلة,PARTIAL
-S10-28,أدلة محلية وحدود معروفة؛ لا إثبات قبول إنتاجي,PARTIAL
-S10-29,مسار الاستخدام وCTA ناجحان محليًا,PARTIAL
-S10-30,لم تُراجع أحداث التحويل فعليًا,NOT RUN
-S10-32,فحوص متصفح وأداء محلي؛ مقارنة بكسلية ومقاييس حقل غائبة,PARTIAL
-S10-33,ترتيب تحريري؛ بيانات صيغة 100 غير كافية,PARTIAL
-S10-34,الأوزان مسجلة والتقييمات غير المثبتة فارغة,PARTIAL
-S10-37,جرد الروابط الخارجية وسجل الفرص الخارجية غير مكتملين,PARTIAL
-S10-40,تسليم مشروط ببوابة الإغلاق,PARTIAL
+S10-05,Saudi query samples only; volume and difficulty unavailable,PARTIAL
+S10-06,GSC totals and dimension rows do not reconcile; no imputation,PARTIAL
+S10-07,"Riyadh search and named vendor samples, not controlled Google ranks",PARTIAL
+S10-08,"Editorial ownership mapped, demand not quantified",PARTIAL
+S10-10,29 protected metadata checks passed; live position unknown,PARTIAL
+S10-13,KEEP protected snippet. No measured uplift.,PARTIAL
+S10-16,Official source mapping only; applicability requires owner review,PARTIAL
+S10-21,Public mentions only; no backlink inventory,PARTIAL
+S10-24,No generated response or citation obtained,BLOCKED
+S10-30,Local transport and independent database event passed. Production funnel unknown.,PARTIAL
+S10-37,Original output completeness not independently established,PARTIAL

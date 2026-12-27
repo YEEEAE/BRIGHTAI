@@ -6,12 +6,12 @@
       "final": "/solutions/finance/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "391868735e98eadbef5bdf331525ae1188cf80d017db744396eee03bd5c8dfaf",
-      "afterTextHash": "391868735e98eadbef5bdf331525ae1188cf80d017db744396eee03bd5c8dfaf",
+      "afterTextHash": "74e96e7494df30c07871ef3681573dba5f036e1be20e54983168836dc3a922db",
       "intent": "commercial",
       "keywordOwner": "حوكمة الذكاء الاصطناعي في المصارف",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "ai firewall",
@@ -19,12 +19,12 @@
       "final": "/products/firewall/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
-      "afterTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
+      "afterTextHash": "ecda853c5198b66467c5003a396244174f810c9495b2ee9fe539f0b73726a03b",
       "intent": "commercial",
       "keywordOwner": "جدار حماية الذكاء الاصطناعي",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "ai readiness assessment",
@@ -58,12 +58,12 @@
       "final": "/products/firewall/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
-      "afterTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
+      "afterTextHash": "ecda853c5198b66467c5003a396244174f810c9495b2ee9fe539f0b73726a03b",
       "intent": "commercial",
       "keywordOwner": "جدار حماية الذكاء الاصطناعي",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "brightai official website",
@@ -84,12 +84,12 @@
       "final": "/products/firewall/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
-      "afterTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
+      "afterTextHash": "ecda853c5198b66467c5003a396244174f810c9495b2ee9fe539f0b73726a03b",
       "intent": "commercial",
       "keywordOwner": "جدار حماية الذكاء الاصطناعي",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "pdpl معنى",
@@ -136,12 +136,12 @@
       "final": "/solutions/government/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "3ffafbbf7057fcbf4b3d0402f0ff0c5ad097a2df5567e86b1a0f4328b90c49ea",
-      "afterTextHash": "3ffafbbf7057fcbf4b3d0402f0ff0c5ad097a2df5567e86b1a0f4328b90c49ea",
+      "afterTextHash": "0735ce4250bb93855276c66920eca931801a5518a74c1383257bef8ce13c4b48",
       "intent": "commercial",
       "keywordOwner": "حوكمة الذكاء الاصطناعي للحكومات",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "اختصار سدايا",
@@ -162,12 +162,12 @@
       "final": "/solutions/healthcare/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "228c0cbfb0d680338be07a1a8aa8871106d49239437a6761f62fba38790891ca",
-      "afterTextHash": "228c0cbfb0d680338be07a1a8aa8871106d49239437a6761f62fba38790891ca",
+      "afterTextHash": "90f8e6a867d4e3d3d91e363cf9ddb2b44ed31e24bc00bb1b1692bcf0dfcd137a",
       "intent": "commercial",
       "keywordOwner": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "تصنيف مخاطر الذكاء الاصطناعي",
@@ -175,12 +175,12 @@
       "final": "/products/risk-engine/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "f34d0915f2b727779c93975606c24e365a06d6063bf11d5fde8728a7cc0cf23a",
-      "afterTextHash": "f34d0915f2b727779c93975606c24e365a06d6063bf11d5fde8728a7cc0cf23a",
+      "afterTextHash": "a74dc8ffa0848e4659cfadb07eb8aac4033aa6a1a18bbb1f28d3ed1d52da8e3e",
       "intent": "commercial",
       "keywordOwner": "إدارة مخاطر الذكاء الاصطناعي",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "تنظيم الذكاء الاصطناعي حماية البيانات الشخصية",
@@ -201,12 +201,12 @@
       "final": "/products/firewall/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
-      "afterTextHash": "42cbcad4ee3e3d29e1fdbe3784a912090957bbd81e92c15c4c369618139350ab",
+      "afterTextHash": "ecda853c5198b66467c5003a396244174f810c9495b2ee9fe539f0b73726a03b",
       "intent": "commercial",
       "keywordOwner": "جدار حماية الذكاء الاصطناعي",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "سجل ai",
@@ -240,12 +240,12 @@
       "final": "/knowledge/protect-company-data-chatgpt/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "2a7a92789939f0ebdd90bae9eb4adb9efb989c741c7e911127c453afa5f424b2",
-      "afterTextHash": "2a7a92789939f0ebdd90bae9eb4adb9efb989c741c7e911127c453afa5f424b2",
+      "afterTextHash": "7f6cc0ffe83a22a711fbf96d64f510935b52d9851f1f81f7e2bcc1401088f054",
       "intent": "informational",
       "keywordOwner": "حماية بيانات المنشأة عند استخدام ChatGPT",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "قائمة مراجعة حوكمة البيانات",
@@ -354,12 +354,12 @@
       "final": "/knowledge/protect-company-data-chatgpt/",
       "redirects": [],
       "metadataUnchanged": true,
-      "copyUnchanged": true,
+      "copyUnchanged": false,
       "beforeTextHash": "2a7a92789939f0ebdd90bae9eb4adb9efb989c741c7e911127c453afa5f424b2",
-      "afterTextHash": "2a7a92789939f0ebdd90bae9eb4adb9efb989c741c7e911127c453afa5f424b2",
+      "afterTextHash": "7f6cc0ffe83a22a711fbf96d64f510935b52d9851f1f81f7e2bcc1401088f054",
       "intent": "informational",
       "keywordOwner": "حماية بيانات المنشأة عند استخدام ChatGPT",
-      "status": "PASS"
+      "status": "REVIEW"
     },
     {
       "keyword": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
@@ -388,6 +388,5 @@
       "status": "PASS"
     }
   ],
-  "status": "PASS LOCAL",
-  "productionRanking": "NOT RUN"
+  "scope": "29 metadata checks; copy changes intentional, live positions pending"
 }

@@ -1,75 +1,117 @@
 {
-  "status": "PARTIAL",
-  "maximum": 100,
-  "localReadinessScore": null,
-  "externalAuthorityScore": null,
+  "method": "sum(weight * passed / planned); coverage = checked/planned. Binary local checks only; content length and terms are proxies. Rebuild, inspect dist/client/products/firewall/index.html, SEO-09.1 metrics, REGRESSION-TEST-RESULTS.json. No historic score.",
+  "words": 5118,
   "axes": [
     {
-      "name": "Technical SEO",
+      "name": "index",
+      "weight": 14,
+      "evidence": "83 served, no blockers, canonical",
+      "passed": 3,
+      "checked": 3,
+      "planned": 3,
+      "points": 14.0
+    },
+    {
+      "name": "ownership",
+      "weight": 10,
+      "evidence": "29 protected metadata unchanged + product H1",
+      "passed": 30,
+      "checked": 30,
+      "planned": 30,
+      "points": 10.0
+    },
+    {
+      "name": "content",
       "weight": 12,
-      "before": null,
-      "after": null
+      "evidence": "marketing direct Arabic words >=5000",
+      "passed": 1,
+      "checked": 1,
+      "planned": 1,
+      "points": 12.0
     },
     {
-      "name": "Keyword Targeting",
+      "name": "topics",
       "weight": 12,
-      "before": null,
-      "after": null
+      "evidence": [
+        "حقن التعليمات",
+        "تنقيح",
+        "المخرج",
+        "تجاوز مسار الحماية"
+      ],
+      "passed": 4,
+      "checked": 4,
+      "planned": 4,
+      "points": 12.0
     },
     {
-      "name": "Content Quality",
+      "name": "links",
+      "weight": 10,
+      "evidence": "positive contextual sources, varied anchors, depth <=3",
+      "passed": 3,
+      "checked": 3,
+      "planned": 3,
+      "points": 10.0
+    },
+    {
+      "name": "schema",
       "weight": 12,
-      "before": null,
-      "after": null
+      "evidence": [
+        "https://brightai.live/#organization",
+        "https://brightai.live/#website",
+        "https://brightai.live/products/firewall/",
+        "https://brightai.live/products/firewall/#breadcrumb",
+        "https://brightai.live/products/firewall/#faq",
+        "https://brightai.live/#aigas",
+        "https://brightai.live/products/firewall/#software"
+      ],
+      "passed": 6,
+      "checked": 6,
+      "planned": 6,
+      "points": 12.0
     },
     {
-      "name": "Topical Authority",
-      "weight": 15,
-      "before": null,
-      "after": null
+      "name": "priority answers",
+      "weight": 10,
+      "evidence": [
+        "كيف أختار تطبيقًا واحدًا",
+        "ما الذي تثبته مصفوفة",
+        "لماذا يحتاج المدخل"
+      ],
+      "passed": 3,
+      "checked": 3,
+      "planned": 3,
+      "points": 10.0
     },
     {
-      "name": "Internal Authority",
+      "name": "sources",
       "weight": 8,
-      "before": null,
-      "after": null
+      "evidence": "official direct references",
+      "passed": 3,
+      "checked": 3,
+      "planned": 3,
+      "points": 8.0
     },
     {
-      "name": "Backlink Authority",
+      "name": "conversion",
       "weight": 12,
-      "before": null,
-      "after": null
-    },
-    {
-      "name": "AEO",
-      "weight": 8,
-      "before": null,
-      "after": null
-    },
-    {
-      "name": "GEO",
-      "weight": 8,
-      "before": null,
-      "after": null
-    },
-    {
-      "name": "Entity SEO",
-      "weight": 5,
-      "before": null,
-      "after": null
-    },
-    {
-      "name": "Saudi Relevance",
-      "weight": 5,
-      "before": null,
-      "after": null
-    },
-    {
-      "name": "Performance and CRO",
-      "weight": 3,
-      "before": null,
-      "after": null
+      "evidence": "Chrome spy, stop, contact, independent server event",
+      "passed": 7,
+      "checked": 7,
+      "planned": 7,
+      "points": 12.0
     }
   ],
-  "reason": "لا يوجد مقياس عددي متسق مع أدلة لكل المحاور؛ تعرض المقارنة الرقمية للسلطة الداخلية في ملف مستقل."
+  "localReadinessScore": 100.0,
+  "evidenceCoverage": [
+    60,
+    60
+  ],
+  "measuredExternalAuthority": "UNKNOWN",
+  "unknown": [
+    "post-release CTR",
+    "field CWV",
+    "backlinks",
+    "AI citations",
+    "qualified leads"
+  ]
 }

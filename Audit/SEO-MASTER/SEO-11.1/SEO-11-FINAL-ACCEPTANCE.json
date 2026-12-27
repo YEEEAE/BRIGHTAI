@@ -1,0 +1,391 @@
+{
+  "head": "13af34e932aed7bf6563ab8bb6c47504020f26e0",
+  "status": "PARTIAL",
+  "LOCAL_EXECUTION_GATE": "PASS",
+  "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+  "counts": {
+    "PASS": 31,
+    "PARTIAL": 10,
+    "BLOCKED": 1
+  },
+  "criteria": [
+    {
+      "id": "S11-01",
+      "criterion": "التحقق من SEO-10.",
+      "previous": "PASS",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/SEO-10-VERIFICATION-GATE.json",
+      "finding": "Local evidence only — SEO-10-VERIFICATION-GATE.json"
+    },
+    {
+      "id": "S11-02",
+      "criterion": "إغلاق النواقص السابقة المؤثرة.",
+      "previous": "BLOCKED",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/LOCAL-BLOCKERS-REGISTER.json",
+      "finding": "Local evidence only — LOCAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "id": "S11-03",
+      "criterion": "التحقق من قدرات Risk Engine.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-PRODUCT-INTELLIGENCE.json",
+      "finding": "Local evidence only — RISK-ENGINE-PRODUCT-INTELLIGENCE.json"
+    },
+    {
+      "id": "S11-04",
+      "criterion": "تحديد التموضع التجاري.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-05",
+      "criterion": "استخراج بيانات البحث السعودية.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Saudi query samples only; volume and difficulty unavailable"
+    },
+    {
+      "id": "S11-06",
+      "criterion": "إنشاء GSC Baseline.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-GSC-BASELINE.json",
+      "finding": "GSC totals and dimension rows do not reconcile; no imputation"
+    },
+    {
+      "id": "S11-07",
+      "criterion": "تحليل المنافسين الفعليين.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Riyadh search and named vendor samples, not controlled Google ranks"
+    },
+    {
+      "id": "S11-08",
+      "criterion": "بناء Keyword Universe.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-KEYWORD-OWNERSHIP.csv",
+      "finding": "Editorial ownership mapped, demand not quantified"
+    },
+    {
+      "id": "S11-09",
+      "criterion": "حماية ملكية الكلمات.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-KEYWORD-OWNERSHIP.csv",
+      "finding": "Local evidence only — RISK-ENGINE-KEYWORD-OWNERSHIP.csv"
+    },
+    {
+      "id": "S11-10",
+      "criterion": "حماية الترتيب الحالي.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-RANKING-PROTECTION.json",
+      "finding": "29 protected metadata checks passed; live position unknown"
+    },
+    {
+      "id": "S11-11",
+      "criterion": "بناء Topical Authority Map.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-AEO-QUESTION-BANK.csv",
+      "finding": "Local evidence only — RISK-ENGINE-AEO-QUESTION-BANK.csv"
+    },
+    {
+      "id": "S11-12",
+      "criterion": "تحسين صفحة المنتج.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-13",
+      "criterion": "المحافظة على 5000 كلمة مفيدة.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-14",
+      "criterion": "دقة منهجية المخاطر.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-PRODUCT-INTELLIGENCE.json",
+      "finding": "Local evidence only — RISK-ENGINE-PRODUCT-INTELLIGENCE.json"
+    },
+    {
+      "id": "S11-15",
+      "criterion": "بناء Risk Taxonomy.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-16",
+      "criterion": "التحقق من السياق التنظيمي.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Official source mapping only; applicability requires owner review"
+    },
+    {
+      "id": "S11-17",
+      "criterion": "تحسين الاستهداف القطاعي.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/components/SectorContentExtension.astro",
+      "finding": "Local evidence only — SectorContentExtension.astro"
+    },
+    {
+      "id": "S11-18",
+      "criterion": "تحسين السلطة الداخلية.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-10/FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "finding": "Local evidence only — FIREWALL-INTERNAL-AUTHORITY-BEFORE-AFTER.json"
+    },
+    {
+      "id": "S11-19",
+      "criterion": "إغلاق فجوات المحتوى.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S11-20",
+      "criterion": "إعداد Linkable Assets.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "public/downloads/risk-acceptance.md",
+      "finding": "Local evidence only — risk-acceptance.md"
+    },
+    {
+      "id": "S11-21",
+      "criterion": "تحليل الروابط الخلفية المتاحة.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "Public mentions only; no backlink inventory"
+    },
+    {
+      "id": "S11-22",
+      "criterion": "تحديد فرص الروابط الخارجية.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/LINK-OPPORTUNITIES.csv",
+      "finding": "Local evidence only — LINK-OPPORTUNITIES.csv"
+    },
+    {
+      "id": "S11-23",
+      "criterion": "تحسين AEO.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-24",
+      "criterion": "إجراء اختبارات GEO المتاحة.",
+      "previous": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/DUAL-SEARCH-INTELLIGENCE.json",
+      "finding": "No generated response or citation obtained"
+    },
+    {
+      "id": "S11-25",
+      "criterion": "تحسين قابلية الاستشهاد.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-26",
+      "criterion": "تحسين Entity SEO.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S11-27",
+      "criterion": "صحة Structured Data.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S11-28",
+      "criterion": "تعزيز المصداقية.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "src/content/product-marketing/risk-engine.md",
+      "finding": "Local evidence only — risk-engine.md"
+    },
+    {
+      "id": "S11-29",
+      "criterion": "تحسين CTR Readiness.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-GSC-BASELINE.json",
+      "finding": "KEEP: six GSC impressions, no controlled CTR evidence"
+    },
+    {
+      "id": "S11-30",
+      "criterion": "تحسين رحلة التحويل.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-31",
+      "criterion": "التحقق من التحليلات.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local transport and independent database event passed. Production funnel unknown."
+    },
+    {
+      "id": "S11-32",
+      "criterion": "حماية Technical SEO.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-33",
+      "criterion": "حماية التصميم والأداء.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-34",
+      "criterion": "ترتيب الفرص وتنفيذها.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S11-35",
+      "criterion": "إعداد Authority Scorecard.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "finding": "Local evidence only — DUAL-PRODUCT-AUTHORITY-SCORECARD.json"
+    },
+    {
+      "id": "S11-36",
+      "criterion": "التنفيذ البرمجي الفعلي.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "finding": "Local evidence only — DUAL-PRODUCT-EXECUTION-REGISTER.csv"
+    },
+    {
+      "id": "S11-37",
+      "criterion": "نجاح اختبارات الانحدار.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-38",
+      "criterion": "اكتمال المخرجات.",
+      "previous": "NOT RUN",
+      "status": "PARTIAL",
+      "scope": "MIXED",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/CHANGED-FILES.md",
+      "finding": "Original output completeness not independently established"
+    },
+    {
+      "id": "S11-39",
+      "criterion": "سلامة الأدلة.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/EVIDENCE-INDEX.json",
+      "finding": "Local evidence only — EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S11-40",
+      "criterion": "حماية محرك المخاطر.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11/RISK-ENGINE-PRODUCT-INTELLIGENCE.json",
+      "finding": "Local evidence only — RISK-ENGINE-PRODUCT-INTELLIGENCE.json"
+    },
+    {
+      "id": "S11-41",
+      "criterion": "حماية المختبر والمسارات الخاصة.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "finding": "Local evidence only — REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S11-42",
+      "criterion": "التسليم إلى SEO-12.",
+      "previous": "NOT RUN",
+      "status": "PASS",
+      "scope": "LOCAL",
+      "evidence": "Audit/SEO-MASTER/SEO-11.1/SEO-12-EXECUTION-HANDOFF.md",
+      "finding": "Local evidence only — SEO-12-EXECUTION-HANDOFF.md"
+    }
+  ]
+}

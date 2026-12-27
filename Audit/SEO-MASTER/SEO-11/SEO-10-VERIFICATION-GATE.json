@@ -1,60 +1,8 @@
 {
-  "status": "BLOCKED",
-  "head": "4bf646d875d2759cf917d7b9567947230d3555ae",
-  "branch": "main",
-  "initialWorkingTree": "clean",
-  "seo11AuthorizedByGate": false,
-  "originalCriteria": {
-    "expected": 40,
-    "reviewed": 40,
-    "counts": {
-      "PASS": 13,
-      "PARTIAL": 22,
-      "NOT RUN": 5
-    },
-    "evidence": "../SEO-10/SEO-10-ACCEPTANCE.json"
-  },
-  "missingArtifacts": [],
-  "searched": [
-    "workspace including ignored filenames",
-    "local worktree",
-    "reachable Git history including stashes",
-    "reflog review",
-    "local Codex sessions, attachments and memory",
-    "available Cline and Codex web directories"
-  ],
-  "confirmedHistoricalEvidence": [
-    {
-      "file": "../SEO-09/SEO-10-EXECUTION-HANDOFF.md",
-      "scope": "تسليم تحضيري مشروط إلى SEO-10"
-    },
-    {
-      "file": "../SEO-09/RANKING-PROTECTION-VALIDATION.json",
-      "scope": "29 كلمة في خط أساس SEO-09.1 التاريخي"
-    },
-    {
-      "commit": "c9ac03771",
-      "scope": "تحسين عنوان ووصف Firewall وإضافة ProductAnswerBrief ضمن SEO-08"
-    }
-  ],
-  "reason": "استعيد التكليف الأصلي وأعيد بناء سجلات المراجعة. بقي تحسين السلطة التحريرية والتحقق القطاعي والقياس المحلي غير مكتمل.",
-  "localVerification": {
-    "node": "22.23.5",
-    "npm": "10.9.9",
-    "build": "PASS",
-    "seo": {
-      "initialPassed": 43,
-      "initialCancelled": 5,
-      "loopbackRerunPassed": 5,
-      "distinctPassed": 48
-    },
-    "linksPassed": 20,
-    "runtime": {
-      "status": "PASS",
-      "http200": 83,
-      "redirectCases": 509,
-      "blocking": 0
-    },
-    "evidenceIndex": "EVIDENCE-INDEX.json"
-  }
+  "head": "13af34e932aed7bf6563ab8bb6c47504020f26e0",
+  "seo11AuthorizedByGate": true,
+  "LOCAL_EXECUTION_GATE": "PASS",
+  "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+  "policy": "Local functional, technical, privacy or indexing defects block. External dependencies and deferred measurements remain open.",
+  "evidence": "../SEO-11.1/REGRESSION-TEST-RESULTS.json"
 }

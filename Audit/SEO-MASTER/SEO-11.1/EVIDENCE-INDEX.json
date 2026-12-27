@@ -1,0 +1,98 @@
+[
+  {
+    "path": "Audit/SEO-MASTER/SEO-10/EVIDENCE-INDEX.json",
+    "sha256": "c1deb62925de4e80ec971abb17741a749510f94f8f7aea890b19b0cff6f78c2d"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11/EVIDENCE-INDEX.json",
+    "sha256": "cd7fe728df6bd99ffa7fe64708d475ca13838a152dd1b58384ce342380dc6cac"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/BEFORE-AFTER-IMPLEMENTATION.json",
+    "sha256": "7eea12e41a3d7b5555721e6dbe572485729228bf8b32e1caf72c0dd7d2eec463"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/CHANGED-FILES.md",
+    "sha256": "560de8cac07fabac2de1a7b0f95cb6d985dc2dce77b1657d4afc404b18a160bd"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+    "sha256": "afcbfa3b41b906dfecd22417ca9acae3a98c3e087e504dbc99c617d067354b1d"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+    "sha256": "52ea9e2df5b10ff3301131b514c721e734afafe18a4946111b149a8832640de0"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/EXTERNAL-DEPENDENCIES.csv",
+    "sha256": "92c250833d8beb9f904711f44c565908ee05322300fb87622252549a308dfb6b"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/LOCAL-BLOCKERS-REGISTER.json",
+    "sha256": "c6a5dca9d0d1a6408564ac608ee4ae2de44451dc33caf39e8a7c0180d9005dca"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+    "sha256": "57af0f5042936c22cbd438dcb88e82fa04af9fe6571c245c57cbeec7330bf6f3"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/SEO-10-FINAL-ACCEPTANCE.json",
+    "sha256": "02c6742998695b3d7eae371a49e2b8e4f17a096388ab74b7eddecfb124d284fe"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/SEO-11-FINAL-ACCEPTANCE.json",
+    "sha256": "aa258ea2432c1266394485cfcae20db17d76864015400c9db695aa914c5e7463"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/SEO-11.1-EXECUTIVE-SUMMARY.md",
+    "sha256": "5cbfb6a2b91d7872688c7e29df1fd6f06a7df95cb8e1ee483abca5515b452992"
+  },
+  {
+    "path": "Audit/SEO-MASTER/SEO-11.1/SEO-12-EXECUTION-HANDOFF.md",
+    "sha256": "0cfa2498a9aa33e2c04eed5c93af514e2a52cca19d4e751f6fc1205b4d93ed36"
+  },
+  {
+    "path": "public/downloads/risk-acceptance.md",
+    "sha256": "5e708f7bc1f28aa3a5f42c2fad4817adda88d5aec7428606f31dd831287a6bef"
+  },
+  {
+    "path": "public/measurement-core.mjs",
+    "sha256": "82c426376792dcc8b2237b2c6913a7a69c16d4ad9b1cad45e235c98eb9370be4"
+  },
+  {
+    "path": "public/measurement.mjs",
+    "sha256": "6405a58289c2d6ea3d56e30e5d4f7627dd46a8c61af1539325356e7a2b6b5588"
+  },
+  {
+    "path": "src/components/SectorContentExtension.astro",
+    "sha256": "51ee629d760104ee891f2ed6d9c0287f95eb636d0bed1029879d2b0227e379f9"
+  },
+  {
+    "path": "src/content/product-marketing/firewall.md",
+    "sha256": "c4603ab41ed1d6081994497b68222e543af68c1418d1c358974594376b308b88"
+  },
+  {
+    "path": "src/content/product-marketing/risk-engine.md",
+    "sha256": "3c9273467a2dea6d1f2c22e6e00e2da604539c1bb728b490d5d3bcf5df6b7a71"
+  },
+  {
+    "path": "src/data/paa-faqs.ts",
+    "sha256": "998515f33789d019254c39fe3373d6a3e7d82efabf621761eae97697e681a32e"
+  },
+  {
+    "path": "src/pages/knowledge/protect-company-data-chatgpt.astro",
+    "sha256": "8bbbd36e2e38b145bb01d50863064e93f7206485083e61cc4ecbedca32c79079"
+  },
+  {
+    "path": "src/pages/products/risk-engine.astro",
+    "sha256": "33c3e1598fc46bf788919fe17de7115248c286c6f770847444190b54c08f0c3c"
+  },
+  {
+    "path": "src/pages/solutions/[sector].astro",
+    "sha256": "27c63c56e19e085e5bed0ebf387d48e9342d26a05fe17fa234e7cde2806b229b"
+  },
+  {
+    "path": "tests/product-search-journey.mjs",
+    "sha256": "e09015e4116be63abe35840d5f2b6dd0ea4de0b3c14d958a73e1116be1f1c5e9"
+  }
+]

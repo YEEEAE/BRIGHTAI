@@ -1,0 +1,12 @@
+criterion,finding,status
+S11-05,Saudi query samples only; volume and difficulty unavailable,PARTIAL
+S11-06,GSC totals and dimension rows do not reconcile; no imputation,PARTIAL
+S11-07,"Riyadh search and named vendor samples, not controlled Google ranks",PARTIAL
+S11-08,"Editorial ownership mapped, demand not quantified",PARTIAL
+S11-10,29 protected metadata checks passed; live position unknown,PARTIAL
+S11-16,Official source mapping only; applicability requires owner review,PARTIAL
+S11-21,Public mentions only; no backlink inventory,PARTIAL
+S11-24,No generated response or citation obtained,BLOCKED
+S11-29,"KEEP: six GSC impressions, no controlled CTR evidence",PARTIAL
+S11-31,Local transport and independent database event passed. Production funnel unknown.,PARTIAL
+S11-38,Original output completeness not independently established,PARTIAL

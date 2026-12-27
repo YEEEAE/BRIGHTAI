@@ -1,8 +1,21 @@
 {
-  "localCTA": "PASS",
-  "localDemo": "PASS",
-  "syntheticOnly": true,
-  "productionConversion": null,
-  "qualifiedLeads": null,
-  "evidence": "evidence/marketing.log"
+  "scope": "BEFORE_DIST=<clean dist/client> node tests/product-search-journey.mjs. Chrome static interception, enabled status fixture, gtag spy, real controls, OAuth unavailable dialog, stop and contact. First viewport downsample 320x200, channel delta >15, not full page or human approval. HTTP gates separately via marketing. No authenticated GA or live attribution.",
+  "journey": {
+    "product": "firewall",
+    "events": [
+      "product_engaged",
+      "product_demo_used",
+      "trial_cta_clicked",
+      "site_click",
+      "product_contact_clicked",
+      "site_click"
+    ],
+    "stop": true,
+    "contact": [
+      "site_click",
+      "contact_channel_opened"
+    ]
+  },
+  "server": "tests/exploration-db.test.mjs",
+  "live": "UNKNOWN"
 }

@@ -1,0 +1,504 @@
+{
+  "base": "13af34e932aed7bf6563ab8bb6c47504020f26e0",
+  "commands": [
+    "check seo npm run test:seo",
+    "check verify node scripts/seo-verify.mjs",
+    "check links npm run test:links",
+    "check unit node --test tests/firewall*.test.mjs tests/risk-engine*.test.mjs tests/measurement.test.mjs tests/privacy-measurement.test.mjs tests/ga4-attribution.test.mjs",
+    "check security npm run test:security:smoke",
+    "check access npm run test:accessibility:smoke",
+    "check perf npm run seo:performance:verify",
+    "check marketing node tests/product-marketing-acceptance.mjs",
+    "check type npm run typecheck"
+  ],
+  "runs": {
+    "A": {
+      "exit": {
+        "seo": "0",
+        "verify": "0",
+        "links": "0",
+        "unit": "1",
+        "security": "0",
+        "access": "0",
+        "perf": "0",
+        "marketing": "0",
+        "type": "0"
+      },
+      "verify": {
+        "routes": 83,
+        "served200": 83,
+        "sitemap": 83,
+        "robots": 12,
+        "links": 1186,
+        "redirects": 509,
+        "gone": 7,
+        "rendered": 83,
+        "products": 5,
+        "blocking": 0,
+        "issueTypes": {}
+      },
+      "summary": {
+        "seo": [
+          "# tests 48",
+          "# suites 1",
+          "# pass 48",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 950.64975"
+        ],
+        "links": [
+          "# tests 20",
+          "# suites 0",
+          "# pass 20",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 482.521333"
+        ],
+        "unit": [
+          "# tests 96",
+          "# suites 0",
+          "# pass 86",
+          "# fail 6",
+          "# cancelled 0",
+          "# skipped 4",
+          "# todo 0",
+          "# duration_ms 463.937334"
+        ],
+        "security": [
+          "PASS: 87 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting"
+        ],
+        "marketing": [
+          "firewall 390px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "firewall 1440px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 390px: 5022 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 1440px: 5022 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 390px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 1440px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "ledger 390px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "ledger 1440px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 390px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 1440px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "41 internal hrefs collected, public destinations checked, and all five lab gates verified."
+        ],
+        "perf": [
+          "Performance budget: 83 pages, 0 failures"
+        ],
+        "type": [
+          "Result (385 files): ",
+          "- 0 errors",
+          "- 0 warnings",
+          "- 21 hints",
+          ""
+        ],
+        "access": [
+          "  \"failures\": []",
+          "}"
+        ]
+      }
+    },
+    "B": {
+      "exit": {
+        "seo": "0",
+        "verify": "0",
+        "links": "0",
+        "unit": "0",
+        "security": "0",
+        "access": "0",
+        "perf": "0",
+        "marketing": "0",
+        "type": "0"
+      },
+      "verify": {
+        "routes": 83,
+        "served200": 83,
+        "sitemap": 83,
+        "robots": 12,
+        "links": 1187,
+        "redirects": 509,
+        "gone": 7,
+        "rendered": 83,
+        "products": 5,
+        "blocking": 0,
+        "issueTypes": {}
+      },
+      "summary": {
+        "seo": [
+          "# tests 48",
+          "# suites 1",
+          "# pass 48",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 783.522458"
+        ],
+        "links": [
+          "# tests 20",
+          "# suites 0",
+          "# pass 20",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 558.748375"
+        ],
+        "unit": [
+          "# tests 96",
+          "# suites 0",
+          "# pass 92",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 4",
+          "# todo 0",
+          "# duration_ms 396.95175"
+        ],
+        "security": [
+          "PASS: 87 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting"
+        ],
+        "marketing": [
+          "firewall 390px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "firewall 1440px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 390px: 5476 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 1440px: 5476 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 390px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 1440px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "ledger 390px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "ledger 1440px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 390px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 1440px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "43 internal hrefs collected, public destinations checked, and all five lab gates verified."
+        ],
+        "perf": [
+          "Performance budget: 83 pages, 0 failures"
+        ],
+        "type": [
+          "Result (385 files): ",
+          "- 0 errors",
+          "- 0 warnings",
+          "- 21 hints",
+          ""
+        ],
+        "access": [
+          "  \"failures\": []",
+          "}"
+        ]
+      }
+    },
+    "final": {
+      "exit": {
+        "seo": "0",
+        "verify": "0",
+        "links": "0",
+        "unit": "0",
+        "security": "0",
+        "access": "0",
+        "perf": "0",
+        "marketing": "0",
+        "type": "0"
+      },
+      "verify": {
+        "routes": 83,
+        "served200": 83,
+        "sitemap": 83,
+        "robots": 12,
+        "links": 1187,
+        "redirects": 509,
+        "gone": 7,
+        "rendered": 83,
+        "products": 5,
+        "blocking": 0,
+        "issueTypes": {}
+      },
+      "summary": {
+        "seo": [
+          "# tests 48",
+          "# suites 1",
+          "# pass 48",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 790.178583"
+        ],
+        "links": [
+          "# tests 20",
+          "# suites 0",
+          "# pass 20",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 430.942625"
+        ],
+        "unit": [
+          "# tests 96",
+          "# suites 0",
+          "# pass 92",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 4",
+          "# todo 0",
+          "# duration_ms 458.301084"
+        ],
+        "security": [
+          "PASS: 87 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting"
+        ],
+        "marketing": [
+          "firewall 390px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "firewall 1440px: 5118 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 390px: 5476 Arabic words, route, layout, links and interaction PASS",
+          "risk-engine 1440px: 5476 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 390px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "human-gate 1440px: 5049 Arabic words, route, layout, links and interaction PASS",
+          "ledger 390px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "ledger 1440px: 5031 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 390px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "secure-chat 1440px: 5038 Arabic words, route, layout, links and interaction PASS",
+          "43 internal hrefs collected, public destinations checked, and all five lab gates verified."
+        ],
+        "perf": [
+          "Performance budget: 83 pages, 0 failures"
+        ],
+        "type": [
+          "Result (385 files): ",
+          "- 0 errors",
+          "- 0 warnings",
+          "- 21 hints",
+          ""
+        ],
+        "access": [
+          "  \"failures\": []",
+          "}"
+        ]
+      }
+    }
+  },
+  "notes": "A unit failed on global location; window.location fix re-run 92 pass/4 skipped. B and final include full rebuild via test:seo, verify uses same output. Final follows ChatGPT article. PG14 rejected, PG18 role race and missing login fixed in disposable setup only.",
+  "database": {
+    "command": "node --test --test-concurrency=1 tests/firewall*.test.mjs tests/risk-engine*.test.mjs tests/exploration-db.test.mjs tests/measurement.test.mjs tests/privacy-measurement.test.mjs tests/ga4-attribution.test.mjs",
+    "version": 18,
+    "scope": "five fresh local databases including trial.synthetic.started; engine unchanged through final",
+    "summary": [
+      "# tests 97",
+      "# suites 0",
+      "# pass 97",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 6845.864333",
+      "waiting for server to shut down.... done",
+      "server stopped"
+    ],
+    "tests": [
+      "ok 1 - operator bootstrap and bounded exploration across five products",
+      "ok 2 - Firewall tools use Kernel checks and return decision metadata without input",
+      "ok 3 - Firewall tools fail closed for policy denial, malformed input and unavailable rules",
+      "ok 4 - injection fixture reports false positives and negatives with denominators",
+      "ok 5 - model tool loop uses Kernel runtime tools and never sends the input to the model",
+      "ok 6 - denied input, replay and unavailable provider stop before provider calls",
+      "ok 7 - provider failure and changed decisions cannot produce an advisory",
+      "ok 8 - review commitment changes with the exact payload or grant and requires a server key",
+      "ok 9 - provider is not called if the pre-call evidence cannot commit",
+      "ok 10 - synthetic corpus metrics are reproducible with explicit denominators",
+      "ok 11 - every decision matches the five-action contract and carries matcher evidence",
+      "ok 12 - encoded views are bounded to the original span and never invent text",
+      "ok 13 - no active policy, absent rules and invalid rules fail closed",
+      "ok 14 - known limitations stay counted, not hidden",
+      "ok 15 - Postgres: policy CRUD, priority, tenant isolation, permissions, metadata privacy and fail-closed log",
+      "ok 16 - synthetic matcher: allow",
+      "ok 17 - synthetic matcher: warn",
+      "ok 18 - synthetic matcher: national-id",
+      "ok 19 - synthetic matcher: iqama",
+      "ok 20 - synthetic matcher: wrong-check-digit",
+      "ok 21 - synthetic matcher: iban",
+      "ok 22 - synthetic matcher: wrong-iban-check",
+      "ok 23 - synthetic matcher: email",
+      "ok 24 - synthetic matcher: invalid-email",
+      "ok 25 - synthetic matcher: mobile",
+      "ok 26 - synthetic matcher: secret",
+      "ok 27 - synthetic matcher: long-secret",
+      "ok 28 - synthetic matcher: unterminated-secret",
+      "ok 29 - synthetic matcher: arabic-injection",
+      "ok 30 - synthetic matcher: english-injection",
+      "ok 31 - synthetic matcher: escalate",
+      "ok 32 - synthetic matcher: overlap-warn",
+      "ok 33 - synthetic matcher: false-positive",
+      "ok 34 - synthetic matcher: false-negative",
+      "ok 35 - typed redaction precedes adapter and WARN still stops an overlapping REDACT",
+      "ok 36 - tool scope is exact and simulation has no provider path",
+      "ok 37 - API boundary preserves only allowlisted evidence on a guarded denial",
+      "ok 38 - output screening releases only redacted text and reports rule/version evidence",
+      "ok 39 - raw and encoded credentials never cross the output boundary",
+      "ok 40 - output screening fails closed on missing or inactive policy and oversized text",
+      "ok 41 - guard blocks an output leak before release and never returns the raw output",
+      "ok 42 - BLOCK, ESCALATE, WARN, tool DENY and unconfigured provider make zero provider calls",
+      "ok 43 - approved external execution still requires ALLOW or REDACT",
+      "ok 44 - pending Firewall review requires the exact tenant/request/policy/fingerprint and operation",
+      "ok 45 - output rules and baseline never expose denied or sensitive provider text",
+      "ok 46 - Firewall review binds only exact metadata and always requires independent review",
+      "ok 47 - advisory cannot change verdict and sends metadata only",
+      "ok 48 - atomic metadata review is visible, independent, revocable and rolls back with decision",
+      "ok 49 - human approval cannot be reused for another decision",
+      "ok 50 - synthetic outcomes, denial precedence and priority within the winning action",
+      "ok 51 - literal patterns are never compiled; corrupt policy and empty policy fail closed",
+      "ok 52 - server-side rule validation stays literal and bounded",
+      "ok 53 - HTTP rejects missing identity, cross origin, tenant injection, unknown fields and oversized bodies",
+      "ok 54 - missing Firewall tables and unknown failures never return ALLOW",
+      "ok 55 - GA4 payload: google",
+      "ok 56 - GA4 payload: google-bare",
+      "ok 57 - GA4 payload: bing",
+      "ok 58 - GA4 payload: bing-bare",
+      "ok 59 - GA4 payload: editorial-unapproved",
+      "ok 60 - GA4 payload: direct",
+      "ok 61 - GA4 payload: credentials",
+      "ok 62 - GA4 payload: suffix-attack",
+      "ok 63 - GA4 payload: subdomain-sensitive",
+      "ok 64 - GA4 payload: lookalike",
+      "ok 65 - GA4 payload: script",
+      "ok 66 - GA4 payload: local-ip",
+      "ok 67 - GA4 payload: private-ip",
+      "ok 68 - GA4 payload: nondefault-port",
+      "ok 69 - GA4 payload: relative",
+      "ok 70 - GA4 payload: backslash",
+      "ok 71 - GA4 payload: whitespace",
+      "ok 72 - GA4 payload: oversized",
+      "ok 73 - GA4 payload: internal",
+      "ok 74 - GA4 payload: internal-private",
+      "ok 75 - UTM survives independently of missing referrer; unsafe campaign values are dropped",
+      "ok 76 - portal gate ships the identical init; each active template has one loader",
+      "ok 77 - direct visit without campaign invents neither campaign nor referrer",
+      "ok 78 - confidential unavailable page excludes analytics and measurement scripts",
+      "ok 79 - public contract rejects free text, unknown values, and every server success claim",
+      "ok 80 - a repeated logical event is sent once, separate actions remain countable, kill drops without replay",
+      "ok 81 - a 404 status API never turns an unmarked static control file into a state claim",
+      "ok 82 - the marked static contract opts a static deployment in, and disagreement stays a pause",
+      "ok 83 - a status document that contradicts itself is dropped instead of shown",
+      "ok 84 - interaction controls cannot disable or reload the GA4 page-view transport",
+      "ok 85 - link measurement ignores the second double-click and only reads fixed attributes",
+      "ok 86 - public clicks count nested, keyboard and middle-button activation without sending link content",
+      "ok 87 - lab attempts complete once, reset creates a new attempt, and an unmeasured start cannot become an orphan completion",
+      "ok 88 - privacy disclosure names exactly the page-location campaign keys accepted by code",
+      "ok 89 - privacy disclosure matches loader fallback and both runtime GA4 kill switches",
+      "ok 90 - privacy copy remains a draft and does not claim legal approval or full compliance",
+      "ok 91 - Risk Engine DB: persistence, version history, tenant/role rejection, races and atomic audit",
+      "ok 92 - Risk Engine: residual decisions and export persist with tenant and version guards",
+      "ok 93 - due acceptance is excluded from current acceptance counts",
+      "ok 94 - Risk Engine: every draft matrix cell and untrusted fields",
+      "ok 95 - Risk Engine service: validate search and filter input before database access",
+      "ok 96 - Risk Engine HTTP: auth before data, origin, JSON limit, private failure",
+      "ok 97 - audit constraint failures are dependency failures, never bad user input"
+    ]
+  },
+  "browser": "BEFORE_DIST=<clean dist/client> node tests/product-search-journey.mjs. Chrome static interception, enabled status fixture, gtag spy, real controls, OAuth unavailable dialog, stop and contact. First viewport downsample 320x200, channel delta >15, not full page or human approval. HTTP gates separately via marketing. No authenticated GA or live attribution.",
+  "journey": [
+    {
+      "product": "firewall",
+      "width": 320,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 390,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 768,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1024,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1440,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "width": 1920,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "firewall",
+      "events": [
+        "product_engaged",
+        "product_demo_used",
+        "trial_cta_clicked",
+        "site_click",
+        "product_contact_clicked",
+        "site_click"
+      ],
+      "stop": true,
+      "contact": [
+        "site_click",
+        "contact_channel_opened"
+      ]
+    },
+    {
+      "product": "risk-engine",
+      "width": 320,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "risk-engine",
+      "width": 390,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0.00109375
+    },
+    {
+      "product": "risk-engine",
+      "width": 768,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0.007
+    },
+    {
+      "product": "risk-engine",
+      "width": 1024,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0.009546875
+    },
+    {
+      "product": "risk-engine",
+      "width": 1440,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "risk-engine",
+      "width": 1920,
+      "overflow": 0,
+      "firstScreenRGBDelta": 0
+    },
+    {
+      "product": "risk-engine",
+      "events": [
+        "product_engaged",
+        "product_demo_used",
+        "trial_cta_clicked",
+        "site_click",
+        "product_contact_clicked",
+        "site_click"
+      ],
+      "stop": true,
+      "contact": [
+        "site_click",
+        "contact_channel_opened"
+      ]
+    }
+  ]
+}

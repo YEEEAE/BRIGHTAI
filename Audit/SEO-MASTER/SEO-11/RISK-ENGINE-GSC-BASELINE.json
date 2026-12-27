@@ -1,0 +1,1905 @@
+{
+  "source": "HYPD GSC final web, sc-domain:brightai.live",
+  "scope": "risk regex candidates include historical & adjacent content. Not equivalent URLs. Exact page cuts are separate. Missing rows UNKNOWN. 90d, 6 and 12 calendar months through Dec 24. Do not sum dimensions.",
+  "observations": [
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/"
+          ],
+          "clicks": 5,
+          "impressions": 54,
+          "ctr": 0.09259259259259259,
+          "position": 22.037037037037038
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/"
+          ],
+          "clicks": 1,
+          "impressions": 12,
+          "ctr": 0.08333333333333333,
+          "position": 41.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/"
+          ],
+          "clicks": 1,
+          "impressions": 12,
+          "ctr": 0.08333333333333333,
+          "position": 20.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/hidden-ai-risks-saudi-organizations/"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 8.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sama-ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 5.666666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/sdaia-ai-risk-management/"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 8.4
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 19.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 26.428571428571427
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "site:sdaia.gov.sa \"sdaia-p145\""
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4,
+          "intent": "other"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "اختصار سدايا"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "سجل الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 49.666666666666664,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف بيانات الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 26.866666666666667,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 64,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "سجل مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/"
+          ],
+          "clicks": 5,
+          "impressions": 65,
+          "ctr": 0.07692307692307693,
+          "position": 18.661538461538463
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/"
+          ],
+          "clicks": 1,
+          "impressions": 15,
+          "ctr": 0.06666666666666667,
+          "position": 33.53333333333333
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/"
+          ],
+          "clicks": 1,
+          "impressions": 12,
+          "ctr": 0.08333333333333333,
+          "position": 20.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/hidden-ai-risks-saudi-organizations/"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 8.2
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/iso-42001-risk-assessment-saudi/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sama-ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 5.666666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/sdaia-ai-risk-management/"
+          ],
+          "clicks": 0,
+          "impressions": 25,
+          "ctr": 0,
+          "position": 6.04
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 19.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 26.428571428571427
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "site:sdaia.gov.sa \"sdaia-p145\""
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4,
+          "intent": "other"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "اختصار سدايا"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "سجل الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 49.666666666666664,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف بيانات الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 26.866666666666667,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 64,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "سجل مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/"
+          ],
+          "clicks": 5,
+          "impressions": 65,
+          "ctr": 0.07692307692307693,
+          "position": 18.661538461538463
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/"
+          ],
+          "clicks": 1,
+          "impressions": 15,
+          "ctr": 0.06666666666666667,
+          "position": 33.53333333333333
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/"
+          ],
+          "clicks": 1,
+          "impressions": 12,
+          "ctr": 0.08333333333333333,
+          "position": 20.333333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/hidden-ai-risks-saudi-organizations/"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 8.2
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/iso-42001-risk-assessment-saudi/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sama-ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 5.666666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/sdaia-ai-risk-management/"
+          ],
+          "clicks": 0,
+          "impressions": 25,
+          "ctr": 0,
+          "position": 6.04
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 19.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 26.428571428571427
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "site:sdaia.gov.sa \"sdaia-p145\""
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4,
+          "intent": "other"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "اختصار سدايا"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "سجل الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "أنظمة كشف المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 49.666666666666664,
+          "intent": "commercial candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تصنيف بيانات الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 26.866666666666667,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 64,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "تقييم المخاطر بالذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75,
+          "intent": "educational candidate"
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "سجل مخاطر الذكاء الاصطناعي"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12,
+          "intent": "educational candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "query"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "expression": "https://brightai.live/products/risk-engine/",
+            "operator": "equals"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "predictive risk engine"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65,
+          "intent": "commercial candidate"
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "mar"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 72.6
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "nld"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "pak"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 54
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-09-26",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "MOBILE"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 34.72222222222222
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.9
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "mar"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 72.6
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "nld"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "pak"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 54
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2026-06-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "MOBILE"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 34.72222222222222
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.9
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "country"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "mar"
+          ],
+          "clicks": 2,
+          "impressions": 4,
+          "ctr": 0.5,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 72.6
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "nld"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "pak"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 39
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "sau"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 54
+        }
+      ]
+    },
+    {
+      "a": {
+        "site_url": "sc-domain:brightai.live",
+        "start_date": "2025-12-25",
+        "end_date": "2026-12-24",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "filters": [
+          {
+            "dimension": "page",
+            "operator": "includingRegex",
+            "expression": "risk|مخاطر"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "MOBILE"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 34.72222222222222
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.9
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75
+        }
+      ]
+    }
+  ]
+}
