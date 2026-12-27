@@ -1,0 +1,8 @@
+candidate_url,entity_match,classification,independence,public_action,evidence
+"https://x.com/yeaeeae","personal account referenced in SERP","VERIFIED_PERSONAL","PERSONAL","DO NOT add as Organization sameAs","Firecrawl brand probe 2026-12-28"
+"https://brightai-live.blogspot.com/","owned blog referencing BRIGHT AI and the owner legal-name string","UNVERIFIED","OWNED_BLOG","DO NOT add as sameAs; not independent","Firecrawl brand probe 2026-12-28"
+"https://www.bright.ai/","unrelated infrastructure company (BrightAI)","UNRELATED","THIRD_PARTY","NEVER link; keep disambiguation copy","Firecrawl brand probe"
+"https://www.linkedin.com/company/brightai","unrelated BrightAI infrastructure company","UNRELATED","THIRD_PARTY","NEVER link","Firecrawl brand probe"
+"https://www.youtube.com/channel/UCeWlYM1urZJ-7ZoeTZKS05Q","unrelated BrightAI infrastructure company","UNRELATED","THIRD_PARTY","NEVER link","Firecrawl brand probe"
+"https://aigas.org.uk/","UK accounting governance standard named AIGAS","UNRELATED","THIRD_PARTY","NEVER link; AIGAS acronym is distinct","Firecrawl brand probe"
+"LinkedIn / GitHub / X official profile","no official profile verified","NOT_VERIFIED","N/A","No sameAs published","No profile owned/verified by the owner was supplied"

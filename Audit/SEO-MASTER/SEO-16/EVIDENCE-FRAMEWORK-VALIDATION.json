@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-16",
+  "framework": "SEO-15 Schema 3 manifest-driven evidence index",
+  "manifest": "scripts/seo-evidence-manifests/SEO-16.json",
+  "commands": [
+    "node scripts/seo-evidence-index.mjs --phase SEO-16 --write",
+    "node scripts/seo-evidence-index.mjs --phase SEO-16 --check"
+  ],
+  "historicalReadOnly": ["SEO-14", "SEO-15"],
+  "historicalMissingFiles": 306,
+  "historicalFilesRecreated": 0,
+  "note": "Historical SEO-14/SEO-15 indices were checked read-only; no historical file recreated under old names."
+}

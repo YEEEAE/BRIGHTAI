@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "dataCategories": "from DATA_HANDLING trial & envelope",
+  "providerBoundary": "PROVIDER_PROMPT_PAYLOAD limit preserved; no owner approval granted for transfer; synthetic window unchanged",
+  "residency": "declared region ohio (aws-us-east-2); verified false",
+  "retention": "trial write 48h, read-only 7d, then purge; backups unverified",
+  "analytics": "GA4 no pre-consent window; trial workspace no trackers",
+  "notOverclaimed": "privacy page not proof of legal compliance; /trust/ disclaimer kept"
+}

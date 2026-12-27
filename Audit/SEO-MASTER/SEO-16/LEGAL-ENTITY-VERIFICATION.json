@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "PARTIAL",
+  "verdict": "Identity facts partially verified; legal name, registry number, address and tax registration are NOT VERIFIED and withheld from public schema and copy.",
+  "checks": [
+    {
+      "field": "Arabic legal name",
+      "provided": "مؤسسة مُشرقة للخدمات التجارية",
+      "source": "owner brief",
+      "status": "OWNER_DECLARED_UNVERIFIED",
+      "publication": "WITHHOLD"
+    },
+    {
+      "field": "Trade name",
+      "provided": "BRIGHT AI / BRIGHTAI",
+      "source": "src/data/organization.ts, src/data/brand.ts",
+      "status": "VERIFIED_OWNER_DOCUMENT",
+      "publication": "PUBLISH"
+    },
+    {
+      "field": "English official name",
+      "provided": null,
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "field": "Entity type",
+      "provided": "مؤسسة (declared)",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "field": "Commercial registration (CR)",
+      "provided": null,
+      "status": "NOT_PROVIDED"
+    },
+    {
+      "field": "Official address",
+      "provided": null,
+      "status": "NOT_PROVIDED"
+    },
+    {
+      "field": "Tax registration",
+      "provided": null,
+      "status": "NOT_PROVIDED"
+    },
+    {
+      "field": "Industry activity (CR activity)",
+      "provided": "AI Governance and Safety (declared)",
+      "status": "OWNER_DECLARED_UNVERIFIED"
+    },
+    {
+      "field": "Market",
+      "provided": "Saudi Arabia",
+      "source": "organization.ts areaServed",
+      "status": "VERIFIED_OWNER_DOCUMENT"
+    },
+    {
+      "field": "Approved public contact",
+      "provided": "email + WhatsApp on /contact/",
+      "status": "PARTIALLY_VERIFIED",
+      "publication": "WITHHOLD from schema"
+    }
+  ],
+  "officialSourcesChecked": [
+    "No access or authorization to Saudi Ministry of Commerce / VAT registries in this run; no login bypass attempted; no registry number or address invented."
+  ],
+  "ownerEvidenceRequest": "OWNER-EVIDENCE-REQUEST.md"
+}

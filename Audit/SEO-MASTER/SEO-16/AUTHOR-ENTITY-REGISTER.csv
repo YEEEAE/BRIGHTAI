@@ -1,0 +1,4 @@
+path,route_type,identity,attested_person,status,evidence
+"/authors/","index","Publisher index","NO","No verified person profile","src/pages/authors/"
+"/authors/brightai-team/","legacy_team","Old team file","NO","Legacy status page; not an author identity","src/pages/authors/"
+"/authors/yazeed-alshareef/","legacy_person","Old personal file","NO","Legacy status page; no identity/credentials/links published","src/pages/authors/"

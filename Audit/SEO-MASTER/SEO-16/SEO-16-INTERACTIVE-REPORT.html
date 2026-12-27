@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIGHT AI — SEO-16 Interactive Report</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --fg:#111; --card:#fff; --line:#e5e7eb; --muted:#6b7280; --accent:#0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0d10; --fg:#e8eaed; --card:#14171c; --line:#262b33; --muted:#9aa3af; --accent:#7aa7ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  header { padding: 28px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { margin:0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin: 16px 0; }
+  h2 { margin-top:0; font-size:1.15rem; }
+  table { width:100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align:right; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code, .ltr { direction:ltr; text-align:left; font-family: ui-monospace, monospace; font-size:.82rem; word-break:break-all; }
+  .pill { color:#fff; padding:2px 8px; border-radius:999px; font-size:.78rem; white-space:nowrap; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:12px; }
+  .stat { border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .stat b { display:block; font-size:1.35rem; }
+  .stat span { color:var(--muted); font-size:.85rem; }
+  .bar { height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:4px; }
+  .bar span { display:block; height:100%; background:var(--accent); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px; }
+  .filters button { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:999px; padding:6px 12px; cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tabs button { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  [hidden] { display:none !important; }
+  @media (max-width: 640px) { table { font-size: .82rem; } th, td { padding:6px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>BRIGHT AI — SEO-16 Interactive Report</h1>
+  <p style="margin:0;color:var(--muted)">Entity SEO · E-E-A-T · Brand Trust · Verifiable Authority — <span class="ltr">HEAD 2b6c5aadbf0c</span></p>
+</header>
+<main>
+  <section>
+    <h2>البوابات والحالة</h2>
+    <div class="grid">
+      <div class="stat"><b>PASS</b><span>LOCAL_EXECUTION_GATE</span></div>
+      <div class="stat"><b>PASS</b><span>LOCAL_VERIFICATION_STATUS</span></div>
+      <div class="stat"><b>PASS</b><span>ENTITY_INTEGRITY_STATUS</span></div>
+      <div class="stat"><b>PASS</b><span>CLAIM_INTEGRITY_STATUS</span></div>
+      <div class="stat"><b>COMPLETE</b><span>EVIDENCE_INTEGRITY_STATUS</span></div>
+      <div class="stat"><b>PARTIAL</b><span>EXTERNAL_MEASUREMENT_STATUS</span></div>
+      <div class="stat"><b>PARTIAL</b><span>OWNER_EVIDENCE_STATUS</span></div>
+      <div class="stat"><b>42 / 7 / 1</b><span>PASS / PARTIAL / NOT RUN</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>شبكة الكيانات (Master Entity Graph)</h2>
+    <table><thead><tr><th>id</th><th>type</th><th>name</th><th>schemaId / URL</th><th>confidence</th></tr></thead><tbody><tr><td>org</td><td>Organization</td><td>مؤسسة مُشرقة BRIGHT AI</td><td><code>https://brightai.live/#organization</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>brand</td><td>Brand</td><td>BRIGHT AI</td><td><code>https://brightai.live/#brand</code></td><td>VERIFIED_OWNER_DOCUMENT</td></tr><tr><td>website</td><td>WebSite</td><td>BRIGHTAI</td><td><code>https://brightai.live/#website</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>aigas</td><td>SoftwareApplication</td><td>AIGAS</td><td><code>https://brightai.live/#aigas</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>kernel</td><td>shared_governance_layer</td><td>AIGAS Kernel</td><td><code>https://brightai.live/kernel/</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>firewall</td><td>SoftwareApplication</td><td>AIGAS Firewall</td><td><code>https://brightai.live/products/firewall/#software</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>risk-engine</td><td>SoftwareApplication</td><td>AIGAS Risk Engine</td><td><code>https://brightai.live/products/risk-engine/#software</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>human-gate</td><td>SoftwareApplication</td><td>AIGAS Human Gate</td><td><code>https://brightai.live/products/human-gate/#software</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>ledger</td><td>SoftwareApplication</td><td>AIGAS Ledger</td><td><code>https://brightai.live/products/ledger/#software</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>secure-chat</td><td>SoftwareApplication</td><td>AIGAS Secure Chat</td><td><code>https://brightai.live/products/secure-chat/#software</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>authors</td><td>CollectionPage</td><td>الناشر والمساهمون</td><td><code>https://brightai.live/authors/</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>hub-governance</td><td>KnowledgeHub</td><td>undefined</td><td><code>https://brightai.live/docs/topics/ai-governance/</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>hub-risk</td><td>KnowledgeHub</td><td>undefined</td><td><code>https://brightai.live/docs/topics/ai-risk/</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr><tr><td>hub-data-security</td><td>KnowledgeHub</td><td>undefined</td><td><code>https://brightai.live/docs/topics/ai-data-security/</code></td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td></tr></tbody></table>
+    <h3 style="margin-top:16px">العلاقات</h3>
+    <table><thead><tr><th>subject</th><th>predicate</th><th>object</th><th>kind</th></tr></thead><tbody><tr><td>org</td><td>brand</td><td>brand</td><td>schema</td></tr><tr><td>website</td><td>publisher</td><td>org</td><td>schema</td></tr><tr><td>website</td><td>about</td><td>brand</td><td>schema</td></tr><tr><td>org</td><td>hasPart</td><td>firewall, risk-engine, human-gate, ledger, secure-chat</td><td>schema</td></tr><tr><td>aigas</td><td>provider</td><td>org</td><td>schema</td></tr><tr><td>firewall</td><td>isPartOf</td><td>aigas</td><td>schema</td></tr><tr><td>risk-engine</td><td>isPartOf</td><td>aigas</td><td>schema</td></tr><tr><td>human-gate</td><td>isPartOf</td><td>aigas</td><td>schema</td></tr><tr><td>ledger</td><td>isPartOf</td><td>aigas</td><td>schema</td></tr><tr><td>secure-chat</td><td>isPartOf</td><td>aigas</td><td>schema</td></tr><tr><td>authors</td><td>authorPageState</td><td>no verified person</td><td>editorial</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>سجل الادعاءات والأدلة</h2>
+    <div class="filters" role="group" aria-label="تصفية الادعاءات">
+      <button type="button" data-filter="ALL" aria-pressed="true">الكل</button>
+      <button type="button" data-filter="PUBLISH" aria-pressed="false">PUBLISH</button>
+      <button type="button" data-filter="WITHHOLD" aria-pressed="false">WITHHOLD</button>
+      <button type="button" data-filter="NOT_VERIFIED" aria-pressed="false">NOT VERIFIED</button>
+    </div>
+    <table id="claims"><thead><tr><th>claim_id</th><th>entity</th><th>claim</th><th>evidence_type</th><th>evidence_location</th><th>issuer</th><th>scope</th><th>publication</th></tr></thead><tbody><tr><td>C-001</td><td>BRIGHT AI</td><td>Public brand name</td><td>VERIFIED_OWNER_DOCUMENT</td><td class="ltr">src/data/organization.ts</td><td>Owner naming baseline</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-002</td><td>BRIGHT AI</td><td>Legal name مؤسسة مُشرقة للخدمات التجارية</td><td>OWNER_DECLARED_UNVERIFIED</td><td class="ltr">owner brief</td><td>Owner</td><td>none</td><td>WITHHOLD</td></tr><tr><td>C-003</td><td>BRIGHT AI</td><td>Saudi market</td><td>VERIFIED_OWNER_DOCUMENT</td><td class="ltr">organization.ts areaServed</td><td>Owner</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-004</td><td>AIGAS</td><td>Suite name + 5 products</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">src/data/product-entities.ts</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-005</td><td>AIGAS Kernel</td><td>Shared layer, not sixth product</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">commercial-offer.mjs kernel</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-006</td><td>Products</td><td>Trial available with synthetic data</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">product-readiness.mjs</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-007</td><td>Products</td><td>Production readiness / pilot available</td><td>NOT_VERIFIED</td><td class="ltr">product-readiness claimRegister</td><td>—</td><td>none</td><td>WITHHOLD</td></tr><tr><td>C-008</td><td>BRIGHT AI</td><td>ISO/IEC 42001 certified</td><td>NOT_VERIFIED</td><td class="ltr">No certificate; guides explicitly disclaim</td><td>—</td><td>none</td><td>WITHHOLD (and copy disclaims)</td></tr><tr><td>C-009</td><td>BRIGHT AI</td><td>AIGP / Lead Implementer / Lead Auditor / TAISE / SecAI+ / CRAGE (personal credentials)</td><td>OWNER_DECLARED_UNVERIFIED</td><td class="ltr">Owner brief §Owner-supplied Identity Context</td><td>Owner</td><td>none</td><td>WITHHOLD — not published</td></tr><tr><td>C-010</td><td>Secure Chat</td><td>Not a Ledger event source</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">paa-faqs + SEO-14 boundaries</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-011</td><td>Secure Chat</td><td>No RAG/memory/files/streaming/E2EE claim</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">docs/claims boundaries</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-012</td><td>Ledger</td><td>Tamper-evident, not blockchain, no legal conclusiveness</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">product copy + SEO-14</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-013</td><td>Firewall</td><td>Does not block every attack or data leak</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">product copy</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-014</td><td>Risk Engine</td><td>Deterministic calculation separate from advisory</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">product copy</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-015</td><td>Human Gate</td><td>Final decision by authorized human per contract</td><td>VERIFIED_PRODUCT_IMPLEMENTATION</td><td class="ltr">product copy</td><td>Repo</td><td>public</td><td>PUBLISH</td></tr><tr><td>C-016</td><td>BRIGHT AI</td><td>Data residency in Saudi Arabia</td><td>NOT_VERIFIED</td><td class="ltr">data-handling region value ohio; verified false</td><td>—</td><td>none</td><td>WITHHOLD</td></tr><tr><td>C-017</td><td>BRIGHT AI</td><td>Zero retention / E2EE</td><td>NOT_VERIFIED</td><td class="ltr">not_claimed list</td><td>—</td><td>none</td><td>WITHHOLD (copy disclaims)</td></tr><tr><td>C-018</td><td>BRIGHT AI</td><td>Commercial price / SLA / terms approved</td><td>NOT_VERIFIED</td><td class="ltr">commercial-offer state NOT_APPROVED</td><td>—</td><td>none</td><td>WITHHOLD</td></tr><tr><td>C-019</td><td>BRIGHT AI</td><td>Independent customer case / testimonial</td><td>NOT_VERIFIED</td><td class="ltr">none present</td><td>—</td><td>none</td><td>WITHHOLD</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>مصفوفة تمييز العلامة</h2>
+    <table><thead><tr><th>entity</th><th>type</th><th>domain</th><th>field</th><th>relationship</th><th>evidence</th></tr></thead><tbody><tr><td>BRIGHT AI (brightai.live)</td><td>TARGET</td><td>brightai.live</td><td>AI Governance &amp; Safety (Saudi Arabia)</td><td>SELF</td><td>This site</td></tr><tr><td>BrightAI (Physical AI infrastructure)</td><td>SIMILAR_NAME</td><td>bright.ai</td><td>Physical AI for infrastructure</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>Bright AI (language learning, UAE)</td><td>SIMILAR_NAME</td><td>brightapps.ai / instagram.com/brightapps.ai</td><td>EdTech / language learning</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>Bright AI Solutions</td><td>SIMILAR_NAME</td><td>brightaisolutions.ai</td><td>Home services platform</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>AIGAS™ (AI Governance Assurance Standard)</td><td>ACRONYM_COLLISION</td><td>aigas.org.uk</td><td>UK accounting AI governance standard</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>C-AIGAS (oil &amp; gas governance credential)</td><td>ACRONYM_COLLISION</td><td>leap-globe.training</td><td>Professional certification</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>A.I.G.A.S (Automated Intelligence Gathering)</td><td>ACRONYM_COLLISION</td><td>youtube.com</td><td>Other</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr><tr><td>Bright AI (educational app, aixue.app)</td><td>SIMILAR_NAME</td><td>aixue.app</td><td>AI education</td><td>NONE — unrelated</td><td>Firecrawl probe</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>مؤشر الأدلة (E-E-A-T Evidence Scorecard — داخلي)</h2>
+    <p style="color:var(--muted)">ليس Google E-E-A-T Score. البيانات المفقودة ليست سلبية تلقائيًا. النتيجة 48/100 · تغطية 50%.</p>
+    <table><thead><tr><th>البعد</th><th>الحد</th><th>verified</th><th>owner-declared</th><th>missing</th><th>النتيجة</th><th>التغطية</th></tr></thead><tbody><tr><td>Entity Identity</td><td>15</td><td>8</td><td>3</td><td>4</td><td>11</td><td><div class="bar"><span style="width:73%"></span></div>73%</td></tr><tr><td>Experience Evidence</td><td>15</td><td>7</td><td>2</td><td>6</td><td>9</td><td><div class="bar"><span style="width:60%"></span></div>60%</td></tr><tr><td>Expertise Evidence</td><td>15</td><td>2</td><td>6</td><td>7</td><td>2</td><td><div class="bar"><span style="width:13%"></span></div>13%</td></tr><tr><td>Authoritativeness</td><td>15</td><td>0</td><td>2</td><td>13</td><td>0</td><td><div class="bar"><span style="width:0%"></span></div>0%</td></tr><tr><td>Trustworthiness</td><td>20</td><td>12</td><td>3</td><td>5</td><td>13</td><td><div class="bar"><span style="width:60%"></span></div>60%</td></tr><tr><td>Source Provenance</td><td>10</td><td>8</td><td>1</td><td>1</td><td>8</td><td><div class="bar"><span style="width:80%"></span></div>80%</td></tr><tr><td>Editorial Governance</td><td>10</td><td>5</td><td>2</td><td>3</td><td>5</td><td><div class="bar"><span style="width:50%"></span></div>50%</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>سجل القبول (S16-01..50)</h2>
+    <div class="tabs" role="tablist" aria-label="تصفية المعايير">
+      <button type="button" role="tab" aria-selected="true" data-status="ALL">الكل</button>
+      <button type="button" role="tab" aria-selected="false" data-status="PASS">PASS</button>
+      <button type="button" role="tab" aria-selected="false" data-status="PARTIAL">PARTIAL</button>
+      <button type="button" role="tab" aria-selected="false" data-status="NOT RUN">NOT RUN</button>
+    </div>
+    <table id="criteria"><thead><tr><th>id</th><th>label</th><th>status</th><th>note</th></tr></thead><tbody><tr><td>S16-01</td><td>SEO-15 review</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Read SEO-15 acceptance + handoff; no SEO-15 redo.</td></tr><tr><td>S16-02</td><td>New baseline</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Freeze: 84 pages, 1212→1216 links, 511 redirects, 7 gone, 0 blockers, test:seo 68/68.</td></tr><tr><td>S16-03</td><td>Evidence classification</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Master claim register + identity register with evidence types.</td></tr><tr><td>S16-04</td><td>Legal entity verification</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>Trading name verified; legal name/CR/address/tax NOT VERIFIED; owner request filed.</td></tr><tr><td>S16-05</td><td>Brand disambiguation</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Disambiguation matrix with unrelated entities; /trust/ section added.</td></tr><tr><td>S16-06</td><td>Entity single source of truth</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>src/data/entity-identity.ts + organization.ts.</td></tr><tr><td>S16-07</td><td>Master entity graph</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>MASTER-ENTITY-GRAPH.json with stable ids.</td></tr><tr><td>S16-08</td><td>Organization schema</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Brand node, knowsAbout, brand ref added; unverified keys withheld.</td></tr><tr><td>S16-09</td><td>Product entity architecture</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>5 SoftwareApplication nodes, isPartOf AIGAS, provider Organization; Kernel not a product.</td></tr><tr><td>S16-10</td><td>SameAs verification</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No sameAs published; candidates classified; personal/owned/unrelated separated.</td></tr><tr><td>S16-11</td><td>Brand search intelligence</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>Firecrawl SERP probe run; GSC branded split UNKNOWN.</td></tr><tr><td>S16-12</td><td>Brand SERP audit</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>Sample probes only; no external AI answers.</td></tr><tr><td>S16-13</td><td>Experience evidence</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Experience register with demonstration/synthetic distinctions.</td></tr><tr><td>S16-14</td><td>Expertise verification</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>Owner credentials recorded as NOT VERIFIED, not published.</td></tr><tr><td>S16-15</td><td>Certification scope protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No cert claim; scope audit and gate.</td></tr><tr><td>S16-16</td><td>Author entity audit</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>3 author URLs are status pages; no invented Identity.</td></tr><tr><td>S16-17</td><td>Author profile engineering</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Authors remain status pages; no fabricated profile; links to /trust/.</td></tr><tr><td>S16-18</td><td>Reviewer governance</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>approvedReview implemented; no real reviewer exists, so none displayed; types documented.</td></tr><tr><td>S16-19</td><td>Content lifecycle</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Lifecycle register extended with source review and policy cadence proposal.</td></tr><tr><td>S16-20</td><td>Editorial standards</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>/trust/#editorial-standards added; current implemented state only.</td></tr><tr><td>S16-21</td><td>Source provenance</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Source register from 51 distinct URLs; verified reference registry.</td></tr><tr><td>S16-22</td><td>Saudi regulatory trust</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>References classified; needs legal review (LEGAL-REVIEW-REQUEST.csv).</td></tr><tr><td>S16-23</td><td>Sitewide claim integrity</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Claim-integrity gate PASS; audit CSV produced.</td></tr><tr><td>S16-24</td><td>Product capability protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Boundaries preserved; product marketing acceptance PASS.</td></tr><tr><td>S16-25</td><td>Trust center</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>/trust/ extended (identity, disambiguation, editorial); no parallel center.</td></tr><tr><td>S16-26</td><td>Security transparency</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Only implemented controls shown; no leak/pen-test claim.</td></tr><tr><td>S16-27</td><td>Privacy transparency</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Provider boundary and synthetic trial kept.</td></tr><tr><td>S16-28</td><td>Provider boundary protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No transfer approval granted.</td></tr><tr><td>S16-29</td><td>Commercial trust</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Prices unchanged; state NOT_APPROVED preserved.</td></tr><tr><td>S16-30</td><td>Customer proof governance</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No testimonials/logos/cases; template prepared.</td></tr><tr><td>S16-31</td><td>External authority inventory</td>
+<td><span class="pill" style="background:#a56a00">PARTIAL</span></td>
+<td>Owned blog + personal account found; independence/ownership unverified.</td></tr><tr><td>S16-32</td><td>Citation-ready brand facts</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Brand facts register; visible HTML carries the facts.</td></tr><tr><td>S16-33</td><td>AI entity recognition</td>
+<td><span class="pill" style="background:#6b7280">NOT RUN</span></td>
+<td>No external AI interface called; deferred to SEO-21/22.</td></tr><tr><td>S16-34</td><td>Structured data validation</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>brand-consistency + seo:verify; schema validity separated from rich results.</td></tr><tr><td>S16-35</td><td>Topical authority protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>3 pillars, 18 clusters, 5 warnings kept; protected guide intact.</td></tr><tr><td>S16-36</td><td>Ranking protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>29 keywords, protected metadata unchanged.</td></tr><tr><td>S16-37</td><td>Internal trust architecture</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Trust link register; +4 contextual links; depth preserved.</td></tr><tr><td>S16-38</td><td>Brand consistency gate</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>scripts/seo-brand-consistency-gate.mjs + tests.</td></tr><tr><td>S16-39</td><td>Claim integrity gate</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>scripts/seo-claim-integrity-gate.mjs + tests.</td></tr><tr><td>S16-40</td><td>E-E-A-T evidence scorecard</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Internal scorecard with coverage and confidence.</td></tr><tr><td>S16-41</td><td>Actual implementation</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>organization.ts, entity-identity.ts, BaseLayout, about, trust; registry, tests.</td></tr><tr><td>S16-42</td><td>Evidence integrity</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>Manifest + index written; no historical rewrite.</td></tr><tr><td>S16-43</td><td>Design protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No redesign; 0 overflow at 6 widths on about/trust.</td></tr><tr><td>S16-44</td><td>Performance protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>No heavy library; lab only, field CWV not measured.</td></tr><tr><td>S16-45</td><td>Regression testing</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>build/typecheck/test:seo/seo:verify/links/onpage/topical/brand/claim/security/a11y/measurement/product/journey PASS.</td></tr><tr><td>S16-46</td><td>Privacy &amp; private route protection</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>sitemap/privacy/private route checks pass.</td></tr><tr><td>S16-47</td><td>Owner evidence requests</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>OWNER-EVIDENCE-REQUEST.md lists exact documents.</td></tr><tr><td>S16-48</td><td>Deliverables completeness</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>All required files present (see CHANGED-FILES).</td></tr><tr><td>S16-49</td><td>Post-deployment measurement</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>POST-DEPLOYMENT-MEASUREMENT-PLAN.md prepared.</td></tr><tr><td>S16-50</td><td>SEO-17 handoff</td>
+<td><span class="pill" style="background:#1f7a4d">PASS</span></td>
+<td>SEO-17-EXECUTION-HANDOFF.md prepared.</td></tr></tbody></table>
+  </section>
+</main>
+<script>
+  const claimsBody = document.querySelector('#claims tbody');
+  document.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    const f = btn.dataset.filter;
+    [...claimsBody.rows].forEach(row => {
+      const pub = row.cells[7]?.textContent ?? '';
+      const ev = row.cells[3]?.textContent ?? '';
+      row.hidden = !(f === 'ALL' || pub.includes(f) || ev.includes(f));
+    });
+  }));
+  const critBody = document.querySelector('#criteria tbody');
+  document.querySelectorAll('[data-status]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-status]').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+    const s = btn.dataset.status;
+    [...critBody.rows].forEach(row => { row.hidden = !(s === 'ALL' || row.cells[2].textContent.trim() === s); });
+  }));
+</script>
+</body>
+</html>

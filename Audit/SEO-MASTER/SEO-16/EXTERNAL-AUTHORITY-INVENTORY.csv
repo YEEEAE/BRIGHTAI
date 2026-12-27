@@ -1,0 +1,6 @@
+source_url,publisher,date,entity_match,link_status,independence,verification
+"https://brightai-live.blogspot.com/","blogspot","2026-12","BRIGHT AI mentions + legal-name string","OWNED or UNVERIFIED","OWNED_BLOG","UNVERIFIED_OWNERSHIP"
+"https://x.com/yeaeeae","x.com","n/a","personal bio mentions brightai.live","PERSONAL","PERSONAL","VERIFIED_PERSONAL"
+"https://www.linkedin.com/company/brightai","linkedin.com","n/a","unrelated BrightAI (bright.ai)","UNRELATED","THIRD_PARTY","UNRELATED"
+"https://www.bright.ai/","bright.ai","n/a","unrelated BrightAI","UNRELATED","THIRD_PARTY","UNRELATED"
+"https://aigas.org.uk/","aigas.org.uk","n/a","unrelated AIGAS standard","UNRELATED","THIRD_PARTY","UNRELATED"

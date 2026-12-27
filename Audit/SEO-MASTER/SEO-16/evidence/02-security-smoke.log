@@ -1,0 +1,7 @@
+
+> brightai-monorepo@2.0.0 test:security:smoke
+> node tests/security-headers-smoke.mjs
+
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"GET"}
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"POST"}
+PASS: 88 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting

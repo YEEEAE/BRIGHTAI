@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "entity": "https://brightai.live/#organization",
+  "source": "src/data/organization.ts (derived from src/data/entity-identity.ts)",
+  "facts": [
+    { "field": "name", "value": "مؤسسة مُشرقة BRIGHT AI", "status": "VERIFIED_OWNER_DOCUMENT", "publish": true },
+    { "field": "alternateName", "value": ["BRIGHT AI", "BRIGHTAI"], "status": "VERIFIED_OWNER_DOCUMENT", "publish": true },
+    { "field": "description", "value": "هوية متخصصة في حوكمة وأمان الذكاء الاصطناعي، ومنظومة AIGAS للمنتجات الموجهة للجهات الحكومية والقطاع الخاص السعودي.", "status": "VERIFIED_OWNER_DOCUMENT", "publish": true },
+    { "field": "url", "value": "https://brightai.live/", "status": "VERIFIED_PRODUCT_IMPLEMENTATION", "publish": true },
+    { "field": "logo", "value": "https://brightai.live/images/brightai-logo.png", "status": "VERIFIED_PRODUCT_IMPLEMENTATION", "publish": true },
+    { "field": "brand", "value": "https://brightai.live/#brand", "status": "VERIFIED_OWNER_DOCUMENT", "publish": true },
+    { "field": "areaServed", "value": "المملكة العربية السعودية", "status": "VERIFIED_OWNER_DOCUMENT", "publish": true },
+    { "field": "knowsLanguage", "value": ["ar-SA", "en"], "status": "VERIFIED_PRODUCT_IMPLEMENTATION", "publish": true },
+    { "field": "knowsAbout", "value": ["AI governance", "AI safety", "AI risk management", "AI audit evidence"], "status": "VERIFIED_PRODUCT_IMPLEMENTATION", "publish": true },
+    { "field": "hasPart", "value": ["firewall", "risk-engine", "human-gate", "ledger", "secure-chat"], "status": "VERIFIED_PRODUCT_IMPLEMENTATION", "publish": true },
+    { "field": "legalName", "value": "مؤسسة مُشرقة للخدمات التجارية (owner-declared)", "status": "OWNER_DECLARED_UNVERIFIED", "publish": false },
+    { "field": "sameAs", "value": null, "status": "NOT_VERIFIED", "publish": false },
+    { "field": "contactPoint", "value": null, "status": "PARTIALLY_VERIFIED", "publish": false },
+    { "field": "address", "value": null, "status": "NOT_PROVIDED", "publish": false },
+    { "field": "taxID", "value": null, "status": "NOT_PROVIDED", "publish": false },
+    { "field": "foundingDate", "value": null, "status": "NOT_PROVIDED", "publish": false },
+    { "field": "numberOfEmployees", "value": null, "status": "NOT_PROVIDED", "publish": false },
+    { "field": "award", "value": null, "status": "NOT_PROVIDED", "publish": false },
+    { "field": "aggregateRating", "value": null, "status": "NOT_PROVIDED", "publish": false }
+  ],
+  "note": "Only publish=true facts appear in Organization JSON-LD. Allowed schema keys are enforced by scripts/seo-brand-consistency-gate.mjs."
+}

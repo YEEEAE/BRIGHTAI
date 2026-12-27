@@ -1,0 +1,11 @@
+from,to,purpose
+"/","/about/","identity"
+"/about/","/trust/","evidence boundaries"
+"/about/","/authors/","publisher & contributors"
+"/trust/","/privacy/","privacy"
+"/trust/","/data-handling/","data handling"
+"/trust/","/compliance/","regulatory references"
+"/products/*","/docs/","documentation"
+"/products/*","/trust/","trust boundaries"
+"/resources/*","/products/*","relevant product"
+"/authors/*","/trust/","verification"

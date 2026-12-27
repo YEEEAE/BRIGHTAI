@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "pricing": "marketing starting price 488/product, 1999/suite; not binding; COMMERCIAL_OFFER state NOT_APPROVED",
+  "trialPolicy": "48h synthetic, no auto-charge; unchanged",
+  "contact": "email + WhatsApp on /contact/; inquiry not a booking",
+  "offer": "requires written approved offer",
+  "terms": "draft, non-binding",
+  "limits": "no refund/SLA/response-time claims added in SEO-16",
+  "consistency": "pricing page + commercial-offer.mjs consistent"
+}

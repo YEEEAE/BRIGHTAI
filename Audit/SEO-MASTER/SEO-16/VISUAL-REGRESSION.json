@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "modifiedPages": [
+    "/about/",
+    "/trust/"
+  ],
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "method": "Playwright chromium (installed Chrome) on local production server after build; checked document scrollWidth vs viewport, RTL direction, presence of H1.",
+  "results": [
+    {
+      "path": "/about/",
+      "viewport": 320,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/about/",
+      "viewport": 390,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/about/",
+      "viewport": 768,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/about/",
+      "viewport": 1024,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/about/",
+      "viewport": 1440,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/about/",
+      "viewport": 1920,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 320,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 390,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 768,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 1024,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 1440,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "viewport": 1920,
+      "overflow": false,
+      "rtl": true,
+      "h1": true
+    }
+  ],
+  "productsUnchanged": "product pixel-baseline not re-taken (pages unchanged); product-marketing acceptance PASS",
+  "status": "PASS",
+  "note": "No overflow at 320-1920 on the two modified pages; existing design system preserved; no new library.",
+  "evidence": "evidence/08-responsive-about-trust.log"
+}

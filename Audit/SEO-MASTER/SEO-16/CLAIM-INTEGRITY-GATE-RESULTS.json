@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "gate": "scripts/seo-claim-integrity-gate.mjs",
+  "test": "tests/claim-integrity.test.mjs",
+  "status": "PASS",
+  "blockers": 0,
+  "pages": 84,
+  "negativeTests": [
+    "absolute security + ISO certificate -> FAIL",
+    "Secure Chat as Ledger source -> FAIL",
+    "blockchain Ledger -> FAIL"
+  ]
+}

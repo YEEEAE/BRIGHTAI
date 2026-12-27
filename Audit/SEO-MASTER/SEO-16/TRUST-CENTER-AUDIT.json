@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "pages": [
+    "/trust/",
+    "/privacy/",
+    "/data-handling/",
+    "/compliance/",
+    "/terms/",
+    "/contact/"
+  ],
+  "questionsAnswered": {
+    "whoProvides": "مؤسسة مُشرقة BRIGHT AI (trading name) with identity limits disclosed",
+    "productsAvailable": "5 products named; trial available with synthetic data",
+    "dataProcessed": "data-handling page lists trial data and unverified subprocessors",
+    "responsibilityLimit": "terms page states draft and non-binding scope",
+    "modelProvider": "trial default none; Secure Chat governed loopback; provider processing requires approval",
+    "isolation": "not claimed beyond design/controls in scope",
+    "incidentReporting": "/contact/ stated",
+    "trialScope": "48h write, 7d read-only export",
+    "availableEvidence": "real tests/demos; no customer case",
+    "unverifiedClaims": "explicitly listed on /trust/ and /about/"
+  },
+  "identityBoundariesAdded": "identityLimitations rendered on /about/ and /trust/ (SEO-16)",
+  "noNewParallelTrustCenter": true
+}

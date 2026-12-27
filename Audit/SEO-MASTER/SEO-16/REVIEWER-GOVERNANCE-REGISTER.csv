@@ -1,0 +1,11 @@
+field,description,value,rule,evidence
+"contentRevision","schema field used by approvedReview","present","required for approval","src/data/editorial.ts"
+"review.reviewerName","named reviewer","NONE","none exists","editorial.ts"
+"review.reviewedOn","date","NONE","none exists","editorial.ts"
+"review.approval.status","approved|pending","NONE","none approved","editorial.ts"
+"review.approval.evidenceUrl","https URL","NONE","none exists","editorial.ts"
+"TECHNICAL_REVIEW","scope type","NOT_PRESENT","not performed","editorial.ts"
+"EDITORIAL_REVIEW","scope type","NOT_PRESENT","not performed","editorial.ts"
+"REGULATORY_REVIEW","scope type","NOT_PRESENT","not performed","editorial.ts"
+"LEGAL_REVIEW","scope type","NOT_PRESENT","not performed","editorial.ts"
+"SECURITY_REVIEW","scope type","NOT_PRESENT","not performed","editorial.ts"

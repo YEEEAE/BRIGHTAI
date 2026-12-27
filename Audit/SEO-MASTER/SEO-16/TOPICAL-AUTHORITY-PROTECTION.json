@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "pillars": 3,
+  "clusters": 18,
+  "editorialWarnings": [
+    "T03",
+    "T06",
+    "T10",
+    "T14",
+    "T15"
+  ],
+  "protectedKeywordCount": 29,
+  "protectedGuide": "/knowledge/protect-company-data-chatgpt/",
+  "productWordFloorMet": true,
+  "note": "No artificial links forced to clear warnings; warnings kept as editorial."
+}

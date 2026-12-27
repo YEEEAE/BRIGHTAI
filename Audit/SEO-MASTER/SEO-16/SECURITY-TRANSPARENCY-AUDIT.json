@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "controlsPublished": [
+    "authentication",
+    "permissions",
+    "tenant isolation design",
+    "model-use boundaries",
+    "governance policies",
+    "private route protection",
+    "available audit evidence",
+    "synthetic-data limits"
+  ],
+  "notClaimed": [
+    "no independent penetration test report",
+    "no no-vulnerability claim",
+    "no internal security config/docs leaked"
+  ],
+  "separation": "design security vs local test vs production operation kept distinct",
+  "evidence": "scripts/seo-claim-integrity-gate.mjs; tests/security-headers-smoke.mjs"
+}

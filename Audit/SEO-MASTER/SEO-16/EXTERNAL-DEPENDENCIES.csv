@@ -1,0 +1,6 @@
+id,dependency,available,status,impact,nextCheck
+"EX-01","Google Search Console branded query split","no fresh query this run","BLOCKED","brand SERP stats unmeasured","post-deploy measurement plan"
+"EX-02","AI answer interfaces (ChatGPT/Gemini/Perplexity/Copilot)","not called","NOT_RUN","AI entity recognition unmeasured","SEO-21/22"
+"EX-03","Legal counsel","no","BLOCKED","legal identity and regulatory claims unverified","owner supplies legal review"
+"EX-04","Owner registry & credential documents","no","PARTIAL","legal name, creds withheld","OWNER-EVIDENCE-REQUEST.md"
+"EX-05","Backlink/authority provider","no paid balance","BLOCKED","authority unmeasured","SEO-17"

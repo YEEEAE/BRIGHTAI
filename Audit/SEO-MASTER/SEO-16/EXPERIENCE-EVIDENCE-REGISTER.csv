@@ -1,0 +1,10 @@
+evidence_id,product,experience_claim,evidence_kind,artifact,limitation,publication
+"X-001","AIGAS Firewall","Input/output inspection on synthetic scenarios","DEMONSTRATION","/products/firewall/ lab preview","synthetic; not a production implementation","PUBLIC"
+"X-002","AIGAS Risk Engine","Initial/residual risk evaluation example","SYNTHETIC SCENARIO","/products/risk-engine/","synthetic assets only","PUBLIC"
+"X-003","AIGAS Human Gate","Approval blocking a sensitive action","SYNTHETIC SCENARIO","/products/human-gate/","human decision by authorized role per contract","PUBLIC"
+"X-004","AIGAS Ledger","Evidence export + verification example","SYNTHETIC SCENARIO","/products/ledger/","tamper-evident within scope; not blockchain/legal eligibility","PUBLIC"
+"X-005","AIGAS Secure Chat","Governed institutional chat request/response review","DEMONSTRATION","/products/secure-chat/","synthetic local; no RAG/files/streaming/E2EE claim","PUBLIC"
+"X-006","Governance lab","14 public lab guides across products","DEMONSTRATION","/governance-lab/","requires sign-in; synthetic","PUBLIC"
+"X-007","Resources","4 editable governance templates (policy, risk register, matrix, evaluation)","DEMONSTRATION","/resources/","template only; not an audit or certificate","PUBLIC"
+"X-008","Product marketing acceptance","Word/link/interaction acceptance harness","LOCAL TEST","tests/product-marketing-acceptance.mjs","local build only; not customer outcome","LOCAL_EVIDENCE"
+"X-009","Customer case / verified implementation","None exists","NOT_AVAILABLE","—","no verified customer case","WITHHELD"

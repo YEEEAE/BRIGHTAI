@@ -1,0 +1,7 @@
+requirement,entity,url,file,before,after,evidence,test
+"Entity single source of truth","Organization/Brand","/about/","src/data/entity-identity.ts","identity facts inline","central register + withheld fields","MASTER-CLAIM-EVIDENCE-REGISTER.csv","brand-consistency"
+"Organization schema","Organization/Brand","/","src/data/organization.ts","no brand node; no knowsAbout","Brand node + brand ref + knowsAbout","STRUCTURED-DATA-VALIDATION.json","seo:verify"
+"Brand disambiguation + editorial standards","Trust","/trust/","src/pages/trust.astro","identity limits note only","disambiguation + editorial standards","EDITORIAL-STANDARDS-AUDIT.json","seo:verify"
+"Identity boundaries visible","About","/about/","src/pages/about.astro","identityLimit note","identity boundaries list","BRAND-SERP-AUDIT.csv","seo:verify"
+"Brand consistency gate","Ongoing","n/a","scripts/seo-brand-consistency-gate.mjs","no gate","gate + test in test:seo","BRAND-CONSISTENCY-GATE-RESULTS.json","brand-consistency 4/4"
+"Claim integrity gate","Products/Trust","n/a","scripts/seo-claim-integrity-gate.mjs","no gate","gate + test in test:seo","CLAIM-INTEGRITY-GATE-RESULTS.json","claim-integrity 3/3"

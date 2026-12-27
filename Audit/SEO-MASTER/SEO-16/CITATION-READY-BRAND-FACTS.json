@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "facts": [
+    {
+      "fact": "BRIGHT AI definition",
+      "value": "Saudi AI governance & safety entity; public brand BRIGHT AI / BRIGHTAI.",
+      "status": "OWNER_DECLARED",
+      "source": "/about/"
+    },
+    {
+      "fact": "Specialty",
+      "value": "AI Governance, Security and Safety — AIGAS.",
+      "status": "VERIFIED_OWNER_DOCUMENT",
+      "source": "/about/"
+    },
+    {
+      "fact": "Target market",
+      "value": "السعودية",
+      "status": "VERIFIED_OWNER_DOCUMENT",
+      "source": "/about/"
+    },
+    {
+      "fact": "AIGAS definition",
+      "value": "AI Governance & Safety suite of 5 products over shared AIGAS Kernel.",
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/products/"
+    },
+    {
+      "fact": "Five products",
+      "value": [
+        "AIGAS Firewall",
+        "AIGAS Risk Engine",
+        "AIGAS Human Gate",
+        "AIGAS Ledger",
+        "AIGAS Secure Chat"
+      ],
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/products/"
+    },
+    {
+      "fact": "Kernel role",
+      "value": "Shared governance layer; not a sixth product.",
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/kernel/"
+    },
+    {
+      "fact": "Verified capabilities",
+      "value": "synthetic lab demos of control/decision/evidence flows only",
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/products/"
+    },
+    {
+      "fact": "Technical limits",
+      "value": "no absolute protection; no certification; no customer case",
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/products/"
+    },
+    {
+      "fact": "Trial policy",
+      "value": "48h synthetic trial",
+      "status": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "source": "/pricing/"
+    },
+    {
+      "fact": "Official sources",
+      "value": "knowledge sources registry 23 entries",
+      "status": "VERIFIED_REFERENCE",
+      "source": "src/server/ai/knowledge-sources.mjs"
+    },
+    {
+      "fact": "Approved contact",
+      "value": "email + WhatsApp on /contact/",
+      "status": "PARTIALLY_VERIFIED",
+      "source": "/contact/"
+    }
+  ],
+  "note": "Key facts appear in visible HTML (not only JSON-LD)."
+}

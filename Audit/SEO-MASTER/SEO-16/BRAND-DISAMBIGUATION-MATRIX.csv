@@ -1,0 +1,9 @@
+entity,type,domain,field,relationship,evidence
+"BRIGHT AI (brightai.live)","TARGET","brightai.live","AI Governance & Safety (Saudi Arabia)","SELF","This site"
+"BrightAI (Physical AI infrastructure)","SIMILAR_NAME","bright.ai","Physical AI for infrastructure","NONE — unrelated","Firecrawl probe"
+"Bright AI (language learning, UAE)","SIMILAR_NAME","brightapps.ai / instagram.com/brightapps.ai","EdTech / language learning","NONE — unrelated","Firecrawl probe"
+"Bright AI Solutions","SIMILAR_NAME","brightaisolutions.ai","Home services platform","NONE — unrelated","Firecrawl probe"
+"AIGAS™ (AI Governance Assurance Standard)","ACRONYM_COLLISION","aigas.org.uk","UK accounting AI governance standard","NONE — unrelated","Firecrawl probe"
+"C-AIGAS (oil & gas governance credential)","ACRONYM_COLLISION","leap-globe.training","Professional certification","NONE — unrelated","Firecrawl probe"
+"A.I.G.A.S (Automated Intelligence Gathering)","ACRONYM_COLLISION","youtube.com","Other","NONE — unrelated","Firecrawl probe"
+"Bright AI (educational app, aixue.app)","SIMILAR_NAME","aixue.app","AI education","NONE — unrelated","Firecrawl probe"

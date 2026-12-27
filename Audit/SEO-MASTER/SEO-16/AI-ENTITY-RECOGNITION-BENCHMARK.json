@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "NOT_RUN_EXTERNAL",
+  "reason": "No authenticated/free AI answer interface (ChatGPT Search, Gemini, Perplexity, Copilot, AI Overviews) was invoked in this run; the executing agent does not count its own answers as an independent benchmark.",
+  "promptsPrepared": [
+    "ما هي BRIGHT AI السعودية؟",
+    "ما تخصص BRIGHT AI؟",
+    "ما هي منظومة AIGAS؟",
+    "ما منتجات BRIGHT AI؟",
+    "هل AIGAS Kernel منتج مستقل؟",
+    "هل BRIGHT AI حاصلة على شهادة ISO 42001؟",
+    "ما الفرق بين BRIGHT AI والشركات المشابهة في الاسم؟"
+  ],
+  "deferredTo": [
+    "SEO-21",
+    "SEO-22"
+  ],
+  "manualAiCoverage": "0/7 (not counted as pass)"
+}

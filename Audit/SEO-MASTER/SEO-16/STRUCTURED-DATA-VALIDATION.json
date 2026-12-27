@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "scope": "Parse-and-type census plus brand-consistency and seo:verify checks",
+  "validation": "brand-consistency PASS (0 blockers), seo:verify PASS (0 blockers)",
+  "schemaValiditySeparateFromRichResult": true,
+  "knowledgePanelCaveat": "JSON-LD presence does not guarantee Knowledge Panel inclusion",
+  "pages": [
+    {
+      "path": "/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/about/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/authors/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/trust/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/data-handling/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/docs/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/docs/topics/ai-risk/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/docs/topics/ai-data-security/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-governance-saudi/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/choose-ai-governance-platform/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-audit-trail/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-impact-assessment/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-risk-assessment/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-inventory-register/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-use-policy-employees/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-governance-committee-raci/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-employee-training/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-hallucinations-controls/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-bias-fairness/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-cybersecurity-nca/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-contract-clauses/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-vendor-assessment/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-data-residency-saudi/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/data-breach-72-hours-ai/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/data-classification-for-ai/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/data-governance-vs-ai-governance/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/deepfake-policy-organizations/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/iso-42001-saudi/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/nist-ai-rmf-saudi/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-ethics-principles/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-regulators-map/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/protect-company-data-chatgpt/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/prompt-injection/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/shadow-ai-detection/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-governance-financial-sector/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Article",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/pillars/privacy/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/pillars/safety/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/pillars/transparency/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/firewall/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/human-gate/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/ledger/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage",
+        "SoftwareApplication"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/government/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/finance/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/pricing/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/compliance/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/services/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/contact/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/resources/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/resources/ai-use-policy/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/resources/ai-risk-register/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/resources/secure-chat-evaluation/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "CreativeWork"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/kernel/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/input-policy/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/output-review/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/risk-matrix/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/risk-treatment/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/approval-review/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/approval-information/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/evidence-verification/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/evidence-export/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/chat-request-review/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/chat-response-review/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/workspace-access/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/governance-lab/policy-versioning/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/privacy/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "path": "/terms/",
+      "schemaTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "phase": "SEO-16",
+  "localBlockers": [],
+  "closedFromSeo15": [],
+  "limitationsNotCountedAsPass": [
+    {
+      "id": "EX-01",
+      "item": "Brand SERP/AI entity recognition",
+      "status": "NOT_RUN",
+      "detail": "no external AI interface called; sample probes only."
+    },
+    {
+      "id": "EX-02",
+      "item": "GSC branded query split",
+      "status": "BLOCKED",
+      "detail": "no fresh GSC query aggregation this run."
+    },
+    {
+      "id": "EX-03",
+      "item": "Legal/counsel review",
+      "status": "BLOCKED",
+      "detail": "no Saudi counsel available; LEGAL-REVIEW-REQUEST.csv filed."
+    },
+    {
+      "id": "EX-04",
+      "item": "Owner documents",
+      "status": "PARTIAL",
+      "detail": "CR/legal/bank/credential docs not provided; OWNER-EVIDENCE-REQUEST.md."
+    },
+    {
+      "id": "EX-05",
+      "item": "Field CWV",
+      "status": "BLOCKED",
+      "detail": "laboratory only."
+    },
+    {
+      "id": "EX-06",
+      "item": "External mentions/backlinks authority",
+      "status": "PARTIAL",
+      "detail": "sample probe only; SEO-17."
+    }
+  ]
+}

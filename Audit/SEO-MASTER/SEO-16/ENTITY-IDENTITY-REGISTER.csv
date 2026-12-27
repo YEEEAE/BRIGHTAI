@@ -1,0 +1,13 @@
+id,field,value,status,publish,evidence
+"E-001","brand.name","BRIGHT AI","VERIFIED_OWNER_DOCUMENT","PUBLISH","src/data/entity-identity.ts"
+"E-002","brand.visualMark","BRIGHTAI","VERIFIED_PRODUCT_IMPLEMENTATION","PUBLISH","src/data/brand.ts"
+"E-003","traderName","مؤسسة مُشرقة BRIGHT AI","VERIFIED_OWNER_DOCUMENT","PUBLISH","src/data/organization.ts"
+"E-004","legalName","مؤسسة مُشرقة للخدمات التجارية","OWNER_DECLARED_UNVERIFIED","WITHHOLD","Owner brief; no registry document"
+"E-005","entityType/incorporation","not verified","NOT_VERIFIED","WITHHOLD","No commercial-registry document supplied"
+"E-006","officialUrl","https://brightai.live/","VERIFIED_PRODUCT_IMPLEMENTATION","PUBLISH","src/data/organization.ts"
+"E-007","areaServed","المملكة العربية السعودية","VERIFIED_OWNER_DOCUMENT","PUBLISH","src/data/organization.ts"
+"E-008","description","hukuma & aman description","VERIFIED_OWNER_DOCUMENT","PUBLISH","src/data/entity-identity.ts"
+"E-009","knowsAbout","AI governance/safety/risk/audit","VERIFIED_PRODUCT_IMPLEMENTATION","PUBLISH","knowledge hubs"
+"E-010","contactPoint","email+wa displayed; no verified role","PARTIALLY_VERIFIED","WITHHOLD","src/pages/contact.astro"
+"E-011","sameAs","none verified","NOT_VERIFIED","WITHHOLD","SAMEAS-VERIFICATION.csv"
+"E-012","logo","https://brightai.live/images/brightai-logo.png","VERIFIED_PRODUCT_IMPLEMENTATION","PUBLISH","src/data/brand.ts"

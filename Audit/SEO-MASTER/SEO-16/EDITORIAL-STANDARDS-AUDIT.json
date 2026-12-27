@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "surfacedAt": "/trust/#editorial-standards",
+  "currentPolicyItems": [
+    "Content prepared by BRIGHT AI publisher, editorially reviewed.",
+    "Each article shows published, editorial update and sources-accessed dates.",
+    "Sources registry distinguishes legislation/regulation/guidance/standard/voluntary framework, version and scope.",
+    "No protected standard text reproduced.",
+    "No AI decision to publish; human approval responsibility stated.",
+    "Substantive edit changes date; no build-time fallback.",
+    "Correction channel: /contact/.",
+    "Conflict of interest: product owner is not an independent reviewer of its own product claims."
+  ],
+  "gaps": [
+    "No named specialist reviewer exists (approvedReview returns undefined for all records).",
+    "AI-use disclosure is generic; no per-article flag.",
+    "Scheduled review cadence is proposed, not yet approved or executed."
+  ],
+  "notOverclaimed": "The page describes only what is currently implemented; a proposed schedule is marked pending owner approval."
+}

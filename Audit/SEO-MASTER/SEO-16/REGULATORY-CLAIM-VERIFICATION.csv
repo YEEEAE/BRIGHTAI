@@ -1,0 +1,7 @@
+requirement,official_source,applicability,product_support,limitation,review_status
+"PDPL personal data","SDAIA PDPL","when processing personal data in scope","Risk Engine / Human Gate / Ledger","not legal advice","NEEDS_LEGAL_REVIEW"
+"SDAIA AI ethics","SDAIA AI Ethics Principles","voluntary guidance unless referenced","governance guides","guidance not binding law","NEEDS_REVIEW"
+"NCA ECC","NCA ECC","cybersecurity controls where in scope","Firewall / Ledger","not a compliance certificate","NEEDS_REVIEW"
+"ISO/IEC 42001","ISO standard page","voluntary standard for AI management system","guides","not a certification","REVIEWED_REFERENCE"
+"NIST AI RMF","NIST AI 100-1","voluntary framework","guides","not binding in Saudi Arabia","REVIEWED_REFERENCE"
+"OWASP LLM Top 10","OWASP GenAI","technical reference","Firewall / guides","not a legal requirement","REVIEWED_REFERENCE"

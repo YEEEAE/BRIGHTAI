@@ -1,0 +1,11 @@
+page,claim_scope,classification,verification
+"/products/firewall/","does not prevent every attack","SUPPORTED_WITH_LIMITATIONS","gate PASS"
+"/products/risk-engine/","deterministic calc separate from advisory","SUPPORTED","gate PASS"
+"/products/human-gate/","authorized human decides","SUPPORTED","gate PASS"
+"/products/ledger/","tamper-evident, not blockchain","SUPPORTED_WITH_LIMITATIONS","gate PASS"
+"/products/secure-chat/","no E2EE/zero-retention/RAG claim","SUPPORTED","gate PASS"
+"/trust/","no cert/audit/customer claimed","SUPPORTED","gate PASS"
+"/privacy/","disclaims compliance & retention","SUPPORTED","gate PASS"
+"/data-handling/","region & subprocessors unverified","SUPPORTED_WITH_LIMITATIONS","gate PASS"
+"/compliance/","contextual, not legal advice","SUPPORTED","gate PASS"
+"/about/","identity facts limited to verified","SUPPORTED","gate PASS"

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "gate": "scripts/seo-brand-consistency-gate.mjs",
+  "test": "tests/brand-consistency.test.mjs",
+  "status": "PASS",
+  "blockers": 0,
+  "pages": 84,
+  "products": 5,
+  "checks": [
+    "one public brand name",
+    "one visual mark",
+    "five products only",
+    "Kernel role correct",
+    "no conflicting entity ids",
+    "no unauthorized sameAs",
+    "no unverified certification",
+    "no fake reviewers",
+    "valid author links",
+    "schema matches visible content",
+    "review dates valid",
+    "no absolute compliance claims",
+    "no sensitive personal data"
+  ],
+  "negativeTests": [
+    "injected sameAs/legalName -> FAIL",
+    "product without SoftwareApplication -> FAIL",
+    "Person node in authors -> FAIL"
+  ]
+}

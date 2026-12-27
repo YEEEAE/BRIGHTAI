@@ -1,0 +1,8 @@
+query,rank,url,domain,entityMatch,ownership,accuracy,sentiment,risk,recommendedAction
+"""BRIGHT AI"" السعودية","1","https://brightai.live/en/","brightai.live","TARGET","OWNED","accurate","neutral","low","keep official; verify /en/ behavior post-deploy"
+"""BRIGHTAI""","not in sample","bright.ai / youtube","third-party","CONFUSION — unrelated BrightAI","THIRD_PARTY","unrelated","neutral","high confusion","keep disambiguation copy on /trust/ and /about/"
+"""AIGAS"" حوكمة الذكاء الاصطناعي","sample","https://brightai.live/products/","brightai.live","TARGET","OWNED","accurate","neutral","medium (AIGAS acronym collides)","keep product disambiguation; AIGAS not a standard name"
+"""AIGAS Kernel""","not surfaced","no result in sample","-","AIGAS Kernel","OWNED","n/a","neutral","discovery gap","monitor post-deploy"
+"""brightai.live"" -site:brightai.live","sample","https://brightai-live.blogspot.com/","blogspot.com","OWNED_BLOG","POSSIBLY_OWNED","references BRIGHT AI, legal-name string","neutral","unverified ownership","owner confirms ownership before any sameAs/verification"
+"""brightai.live"" -site:brightai.live","sample","https://x.com/yeaeeae","x.com","PERSONAL","VERIFIED_PERSONAL","personal bio mentions brightai.live","neutral","personal not company","do not use as Organization sameAs"
+"""مؤسسة مُشرقة للخدمات التجارية""","sample","https://brightai-live.blogspot.com/","blogspot.com","OWNED/UNVERIFIED","POSSIBLY_OWNED","blog uses owner legal-name string","neutral","only external echo; no primary source","owner supplies CR document before publishing legal name"

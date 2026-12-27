@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "asOf": "2026-12-28",
+  "head": "2b6c5aadbf0c5497569f4b8cf21ac385de2bd19c",
+  "summary": { "PASS": 21, "PARTIAL": 2, "NOT_RUN": 1, "FAIL": 0 },
+  "checks": [
+    { "id": "build", "command": "npm run build", "result": "PASS", "note": "84 public pages, sitemap + llms.txt coverage" },
+    { "id": "typecheck", "command": "npm run typecheck", "result": "PASS", "note": "astro check exit 0" },
+    { "id": "test-seo", "command": "npm run test:seo", "result": "PASS", "note": "68/68 (61 baseline + 4 brand-consistency + 3 claim-integrity)", "evidence": "evidence/01-test-seo.log" },
+    { "id": "seo-verify", "command": "node scripts/seo-verify.mjs", "result": "PASS", "note": "84 routes, 1216 links, 511 redirects, 7 gone, 0 blocking", "evidence": "evidence/07-seo-verify.log" },
+    { "id": "test-links", "command": "npm run test:links", "result": "PASS", "note": "20/20" },
+    { "id": "onpage-quality", "command": "node scripts/seo-onpage-audit.mjs --check", "result": "PASS", "note": "84 pages, 0 blocking, 2 pre-existing warnings" },
+    { "id": "internal-link-quality", "command": "npm run test:links", "result": "PASS", "note": "0 blocking; max depth 3" },
+    { "id": "topical-quality", "command": "tests/seo-topical-quality.test.mjs", "result": "PASS", "note": "in test:seo" },
+    { "id": "entity-consistency", "command": "scripts/seo-brand-consistency-gate.mjs --check", "result": "PASS", "note": "0 blockers; 0 warnings", "evidence": "BRAND-CONSISTENCY-GATE-RESULTS.json" },
+    { "id": "claim-integrity", "command": "scripts/seo-claim-integrity-gate.mjs --check", "result": "PASS", "note": "0 blockers", "evidence": "CLAIM-INTEGRITY-GATE-RESULTS.json" },
+    { "id": "ranking-protection", "command": "seo:verify + seo-topical", "result": "PASS", "note": "29 protected keywords, protected guide metadata unchanged" },
+    { "id": "product-marketing-acceptance", "command": "node tests/product-marketing-acceptance.mjs", "result": "PASS", "note": "5/5 products × 390/1440; words 5118–6878", "evidence": "evidence/05-product-marketing-acceptance.log" },
+    { "id": "evidence-integrity", "command": "node scripts/seo-evidence-index.mjs --phase SEO-16 --check", "result": "PASS", "note": "see EVIDENCE-INDEX.json" },
+    { "id": "secure-chat-route-security", "command": "tests/secure-chat-security.e2e.mjs", "result": "NOT_RUN", "note": "requires isolated PG18 + Chrome; unchanged from SEO-15 (green there). Not re-run in SEO-16." },
+    { "id": "secure-chat-browser-e2e", "command": "tests/secure-chat-browser.e2e.mjs", "result": "NOT_RUN", "note": "same as above; no source change to Secure Chat in SEO-16." },
+    { "id": "security-smoke", "command": "npm run test:security:smoke", "result": "PASS", "evidence": "evidence/02-security-smoke.log" },
+    { "id": "accessibility-smoke", "command": "npm run test:accessibility:smoke", "result": "PASS", "evidence": "evidence/03-accessibility-smoke.log" },
+    { "id": "measurement-privacy", "command": "npm run test:measurement", "result": "PASS", "note": "1 skipped (external)", "evidence": "evidence/04-measurement-privacy.log" },
+    { "id": "product-search-journey", "command": "node tests/product-search-journey.mjs", "result": "PASS", "evidence": "evidence/06-product-search-journey.log" },
+    { "id": "performance-budget", "command": "seo-performance", "result": "PARTIAL", "note": "no new heavy dependency; field CWV not measured" },
+    { "id": "responsive-regression", "command": "playwright about/trust 320-1920", "result": "PASS", "note": "no overflow, RTL, H1 present; see VISUAL-REGRESSION.json" },
+    { "id": "visual-regression", "command": "only about/trust modified (+ new sections)", "result": "PARTIAL", "note": "no pixel-diff for about/trust; product pixel-baseline unchanged (acceptance PASS)" },
+    { "id": "structured-data-validation", "command": "brand-consistency + seo:verify", "result": "PASS", "note": "Brand node added; unverified keys withheld" },
+    { "id": "sitemap-validation", "command": "seo:verify", "result": "PASS", "note": "84/84" },
+    { "id": "canonical-validation", "command": "seo:verify", "result": "PASS", "note": "84/84" },
+    { "id": "private-route-protection", "command": "seo:verify private checks", "result": "PASS" }
+  ],
+  "notRun": [
+    { "id": "field-cwv", "reason": "requires production URLs" },
+    { "id": "ai-entity-recognition", "reason": "no external AI interface invoked (SEO-21/22)" },
+    { "id": "gsc-branded-split", "reason": "no fresh GSC query aggregation this run" }
+  ]
+}

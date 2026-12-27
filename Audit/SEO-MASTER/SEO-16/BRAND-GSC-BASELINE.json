@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "MEASURED_AGGREGATE_NOT_BRAND_SPLIT",
+  "note": "GSC query-level branded split not re-queried this run; sitewide GSC window snapshot carried from SEO-15 for equal-window comparison.",
+  "source": "Audit/SEO-MASTER/SEO-15/SITEWIDE-GSC-BASELINE.json",
+  "windows": {
+    "7d": [
+      2,
+      274,
+      0.0073,
+      14.54
+    ],
+    "28d": [
+      18,
+      1136,
+      0.0158,
+      14.64
+    ],
+    "90d": [
+      42,
+      3096,
+      0.0136,
+      15.11
+    ],
+    "180d": [
+      42,
+      3195,
+      0.0131,
+      15.07
+    ],
+    "365d": [
+      42,
+      3195,
+      0.0131,
+      15.07
+    ]
+  },
+  "limitation": "Branded-query split is UNKNOWN without a fresh GSC query aggregation; do not infer it from sitewide totals."
+}

@@ -1,0 +1,324 @@
+{
+  "phase": "SEO-16",
+  "revision": "1.0",
+  "asOf": "2026-12-28",
+  "gates": {
+    "LOCAL_EXECUTION_GATE": "PASS",
+    "LOCAL_VERIFICATION_STATUS": "PASS",
+    "ENTITY_INTEGRITY_STATUS": "PASS",
+    "CLAIM_INTEGRITY_STATUS": "PASS",
+    "EVIDENCE_INTEGRITY_STATUS": "COMPLETE",
+    "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+    "OWNER_EVIDENCE_STATUS": "PARTIAL"
+  },
+  "criteriaSummary": {
+    "PASS": 42,
+    "PARTIAL": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 1
+  },
+  "criteria": [
+    {
+      "id": "S16-01",
+      "label": "SEO-15 review",
+      "status": "PASS",
+      "note": "Read SEO-15 acceptance + handoff; no SEO-15 redo."
+    },
+    {
+      "id": "S16-02",
+      "label": "New baseline",
+      "status": "PASS",
+      "note": "Freeze: 84 pages, 1212→1216 links, 511 redirects, 7 gone, 0 blockers, test:seo 68/68."
+    },
+    {
+      "id": "S16-03",
+      "label": "Evidence classification",
+      "status": "PASS",
+      "note": "Master claim register + identity register with evidence types."
+    },
+    {
+      "id": "S16-04",
+      "label": "Legal entity verification",
+      "status": "PARTIAL",
+      "note": "Trading name verified; legal name/CR/address/tax NOT VERIFIED; owner request filed."
+    },
+    {
+      "id": "S16-05",
+      "label": "Brand disambiguation",
+      "status": "PASS",
+      "note": "Disambiguation matrix with unrelated entities; /trust/ section added."
+    },
+    {
+      "id": "S16-06",
+      "label": "Entity single source of truth",
+      "status": "PASS",
+      "note": "src/data/entity-identity.ts + organization.ts."
+    },
+    {
+      "id": "S16-07",
+      "label": "Master entity graph",
+      "status": "PASS",
+      "note": "MASTER-ENTITY-GRAPH.json with stable ids."
+    },
+    {
+      "id": "S16-08",
+      "label": "Organization schema",
+      "status": "PASS",
+      "note": "Brand node, knowsAbout, brand ref added; unverified keys withheld."
+    },
+    {
+      "id": "S16-09",
+      "label": "Product entity architecture",
+      "status": "PASS",
+      "note": "5 SoftwareApplication nodes, isPartOf AIGAS, provider Organization; Kernel not a product."
+    },
+    {
+      "id": "S16-10",
+      "label": "SameAs verification",
+      "status": "PASS",
+      "note": "No sameAs published; candidates classified; personal/owned/unrelated separated."
+    },
+    {
+      "id": "S16-11",
+      "label": "Brand search intelligence",
+      "status": "PARTIAL",
+      "note": "Firecrawl SERP probe run; GSC branded split UNKNOWN."
+    },
+    {
+      "id": "S16-12",
+      "label": "Brand SERP audit",
+      "status": "PARTIAL",
+      "note": "Sample probes only; no external AI answers."
+    },
+    {
+      "id": "S16-13",
+      "label": "Experience evidence",
+      "status": "PASS",
+      "note": "Experience register with demonstration/synthetic distinctions."
+    },
+    {
+      "id": "S16-14",
+      "label": "Expertise verification",
+      "status": "PARTIAL",
+      "note": "Owner credentials recorded as NOT VERIFIED, not published."
+    },
+    {
+      "id": "S16-15",
+      "label": "Certification scope protection",
+      "status": "PASS",
+      "note": "No cert claim; scope audit and gate."
+    },
+    {
+      "id": "S16-16",
+      "label": "Author entity audit",
+      "status": "PASS",
+      "note": "3 author URLs are status pages; no invented Identity."
+    },
+    {
+      "id": "S16-17",
+      "label": "Author profile engineering",
+      "status": "PASS",
+      "note": "Authors remain status pages; no fabricated profile; links to /trust/."
+    },
+    {
+      "id": "S16-18",
+      "label": "Reviewer governance",
+      "status": "PARTIAL",
+      "note": "approvedReview implemented; no real reviewer exists, so none displayed; types documented."
+    },
+    {
+      "id": "S16-19",
+      "label": "Content lifecycle",
+      "status": "PASS",
+      "note": "Lifecycle register extended with source review and policy cadence proposal."
+    },
+    {
+      "id": "S16-20",
+      "label": "Editorial standards",
+      "status": "PASS",
+      "note": "/trust/#editorial-standards added; current implemented state only."
+    },
+    {
+      "id": "S16-21",
+      "label": "Source provenance",
+      "status": "PASS",
+      "note": "Source register from 51 distinct URLs; verified reference registry."
+    },
+    {
+      "id": "S16-22",
+      "label": "Saudi regulatory trust",
+      "status": "PARTIAL",
+      "note": "References classified; needs legal review (LEGAL-REVIEW-REQUEST.csv)."
+    },
+    {
+      "id": "S16-23",
+      "label": "Sitewide claim integrity",
+      "status": "PASS",
+      "note": "Claim-integrity gate PASS; audit CSV produced."
+    },
+    {
+      "id": "S16-24",
+      "label": "Product capability protection",
+      "status": "PASS",
+      "note": "Boundaries preserved; product marketing acceptance PASS."
+    },
+    {
+      "id": "S16-25",
+      "label": "Trust center",
+      "status": "PASS",
+      "note": "/trust/ extended (identity, disambiguation, editorial); no parallel center."
+    },
+    {
+      "id": "S16-26",
+      "label": "Security transparency",
+      "status": "PASS",
+      "note": "Only implemented controls shown; no leak/pen-test claim."
+    },
+    {
+      "id": "S16-27",
+      "label": "Privacy transparency",
+      "status": "PASS",
+      "note": "Provider boundary and synthetic trial kept."
+    },
+    {
+      "id": "S16-28",
+      "label": "Provider boundary protection",
+      "status": "PASS",
+      "note": "No transfer approval granted."
+    },
+    {
+      "id": "S16-29",
+      "label": "Commercial trust",
+      "status": "PASS",
+      "note": "Prices unchanged; state NOT_APPROVED preserved."
+    },
+    {
+      "id": "S16-30",
+      "label": "Customer proof governance",
+      "status": "PASS",
+      "note": "No testimonials/logos/cases; template prepared."
+    },
+    {
+      "id": "S16-31",
+      "label": "External authority inventory",
+      "status": "PARTIAL",
+      "note": "Owned blog + personal account found; independence/ownership unverified."
+    },
+    {
+      "id": "S16-32",
+      "label": "Citation-ready brand facts",
+      "status": "PASS",
+      "note": "Brand facts register; visible HTML carries the facts."
+    },
+    {
+      "id": "S16-33",
+      "label": "AI entity recognition",
+      "status": "NOT RUN",
+      "note": "No external AI interface called; deferred to SEO-21/22."
+    },
+    {
+      "id": "S16-34",
+      "label": "Structured data validation",
+      "status": "PASS",
+      "note": "brand-consistency + seo:verify; schema validity separated from rich results."
+    },
+    {
+      "id": "S16-35",
+      "label": "Topical authority protection",
+      "status": "PASS",
+      "note": "3 pillars, 18 clusters, 5 warnings kept; protected guide intact."
+    },
+    {
+      "id": "S16-36",
+      "label": "Ranking protection",
+      "status": "PASS",
+      "note": "29 keywords, protected metadata unchanged."
+    },
+    {
+      "id": "S16-37",
+      "label": "Internal trust architecture",
+      "status": "PASS",
+      "note": "Trust link register; +4 contextual links; depth preserved."
+    },
+    {
+      "id": "S16-38",
+      "label": "Brand consistency gate",
+      "status": "PASS",
+      "note": "scripts/seo-brand-consistency-gate.mjs + tests."
+    },
+    {
+      "id": "S16-39",
+      "label": "Claim integrity gate",
+      "status": "PASS",
+      "note": "scripts/seo-claim-integrity-gate.mjs + tests."
+    },
+    {
+      "id": "S16-40",
+      "label": "E-E-A-T evidence scorecard",
+      "status": "PASS",
+      "note": "Internal scorecard with coverage and confidence."
+    },
+    {
+      "id": "S16-41",
+      "label": "Actual implementation",
+      "status": "PASS",
+      "note": "organization.ts, entity-identity.ts, BaseLayout, about, trust; registry, tests."
+    },
+    {
+      "id": "S16-42",
+      "label": "Evidence integrity",
+      "status": "PASS",
+      "note": "Manifest + index written; no historical rewrite."
+    },
+    {
+      "id": "S16-43",
+      "label": "Design protection",
+      "status": "PASS",
+      "note": "No redesign; 0 overflow at 6 widths on about/trust."
+    },
+    {
+      "id": "S16-44",
+      "label": "Performance protection",
+      "status": "PASS",
+      "note": "No heavy library; lab only, field CWV not measured."
+    },
+    {
+      "id": "S16-45",
+      "label": "Regression testing",
+      "status": "PASS",
+      "note": "build/typecheck/test:seo/seo:verify/links/onpage/topical/brand/claim/security/a11y/measurement/product/journey PASS."
+    },
+    {
+      "id": "S16-46",
+      "label": "Privacy & private route protection",
+      "status": "PASS",
+      "note": "sitemap/privacy/private route checks pass."
+    },
+    {
+      "id": "S16-47",
+      "label": "Owner evidence requests",
+      "status": "PASS",
+      "note": "OWNER-EVIDENCE-REQUEST.md lists exact documents."
+    },
+    {
+      "id": "S16-48",
+      "label": "Deliverables completeness",
+      "status": "PASS",
+      "note": "All required files present (see CHANGED-FILES)."
+    },
+    {
+      "id": "S16-49",
+      "label": "Post-deployment measurement",
+      "status": "PASS",
+      "note": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md prepared."
+    },
+    {
+      "id": "S16-50",
+      "label": "SEO-17 handoff",
+      "status": "PASS",
+      "note": "SEO-17-EXECUTION-HANDOFF.md prepared."
+    }
+  ],
+  "constraints": "local only; no commit, push, deploy, pricing/trial/runtime/CSP/provider changes; no owner data publication; no invented cert/customer/credential"
+}

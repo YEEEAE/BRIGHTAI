@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "authors": [
+    {
+      "path": "/authors/",
+      "route_type": "index",
+      "identity": "Publisher index",
+      "attested_person": "NO",
+      "status": "No verified person profile",
+      "verifiedRole": null,
+      "verifiedQualifications": [],
+      "publishedArticles": [],
+      "publicationConsent": "NOT_PROVIDED"
+    },
+    {
+      "path": "/authors/brightai-team/",
+      "route_type": "legacy_team",
+      "identity": "Old team file",
+      "attested_person": "NO",
+      "status": "Legacy status page; not an author identity",
+      "verifiedRole": null,
+      "verifiedQualifications": [],
+      "publishedArticles": [],
+      "publicationConsent": "NOT_PROVIDED"
+    },
+    {
+      "path": "/authors/yazeed-alshareef/",
+      "route_type": "legacy_person",
+      "identity": "Old personal file",
+      "attested_person": "NO",
+      "status": "Legacy status page; no identity/credentials/links published",
+      "verifiedRole": null,
+      "verifiedQualifications": [],
+      "publishedArticles": [],
+      "publicationConsent": "NOT_PROVIDED"
+    }
+  ],
+  "finding": "No author person entity, credential, photo, social link or reviewer identity exists in source or built JSON-LD. Legacy author URLs are status pages that explicitly disclaim any identity.",
+  "authorJsonLd": "ZERO Person nodes on /authors/*; article author/publisher = Organization node."
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "disclaimer": "This is an internal evidence dashboard, not a Google E-E-A-T score. Missing evidence is not automatically negative.",
+  "weights": {
+    "EntityIdentity": 15,
+    "ExperienceEvidence": 15,
+    "ExpertiseEvidence": 15,
+    "Authoritativeness": 15,
+    "Trustworthiness": 20,
+    "SourceProvenance": 10,
+    "EditorialGovernance": 10
+  },
+  "dimensions": [
+    {
+      "dimension": "Entity Identity",
+      "max": 15,
+      "verified": 8,
+      "ownerDeclared": 3,
+      "missing": 4,
+      "external": 0,
+      "localScore": 11,
+      "coveragePct": 73
+    },
+    {
+      "dimension": "Experience Evidence",
+      "max": 15,
+      "verified": 7,
+      "ownerDeclared": 2,
+      "missing": 6,
+      "external": 0,
+      "localScore": 9,
+      "coveragePct": 60
+    },
+    {
+      "dimension": "Expertise Evidence",
+      "max": 15,
+      "verified": 2,
+      "ownerDeclared": 6,
+      "missing": 7,
+      "external": 0,
+      "localScore": 2,
+      "coveragePct": 13
+    },
+    {
+      "dimension": "Authoritativeness",
+      "max": 15,
+      "verified": 0,
+      "ownerDeclared": 2,
+      "missing": 13,
+      "external": 0,
+      "localScore": 0,
+      "coveragePct": 0
+    },
+    {
+      "dimension": "Trustworthiness",
+      "max": 20,
+      "verified": 12,
+      "ownerDeclared": 3,
+      "missing": 5,
+      "external": 0,
+      "localScore": 13,
+      "coveragePct": 60
+    },
+    {
+      "dimension": "Source Provenance",
+      "max": 10,
+      "verified": 8,
+      "ownerDeclared": 1,
+      "missing": 1,
+      "external": 0,
+      "localScore": 8,
+      "coveragePct": 80
+    },
+    {
+      "dimension": "Editorial Governance",
+      "max": 10,
+      "verified": 5,
+      "ownerDeclared": 2,
+      "missing": 3,
+      "external": 0,
+      "localScore": 5,
+      "coveragePct": 50
+    }
+  ],
+  "totals": {
+    "max": 100,
+    "localScore": 48,
+    "coveragePct": 50
+  },
+  "distinction": {
+    "verifiedEvidence": 42,
+    "ownerDeclaredEvidence": 19,
+    "missingEvidence": 39,
+    "externalEvidence": 0,
+    "localImplementation": "high (schema/gates added)",
+    "notRaisedBySchemaAlone": true
+  },
+  "note": "Score not raised by adding Schema or profile page; reflected only verified/documented evidence."
+}

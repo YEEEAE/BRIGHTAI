@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 3,
+  "phase": "SEO-16",
+  "mode": "current",
+  "manifestSha256": "cb7a89ad3b93da303a03826324cf56e89ae12aeb3f75c3c9886348eaad5479d4",
+  "generatedAt": "2026-12-27T21:51:45.426Z",
+  "testedHead": "2b6c5aadbf0c5497569f4b8cf21ac385de2bd19c",
+  "sourceDigests": {
+    "package.json": "35532a9ccf8d3007dfb9d4f41472b96ba46b7234b1d5d0b56754652897b5e27f",
+    "package-lock.json": "8ada74d13e16428c913bb033d045f6b3e62010f91202259d6a3d98ffc5a99132",
+    "src/data/entity-identity.ts": "269a3912d45f17c80dba78adf1ebbf55e8b687471ee9ff5b262886e8bc69a11d",
+    "src/data/organization.ts": "eada386ebc81958ab5d8806852fa368f506deee19d5f25a0abc2032fadb2bf56",
+    "src/data/product-entities.ts": "1b9d9ea8c05adf0c8db121ff2dbf620af666482baf2e99465b79a93b80c9f11e",
+    "src/data/brand.ts": "e5ef1f9f877cc3e76969020a1ae89773e4d3c475a7b0e6b5e5aad3a6ed9449b9",
+    "src/data/editorial.ts": "8e879ebb5756b321e28fa8fa38a0ba1bb8b6fc3e1f5d76c0bdc79a6af9486a8b",
+    "src/data/structured-data.ts": "89a94f0f15bdc54c09d02b3c92452171e2c1370e44d5f0d8b663f6ca6eb47433",
+    "src/data/knowledge-hubs.ts": "05b092b618f37b0b58c35144d70f5b9e256fef49c8bb1118e5d156fea4f96ecd",
+    "src/data/knowledge-guides.ts": "34801746dcea73c3587ccc3cccf48b4a51c9200e537843fcd3aec59c81a79a65",
+    "src/data/commercial-offer.mjs": "c6a6ae268c02f7c8871d39d90a55c18ea3161f9cf847d7bb803bb28013fa2578",
+    "src/data/marketing-prices.mjs": "116f818fe54d36c00e72751c902916861e918fadeede12df8f5ae42d14538c09",
+    "src/data/paa-faqs.ts": "7ff5896737352d85daf17e124d11d1c2c2e4eb8b07fee295582f3c839a19e054",
+    "src/data/resources.json": "48c58fb353efb92fdefa8d3ea59b2dccc39c157771dc6b25683bc367188014f0",
+    "src/server/product-readiness.mjs": "987d258be7c63e5960db4e4b02826fb52190554f22569ead3ec7da13344ed7b5",
+    "src/server/trial/data-handling.mjs": "8708f4df5d46c0dcefee9f84d35a30802100e8a89434f21317931c8105b6bf83",
+    "src/server/ai/knowledge-sources.mjs": "269b9361c1fe4c5b91ee07d2ab55ade5bc45ddda96a3fd4257597a946e9e649d",
+    "src/server/seo/page-registry.mjs": "dc9fe181557f921753776f7f207388d8c0ac5a8e18bcbde3bd3d37aadd5f101d",
+    "src/server/seo/indexability.mjs": "074053fb8a0ad2df1afd97f1c5b14595bb086f0878e821e0e7775ffe10ed06de",
+    "src/layouts/BaseLayout.astro": "f7dc33898621e9484f8a18a6b95225909b9f3a5dd1644782a54a3938e512919b",
+    "src/pages/about.astro": "060f7e2f9766cd92a2e264d34ae52b11482d6ce05f892e176220ebb07f01b357",
+    "src/pages/trust.astro": "457713f8ed34ab9482828498bd0b7783e605af44e214610b61b5f347df0a619c",
+    "src/pages/compliance.astro": "c7c452cbe0c5c787ba26ec59f80590b058f62b6ee8c68ae901efa6bba4d59586",
+    "src/pages/privacy.astro": "7338f195d6e3530b6bc4a7af3df06f007325c34ac633b2a8545f467651f8d5f3",
+    "src/pages/data-handling.astro": "6df821b5f4e716766ccea63b915b14a2e46d39420bb475e7bf3223a5f82da322",
+    "src/pages/contact.astro": "3b5cab3336004673f49e6189953fd3401f5737f24a9400f7abdede4d3fb9f039",
+    "src/pages/terms.astro": "f3b3f964515813991ef66e0cd68a0f8f54456eee37ed77874951c69a8c61479d",
+    "src/pages/pricing.astro": "178218fc746062e3a2eff17f22040646cbc59522367920cfd4f299390c789a29",
+    "src/pages/authors/index.astro": "b9b6dae1302e279bf565614fc696321447caf5af4a42e116f9dad9222697a52f",
+    "src/pages/authors/[author].astro": "e5c36025e3c1bac9ef5024c576c92d70bcf77ce3c88f7034b92778bbfd8304be",
+    "scripts/seo-brand-consistency-gate.mjs": "e80ed3d662ca06c4bd90b6de50fa7376bdb1868ebb5018f5d487e088cf7bc285",
+    "scripts/seo-claim-integrity-gate.mjs": "edea39312adab3cfb3fcc6d624a430f61d208c4b282dba3212f84e2d3f437dcb",
+    "scripts/seo16-deliverables.mjs": "bcc177b11ac02549ce42100aa83368c5c6f681cccdc5ac83455ab5d0f59af73b",
+    "scripts/seo16-interactive-report.mjs": "90e3fb3a136f845f2542c5acbb982a81d492a9025a400b92710abf79bca1c562",
+    "scripts/seo-evidence-index.mjs": "9f4cfc0980291aeaa5546800b703a05c8d1e563fd0b156e6187e881c108e2c98",
+    "scripts/seo-evidence-manifests/SEO-15.json": "831e28a34e113bd454de97af809f32591c6adbacf27497aa37e66927de1ab912",
+    "tests/brand-consistency.test.mjs": "b7cd23eb4ba4ccf58867b6a5bf5f13960f8598427f8efb38956068efda7aaa2c",
+    "tests/claim-integrity.test.mjs": "258dce72feee8065c19200d6d8b75369492b63ee68e30b910f4ab8dc21f200c7",
+    "tests/editorial-schema.test.mjs": "e55f67e62989d336bea1fd50c5d0fbe80d7bcd178f0cd7a36849062c8ebf72b8",
+    "tests/seo-keyword-coverage.test.mjs": "79378ad9a1fe2cf43463cc72f2ef17a2345bf39ac2b0df5ffa476d182eabf29b",
+    "tests/sitemap-regression.test.mjs": "24084513eee51fe592c93f688a6c1b0cdd567ed8daa0bfbae2a4120a0e7fd991",
+    "tests/seo-onpage-quality.test.mjs": "f95e8922b39d19c2d84347b1eae5ed5168a68b020f3b969540a4113131cfcb91",
+    "tests/internal-link-quality.test.mjs": "1453661baa558035676d4f159ea34572a17949fe853a4922e5c210fd55153390",
+    "tests/seo-topical-quality.test.mjs": "4f7756af667bf934564cda31b886bf6ed6b62469597e8c8888ab40bb03372885",
+    "tests/evidence-index-integrity.test.mjs": "3581937b1875a5772e83c72c4ad78780ff5cdb173cd6aa892553dfb326edcd6f",
+    "redirects.json": "3e954324c3355ca6109329ea3783a20cb3fcf4236756f9816031da947071ed25"
+  },
+  "counts": {
+    "deliverables": 58,
+    "evidenceFiles": 8
+  },
+  "testSummary": {
+    "PASS": 21,
+    "PARTIAL": 2,
+    "NOT_RUN": 1,
+    "FAIL": 0
+  },
+  "deliverables": [
+    {
+      "file": "AI-ENTITY-RECOGNITION-BENCHMARK.json",
+      "bytes": 787,
+      "sha256": "759e7c285abf5241b49bf350717d1ff571a69ae732faba226a51d52c07928b5f"
+    },
+    {
+      "file": "AUTHOR-ENTITY-REGISTER.csv",
+      "bytes": 430,
+      "sha256": "da885d7413813d93f046dc29074f089ad73fcc16c75a4f503f20f51b7003633c"
+    },
+    {
+      "file": "AUTHOR-PROFILE-AUDIT.json",
+      "bytes": 1428,
+      "sha256": "2abe3fecaa5a4db54defc84ed380a7b9d98202eff84b2b742d2e2ffa3bf553d6"
+    },
+    {
+      "file": "BASELINE-FREEZE.json",
+      "bytes": 1597,
+      "sha256": "283cab1c72972046a39ed74b6c14745961f60b034d6c05b3e18654b806eed0e0"
+    },
+    {
+      "file": "BRAND-CONSISTENCY-GATE-RESULTS.json",
+      "bytes": 778,
+      "sha256": "cc03fe8abbad8ae5f6a40583c056f955065107e337490c8d5bf678ba46ad0e8f"
+    },
+    {
+      "file": "BRAND-DISAMBIGUATION-MATRIX.csv",
+      "bytes": 1151,
+      "sha256": "d271cea6eda6944a1cfc18b95e3811f3a6a1b86ab69f6e878a22a09ebd7738ba"
+    },
+    {
+      "file": "BRAND-GSC-BASELINE.json",
+      "bytes": 796,
+      "sha256": "a22efd4eca6501941c21a33a1a356adb3e6d7d605bd0a0d42a98014f504e7411"
+    },
+    {
+      "file": "BRAND-SERP-AUDIT.csv",
+      "bytes": 1634,
+      "sha256": "f0fedda87cb321385c1331cb90b565024311d0c302efeb696bde8e477979da96"
+    },
+    {
+      "file": "CANONICAL-VALIDATION.json",
+      "bytes": 72,
+      "sha256": "248ac8d642476c6d78cf63c7093b443364dcd829259f7e0b4488b7a6b7b771fd"
+    },
+    {
+      "file": "CERTIFICATION-SCOPE-AUDIT.csv",
+      "bytes": 1105,
+      "sha256": "6183d298fa7caf265b256978539d3b3cd3241d1d4c76c31c900457319b98b209"
+    },
+    {
+      "file": "CHANGED-FILES.md",
+      "bytes": 1173,
+      "sha256": "c85dedd35f4efa9b53fb2cfedf92db669cb4a50d804dba898d9d4c92e0c54fe2"
+    },
+    {
+      "file": "CITATION-READY-BRAND-FACTS.json",
+      "bytes": 2267,
+      "sha256": "b4263b0e38722c3b827f5eca00db54be6ee2b5787e40912765fd1fbf5d9d59e7"
+    },
+    {
+      "file": "CLAIM-INTEGRITY-GATE-RESULTS.json",
+      "bytes": 348,
+      "sha256": "6c31d97bd783607e297470e770e2ed5035bcae60dfb78c0b092c2f2cc5ac3de6"
+    },
+    {
+      "file": "COMMERCIAL-TRUST-AUDIT.json",
+      "bytes": 506,
+      "sha256": "5b7220d5c1e9d28ff049baeea149aa9c3c00a7adc96fa4f9c6c0950e8778044b"
+    },
+    {
+      "file": "CONTENT-LIFECYCLE-REGISTER.csv",
+      "bytes": 21201,
+      "sha256": "4be3a767ef421b866ff9465932bb0f6a0ffb2387c31f92755ad0a5878abd40dc"
+    },
+    {
+      "file": "CUSTOMER-CASE-STUDY-TEMPLATE.md",
+      "bytes": 1482,
+      "sha256": "486f36816c1d47000be4248424e46443338ef51faf8c551aaabf51d37702e7fe"
+    },
+    {
+      "file": "CUSTOMER-PROOF-REGISTER.csv",
+      "bytes": 237,
+      "sha256": "c9e072598e6ecb46299054c7998932d35f8856daece860e84d9a7bff57ffab4f"
+    },
+    {
+      "file": "EDITORIAL-STANDARDS-AUDIT.json",
+      "bytes": 1092,
+      "sha256": "ce99e7c1244a0a2671b9799fdc78bcc2ca45b0ec9e4722ada8d5e203cf9da063"
+    },
+    {
+      "file": "EEAT-EVIDENCE-SCORECARD.json",
+      "bytes": 2283,
+      "sha256": "6d75556dc594b3a69d185a4a04bb434136e6b1ea44297af9f083a4eacd4cdbd8"
+    },
+    {
+      "file": "ENTITY-IDENTITY-REGISTER.csv",
+      "bytes": 1448,
+      "sha256": "b2cab75913b3de657e35ae2967895723deda44610bb2d8a94fa9e572a1dcd66c"
+    },
+    {
+      "file": "EVIDENCE-FRAMEWORK-VALIDATION.json",
+      "bytes": 551,
+      "sha256": "566949d1feccbe06e8d69c4e530d4d2ee66faba1fe426791bc92b2dbcfd98d5d"
+    },
+    {
+      "file": "EXECUTION-REGISTER.csv",
+      "bytes": 1171,
+      "sha256": "1fe49b97654fe841742075301530fe64c3f0d3c6dbab6ff0547fbfb315607a06"
+    },
+    {
+      "file": "EXPERIENCE-EVIDENCE-REGISTER.csv",
+      "bytes": 1582,
+      "sha256": "fb5ff2626db5f97bc85e712a09041c0c8a64b6fc99e390e143925c22199125b2"
+    },
+    {
+      "file": "EXPERTISE-VERIFICATION.csv",
+      "bytes": 1136,
+      "sha256": "87a18bff31f72625428bc9784092e3c26192420768b89e580d254f601282c6a4"
+    },
+    {
+      "file": "EXTERNAL-AUTHORITY-INVENTORY.csv",
+      "bytes": 701,
+      "sha256": "d01f9e5a181750b9dbd3630bd19f5eef6552ac7e92cea88a5b27c5795d115edf"
+    },
+    {
+      "file": "EXTERNAL-DEPENDENCIES.csv",
+      "bytes": 671,
+      "sha256": "8927742b54579721c7f765a5af5c5e88e258fdb7685e5438a471b0d0787234dd"
+    },
+    {
+      "file": "INTERNAL-TRUST-LINK-REGISTER.csv",
+      "bytes": 425,
+      "sha256": "bd221dfd16d9b9a8c458667b84e6f60aa43c71c54bf412e57a420596a1b3cf20"
+    },
+    {
+      "file": "LEGAL-ENTITY-VERIFICATION.json",
+      "bytes": 2021,
+      "sha256": "9b48b70acd920586f8713be7bee2fe5123c60f981945b5e9823684b6d4767bc2"
+    },
+    {
+      "file": "LEGAL-REVIEW-REQUEST.csv",
+      "bytes": 372,
+      "sha256": "8da9874c64306bfb2c4b09115dfca3ec63e4a81a5eadf5741ffc89c3be5042e8"
+    },
+    {
+      "file": "LOCAL-BLOCKERS-REGISTER.json",
+      "bytes": 1098,
+      "sha256": "9692c605c3f823f3860d557ec232eeb75b22446530c962721b1c1ac97c780e47"
+    },
+    {
+      "file": "MASTER-CLAIM-EVIDENCE-REGISTER.csv",
+      "bytes": 2831,
+      "sha256": "e50a4c690af070746ff3b61f2fbe0b4be9bb7a53cd8c586d396268b4abcffc9c"
+    },
+    {
+      "file": "MASTER-ENTITY-GRAPH.json",
+      "bytes": 8284,
+      "sha256": "2b4c5320fae88f195dfd3797e7214bd1ebd249ea298d480d414fce6056c9af1c"
+    },
+    {
+      "file": "ORGANIZATION-FACT-REGISTER.json",
+      "bytes": 2795,
+      "sha256": "65e577935c10a5a7932ce4c0a3d89eec758bb178eceb620ebcab0130638431d7"
+    },
+    {
+      "file": "OWNER-EVIDENCE-REQUEST.md",
+      "bytes": 4272,
+      "sha256": "2fd654b90075fd43d206cd04f96923db7c8913a313bb93b65785f6ccf336f59c"
+    },
+    {
+      "file": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "bytes": 1913,
+      "sha256": "b881fc82d25eefd5e27090efa58638a0e12e5fa583e97c74472d16a48158e5d3"
+    },
+    {
+      "file": "PRIVACY-PROVIDER-TRANSPARENCY.json",
+      "bytes": 556,
+      "sha256": "9290aeb9314882e54b1ba53203daa4fc06bed1158bad05ef1306d4a3844130e4"
+    },
+    {
+      "file": "PRIVATE-ROUTE-PROTECTION.json",
+      "bytes": 64,
+      "sha256": "5b687601ac6570b1f08adccf9ca8d56a41326e6c9e353bde85ef4586afd05f15"
+    },
+    {
+      "file": "PRODUCT-CLAIM-PROTECTION.json",
+      "bytes": 1821,
+      "sha256": "6775e8cf8bdff5ea10e5a037570e712ffedb343d843bb46c031f922b8ea04076"
+    },
+    {
+      "file": "PRODUCT-ENTITY-REGISTER.csv",
+      "bytes": 2643,
+      "sha256": "8cd82f802a8f3ec82fb61a600e9762103aee8f1d8b3f5f1b340e209112672459"
+    },
+    {
+      "file": "RANKING-PROTECTION.json",
+      "bytes": 220,
+      "sha256": "0b732094fd58692e8e7263c8bb234ed3b4070a31c2b262eab2aab9069405a622"
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "bytes": 4528,
+      "sha256": "70c69949d48b8b4bc63f570210a03732cbdee1e0028b1f4dfab542a07594b574"
+    },
+    {
+      "file": "REGULATORY-CLAIM-VERIFICATION.csv",
+      "bytes": 876,
+      "sha256": "f725e19e4f6e8a31bf8af2365322e0a03c3bb948c0cfad13d0abaef01c2176cd"
+    },
+    {
+      "file": "REVIEWER-GOVERNANCE-REGISTER.csv",
+      "bytes": 831,
+      "sha256": "e5670c2621654976818873de8d3880743c64e2c204adee22aa12d4ae20adf861"
+    },
+    {
+      "file": "SAMEAS-VERIFICATION.csv",
+      "bytes": 1256,
+      "sha256": "975afd13b1e06cbec2e2637ecc8c01eeb41ca2720bfae3758927ad29adf82095"
+    },
+    {
+      "file": "SECURITY-TRANSPARENCY-AUDIT.json",
+      "bytes": 621,
+      "sha256": "540c0e5e982b5e1624abba89f0dad8467cf841d114914af2432a749c9086f8f1"
+    },
+    {
+      "file": "SEO-15-DEFERRED-GAP-CLOSURE.json",
+      "bytes": 1636,
+      "sha256": "f1472a160668818f5596181de86c31beb2045a5e3528d00dff3085669f89689e"
+    },
+    {
+      "file": "SEO-16-ACCEPTANCE.json",
+      "bytes": 9467,
+      "sha256": "425a6e3c2e9a344f95143d3cdfddd9730cac876f47fa3dd929323c3f335a5826"
+    },
+    {
+      "file": "SEO-16-ENTITY-TRUST-REPORT.md",
+      "bytes": 3706,
+      "sha256": "5ab01d6a83c670a1419720a58e141cb7d1fd67f329e0d58263ec31c3ac4c4d90"
+    },
+    {
+      "file": "SEO-16-EXECUTIVE-SUMMARY.md",
+      "bytes": 5250,
+      "sha256": "5e6dc8b5111b68a4dda8bfc2dbc05d625014f02e066d9471e631fec91a75b08d"
+    },
+    {
+      "file": "SEO-16-INTERACTIVE-REPORT.html",
+      "bytes": 26747,
+      "sha256": "6f33e97d4c6df7138f5596b06ee9dca72806a379ee4f0ff539284da91ad0a5e4"
+    },
+    {
+      "file": "SEO-17-EXECUTION-HANDOFF.md",
+      "bytes": 3255,
+      "sha256": "8e89ec35f0dc5f1f59b9adcca646ffa57d69edafe2db388d664e363f2f770d66"
+    },
+    {
+      "file": "SITEMAP-VALIDATION.json",
+      "bytes": 72,
+      "sha256": "248ac8d642476c6d78cf63c7093b443364dcd829259f7e0b4488b7a6b7b771fd"
+    },
+    {
+      "file": "SITEWIDE-CLAIM-INTEGRITY-AUDIT.csv",
+      "bytes": 860,
+      "sha256": "c5b660930117e001f0efb6731ec8e3300e84fad8a6b02b014c2c024f0de5bd1f"
+    },
+    {
+      "file": "SOURCE-PROVENANCE-REGISTER.csv",
+      "bytes": 9753,
+      "sha256": "ac50e0bc8b1ff51860edf612b991e026b2886405b0ad0bfa505d646426c2ee3a"
+    },
+    {
+      "file": "STRUCTURED-DATA-VALIDATION.json",
+      "bytes": 18779,
+      "sha256": "cecd7a8ba8a99c3dd3bad70ccbd008c8f089b622aadc452176caad36c1f48473"
+    },
+    {
+      "file": "TOPICAL-AUTHORITY-PROTECTION.json",
+      "bytes": 380,
+      "sha256": "b100aa4480e8e0d379aa63962ee37cfaf3520b92893e1bdc2c2f9b12374d50a0"
+    },
+    {
+      "file": "TRUST-CENTER-AUDIT.json",
+      "bytes": 1085,
+      "sha256": "f1150a143446f0c14d11144a21712e2c6d3e29f7e6edb9dfe3f26109960110d6"
+    },
+    {
+      "file": "VISUAL-REGRESSION.json",
+      "bytes": 2143,
+      "sha256": "760932e4dc92108223375fc083ece1b1dcb8e35fd801b0efe5fbf6b4f7f6a8e2"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/01-test-seo.log",
+      "bytes": 22651,
+      "sha256": "1ef9c0e75966862c090b742743d0d0574c8859eec8c7f927eedd6a55a69448aa"
+    },
+    {
+      "path": "evidence/02-security-smoke.log",
+      "bytes": 358,
+      "sha256": "00355ffd4e44f7c4c1ad13aef87ec78b6f85b457ede26f6b2794862bc4d76007"
+    },
+    {
+      "path": "evidence/03-accessibility-smoke.log",
+      "bytes": 138337,
+      "sha256": "f7f23a230e4e12020ced602251dbaa1a64791243dad68b9677b08de932feb49e"
+    },
+    {
+      "path": "evidence/04-measurement-privacy.log",
+      "bytes": 1178,
+      "sha256": "f41e0e0ee368e7e5d9956497342ef56965306a47ea1cdc8031408f68a6fdcbf5"
+    },
+    {
+      "path": "evidence/05-product-marketing-acceptance.log",
+      "bytes": 878,
+      "sha256": "2d5bd31371fa777d62f88aea1bacc43a58b96a50d36b56527d693197b88e50ff"
+    },
+    {
+      "path": "evidence/06-product-search-journey.log",
+      "bytes": 828,
+      "sha256": "331721e810dcd89ad7108e79db33d3cade90fe17ef2024bcf4b81933843506be"
+    },
+    {
+      "path": "evidence/07-seo-verify.log",
+      "bytes": 226,
+      "sha256": "4225d0f487e61cf0d36e8b97d752bc6363927f5b31c176508160b044c5d17a51"
+    },
+    {
+      "path": "evidence/08-responsive-about-trust.log",
+      "bytes": 975,
+      "sha256": "ad8d5e2308e83e92ffd8694a8b75992ebe35ffa5cc56b47f9fc65ebdd43152e3"
+    }
+  ]
+}

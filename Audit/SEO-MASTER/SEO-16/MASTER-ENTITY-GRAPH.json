@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28",
+  "source": [
+    "src/data/entity-identity.ts",
+    "src/data/organization.ts",
+    "src/data/product-entities.ts",
+    "src/data/editorial.ts",
+    "src/data/knowledge-hubs.ts",
+    "src/data/knowledge-guides.ts",
+    "Audit/SEO-MASTER/SEO-15/SEMANTIC-ENTITY-GRAPH.json"
+  ],
+  "entities": [
+    {
+      "id": "org",
+      "type": "Organization",
+      "schemaId": "https://brightai.live/#organization",
+      "name": "مؤسسة مُشرقة BRIGHT AI",
+      "canonicalUrl": "https://brightai.live/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/organization.ts"
+    },
+    {
+      "id": "brand",
+      "type": "Brand",
+      "schemaId": "https://brightai.live/#brand",
+      "name": "BRIGHT AI",
+      "alternateName": [
+        "BRIGHTAI"
+      ],
+      "canonicalUrl": "https://brightai.live/",
+      "confidence": "VERIFIED_OWNER_DOCUMENT",
+      "evidence": "src/data/entity-identity.ts"
+    },
+    {
+      "id": "website",
+      "type": "WebSite",
+      "schemaId": "https://brightai.live/#website",
+      "name": "BRIGHTAI",
+      "canonicalUrl": "https://brightai.live/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/layouts/BaseLayout.astro"
+    },
+    {
+      "id": "aigas",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/#aigas",
+      "name": "AIGAS",
+      "alternateName": [
+        "AIGAS Suite",
+        "منظومة AIGAS"
+      ],
+      "canonicalUrl": "https://brightai.live/products/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "kernel",
+      "type": "shared_governance_layer",
+      "name": "AIGAS Kernel",
+      "canonicalUrl": "https://brightai.live/kernel/",
+      "boundary": "طبقة حوكمة مشتركة وهيئة غير قابلة للبيع المنفصل؛ ليست منتجًا سادسًا",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/commercial-offer.mjs; src/pages/kernel.astro"
+    },
+    {
+      "id": "firewall",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/products/firewall/#software",
+      "name": "AIGAS Firewall",
+      "alternateName": [
+        "جدار حماية الذكاء الاصطناعي"
+      ],
+      "canonicalUrl": "https://brightai.live/products/firewall/",
+      "isPartOf": "aigas",
+      "provider": "org",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "risk-engine",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/products/risk-engine/#software",
+      "name": "AIGAS Risk Engine",
+      "alternateName": [
+        "إدارة مخاطر الذكاء الاصطناعي"
+      ],
+      "canonicalUrl": "https://brightai.live/products/risk-engine/",
+      "isPartOf": "aigas",
+      "provider": "org",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "human-gate",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/products/human-gate/#software",
+      "name": "AIGAS Human Gate",
+      "alternateName": [
+        "الإشراف البشري والموافقات"
+      ],
+      "canonicalUrl": "https://brightai.live/products/human-gate/",
+      "isPartOf": "aigas",
+      "provider": "org",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "ledger",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/products/ledger/#software",
+      "name": "AIGAS Ledger",
+      "alternateName": [
+        "سجل تدقيق الذكاء الاصطناعي"
+      ],
+      "canonicalUrl": "https://brightai.live/products/ledger/",
+      "isPartOf": "aigas",
+      "provider": "org",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "secure-chat",
+      "type": "SoftwareApplication",
+      "schemaId": "https://brightai.live/products/secure-chat/#software",
+      "name": "AIGAS Secure Chat",
+      "alternateName": [
+        "محادثات الذكاء الاصطناعي المؤسسية"
+      ],
+      "canonicalUrl": "https://brightai.live/products/secure-chat/",
+      "isPartOf": "aigas",
+      "provider": "org",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/product-entities.ts"
+    },
+    {
+      "id": "authors",
+      "type": "CollectionPage",
+      "name": "الناشر والمساهمون",
+      "canonicalUrl": "https://brightai.live/authors/",
+      "status": "no verified person or reviewer identity",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/pages/authors/index.astro"
+    },
+    {
+      "id": "hub-governance",
+      "type": "KnowledgeHub",
+      "canonicalUrl": "https://brightai.live/docs/topics/ai-governance/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/knowledge-hubs.ts"
+    },
+    {
+      "id": "hub-risk",
+      "type": "KnowledgeHub",
+      "canonicalUrl": "https://brightai.live/docs/topics/ai-risk/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/knowledge-hubs.ts"
+    },
+    {
+      "id": "hub-data-security",
+      "type": "KnowledgeHub",
+      "canonicalUrl": "https://brightai.live/docs/topics/ai-data-security/",
+      "confidence": "VERIFIED_PRODUCT_IMPLEMENTATION",
+      "evidence": "src/data/knowledge-hubs.ts"
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "org",
+      "predicate": "brand",
+      "object": "brand",
+      "kind": "schema",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "subject": "website",
+      "predicate": "publisher",
+      "object": "org",
+      "kind": "schema",
+      "source": "src/layouts/BaseLayout.astro"
+    },
+    {
+      "subject": "website",
+      "predicate": "about",
+      "object": "brand",
+      "kind": "schema",
+      "source": "src/layouts/BaseLayout.astro"
+    },
+    {
+      "subject": "org",
+      "predicate": "hasPart",
+      "objects": [
+        "firewall",
+        "risk-engine",
+        "human-gate",
+        "ledger",
+        "secure-chat"
+      ],
+      "kind": "schema",
+      "source": "src/data/organization.ts"
+    },
+    {
+      "subject": "aigas",
+      "predicate": "provider",
+      "object": "org",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "firewall",
+      "predicate": "isPartOf",
+      "object": "aigas",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "risk-engine",
+      "predicate": "isPartOf",
+      "object": "aigas",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "human-gate",
+      "predicate": "isPartOf",
+      "object": "aigas",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "ledger",
+      "predicate": "isPartOf",
+      "object": "aigas",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "secure-chat",
+      "predicate": "isPartOf",
+      "object": "aigas",
+      "kind": "schema",
+      "source": "src/data/product-entities.ts"
+    },
+    {
+      "subject": "authors",
+      "predicate": "authorPageState",
+      "object": "no verified person",
+      "kind": "editorial",
+      "source": "src/pages/authors/[author].astro"
+    }
+  ],
+  "disallowedClaims": [
+    "sameAs",
+    "legalName",
+    "address",
+    "taxID",
+    "hasCredential",
+    "foundingDate",
+    "numberOfEmployees",
+    "aggregateRating",
+    "award"
+  ],
+  "boundaries": [
+    "AIGAS Kernel is a shared governance layer, not a sixth product or separately licensed item.",
+    "No certification, customer, credential or external profile is claimed for any entity.",
+    "All five product SoftwareApplication nodes link isPartOf AIGAS and provider Organization."
+  ],
+  "caveat": "Creating JSON-LD does not guarantee Google Knowledge Graph inclusion."
+}

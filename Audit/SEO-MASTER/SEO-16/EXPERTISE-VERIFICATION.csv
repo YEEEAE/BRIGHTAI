@@ -1,0 +1,7 @@
+credential_id,credential_name,credential_type,issuer,holder,status,publication_consent,evidence
+"Q-001","AIGP","Artificial Intelligence Governance Professional","Owner-provided; issuer to verify (IAPP)","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"
+"Q-002","ISO/IEC 42001 Lead Implementer","Lead Implementer training/certificate","Issuer to verify","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"
+"Q-003","ISO/IEC 42001 Lead Auditor","Lead Auditor training/certificate","Issuer to verify","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"
+"Q-004","TAISE","Owner-provided acronym; unexpanded","Issuer to verify","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"
+"Q-005","CompTIA SecAI+","CompTIA AI security certification","CompTIA to verify","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"
+"Q-006","CRAGE","Owner-provided acronym; unexpanded","Issuer to verify","Owner (personal, not the organization)","NOT_VERIFIED","NOT_PUBLISHED","Owner brief"

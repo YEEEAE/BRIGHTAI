@@ -1,0 +1,8 @@
+id,reference,claim_state,evidence,classification,result
+"S-001","ISO/IEC 42001","Organization does NOT assert certification","Guide explains standard; no org certificate","NOT_A_CERTIFICATE","PASS_NO_CLAIM"
+"S-002","ISO/IEC 23894","Reference framework discussed in guides about risk","No org certification","NOT_A_CERTIFICATE","PASS_NO_CLAIM"
+"S-003","ISO/IEC 27001","No org claim","Referenced only as context","NOT_A_CERTIFICATE","PASS_NO_CLAIM"
+"S-004","AIGP / Lead Implementer / Lead Auditor / TAISE / SecAI+ / CRAGE","Personal credentials not published; not attributable to org/product","NOT PUBLISHED","PERSONAL_CREDENTIAL","PASS_NO_CLAIM"
+"S-005","NIST AI RMF","Voluntary framework; no org alignment claim as certificate","Guide states it is voluntary","FRAMEWORK_VOLUNTARY","PASS_NO_CLAIM"
+"S-006","NCA / PDPL / SDAIA","Regulatory references in educational copy; no compliance claim","Trust page disclaims","REGULATORY_REFERENCE","PASS_NO_CLAIM"
+"S-007","Product support for controls","Boundary copy says tool supports a control; no certification","Product pages","PRODUCT_SUPPORT","PASS_NO_CLAIM"

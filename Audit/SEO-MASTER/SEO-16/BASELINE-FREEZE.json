@@ -1,0 +1,54 @@
+{
+  "phase": "SEO-16",
+  "head": "2b6c5aadbf0c5497569f4b8cf21ac385de2bd19c",
+  "asOf": "2026-12-28",
+  "method": "Clean HEAD build + seo:verify loopback + test:seo + on-page gate + internal link gate + brand/claim gates; browser responsive on modified pages.",
+  "baseline": {
+    "routes": 84,
+    "served200": 84,
+    "sitemap": 84,
+    "robots": 12,
+    "links": 1212,
+    "redirects": 511,
+    "gone": 7,
+    "products": 5,
+    "blocking": 0,
+    "seoTests": 61,
+    "protectedKeywords": 29,
+    "pillars": 3,
+    "clusters": 18,
+    "editorialWarnings": 5
+  },
+  "after": {
+    "routes": 84,
+    "served200": 84,
+    "sitemap": 84,
+    "links": 1216,
+    "redirects": 511,
+    "gone": 7,
+    "products": 5,
+    "blocking": 0,
+    "seoTests": 68,
+    "protectedKeywords": 29,
+    "onpageBlocking": 0,
+    "onpageWarnings": 2
+  },
+  "deltas": [
+    "+4 contextual internal links from the new about/trust identity sections",
+    "+7 SEO tests (4 brand-consistency + 3 claim-integrity)",
+    "Organization schema adds Brand node, brand ref and knowsAbout; no unverified field added",
+    "no protected title/description/H1/canonical/redirect changed"
+  ],
+  "preserved": [
+    "HTML metadata", "JSON-LD entity ids", "author relationships", "product claims",
+    "trust pages", "internal graph", "ranking protection"
+  ],
+  "evidence": [
+    "evidence/01-test-seo.log",
+    "evidence/02-security-smoke.log",
+    "evidence/03-accessibility-smoke.log",
+    "evidence/04-measurement-privacy.log",
+    "evidence/05-product-marketing-acceptance.log",
+    "evidence/06-product-search-journey.log"
+  ]
+}

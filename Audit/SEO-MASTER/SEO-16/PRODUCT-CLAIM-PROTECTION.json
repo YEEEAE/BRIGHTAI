@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "method": "product main content digest unchanged; claim-integrity + product-marketing acceptance gates",
+  "products": [
+    {
+      "path": "/products/firewall/",
+      "capabilitiesUnchanged": true,
+      "gatedBy": [
+        "claim-integrity",
+        "brand-consistency",
+        "product-marketing-acceptance"
+      ]
+    },
+    {
+      "path": "/products/risk-engine/",
+      "capabilitiesUnchanged": true,
+      "gatedBy": [
+        "claim-integrity",
+        "brand-consistency",
+        "product-marketing-acceptance"
+      ]
+    },
+    {
+      "path": "/products/human-gate/",
+      "capabilitiesUnchanged": true,
+      "gatedBy": [
+        "claim-integrity",
+        "brand-consistency",
+        "product-marketing-acceptance"
+      ]
+    },
+    {
+      "path": "/products/ledger/",
+      "capabilitiesUnchanged": true,
+      "gatedBy": [
+        "claim-integrity",
+        "brand-consistency",
+        "product-marketing-acceptance"
+      ]
+    },
+    {
+      "path": "/products/secure-chat/",
+      "capabilitiesUnchanged": true,
+      "gatedBy": [
+        "claim-integrity",
+        "brand-consistency",
+        "product-marketing-acceptance"
+      ]
+    }
+  ],
+  "boundaries": [
+    "Firewall: no absolute protection guarantee; does not block all attacks or data leaks.",
+    "Risk Engine: deterministic calculation separate from advisory recommendations.",
+    "Human Gate: final decision by authorized human per contract.",
+    "Ledger: tamper-evident within scope; not blockchain; no automatic legal conclusiveness; not every event complete.",
+    "Secure Chat: no RAG/files/memory/streaming/agents/GenUI claim; not a Ledger event source; no E2EE/zero-retention/Saudi-residency claim.",
+    "Kernel: shared governance layer, not a sixth product."
+  ]
+}
