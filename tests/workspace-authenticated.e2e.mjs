@@ -377,6 +377,14 @@ try {
   assert.equal(commandResults.receipt.body.resource_id, commandResults.first.body.asset.id);
   assert.equal(commandResults.conflict.status, 409);
 
+  if (process.env.GD19_DESKTOP_EVIDENCE_DIR) {
+    const { auditDesktopWorkspace } = await import('./helpers/desktop-workspace.mjs');
+    await auditDesktopWorkspace(googleContext, newInstance, process.env.GD19_DESKTOP_EVIDENCE_DIR, {
+      baseline: process.env.GD19_DESKTOP_BASELINE === 'true',
+    });
+    console.log('PASS GD19 desktop browser matrix and seven keyboard story cycles');
+  }
+
   async function openStory(page, id) {
     const story = page.locator(`[data-governance-scenario="${id}"]`);
     await story.locator('summary').click();

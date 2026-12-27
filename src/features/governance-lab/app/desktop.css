@@ -1,0 +1,81 @@
+.lab-desktop-jump {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  body .lab-app {
+    --sidebar-w: clamp(12rem, 16.2vw, 15.5rem);
+    --lab-sticky-inset: calc(var(--lab-topbar-height, 65px) + 1rem);
+  }
+
+  .lab-app .lab-app-main {
+    max-inline-size: 108rem;
+    padding-inline: clamp(1.125rem, 2vw, 2rem);
+  }
+
+  .lab-app .lab-app-top {
+    backdrop-filter: none;
+  }
+
+  .lab-app .lab-app-main :is([id], [tabindex], :focus-visible) {
+    scroll-margin-block-start: var(--lab-sticky-inset);
+  }
+
+  .lab-desktop-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .5rem 1rem;
+    padding: .5rem .875rem;
+    margin-block-end: .75rem;
+    border: 1px solid var(--workbench-panel-line);
+    border-radius: var(--aigas-radius-md);
+    background: var(--workbench-surface);
+  }
+
+  .lab-desktop-guide [data-governance-stories] {
+    flex: 1 1 24rem;
+    min-inline-size: 0;
+    padding-block: 0;
+  }
+
+  .lab-desktop-guide h2 {
+    font-size: var(--aigas-text-title-md-size, 1rem);
+    margin-block: .25rem;
+  }
+
+  .lab-desktop-guide summary {
+    padding-block: .375rem;
+  }
+
+  .lab-desktop-jump {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    gap: .5rem;
+    color: var(--aigas-primary);
+  }
+
+  .lab-app .fwi-inspector-slot,
+  .lab-app .risk-inspector,
+  .lab-app #human-gate :is(.hg-insp, .hg-ta-detail) {
+    inset-block-start: var(--lab-sticky-inset);
+  }
+
+  .lab-app .fwi-inspector-slot {
+    max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
+  }
+
+  #ledger .ledger-live .lab-split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  #ledger .ledger-side {
+    position: sticky;
+    inset-block-start: var(--lab-sticky-inset);
+    max-block-size: calc(100dvh - var(--lab-sticky-inset) - 1rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}

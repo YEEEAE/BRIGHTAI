@@ -1124,6 +1124,15 @@ function mountNavigation(shell: HTMLElement) {
   const drawer = shell.querySelector<HTMLDialogElement>('#lab-drawer')!;
   const close = rail.querySelector<HTMLButtonElement>('.lab-close')!;
   const compact = matchMedia('(max-width: 999px)');
+  const topbar = shell.querySelector<HTMLElement>('.lab-app-top')!;
+  const measureTopbar = () => {
+    const height = compact.matches ? 0 : Math.ceil(topbar.getBoundingClientRect().height);
+    shell.style.setProperty('--lab-topbar-height', `${height}px`);
+  };
+  const topbarObserver = new ResizeObserver(measureTopbar);
+  topbarObserver.observe(topbar);
+  window.addEventListener('pagehide', () => topbarObserver.disconnect());
+  window.addEventListener('pageshow', () => topbarObserver.observe(topbar));
   let collapsed = false;
   function sync() {
     const mobile = compact.matches;
@@ -1141,6 +1150,7 @@ function mountNavigation(shell: HTMLElement) {
     toggle.setAttribute('aria-controls', mobile ? drawer.id : rail.id);
     if (mobile) toggle.setAttribute('aria-haspopup', 'dialog');
     else toggle.removeAttribute('aria-haspopup');
+    measureTopbar();
 
     if (focusInRail) {
       const target = mobile || rail.hidden ? toggle

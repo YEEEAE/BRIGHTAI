@@ -29,6 +29,7 @@ import '../../../styles/trial-lab.css';
 import '../../../styles/lab-app.css';
 import '../../../styles/workbench-excellence.css';
 import '../../../styles/aigas/index.css';
+import './desktop.css';
 
 const { section = null, assetId = null } = Astro.props;
 const loadingShapes = {
@@ -121,7 +122,7 @@ const navIcons: Record<string, string> = {
   <div class="lab-app-body">
     <header class="lab-app-top">
       <button hidden type="button" class="lab-toggle" aria-controls="lab-navigation" aria-expanded="true">☰ القائمة</button>
-      <p class="lab-app-breadcrumb"><a href={labOverviewPath}>مساحة العمل</a><span aria-hidden="true">/</span><b>{current?.name ?? 'نظرة عامة'}</b></p>
+      <nav class="lab-app-breadcrumb" aria-label="مسار الصفحة"><a href={labOverviewPath}>مساحة العمل</a><span aria-hidden="true">/</span><b aria-current="page">{current?.name ?? 'نظرة عامة'}</b></nav>
       <div class="lab-app-top-actions">
         <span class="lab-app-chip" data-lab-connection>جارٍ التحقق من الاتصال</span>
         <span class="lab-app-chip" data-lab-provider hidden>المزوّد غير متحقق</span>
@@ -170,7 +171,10 @@ const navIcons: Record<string, string> = {
       </section>
 
       <div class="lab-app-workspace" data-lab-workspace hidden>
-        {current && <GovernanceScenarios product={current.slug as keyof typeof governanceProducts} inWorkspace />}
+        {current && <div class="lab-desktop-guide">
+          <GovernanceScenarios product={current.slug as keyof typeof governanceProducts} inWorkspace />
+          <a class="lab-desktop-jump" href="#lab-product-start">انتقل إلى أدوات المنتج <span aria-hidden="true">↓</span></a>
+        </div>}
         <details class="lab-period-details" open={!section}>
           <summary>تفاصيل إتاحة المساحة</summary>
           <div class="lab-app-lifecycle" aria-label="دورة حياة التجربة">
@@ -185,12 +189,14 @@ const navIcons: Record<string, string> = {
           </div>
         </div>
         </details>
+        {section && <div id="lab-product-start" tabindex="-1">
         {section === 'firewall' && <FirewallWorkspace />}
         {section === 'risk-engine' && <RiskWorkspace />}
         {section === 'human-gate' && <HumanGateWorkspace />}
         {section === 'ledger' && <LedgerWorkspace />}
         {section === 'secure-chat' && <SecureChatWorkspace />}
         {section === 'kernel' && <KernelWorkspace embedded />}
+        </div>}
         {section && <CapabilityPanel section={section} />}
         {!section && (
           <section class="lab-overview" aria-label="نظرة عامة على مساحة العمل">

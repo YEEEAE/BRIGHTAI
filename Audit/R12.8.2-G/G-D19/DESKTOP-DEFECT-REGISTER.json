@@ -1,0 +1,11 @@
+{
+  "baselineRevision": "5dbfb1fa09aed4e20026608f46e804a6c5251c6b",
+  "evidence": "DESKTOP-BASELINE.json",
+  "defects": [
+    {"id":"D19-01","observation":"At 1024px the navigation rail occupies 248px and the workspace body is 716px wide. At 2560px the workspace body remains 1260px wide despite 2312px available to the page body.","expected":"Use adaptive rail and content proportions for desktop widths."},
+    {"id":"D19-02","observation":"Desktop topbar is 65px high. Firewall, Risk and Human Gate sticky inspectors are anchored 12–16px from the viewport edge and can sit behind the bar; in-page link targets have no shared inset.","expected":"Keep sticky inspectors and focused or linked targets below the actual topbar."},
+    {"id":"D19-03","observation":"Collapsed story lists occupy 135–199px before the primary product controls, with no workspace bypass inside the authorized surface.","expected":"Keep a compact optional guide and a keyboard-accessible direct entry to the workspace."},
+    {"id":"D19-04","observation":"Firewall lays out the editor beside the queue while its result follows both on a separate row, even when the desktop canvas can hold editor and decision together.","expected":"Compare the selected request and result side by side when the available product column fits both."},
+    {"id":"D19-05","observation":"The selected Ledger context is rendered after up to ten event rows in the list column; its adjacent desktop column contains only integrity and export controls.","expected":"Keep the event list and its selected context visibly related in the existing two-column surface."}
+  ]
+}
