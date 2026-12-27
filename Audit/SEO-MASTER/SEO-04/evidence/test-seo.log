@@ -1,0 +1,167 @@
+
+> brightai-monorepo@2.0.0 test:seo
+> npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/seo-url-governance.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs
+
+
+> brightai-monorepo@2.0.0 build
+> astro build
+
+15:29:46 [@astrojs/node] Enabling sessions with filesystem storage
+15:29:46 [types] Generated 47ms
+15:29:46 [build] output: "server"
+15:29:46 [build] mode: "server"
+15:29:46 [build] directory: /Users/yzydalshmry/Desktop/BRIGHTAI/dist/
+15:29:46 [build] adapter: @astrojs/node
+15:29:46 [build] Collecting build info...
+15:29:46 [build] ✓ Completed in 137ms.
+15:29:46 [build] Building server entrypoints...
+15:29:47 [vite] ✓ built in 641ms
+15:29:47 [vite] ✓ built in 327ms
+15:29:47 [vite] ✓ built in 210ms
+
+ prerendering static routes 
+15:29:47   ├─ /404.html (+39ms) 
+15:29:47   ├─ /about/index.html (+5ms) 
+15:29:47   ├─ /authors/brightai-team/index.html (+5ms) 
+15:29:47   ├─ /authors/yazeed-alshareef/index.html (+7ms) 
+15:29:47   ├─ /authors/index.html (+2ms) 
+15:29:47   ├─ /compliance/index.html (+2ms) 
+15:29:47   ├─ /contact/index.html (+2ms) 
+15:29:47   ├─ /data-handling/index.html (+2ms) 
+15:29:47   ├─ /docs/api-contract/index.html (+32ms) 
+15:29:47   ├─ /docs/design-system/index.html (+7ms) 
+15:29:47   ├─ /docs/openapi.json (+12ms) 
+15:29:47   ├─ /docs/topics/ai-governance/index.html (+3ms) 
+15:29:47   ├─ /docs/topics/ai-risk/index.html (+1ms) 
+15:29:47   ├─ /docs/topics/ai-data-security/index.html (+1ms) 
+15:29:47   ├─ /docs/index.html (+54ms) 
+15:29:47   ├─ /governance-lab/input-policy/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/output-review/index.html (+2ms) 
+15:29:47   ├─ /governance-lab/risk-matrix/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/risk-treatment/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/approval-review/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/approval-information/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/evidence-verification/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/evidence-export/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/chat-request-review/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/chat-response-review/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/workspace-access/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/policy-versioning/index.html (+1ms) 
+15:29:47   ├─ /governance-lab/index.html (+1ms) 
+15:29:47   ├─ /kernel/index.html (+2ms) 
+15:29:47   ├─ /knowledge/ai-governance-saudi/index.html (+2ms) 
+15:29:47   ├─ /knowledge/ai-risk-assessment/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-use-policy-employees/index.html (+1ms) 
+15:29:47   ├─ /knowledge/iso-42001-saudi/index.html (+1ms) 
+15:29:47   ├─ /knowledge/pdpl-and-ai/index.html (+1ms) 
+15:29:47   ├─ /knowledge/prompt-injection/index.html (+1ms) 
+15:29:47   ├─ /knowledge/protect-company-data-chatgpt/index.html (+1ms) 
+15:29:47   ├─ /knowledge/saudi-ai-ethics-principles/index.html (+2ms) 
+15:29:47   ├─ /knowledge/saudi-ai-law-binding-vs-guidance/index.html (+1ms) 
+15:29:47   ├─ /knowledge/sdaia-ai-adoption-framework/index.html (+2ms) 
+15:29:47   ├─ /knowledge/sdaia-ai-ethics-self-assessment/index.html (+1ms) 
+15:29:47   ├─ /knowledge/sdaia-generative-ai-guidelines/index.html (+1ms) 
+15:29:47   ├─ /knowledge/shadow-ai-detection/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-hallucinations-controls/index.html (+1ms) 
+15:29:47   ├─ /knowledge/deepfake-policy-organizations/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-inventory-register/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-employee-training/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-vendor-assessment/index.html (+1ms) 
+15:29:47   ├─ /knowledge/data-classification-for-ai/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-governance-committee-raci/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-impact-assessment/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-audit-trail/index.html (+1ms) 
+15:29:47   ├─ /knowledge/saudi-ai-regulators-map/index.html (+1ms) 
+15:29:47   ├─ /knowledge/choose-ai-governance-platform/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-cybersecurity-nca/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-governance-financial-sector/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-governance-healthcare/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-bias-fairness/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-contract-clauses/index.html (+1ms) 
+15:29:47   ├─ /knowledge/data-breach-72-hours-ai/index.html (+1ms) 
+15:29:47   ├─ /knowledge/ai-data-residency-saudi/index.html (+2ms) 
+15:29:47   ├─ /knowledge/data-governance-vs-ai-governance/index.html (+1ms) 
+15:29:47   ├─ /knowledge/nist-ai-rmf-saudi/index.html (+1ms) 
+15:29:47   ├─ /pillars/safety/index.html (+1ms) 
+15:29:47   ├─ /pillars/transparency/index.html (+1ms) 
+15:29:47   ├─ /pillars/privacy/index.html (+1ms) 
+15:29:47   ├─ /pricing/index.html (+6ms) 
+15:29:47   ├─ /privacy/index.html (+2ms) 
+15:29:47   ├─ /products/firewall/index.html (+3ms) 
+15:29:47   ├─ /products/human-gate/index.html (+2ms) 
+15:29:47   ├─ /products/ledger/index.html (+4ms) 
+15:29:47   ├─ /products/risk-engine/index.html (+2ms) 
+15:29:47   ├─ /products/secure-chat/index.html (+2ms) 
+15:29:47   ├─ /products/index.html (+2ms) 
+15:29:47   ├─ /request-access/index.html (+1ms) 
+15:29:47   ├─ /resources/ai-use-policy/index.html (+1ms) 
+15:29:47   ├─ /resources/ai-risk-register/index.html (+1ms) 
+15:29:47   ├─ /resources/responsibility-evidence-matrix/index.html (+1ms) 
+15:29:47   ├─ /resources/index.html (+1ms) 
+15:29:47   ├─ /services/index.html (+1ms) 
+15:29:47   ├─ /solutions/government/index.html (+1ms) 
+15:29:47   ├─ /solutions/finance/index.html (+1ms) 
+15:29:47   ├─ /solutions/healthcare/index.html (+1ms) 
+15:29:47   ├─ /solutions/enterprise/index.html (+1ms) 
+15:29:47   ├─ /solutions/manufacturing/index.html (+1ms) 
+15:29:47   ├─ /solutions/index.html (+2ms) 
+15:29:47   ├─ /terms/index.html (+1ms) 
+15:29:47   ├─ /trust/index.html (+1ms) 
+15:29:47   ├─ /index.html (+2ms) 
+15:29:47 ✓ Completed in 295ms.
+
+15:29:47 [build] Rearranging server assets...
+15:29:47 [build] ✓ Completed in 1.55s.
+15:29:47 [@astrojs/sitemap] `sitemap-index.xml` created at `dist/client`
+15:29:48 [brightai-seo-coverage] PASS: 83 public pages in sitemap and llms.txt (0 server-rendered); HTML aliases covered
+15:29:48 [brightai-build-version] version.json: 200258d9a524
+15:29:48 [build] Server built in 1.86s
+15:29:48 [build] Complete!
+(node:9697) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ No fixed modified date or access-to-modified fallback (1.393208ms)
+✔ Only documented substantive edits emit dateModified; original publication stays (0.077584ms)
+✔ Pending, missing scope/evidence and stale version cannot appear as approved (0.213709ms)
+✔ First publication can be reviewed without inventing a modification; WebPage owns reviewedBy (0.122375ms)
+✔ One publisher identity without invented legal or social claims (0.50575ms)
+✔ valid indexable and excluded HTML are both checked (1.95175ms)
+✔ an accidental empty Markdown artifact fails (0.760375ms)
+✔ ambiguous indexing directives fail (0.9325ms)
+✔ Googlebot-specific exclusion cannot silently override an indexable page (0.157625ms)
+✔ missing metadata fails even on noindex pages (0.161292ms)
+✔ shared public path policy excludes private, demo and error surfaces (0.231209ms)
+✔ discovery rejects empty URLs, titles and descriptions and private routes (0.266625ms)
+✔ every indexable built page declares exactly one non-empty H1 (1.761208ms)
+✔ high-intent pages carry their Arabic query in the H1 (0.277291ms)
+✔ product, product index and sector pages expose a visible FAQPage with answers (0.482ms)
+✔ publisher entity advertises a supported service area without unverified legal claims (0.090541ms)
+✔ every public alias returns the same 301 destination and preserves the query for GET and HEAD (6.790625ms)
+✔ legacy search and GSC sector URLs resolve to their current equivalents (0.121833ms)
+✔ the reported aliases match in raw and encoded URL path forms (0.078333ms)
+✔ unsupported methods and unknown paths do not receive public redirects (0.047708ms)
+✔ known case variants use the official public URL without losing context (0.137291ms)
+✔ lab aliases normalize in one hop and discard unrelated parameters (0.09ms)
+✔ workspace selectors survive canonical navigation without entering analytics (3.856625ms)
+✔ the real redirect manifest is an acyclic one-hop graph with safe internal targets (2.460917ms)
+✔ every redirect source and gone path stays out of the sitemap and the canonical registry (2.21025ms)
+✔ the five official product URLs are commercial canonical owners and Kernel stays shared (0.242292ms)
+✔ redirect graph validation rejects loops, chains, self redirects, missing targets, sitemap leaks and unbounded gone entries (0.231916ms)
+✔ legacy content recovery redirects stay one hop and preserve campaign queries for GET and HEAD (0.586167ms)
+✔ permanently removed pages return 410 for GET and HEAD and never redirect (0.102625ms)
+✔ parameter policy covers every functional and tracking parameter and bounds selectors (0.24875ms)
+✔ redirect resolution blocks external, protocol-relative and malformed paths (0.430917ms)
+▶ published sitemap contract on the production Node entry point
+  ✔ robots advertises a valid discovery tree and every URL is indexable, canonical and structured (108.790209ms)
+  ✔ legacy aliases return one permanent hop and preserve the query for GET and HEAD (337.956792ms)
+  ✔ public lab guides link to the authorized sign-in destination for each product (6.130791ms)
+  ✔ all lab entries require authentication and preserve the destination (12.470666ms)
+  ✔ explicit and unknown error URLs give a real 404 with custom, noindex HTML (10.702167ms)
+✔ published sitemap contract on the production Node entry point (731.847125ms)
+ℹ tests 36
+ℹ suites 1
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.760083

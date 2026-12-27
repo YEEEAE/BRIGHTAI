@@ -1,0 +1,38 @@
+label: secure chat db + t16
+startedAt: 2026-12-27T20:42:00.736Z
+finishedAt: new Date().toISOString()
+command: node --test --test-concurrency=1 tests/secure-chat-db.test.mjs tests/secure-chat-t16-db.test.mjs tests/secure-chat-t16-live-synthetic.test.mjs
+node: v22.23.5
+--- stdout ---
+TAP version 13
+# {"at":"2026-12-27T20:42:01.305Z","requestId":"ead29cc9-4992-41e9-b3e8-eb6ddd6ca036","deniedId":"9511bf3f-a396-4a2f-abb1-d97d584b0bbd","cancellationId":"739dd95d-feb6-493a-9f1e-0a2fe545de2c","providerStatus":"NOT_CALLED","usage":null,"conservativeQuotaCharge":4096,"result":"LOCAL_POLICY_ONLY_PASS"}
+# Subtest: Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime
+ok 1 - Chat policy, durable metadata, refusal and conservative cancellation on restricted runtime
+  ---
+  duration_ms: 408.995042
+  type: 'test'
+  ...
+# Subtest: concurrent reservations are atomic per tenant
+ok 2 - concurrent reservations are atomic per tenant
+  ---
+  duration_ms: 325.74875
+  type: 'test'
+  ...
+# Subtest: real local synthetic completion carries model, tokens and correlation
+ok 3 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model
+  ---
+  duration_ms: 0.329375
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 1054.541958
+
+--- stderr ---
+EXIT_CODE=0

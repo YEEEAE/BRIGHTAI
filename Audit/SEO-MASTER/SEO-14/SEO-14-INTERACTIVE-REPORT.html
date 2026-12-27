@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO-14 — AI Secure Chat — تقرير تفاعلي</title>
+<style>
+:root{--bg:#0b0e08;--panel:#11160e;--edge:#2b3324;--accent:#d7ef8a;--text:#eef3e6;--muted:#b5c0a8;--warn:#ffcf7a;--bad:#ff9b8a;--ok:#9be29b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+main{max-width:1120px;margin:auto;padding:24px}header{border-bottom:1px solid var(--edge);padding-bottom:18px;margin-bottom:20px}
+h1{font-size:clamp(1.6rem,3.5vw,2.5rem);margin:0 0 8px}h2{margin-top:34px;border-top:1px solid var(--edge);padding-top:18px}h3{margin:0 0 8px}
+.kicker{color:var(--accent);font-weight:700}.lead{color:var(--muted);max-width:78ch}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border:1px solid var(--edge);background:var(--panel);padding:16px;border-radius:10px}.metric{font-size:1.7rem;font-weight:800;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem}th,td{border:1px solid var(--edge);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:#172013}code{background:#182014;padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--edge);font-weight:700;font-size:.82rem}
+.pass{color:var(--ok)}.partial{color:var(--warn)}.blocked{color:var(--bad)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}nav.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--edge);padding:9px 14px;border-radius:8px;cursor:pointer;min-height:44px}
+nav.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}[role=tabpanel][hidden]{display:none}
+a{color:var(--accent)}.note{color:var(--muted);font-size:.92rem}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">BRIGHT AI · SEO-14 · AI Secure Chat · Revision 1.0</p>
+<h1>تقرير سلطة البحث — AI Secure Chat وإغلاق المنتجات الخمسة</h1>
+<p class="lead">تنفيذ محلي فقط على HEAD <code>4e42315c08c7edeb6c57b3739e00373c35ec49a5</code>؛ لا commit ولا push ولا deploy. إغلاق محلي ليس اعتمادًا إنتاجيًا. PASS ≠ RELEASED.</p>
+<div class="grid">
+<div class="card"><h3>LOCAL_EXECUTION_GATE</h3><div class="metric pass">PASS</div></div>
+<div class="card"><h3>LOCAL_VERIFICATION</h3><div class="metric partial">PARTIAL</div><p class="note">اختبارا e2e قديمان موثقان</p></div>
+<div class="card"><h3>EXTERNAL_MEASUREMENT</h3><div class="metric partial">PARTIAL</div></div>
+<div class="card"><h3>EVIDENCE_INTEGRITY</h3><div class="metric pass">COMPLETE</div></div>
+</div>
+</header>
+<nav class="tabs" role="tablist" aria-label="أقسام التقرير">
+<button role="tab" aria-selected="true" aria-controls="t1" id="b1">Secure Chat</button>
+<button role="tab" aria-selected="false" aria-controls="t2" id="b2">النتائج</button>
+<button role="tab" aria-selected="false" aria-controls="t3" id="b3">المنتجات الخمسة</button>
+<button role="tab" aria-selected="false" aria-controls="t4" id="b4">القبول والأدلة</button>
+</nav>
+
+<section role="tabpanel" id="t1" aria-labelledby="b1">
+<h2>AI Secure Chat — الحدود والقدرات</h2>
+<div class="scroll"><table><thead><tr><th>المحور</th><th>النتيجة الموثقة</th><th>الدليل</th></tr></thead><tbody>
+<tr><td>التموضع</td><td>مساحة محادثة مؤسسية محكومة ضمن الهوية والصلاحيات والسياسة. ليست منشئ شات بوت ولا منصة RAG ولا بوابة AI عامة.</td><td>#positioning-boundaries</td></tr>
+<tr><td>محادثة متعددة الأدوار</td><td>مثبتة ضمن الجلسة: ≤12 دورًا، 24,000 حرف، إيصال HMAC 15 دقيقة. لا استعادة محادثات من الخادم.</td><td>service.mjs; context.mjs</td></tr>
+<tr><td>فحص المدخل</td><td>أساسي دائم (حجب أسرار + تنقيح بريد/هوية/هاتف/IBAN) + سياسة Kernel وقواعد Firewall (تعتمد على إعداد المؤسسة). ليس DLP شاملًا.</td><td>policy.mjs; integration.mjs</td></tr>
+<tr><td>فحص المخرج</td><td>إعادة فحص رد النموذج قبل العرض؛ تنقيح أو حجب؛ لا بث مباشر ولا عرض جزئي.</td><td>service.mjs</td></tr>
+<tr><td>الخصوصية</td><td>لا حفظ لنصوص المحادثات؛ بيانات طلب وصفية فقط. لا ادعاء 100% / صفر تسرب / صفر احتفاظ / E2EE / إقامة سعودية / عدم وصول المزود.</td><td>#privacy-boundaries; audit JSON</td></tr>
+<tr><td>المزوّد والنموذج</td><td>Groq عبر GROQ_MODEL دون افتراضي/تبديل؛ نافذة اصطناعية مؤقتة حتى 2027-03-31؛ فجوة توقيع المختص للنقل غير مسجلة؛ PROVIDER_PROMPT_PAYLOAD غير معتمد.</td><td>provider audit JSON</td></tr>
+<tr><td>Ledger</td><td>ليس مصدر أحداث Secure Chat؛ لا سلسلة لكل رسالة ولا تصدير محادثات؛ kernel.audit.recorded وصفي اختياري فقط.</td><td>ledger boundary JSON</td></tr>
+<tr><td>RAG/ملفات/ذاكرة/مشاركة/تصدير/بث/GenUI</td><td>غير مفعّلة؛ معلنة صراحة في جدول القدرات والصفحة.</td><td>capability matrix</td></tr>
+<tr><td>المحتوى</td><td>5038 → 6485 كلمة عربية في محدد القبول (+1447)، 12 FAQ ظاهرة ومطابقة لـFAQPage، 10 أقسام مرساة.</td><td>evidence/product-marketing-after.log</td></tr>
+</tbody></table></div>
+<p class="note">التفاصيل في <a href="SEO-14-SECURE-CHAT-AUTHORITY-REPORT.md">التقرير التفصيلي</a> و<code>SECURE-CHAT-*</code>.</p>
+</section>
+
+<section role="tabpanel" id="t2" aria-labelledby="b2" hidden>
+<h2>النتائج المقاسة محليًا</h2>
+<div class="grid">
+<div class="card"><h3>كلمات دليل Secure Chat</h3><div class="metric">6485</div><p class="note">قبل: 5038 (+1447)</p></div>
+<div class="card"><h3>Contextual Authority</h3><div class="metric">4.4403%</div><p class="note">قبل: 2.6499% (+1.7904 نقطة)</p></div>
+<div class="card"><h3>Sources / Anchors</h3><div class="metric">22 / 19</div><p class="note">قبل: 17 / 12</p></div>
+<div class="card"><h3>صفحات / روابط / تحويلات</h3><div class="metric">84 / 1212 / 511</div><p class="note">قبل: 83 / 1192 / 509؛ 0 مانع</p></div>
+</div>
+<h3>GSC (sc-domain:brightai.live — نهاية 2026-12-24)</h3>
+<div class="scroll"><table><thead><tr><th>العنوان</th><th>7d</th><th>28d</th><th>90/180/365d</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>/products/secure-chat/</td><td>2 ظهور / 0 نقرة / 17.5</td><td>8 / 0 / 15.75</td><td>8 / 0 / 15.75</td><td>الإجماليات متطابقة عبر 28–365؛ لا اتجاه مستنتج. أبعاد الاستعلام/الدولة/الجهاز للصفحة = 0 صفوف (تعمية).</td></tr>
+<tr><td>/knowledge/protect-company-data-chatgpt/</td><td>1 / 0 / 34</td><td>9 / 44 / 12.82</td><td>9 / 45 / 12.78</td><td>«هل البيانات آمنة مع chatgpt» 4 نقرات/16 ظهورًا/16.13.</td></tr>
+<tr><td>الموقع كامل</td><td>2 / 213</td><td>18 / 1049</td><td>42 / 3195 (365d)</td><td>CTR 1.31%؛ GA4 403.</td></tr>
+</tbody></table></div>
+<p class="note">أحجام البحث/CPC/KD وBacklinks وGEO وCWV الميداني: UNKNOWN/BLOCKED ولا تُعامل صفرًا. OpenSEO يحتاج ~45 رصيدًا والمتبقي 19؛ websearch 402.</p>
+</section>
+
+<section role="tabpanel" id="t3" aria-labelledby="b3" hidden>
+<h2>إغلاق المنتجات الخمسة — SEO-10 إلى SEO-14</h2>
+<div class="scroll"><table><thead><tr><th>المنتج</th><th>المرحلة</th><th>الصفحة</th><th>Contextual %</th><th>مصادر</th><th>مراسي</th><th>أصل قابل للتنزيل</th></tr></thead><tbody>
+<tr><td>AIGAS Firewall</td><td>SEO-10</td><td><code>/products/firewall/</code></td><td>3.1632%</td><td>25</td><td>18</td><td>/resources/ai-use-policy/</td></tr>
+<tr><td>AIGAS Risk Engine</td><td>SEO-11</td><td><code>/products/risk-engine/</code></td><td>3.591%</td><td>27</td><td>14</td><td>/resources/ai-risk-register/</td></tr>
+<tr><td>AIGAS Human Gate</td><td>SEO-12</td><td><code>/products/human-gate/</code></td><td>4.0563%</td><td>23</td><td>21</td><td>/resources/human-review-checklist.md</td></tr>
+<tr><td>AIGAS Ledger</td><td>SEO-13</td><td><code>/products/ledger/</code></td><td>5.172%</td><td>27</td><td>19</td><td>/resources/ai-evidence-register-checklist.md</td></tr>
+<tr><td>AIGAS Secure Chat</td><td>SEO-14</td><td><code>/products/secure-chat/</code></td><td>4.4403%</td><td>22</td><td>19</td><td>/resources/secure-chat-evaluation/</td></tr>
+</tbody></table></div>
+<p class="note">محاكاة HTML ثابتة؛ لا تثبت ترتيب Google. المنتجات الأربعة الأخرى أبقت مصادرها ومراسيها وعمقها؛ تغيّر النسب إعادة توزيع PageRank. العنوان والوصف والـH1 والـCanonical للصفحات المحمية دون تغيير (29 كلمة محمية).</p>
+<p>الحدود: Secure Chat لا يملك Ledger ولا RAG ولا تحققًا أمنيًا مطلقًا؛ Ledger ليس blockchain؛ لا ادعاء امتثال أو إقامة.</p>
+</section>
+
+<section role="tabpanel" id="t4" aria-labelledby="b4" hidden>
+<h2>القبول والأدلة</h2>
+<p>51 معيارًا: 41 PASS، 8 PARTIAL، 2 BLOCKED.</p>
+<div class="scroll"><table><thead><tr><th>المعيار</th><th>الوصف</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>S14-01</td><td>مراجعة SEO-13</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-02</td><td>سلامة الأدلة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-03</td><td>خط أساس جديد</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-04</td><td>التحقق من القدرات</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-05</td><td>دقة ادعاءات الخصوصية</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-06</td><td>دقة النموذج والمزوّد</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-07</td><td>حدود تكامل Ledger</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-08</td><td>التموضع التجاري</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-09</td><td>حماية حدود المنتجات</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-10</td><td>البحث السعودي</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-11</td><td>GSC Baseline</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-12</td><td>حماية المحتوى عالي الأداء</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-13</td><td>تحليل المنافسين</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-14</td><td>Keyword Universe</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-15</td><td>Keyword Ownership</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-16</td><td>Ranking Protection</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-17</td><td>Topical Authority</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-18</td><td>تحسين صفحة المنتج</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-19</td><td>المحافظة على 5000 كلمة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-20</td><td>Conversation Lifecycle</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-21</td><td>Conversation Control Matrix</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-22</td><td>Enterprise AI Adoption</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-23</td><td>السياق التنظيمي</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-24</td><td>المحتوى القطاعي</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-25</td><td>تحسين السلطة الداخلية</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-26</td><td>قياس الأثر على المنتجات الخمسة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-27</td><td>إغلاق فجوات المحتوى</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-28</td><td>Linkable Assets</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-29</td><td>Backlink Intelligence</td><td><span class="pill blocked">BLOCKED</span></td></tr>
+<tr><td>S14-30</td><td>Backlink Opportunities</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-31</td><td>AEO</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-32</td><td>GEO</td><td><span class="pill blocked">BLOCKED</span></td></tr>
+<tr><td>S14-33</td><td>Citation Readiness</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-34</td><td>Entity SEO</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-35</td><td>Structured Data</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-36</td><td>E-E-A-T</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-37</td><td>CTR Readiness</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-38</td><td>Organic Conversion</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-39</td><td>Analytics Verification</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-40</td><td>Technical SEO</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-41</td><td>Design and Performance</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-42</td><td>Opportunity Prioritization</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-43</td><td>Authority Scorecard</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-44</td><td>التنفيذ الفعلي</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-45</td><td>اختبارات الانحدار</td><td><span class="pill partial">PARTIAL</span></td></tr>
+<tr><td>S14-46</td><td>سلامة فحص المدخلات والمخرجات</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-47</td><td>عزل المؤسسات والصلاحيات</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-48</td><td>حماية المحادثات والبيانات الخاصة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-49</td><td>إغلاق مراحل المنتجات الخمسة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-50</td><td>اكتمال المخرجات وسلامة الأدلة</td><td><span class="pill pass">PASS</span></td></tr>
+<tr><td>S14-51</td><td>التسليم إلى SEO-15</td><td><span class="pill pass">PASS</span></td></tr>
+</tbody></table></div>
+<h3>سلامة الأدلة</h3>
+<p>فهرس SHA-256 لكل ملف + بصمات ملفات المصدر + تصنيف التاريخ المفقود. اختبار <code>tests/evidence-index-integrity.test.mjs</code> يرفض ملفًا مفقودًا أو بصمة مختلفة أو قيمة تشبه سرًا.</p>
+<p class="note">اختباران e2e قديمان متعطلان موثقان في <code>LOCAL-BLOCKERS-REGISTER.json</code>؛ لم يُخفيا ولم يُعدّلا لإخفاء الفشل. الاختبارات القابلة للتشغيل المطلوبة نُفذت وحُفظت سجلاتها ورموز خروجها.</p>
+</section>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('[role=tab]')];
+for(const b of buttons){b.addEventListener('click',()=>{for(const x of buttons){const p=document.getElementById(x.getAttribute('aria-controls'));const on=x===b;x.setAttribute('aria-selected',String(on));p.hidden=!on;}});}
+</script>
+</body>
+</html>

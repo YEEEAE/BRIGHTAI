@@ -298,6 +298,10 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     description: "نزّل مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي، وعيّن من ينفذ ومن يعتمد، وحدّد الدليل اللازم لإغلاق كل ضابط ومتى يُراجع.",
     next: { href: "/governance-lab/approval-review/", label: "اختبر عمليًا فصل التنفيذ عن سلطة الاعتماد" },
   },
+  "/resources/secure-chat-evaluation/": {
+    description: "قائمة عربية لتقييم المحادثة المؤسسية الآمنة: الصلاحيات، تصنيف البيانات، فحص المدخل والمخرج، المزوّد والنقل، الاحتفاظ، السجلات، الحصص، العزل، والأدلة.",
+    next: { href: "/governance-lab/chat-request-review/", label: "طبّق قائمة التقييم على تمرين اصطناعي لمراجعة طلب المحادثة" },
+  },
   "/services/": {
     description: "حدّد نطاق استشارات حوكمة الذكاء الاصطناعي أو ورش BRIGHTAI بحسب احتياج المنشأة، من سياسة الاستخدام إلى تقييم المخاطر وتدريب الفريق.",
     next: { href: "/governance-lab/approval-review/", label: "اطّلع على تمرين فصل المهام لتحديد هدف الورشة" },

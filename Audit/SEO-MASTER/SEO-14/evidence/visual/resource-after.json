@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-12-27T20:45:08.273Z",
+  "origin": "http://127.0.0.1:55696",
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "pages": [
+    {
+      "path": "/resources/secure-chat-evaluation/",
+      "slug": "secure-chat-evaluation",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 9009,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 8052,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 6715,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 6282,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 6356,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 6361,
+          "direction": "rtl",
+          "h1": [
+            "قائمة تقييم المحادثة المؤسسية الآمنة"
+          ],
+          "sections": 6,
+          "mainWords": 1136,
+          "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    }
+  ]
+}

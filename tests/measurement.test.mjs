@@ -12,8 +12,10 @@ test('public contract rejects free text, unknown values, and every server succes
  assert.equal(publicEvent('inquiry_verified',{channel:'email',evidence_level:'server_committed'}),null);
  assert.equal(publicEvent('scenario_completed',{...valid,scenario_code:'guided-demo-v1',evidence_level:'server_committed'}),null);
  assert.equal(publicEvent('scenario_completed',{...valid,scenario_code:'PRIVATE',evidence_level:'demo_client'}),null);
- for(const name of ['ai-use-policy','ai-risk-register','responsibility-evidence-matrix']) assert.ok(publicEvent('template_download_requested',{asset_code:name,format:'csv'}));
- for(const name of ['product_engaged','product_demo_used','trial_cta_clicked','product_contact_clicked']) assert.ok(publicEvent(name,{product:'ledger'}),name);
+ for(const name of ['ai-use-policy','ai-risk-register','responsibility-evidence-matrix','secure-chat-evaluation']) assert.ok(publicEvent('template_download_requested',{asset_code:name,format:'csv'}),name);
+ for(const name of ['product_engaged','product_demo_used','trial_cta_clicked','product_contact_clicked']) {
+   for(const product of ['firewall','risk-engine','ledger','secure-chat']) assert.ok(publicEvent(name,{product}),`${name}:${product}`);
+ }
  assert.equal(publicEvent('product_demo_used',{product:'ledger',eventId:'PRIVATE'}),null);
 });
 test('a repeated logical event is sent once, separate actions remain countable, kill drops without replay',()=>{

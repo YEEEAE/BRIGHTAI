@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-27",
+  "hub": "Secure Enterprise AI Adoption",
+  "methodology": "Existing content reused first; no duplicate commercial page; subtopics map to owner pages and internal links; gaps tracked separately.",
+  "subtopics": [
+    {
+      "topic": "Enterprise AI Chat Foundations",
+      "keywords": "محادثة ذكاء اصطناعي مؤسسية / Enterprise Secure AI Chat",
+      "intent": "commercial",
+      "owner_page": "/products/secure-chat/",
+      "status": "CLOSED",
+      "implementation_evidence": "Product page hero + capability boundaries + FAQ",
+      "supporting_links": "/knowledge/protect-company-data-chatgpt/ | /resources/secure-chat-evaluation/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Employee AI Usage",
+      "keywords": "سياسة استخدام الذكاء الاصطناعي للموظفين / Employee AI Governance",
+      "intent": "informational-commercial",
+      "owner_page": "/knowledge/ai-use-policy-employees/ | /products/secure-chat/#enterprise-adoption",
+      "status": "CLOSED",
+      "implementation_evidence": "Existing policy guide + adoption section",
+      "supporting_links": "/resources/ai-use-policy/ | /products/secure-chat/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Corporate AI Data Protection",
+      "keywords": "حماية بيانات الشركات في الذكاء الاصطناعي",
+      "intent": "informational-commercial",
+      "owner_page": "/knowledge/protect-company-data-chatgpt/",
+      "status": "CLOSED",
+      "implementation_evidence": "High-performing guide protected; contextual institutional channel section added",
+      "supporting_links": "/products/secure-chat/#privacy-boundaries | /products/firewall/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Sensitive Data Handling",
+      "keywords": "البيانات الحساسة في المحادثات / Sensitive Data Protection for LLMs",
+      "intent": "informational",
+      "owner_page": "/knowledge/data-classification-for-ai/ | /products/secure-chat/#control-matrix",
+      "status": "CLOSED",
+      "implementation_evidence": "Classification guide + control matrix + baseline limits",
+      "supporting_links": "/knowledge/pdpl-and-ai/ | /knowledge/ai-use-policy-employees/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Input Governance",
+      "keywords": "فحص المدخلات / AI Chat Policy Enforcement",
+      "intent": "commercial-informational",
+      "owner_page": "/products/secure-chat/#conversation-lifecycle | /governance-lab/chat-request-review/",
+      "status": "CLOSED",
+      "implementation_evidence": "Lifecycle + lab guide + contextual link",
+      "supporting_links": "/products/firewall/ | /knowledge/prompt-injection/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Output Governance",
+      "keywords": "مراجعة الإجابات / Output review",
+      "intent": "commercial-informational",
+      "owner_page": "/products/secure-chat/#conversation-lifecycle | /governance-lab/chat-response-review/",
+      "status": "CLOSED",
+      "implementation_evidence": "Lifecycle + output check boundaries + lab guide",
+      "supporting_links": "/knowledge/ai-hallucinations-controls/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Model Access",
+      "keywords": "إدارة الوصول إلى النماذج / AI Model Access Management",
+      "intent": "commercial-informational",
+      "owner_page": "/products/secure-chat/#provider-boundary",
+      "status": "CLOSED",
+      "implementation_evidence": "Provider boundary section + audit JSON",
+      "supporting_links": "/knowledge/ai-vendor-assessment/ | /products/firewall/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Identity and Permissions",
+      "keywords": "إدارة صلاحيات الذكاء الاصطناعي / Enterprise AI Access Control",
+      "intent": "commercial-informational",
+      "owner_page": "/products/secure-chat/#conversation-lifecycle | /kernel/",
+      "status": "CLOSED",
+      "implementation_evidence": "Workflow start + Kernel ownership",
+      "supporting_links": "/governance-lab/workspace-access/ | /knowledge/ai-governance-committee-raci/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Tenant Isolation",
+      "keywords": "عزل المؤسسات / Tenant isolation",
+      "intent": "informational",
+      "owner_page": "/products/secure-chat/#control-matrix",
+      "status": "CLOSED",
+      "implementation_evidence": "Control matrix + DB tests evidence; page notes boundaries",
+      "supporting_links": "/knowledge/pdpl-and-ai/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Conversation Management",
+      "keywords": "إدارة المحادثات / Conversation management",
+      "intent": "informational",
+      "owner_page": "/products/secure-chat/#conversation-lifecycle",
+      "status": "CLOSED",
+      "implementation_evidence": "Lifecycle + FAQ (no saved transcripts)",
+      "supporting_links": "/governance-lab/chat-request-review/ | /governance-lab/chat-response-review/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "AI Usage Policies",
+      "keywords": "سياسات المحادثة المؤسسية / AI Usage Policy",
+      "intent": "informational-commercial",
+      "owner_page": "/products/secure-chat/#control-matrix | /resources/ai-use-policy/",
+      "status": "CLOSED",
+      "implementation_evidence": "Policy template + adoption section",
+      "supporting_links": "/knowledge/ai-use-policy-employees/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Provider Risk",
+      "keywords": "تقييم خصوصية مزود الذكاء الاصطناعي / Provider risk",
+      "intent": "informational",
+      "owner_page": "/products/secure-chat/#provider-boundary | /knowledge/ai-vendor-assessment/",
+      "status": "CLOSED",
+      "implementation_evidence": "Provider boundary + vendor assessment guide",
+      "supporting_links": "/knowledge/ai-data-residency-saudi/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Shadow AI",
+      "keywords": "Shadow AI / الاستخدام غير المصرح به",
+      "intent": "informational-commercial",
+      "owner_page": "/knowledge/shadow-ai-detection/ | /products/secure-chat/#enterprise-adoption",
+      "status": "PARTIAL",
+      "implementation_evidence": "Adoption section states product alone does not solve shadow AI; standalone gap deferred",
+      "supporting_links": "/knowledge/ai-use-policy-employees/ | /products/firewall/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "AI Adoption Strategy",
+      "keywords": "استخدام الذكاء الاصطناعي في الشركات / Enterprise AI Adoption",
+      "intent": "commercial-informational",
+      "owner_page": "/products/secure-chat/#enterprise-adoption",
+      "status": "CLOSED",
+      "implementation_evidence": "New adoption section; no duplicate pillar page",
+      "supporting_links": "/knowledge/ai-governance-saudi/ | /knowledge/sdaia-ai-adoption-framework/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Regulatory Context",
+      "keywords": "PDPL / SDAIA / NCA / ISO / NIST",
+      "intent": "informational",
+      "owner_page": "/products/secure-chat/#saudi-regulatory",
+      "status": "CLOSED",
+      "implementation_evidence": "Regulatory mapping table + CSV; no compliance claim",
+      "supporting_links": "/knowledge/pdpl-and-ai/ | /knowledge/ai-cybersecurity-nca/ | /knowledge/iso-42001-saudi/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Sector Applications",
+      "keywords": "قطاعات حكومية/مالية/صحية/تصنيع",
+      "intent": "informational-commercial",
+      "owner_page": "/products/secure-chat/#sector-use-cases",
+      "status": "CLOSED",
+      "implementation_evidence": "Sector use-case table with synthetic examples",
+      "supporting_links": "/solutions/government/ | /solutions/finance/ | /solutions/healthcare/ | /solutions/manufacturing/",
+      "external_ranking_claim": false
+    },
+    {
+      "topic": "Secure AI Evaluation",
+      "keywords": "تقييم منصة ذكاء اصطناعي آمنة / Secure AI Chat Evaluation",
+      "intent": "commercial-informational",
+      "owner_page": "/resources/secure-chat-evaluation/ | /products/secure-chat/#evaluation-checklist",
+      "status": "CLOSED",
+      "implementation_evidence": "New downloadable checklist + evaluation section + links",
+      "supporting_links": "/knowledge/choose-ai-governance-platform/",
+      "external_ranking_claim": false
+    }
+  ],
+  "deferredTopicalPillars": [
+    "Standalone \"how to choose secure AI chat platform\" pillar page",
+    "Shadow AI standalone pillar/content page",
+    "Per-sector deep secure-chat pages (avoid city/auto pages)"
+  ]
+}

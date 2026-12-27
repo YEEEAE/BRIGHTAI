@@ -1829,6 +1829,14 @@
       "destination": "/resources/responsibility-evidence-matrix/"
     },
     {
+      "source": "/resources/secure-chat-evaluation.html",
+      "destination": "/resources/secure-chat-evaluation/"
+    },
+    {
+      "source": "/resources/secure-chat-evaluation/index.html",
+      "destination": "/resources/secure-chat-evaluation/"
+    },
+    {
       "source": "/sales-deck/",
       "destination": "/products/"
     },

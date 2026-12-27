@@ -1,0 +1,10 @@
+﻿dependency,status,evidence,note
+"Google Search Console (sc-domain:brightai.live)","AVAILABLE / USED","google-seo MCP gsc_search_analytics; evidence/gsc-raw-2026-12-27.json","7/28/90/180/365 for page and guide; page query dims 0 rows"
+"GA4","BLOCKED (403)","Prior phase ga_list_properties 403 insufficient scopes; not re-enabled","No traffic/conversion claim"
+"OpenCode Web Search","BLOCKED (HTTP 402)","Current search attempt returned HTTP 402","No search/backlink discovery via websearch"
+"OpenSEO","BLOCKED (insufficient credits)","list_projects succeeded (Default); get_backlinks_overview/profile error: needs ~45 credits, 19 left","No credits purchased"
+"Keyword volume/CPC/KD providers (Ahrefs/Semrush/VibeSEO etc.)","NOT CONNECTED","No authenticated provider in environment","Volumes UNKNOWN; editorial intent only"
+"Generative AI engines (ChatGPT/Gemini/Perplexity/Copilot)","BLOCKED","No authenticated sessions/API","GEO NOT RUN; prepared prompts recorded"
+"Production deployment / recrawl","NOT AUTHORIZED / NOT RUN","Local-only constraint; no commit/push/deploy","Ranking/indexation effects unmeasured"
+"Field CWV / CrUX","BLOCKED","No API key/quota","Only lab performance budget verified"
+"Backlink APIs","BLOCKED","OpenSEO credits; no Ahrefs/Semrush","Referring domains UNKNOWN"

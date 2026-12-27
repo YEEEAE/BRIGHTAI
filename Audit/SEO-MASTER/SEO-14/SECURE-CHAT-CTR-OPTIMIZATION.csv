@@ -1,0 +1,7 @@
+﻿phrase_or_query,locale,current_usage,current_ctr_or_position,decision,reason,monitoring
+"Secure Enterprise AI Chat","en","Page content + capability/positioning sections","No query row for page (8 impressions total)","KEEP protected title/description/H1; content phrase supported","Low volume; no CTR evidence to justify title rewrite","Track post-deploy GSC impressions/CTR/position"
+"Governed AI Chat","en","Page content","No query row","KEEP protected metadata","No measured CTR; title protected by SEO-08/09 gate","Post-deploy GSC"
+"منصة ذكاء اصطناعي آمنة للشركات","ar","Content/positioning","No query row","KEEP protected title/description","Avoid unmeasured CTR rewrite; preserve protected baseline","Post-deploy GSC"
+"محادثة ذكاء اصطناعي مؤسسية","ar","Title + H1 + description (protected)","Page 8 impressions/0 clicks/pos 15.75 (365d)","KEEP","Protected baseline; low volume; no evidence-based alternative","7/28/90 GSC, query-to-page matrix"
+"أفضل منصة...","ar","Not used","N/A","REJECTED","Unsupported superlative; not allowed without evidence","N/A"
+"البيانات آمنة مع ChatGPT (guide)","ar","Guide H1/title protected","Guide query 4 clicks/16 impr/pos 16.13 (365d)","KEEP","High-performing educational query; no title/H1 change","Protect guide metrics"

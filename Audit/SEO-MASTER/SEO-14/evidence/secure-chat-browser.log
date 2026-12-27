@@ -1,0 +1,33 @@
+label: secure chat browser e2e
+startedAt: 2026-12-27T20:42:10.945Z
+finishedAt: new Date().toISOString()
+command: node tests/secure-chat-browser.e2e.mjs
+node: v22.23.5
+--- stdout ---
+--- stderr ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   "script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='"
+-   "script-src 'self'"
+  ]
+
+    at file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/secure-chat-browser.e2e.mjs:38:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    "script-src 'self' https://www.googletagmanager.com 'sha256-rXFghexfQr0YH3VpkNUqc0owijMnd5VBvAIUyE0QhrE=' 'sha256-HM/bXAlkHSBPZskZXuzq/Rdy5YIaDPpvI1xmiuS5Ws4=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='"
+  ],
+  expected: [ "script-src 'self'" ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+
+EXIT_CODE=1

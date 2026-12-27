@@ -1,0 +1,150 @@
+{
+  "generatedAt": "2026-12-27",
+  "host": {
+    "node": "v22.23.5",
+    "postgres": "PostgreSQL 18.6 Homebrew isolated disposable cluster 127.0.0.1:5456 (single-database mode, schema reset per test; production DB not used)",
+    "chrome": "Google Chrome (local)"
+  },
+  "summary": {
+    "status": "PASS_WITH_DOCUMENTED_PRE_EXISTING_E2E_DRIFT",
+    "suitesRun": 19,
+    "pass": 17,
+    "fail": 1,
+    "blocked": 1,
+    "skipped": 1,
+    "note": "One pre-existing route security e2e fails on missing harness env and intentionally NOT_APPROVED PROVIDER_PROMPT_PAYLOAD; one browser e2e fails on legacy path/auth redirect; neither caused by SEO-14 changes. Live Ollama synthetic test skipped (no loopback model)."
+  },
+  "results": {
+    "build": {
+      "status": "PASS",
+      "evidence": "evidence/after/build-after.log",
+      "detail": "Astro build 84 public pages (baseline 83), 0 errors"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "evidence": "evidence/typecheck-after.log",
+      "detail": "exit 0"
+    },
+    "test:seo": {
+      "status": "PASS",
+      "evidence": "evidence/test-seo-after.log",
+      "detail": "51 tests 51 pass (8 SEO/link test files + tests/evidence-index-integrity.test.mjs added; previous SEO-13 baseline was 48)"
+    },
+    "seo:verify": {
+      "status": "PASS",
+      "evidence": "evidence/seo-verify-after.log",
+      "detail": "84 routes, 84 served 200, 84 sitemap, 1212 links, 511 redirects, 7 gone, 0 blocking"
+    },
+    "test:links": {
+      "status": "PASS",
+      "evidence": "evidence/test-links-after.log",
+      "detail": "20 tests 20 pass"
+    },
+    "onpage-quality-gate": {
+      "status": "PASS",
+      "evidence": "evidence/onpage-check.log",
+      "detail": "84 indexable pages, 0 blocking, 2 pre-existing primary-keyword H1 warnings"
+    },
+    "security-smoke": {
+      "status": "PASS",
+      "evidence": "evidence/security-smoke.log",
+      "detail": "exit 0"
+    },
+    "accessibility-smoke": {
+      "status": "PASS",
+      "evidence": "evidence/accessibility-after.log",
+      "detail": "0 failures"
+    },
+    "performance-budget": {
+      "status": "PASS",
+      "evidence": "evidence/performance-after.log",
+      "detail": "84 pages, 0 failures (lab/budget, not field CWV)"
+    },
+    "design-check": {
+      "status": "PASS",
+      "evidence": "evidence/design-check.log",
+      "detail": "1230 files scanned, no secret-like values"
+    },
+    "product-marketing-acceptance": {
+      "status": "PASS",
+      "evidence": "evidence/product-marketing-after.log",
+      "detail": "5/5 products at 390/1440; secure-chat 6485 Arabic words (baseline 5038); 51 internal hrefs; all 5 lab gates verified"
+    },
+    "product-search-journey": {
+      "status": "PASS",
+      "evidence": "evidence/product-search-journey.log",
+      "detail": "firewall/risk-engine/ledger/secure-chat fixed events each once; stop switch works; no free text sent"
+    },
+    "measurement-privacy-tests": {
+      "status": "PASS",
+      "evidence": "evidence/measurement-tests.log",
+      "detail": "17 tests: 16 pass, 1 skip (deployed URL check not configured)"
+    },
+    "secure-chat-unit-tests": {
+      "status": "PASS",
+      "evidence": "evidence/secure-chat-unit.log",
+      "detail": "29 tests 29 pass (secure-chat, policy, agent, t16)"
+    },
+    "secure-chat-pg18-db-t16": {
+      "status": "PASS",
+      "evidence": "evidence/secure-chat-db.log",
+      "detail": "3 tests: 2 pass (PG18 secure-chat DB/tenancy/audit; atomic T16 quota), 1 skip (live loopback Ollama not configured)"
+    },
+    "secure-chat-route-security-e2e": {
+      "status": "FAIL (PRE-EXISTING HARNESS DRIFT)",
+      "evidence": "evidence/secure-chat-security-routes.log",
+      "detail": "Test does not set AIGAS_API_ORIGINS/governance policy/keyring; POST path requires PROVIDER_PROMPT_PAYLOAD which is intentionally NOT_APPROVED. Not modified to hide failure; runtime gates unchanged."
+    },
+    "secure-chat-browser-e2e": {
+      "status": "FAIL (PRE-EXISTING AUTH/ROUTE DRIFT)",
+      "evidence": "evidence/secure-chat-browser.log",
+      "detail": "Test loads legacy /app/secure-chat/ which now 301s to /app/lab/secure-chat/ and is server-gated to sign-in (CSP/telemetry checks in test target confidential lab page); not caused by SEO-14; CSP/headers verified by curl and security smoke."
+    },
+    "human-gate-regression": {
+      "status": "PASS",
+      "evidence": "evidence/human-gate-responsive.log; evidence/human-gate-content.log",
+      "detail": "responsive 6 widths + content tests PASS"
+    },
+    "ledger-regression": {
+      "status": "PASS",
+      "evidence": "evidence/ledger-regression.log",
+      "detail": "16 unit tests pass (ledger, agent, signed export, signing keys)"
+    },
+    "product-navigation-readiness": {
+      "status": "PASS",
+      "evidence": "evidence/product-navigation.log",
+      "detail": "20 tests pass (product navigation/readiness/human-gate authority)"
+    },
+    "visual-regression": {
+      "status": "PASS",
+      "evidence": "SECURE-CHAT-VISUAL-REGRESSION.json; evidence/visual/*",
+      "detail": "4 unchanged products pixel-identical at 6 widths; Secure Chat intentional content growth no overflow; new resource 6 widths no overflow"
+    },
+    "evidence-index-integrity": {
+      "status": "PASS",
+      "evidence": "tests/evidence-index-integrity.test.mjs; npm run evidence:check",
+      "detail": "49 deliverables + 41 evidence files hashed; source digests match; 309 historical missing classified; secret scan clean"
+    }
+  },
+  "skipped_review": [
+    {
+      "test": "secure-chat-t16-live-synthetic",
+      "reason": "AIGAS_T16_LIVE_SYNTHETIC=1 requires loopback Ollama model; not available/not started",
+      "result": "SKIPPED (not counted as pass)"
+    },
+    {
+      "test": "measurement deployed status URL",
+      "reason": "MEASUREMENT_STATUS_LIVE_URL not configured",
+      "result": "SKIPPED_EXTERNAL (not counted as pass)"
+    }
+  ],
+  "not_run_external": [
+    "GSC/GEO live engine tests (ChatGPT/Perplexity/Gemini/Copilot)",
+    "GA4 property query (403)",
+    "backlink APIs (OpenSEO 45 credits needed, 19 left)",
+    "paid keyword volume/CPC/KD",
+    "post-deployment crawl/rankings",
+    "field Core Web Vitals (CrUX)"
+  ],
+  "evidenceIndexTest": "tests/evidence-index-integrity.test.mjs — run after index write"
+}

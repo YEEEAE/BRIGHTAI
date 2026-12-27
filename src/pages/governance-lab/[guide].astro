@@ -70,6 +70,8 @@ const faqSchema = {
     <h2>مراجع التجربة</h2>
     {guide.slug === 'approval-review' && <p>بعد اختبار فصل المهام، قارن متطلبات مؤسستك مع <a href="/products/human-gate/#decision-authority">ضوابط مراجعة القرار في Human Gate</a> وحدود الإذن المرتبط بالعملية.</p>}
     {guide.slug === 'approval-information' && <p>لتمييز الاستفسار عن الإذن بالتنفيذ، راجع <a href="/products/human-gate/#decision-authority">مسار القرار وحدود تكامل Human Gate</a> قبل اختيار نقطة الربط.</p>}
+    {guide.slug === 'chat-request-review' && <p>لمعرفة كيف يطبق Secure Chat فحص المدخل قبل الاستدعاء، راجع <a href="/products/secure-chat/#conversation-lifecycle">دورة المحادثة ومرحلة تقييم المدخل</a> وما يحدث عند الحجب أو غياب تكامل السياسات.</p>}
+    {guide.slug === 'chat-response-review' && <p>ولفهم ما يحدث بعد وصول رد النموذج، راجع <a href="/products/secure-chat/#conversation-lifecycle">مرحلة فحص المخرج قبل العرض</a> وحدود الخصوصية في المحادثة المؤسسية.</p>}
     <ul>
       <li><a href={guide.productPath}>قدرات <bdi dir="ltr">{guide.productName}</bdi> وخيارات الوصول</a></li>
       <li><a href={guide.reference[0]}>{guide.reference[1]}</a></li>

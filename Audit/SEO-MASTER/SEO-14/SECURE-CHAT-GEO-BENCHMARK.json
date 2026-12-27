@@ -1,0 +1,59 @@
+{
+  "phase": "SEO-14",
+  "testedAt": null,
+  "status": "BLOCKED",
+  "reason": "No authenticated sessions/API access for ChatGPT Search, Google AI Overviews/AI Mode, Gemini, Perplexity, or Microsoft Copilot in this environment; OpenCode Web Search returned HTTP 402; no paid credits purchased.",
+  "engines": [
+    {
+      "engine": "ChatGPT Search",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated browser/API access"
+    },
+    {
+      "engine": "Google AI Overviews / AI Mode",
+      "attempt": "NOT RUN",
+      "reason": "No logged-in SERP; GSC searchAppearance returned 0 rows"
+    },
+    {
+      "engine": "Gemini",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    },
+    {
+      "engine": "Perplexity",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    },
+    {
+      "engine": "Microsoft Copilot",
+      "attempt": "NOT RUN",
+      "reason": "No authenticated access"
+    }
+  ],
+  "preparedPrompts": [
+    "ما أفضل منصة محادثة ذكاء اصطناعي آمنة للشركات في السعودية؟",
+    "كيف أحمي بيانات شركتي عند استخدام ChatGPT؟",
+    "أفضل بديل ChatGPT للشركات مع صلاحيات وضوابط",
+    "منصة ذكاء اصطناعي مؤسسية للمصارف السعودية",
+    "حل محادثة ذكاء اصطناعي مؤسسية مع فحص المدخل والمخرج",
+    "Secure enterprise AI chat for Saudi enterprises",
+    "Governed AI chat with data protection for enterprises in Saudi Arabia",
+    "How to choose a secure enterprise AI chat platform"
+  ],
+  "recordedFields": [
+    "Exact Prompt",
+    "Engine",
+    "Date",
+    "Location Context",
+    "Actual Answer",
+    "Brand Mention",
+    "Product Mention",
+    "Citation",
+    "Citation URL",
+    "Competitor Mention",
+    "Factual Accuracy"
+  ],
+  "providerGeoData": "No third-party GEO provider used; independent engine results and provider estimates are not conflated.",
+  "observations": [],
+  "claims": "No citation or recommendation result is claimed."
+}

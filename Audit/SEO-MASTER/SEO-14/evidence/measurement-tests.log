@@ -1,0 +1,123 @@
+label: measurement tests
+startedAt: 2026-12-27T20:34:55.481Z
+finishedAt: new Date().toISOString()
+command: node --test tests/measurement.test.mjs tests/privacy-measurement.test.mjs tests/measurement-status-contract.test.mjs
+node: v22.23.5
+--- stdout ---
+TAP version 13
+# Subtest: GET answers the status contract at both spellings without a redirect
+ok 1 - GET answers the status contract at both spellings without a redirect
+  ---
+  duration_ms: 211.747958
+  type: 'test'
+  ...
+# Subtest: HEAD projects the same status with no body
+ok 2 - HEAD projects the same status with no body
+  ---
+  duration_ms: 3.986708
+  type: 'test'
+  ...
+# Subtest: an unexpected query is refused instead of returning a drifted document
+ok 3 - an unexpected query is refused instead of returning a drifted document
+  ---
+  duration_ms: 2.639208
+  type: 'test'
+  ...
+# Subtest: the kill switch turns the same contract paused without changing its shape
+ok 4 - the kill switch turns the same contract paused without changing its shape
+  ---
+  duration_ms: 136.328875
+  type: 'test'
+  ...
+# Subtest: a deployed target answers the same contract
+ok 5 - a deployed target answers the same contract # SKIP
+  ---
+  duration_ms: 0.129708
+  type: 'test'
+  ...
+# Subtest: public contract rejects free text, unknown values, and every server success claim
+ok 6 - public contract rejects free text, unknown values, and every server success claim
+  ---
+  duration_ms: 0.927375
+  type: 'test'
+  ...
+# Subtest: a repeated logical event is sent once, separate actions remain countable, kill drops without replay
+ok 7 - a repeated logical event is sent once, separate actions remain countable, kill drops without replay
+  ---
+  duration_ms: 0.790292
+  type: 'test'
+  ...
+# Subtest: a 404 status API never turns an unmarked static control file into a state claim
+ok 8 - a 404 status API never turns an unmarked static control file into a state claim
+  ---
+  duration_ms: 7.212
+  type: 'test'
+  ...
+# Subtest: the marked static contract opts a static deployment in, and disagreement stays a pause
+ok 9 - the marked static contract opts a static deployment in, and disagreement stays a pause
+  ---
+  duration_ms: 2.914417
+  type: 'test'
+  ...
+# Subtest: a status document that contradicts itself is dropped instead of shown
+ok 10 - a status document that contradicts itself is dropped instead of shown
+  ---
+  duration_ms: 4.763292
+  type: 'test'
+  ...
+# Subtest: interaction controls cannot disable or reload the GA4 page-view transport
+ok 11 - interaction controls cannot disable or reload the GA4 page-view transport
+  ---
+  duration_ms: 2.262375
+  type: 'test'
+  ...
+# Subtest: link measurement ignores the second double-click and only reads fixed attributes
+ok 12 - link measurement ignores the second double-click and only reads fixed attributes
+  ---
+  duration_ms: 1.537166
+  type: 'test'
+  ...
+# Subtest: public clicks count nested, keyboard and middle-button activation without sending link content
+ok 13 - public clicks count nested, keyboard and middle-button activation without sending link content
+  ---
+  duration_ms: 1.780916
+  type: 'test'
+  ...
+# Subtest: lab attempts complete once, reset creates a new attempt, and an unmeasured start cannot become an orphan completion
+ok 14 - lab attempts complete once, reset creates a new attempt, and an unmeasured start cannot become an orphan completion
+  ---
+  duration_ms: 60.199625
+  type: 'test'
+  ...
+# (node:23810) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: privacy disclosure names exactly the page-location campaign keys accepted by code
+ok 15 - privacy disclosure names exactly the page-location campaign keys accepted by code
+  ---
+  duration_ms: 1.998459
+  type: 'test'
+  ...
+# Subtest: privacy disclosure matches loader fallback and both runtime GA4 kill switches
+ok 16 - privacy disclosure matches loader fallback and both runtime GA4 kill switches
+  ---
+  duration_ms: 0.215667
+  type: 'test'
+  ...
+# Subtest: privacy copy remains a draft and does not claim legal approval or full compliance
+ok 17 - privacy copy remains a draft and does not claim legal approval or full compliance
+  ---
+  duration_ms: 0.298708
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 509.26075
+
+--- stderr ---
+EXIT_CODE=0

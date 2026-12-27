@@ -1,0 +1,13 @@
+label: onpage --check
+startedAt: 2026-12-27T20:37:11.721Z
+finishedAt: new Date().toISOString()
+command: node scripts/seo-onpage-audit.mjs --check
+node: v22.23.5
+--- stdout ---
+on-page quality gate: 84 indexable pages, 0 blocking, 2 warnings
+
+--- stderr ---
+WARNING [primary-keyword-h1] /: "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية" absent from H1
+WARNING [primary-keyword-h1] /compliance/: "حوكمة ومتطلبات الذكاء الاصطناعي" absent from H1
+
+EXIT_CODE=0

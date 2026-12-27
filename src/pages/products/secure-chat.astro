@@ -26,6 +26,7 @@ const first = scenarios[0];
       <div>
         <h1><span class="chat-accent product-eyebrow"><bdi>AIGAS Secure Chat</bdi> · محادثة ذكاء اصطناعي مؤسسية</span> ذكاء اصطناعي يعمل <em>داخل حدود مؤسستك</em></h1>
         <p>امنح فريقك واجهة محادثة عربية تعكس صلاحياته وسياسات منشأتك، وتوضح مصدر الإجابة وحدود مشاركتها.</p>
+        <p class="chat-note">النسخة الحالية تعمل ببيانات اصطناعية. راجع <a href="#capability-boundaries">حدود القدرات المثبتة</a> و<a href="#privacy-boundaries">حدود الخصوصية ومزوّد النموذج</a> قبل أي تقييم مؤسسي.</p>
         <nav aria-label="استكشف Secure Chat"><a class="chat-button" href="#chat-lab">استكشف المحادثة المحكومة</a><a href="#boundaries">طبقات الحماية</a></nav>
       </div>
       <figure class="chat-boundary">
@@ -49,6 +50,7 @@ const first = scenarios[0];
         <p class="chat-accent">معاينة تفاعلية ببيانات اصطناعية</p>
         <h2>معاينة المحادثة المحكومة</h2>
         <p>اختر سيناريو لترى انعكاس قرار السياسة على جواب المساعد والمصدر المتاح.</p>
+        <p class="chat-note">هذه المعاينة توضيحية للمبدأ: الاسترجاع من مصادر مؤسسية (RAG) وحفظ المحادثات والمشاركة والتصدير والبث المباشر غير مفعّلة في النسخة الحالية. راجع <a href="#capability-boundaries">حدود القدرات</a>.</p>
       </header>
       <fieldset>
         <legend>سيناريوهات المحادثة</legend>
@@ -79,6 +81,7 @@ const first = scenarios[0];
       <h2>ابدأ محادثة داخل المختبر</h2>
       <p>جرّب Secure Chat لمدة ٤٨ ساعة ببيانات اصطناعية وفق شروط الأهلية. يبدأ سعر المنتج من <bdi>{price}</bdi> ريال شهريًا.</p>
       <nav aria-label="الخطوة التالية"><a class="chat-button" href="/app/lab/secure-chat/">افتح مختبر Secure Chat</a><a href="/pricing/">الأسعار</a><a href="/contact/">تواصل معنا</a></nav>
+      <p class="chat-note">ابدأ التقييم بـ<a href="/resources/secure-chat-evaluation/">قائمة تقييم المحادثة المؤسسية</a> (تنزيل دون تسجيل دخول) وبأمثلة <a href="/governance-lab/chat-request-review/">مراجعة طلب المحادثة</a> و<a href="/governance-lab/chat-response-review/">مراجعة الإجابة</a>.</p>
       <ProductJourneyLinks slug="secure-chat" />
     </section>
   </div>
@@ -107,6 +110,8 @@ const first = scenarios[0];
   .chat-hero h1 { font-size: clamp(2.55rem,5vw,4.6rem); line-height: 1.13; margin-block: 16px; }
   .chat-hero em { display: block; font-style: normal; }
   .chat-hero em, .chat-accent, .chat-governance dt { color: var(--accent); }
+  .chat-note { max-inline-size: 74ch; line-height: 1.85; opacity: .9; }
+  .chat-note a { text-decoration: underline; text-underline-offset: 4px; }
   .chat-marketing nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .chat-button { display: inline-flex; min-block-size: 44px; align-items: center; background: var(--accent); color: #10120d; padding-inline: 14px; font-weight: 700; }
   .chat-boundary { margin: 0; border: 1px solid var(--edge); padding: 14px; background: #0c0e0a; }

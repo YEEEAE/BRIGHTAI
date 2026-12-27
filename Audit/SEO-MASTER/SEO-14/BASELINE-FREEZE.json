@@ -1,0 +1,95 @@
+{
+  "head": "4e42315c08c7edeb6c57b3739e00373c35ec49a5",
+  "frozenAt": "2026-12-27",
+  "method": "Clean baseline built from git HEAD in a temporary archive directory (no working-tree changes) + recorded local measurements; same methods before and after.",
+  "pages": {
+    "publicSitemap": 83,
+    "builtIndexHtmlIncludingNoindex": 86
+  },
+  "seoVerify": {
+    "routes": 83,
+    "served200": 83,
+    "sitemap": 83,
+    "links": 1192,
+    "redirects": 509,
+    "gone": 7,
+    "blocking": 0
+  },
+  "redirectManifestEntries": 499,
+  "protectedKeywords": 29,
+  "productGuideArabicWords": {
+    "method": "Playwright count of .chat-guide > :is(h2,h3,p) Arabic words after rendering",
+    "secureChatBefore": 5038,
+    "note": "Different selector from on-page audit mainWordCount; do not compare across scopes."
+  },
+  "contextualAuthorityPct": {
+    "firewall": 3.2266,
+    "risk-engine": 3.706,
+    "human-gate": 4.4995,
+    "ledger": 5.5579,
+    "secure-chat": 2.6499
+  },
+  "editorialSources": {
+    "firewall": 25,
+    "risk-engine": 27,
+    "human-gate": 23,
+    "ledger": 27,
+    "secure-chat": 17
+  },
+  "uniqueAnchors": {
+    "firewall": 18,
+    "risk-engine": 14,
+    "human-gate": 21,
+    "ledger": 19,
+    "secure-chat": 12
+  },
+  "clickDepth": 1,
+  "gsc": {
+    "secureChat365": {
+      "startDate": "2025-12-27",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 15.75
+    },
+    "protectGuide365": {
+      "startDate": "2025-12-27",
+      "clicks": 9,
+      "impressions": 45,
+      "ctr": 0.2,
+      "position": 12.78
+    },
+    "sitewide365": {
+      "startDate": "2025-12-27",
+      "clicks": 42,
+      "impressions": 3195,
+      "ctr": 0.0131,
+      "position": 15.07
+    }
+  },
+  "protectedPageMetadata": {
+    "/products/secure-chat/": {
+      "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+      "description": "AIGAS Secure Chat محادثة ذكاء اصطناعي مؤسسية محكومة بسياسات البيانات والوصول ومراجعة الطلبات والإجابات. افحص المعاينة والمختبر ببيانات اصطناعية.",
+      "h1": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية ذكاء اصطناعي يعمل داخل حدود مؤسستك",
+      "canonical": "https://brightai.live/products/secure-chat/"
+    },
+    "/knowledge/protect-company-data-chatgpt/": {
+      "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+      "h1": "حماية بيانات المنشأة عند استخدام ChatGPT",
+      "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+    }
+  },
+  "sourceHashes": {
+    "src/content/product-marketing/secure-chat.md": "9ef3f023f24eceecf9b276d0e5ae9db0d7167670d54982f72107af94ab1bb505",
+    "src/pages/products/secure-chat.astro": "f9462ac468aa376795dd76a126ae38c1cb6e7d5ce5ff2dbc97e9b750200bd27e",
+    "src/data/paa-faqs.ts": "7ff5896737352d85daf17e124d11d1c2c2e4eb8b07fee295582f3c839a19e054",
+    "src/server/secure-chat/policy.mjs": "e445268f73aac879803a7c79950a0971f8c6bd91e6e6b798a64dbf99e48d5592",
+    "src/server/secure-chat/service.mjs": "fcedc41ef03ef609c650613c94765afe28def10c4ff091e695eed11f91ca69f7",
+    "src/server/ledger/core.mjs": "64d06be5e9f32552617da0e6f38f470ae009878cbaf1b3509fca6063d3762bb2",
+    "src/server/ai/provider-config.mjs": "2f63e6f1ca39bec062dc397a31ce33d6ef66fdf92fe1cff5c2f7b677d44880ce",
+    ".gitignore": "f540ec65bb4fb13e3fa3651577e713e1f79bbfc80e86a01097e09defbdec5663"
+  },
+  "historicalBaselineClaimedByHandoff": "Matches SEO-13 handoff values exactly (83 pages, 1192 links, 509 redirects, 7 gone, 29 protected, Secure Chat 2.6499%, 17 sources, 12 anchors, depth 1); re-measured on a clean HEAD build.",
+  "note": "The 5038 word value is the acceptance selector baseline; the SEO-13 summary used a different scope for Ledger only, so no cross-scope comparison is made."
+}

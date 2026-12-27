@@ -1,0 +1,250 @@
+{
+  "auditedAt": "2026-12-27",
+  "head": "4e42315c08c7edeb6c57b3739e00373c35ec49a5",
+  "rootCause": ".gitignore line \"*.log\" excluded all Audit evidence logs from git; SEO-12/13 evidence directories were never committed and are absent locally. Fix: targeted negation for Audit evidence logs + sanitized runner + hash index + integrity test.",
+  "gitignoreReview": {
+    "rule": "*.log",
+    "exception": [
+      "!Audit/**/evidence/*.log",
+      "!Audit/**/evidence/**/*.log"
+    ],
+    "excludesSecretsPreserved": true,
+    "envFilesUnaffected": true
+  },
+  "indexAudit": [
+    {
+      "phase": "SEO-01",
+      "index": true,
+      "head": null,
+      "groups": {},
+      "referencedPaths": 7,
+      "present": 0,
+      "missingCount": 7,
+      "missingSample": [
+        "evidence/crawl.json",
+        "evidence/url-inspection.json",
+        "evidence/source-registry.json",
+        "evidence/connectors.json",
+        "evidence/chromium.json",
+        "evidence/analytics-access.json",
+        "evidence/report-qa.json"
+      ]
+    },
+    {
+      "phase": "SEO-02",
+      "index": true,
+      "head": null,
+      "groups": {},
+      "referencedPaths": 21,
+      "present": 21,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-03",
+      "index": true,
+      "head": null,
+      "groups": {
+        "files": 16,
+        "notVerified": 5
+      },
+      "referencedPaths": 16,
+      "present": 16,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-04",
+      "index": true,
+      "head": null,
+      "groups": {
+        "evidenceFiles": 4,
+        "limitations": 5
+      },
+      "referencedPaths": 0,
+      "present": 0,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-05",
+      "index": true,
+      "head": null,
+      "groups": {
+        "files": 8
+      },
+      "referencedPaths": 8,
+      "present": 8,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-06",
+      "index": true,
+      "head": null,
+      "groups": {
+        "files": 84
+      },
+      "referencedPaths": 84,
+      "present": 84,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-07",
+      "index": true,
+      "head": null,
+      "groups": {
+        "files": 37
+      },
+      "referencedPaths": 37,
+      "present": 37,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-08",
+      "index": true,
+      "head": null,
+      "groups": {
+        "requiredDeliverables": 40,
+        "files": 99
+      },
+      "referencedPaths": 99,
+      "present": 43,
+      "missingCount": 56,
+      "missingSample": [
+        "evidence/product-acceptance/firewall-1440.png",
+        "evidence/product-acceptance/firewall-390.png",
+        "evidence/product-acceptance/firewall-workbench-1440.png",
+        "evidence/product-acceptance/firewall-workbench-390.png",
+        "evidence/product-acceptance/human-gate-1440.png",
+        "evidence/product-acceptance/human-gate-390.png",
+        "evidence/product-acceptance/human-gate-workbench-1440.png",
+        "evidence/product-acceptance/human-gate-workbench-390.png",
+        "evidence/product-acceptance/ledger-1440.png",
+        "evidence/product-acceptance/ledger-390.png",
+        "evidence/product-acceptance/ledger-workbench-1440.png",
+        "evidence/product-acceptance/ledger-workbench-390.png"
+      ]
+    },
+    {
+      "phase": "SEO-09",
+      "index": true,
+      "head": null,
+      "groups": {
+        "files": 209
+      },
+      "referencedPaths": 209,
+      "present": 25,
+      "missingCount": 184,
+      "missingSample": [
+        "evidence/seo-09.1/accessibility.txt",
+        "evidence/seo-09.1/authority-rerun.txt",
+        "evidence/seo-09.1/baseline-build.txt",
+        "evidence/seo-09.1/baseline-performance.txt",
+        "evidence/seo-09.1/browser/baseline.json",
+        "evidence/seo-09.1/browser/contact-1440.png",
+        "evidence/seo-09.1/browser/contact-390.png",
+        "evidence/seo-09.1/browser/current.json",
+        "evidence/seo-09.1/browser/data-handling-1440.png",
+        "evidence/seo-09.1/browser/data-handling-390.png",
+        "evidence/seo-09.1/browser/docs-1440.png",
+        "evidence/seo-09.1/browser/docs-390.png"
+      ]
+    },
+    {
+      "phase": "SEO-10",
+      "index": true,
+      "head": null,
+      "groups": {},
+      "referencedPaths": 34,
+      "present": 34,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-11",
+      "index": true,
+      "head": null,
+      "groups": {},
+      "referencedPaths": 17,
+      "present": 17,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-11.1",
+      "index": true,
+      "head": null,
+      "groups": {},
+      "referencedPaths": 24,
+      "present": 0,
+      "missingCount": 24,
+      "missingSample": [
+        "Audit/SEO-MASTER/SEO-10/EVIDENCE-INDEX.json",
+        "Audit/SEO-MASTER/SEO-11/EVIDENCE-INDEX.json",
+        "Audit/SEO-MASTER/SEO-11.1/BEFORE-AFTER-IMPLEMENTATION.json",
+        "Audit/SEO-MASTER/SEO-11.1/CHANGED-FILES.md",
+        "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+        "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+        "Audit/SEO-MASTER/SEO-11.1/EXTERNAL-DEPENDENCIES.csv",
+        "Audit/SEO-MASTER/SEO-11.1/LOCAL-BLOCKERS-REGISTER.json",
+        "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+        "Audit/SEO-MASTER/SEO-11.1/SEO-10-FINAL-ACCEPTANCE.json",
+        "Audit/SEO-MASTER/SEO-11.1/SEO-11-FINAL-ACCEPTANCE.json",
+        "Audit/SEO-MASTER/SEO-11.1/SEO-11.1-EXECUTIVE-SUMMARY.md"
+      ]
+    },
+    {
+      "phase": "SEO-12",
+      "index": true,
+      "head": "0c9895ca90643368433c7b1fe55d51497f30e065",
+      "groups": {},
+      "referencedPaths": 0,
+      "present": 0,
+      "missingCount": 0,
+      "missingSample": []
+    },
+    {
+      "phase": "SEO-13",
+      "index": true,
+      "head": "ab6cc27aca9f9d31114938ed8d35eaa29958ddfe",
+      "groups": {
+        "deliverables": 45,
+        "evidenceFiles": 36
+      },
+      "referencedPaths": 81,
+      "present": 45,
+      "missingCount": 36,
+      "missingSample": [
+        "evidence/accessibility-after.log",
+        "evidence/accessibility-smoke.log",
+        "evidence/analytics-after.log",
+        "evidence/analytics-tests.log",
+        "evidence/design-check.log",
+        "evidence/generate-acceptance.mjs",
+        "evidence/generate-deliverables-2.mjs",
+        "evidence/generate-deliverables-3.mjs",
+        "evidence/generate-deliverables.mjs",
+        "evidence/human-gate-content-after.log",
+        "evidence/human-gate-responsive-after.log",
+        "evidence/human-gate-responsive.log"
+      ]
+    }
+  ],
+  "recoveredLocalLogsCount": 6,
+  "historicalMissingCount": 309,
+  "regeneratedCurrentCount": 23,
+  "secretScan": {
+    "patterns": [
+      "private key block",
+      "sk/ghp/github_pat token",
+      "Bearer long token",
+      "API key/DB URL/password assignment"
+    ],
+    "localRecoveredLogs": "16 local logs scanned: 0 secret hits",
+    "seo14Evidence": "scanned by scripts/seo-evidence-index.mjs --check"
+  },
+  "policy": "No PASS claim in SEO-14 is based on a missing historical file. Historical missing evidence is not recreated or renamed."
+}

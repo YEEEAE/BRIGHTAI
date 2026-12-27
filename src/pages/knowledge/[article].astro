@@ -61,6 +61,7 @@ const evidenceContext = evidenceContextLinks[guide.slug];
         </table>
       </div>}
       {guide.slug === 'ai-hallucinations-controls' && index === 1 && <p>إذا كان فريقك يقيّم مساعدًا داخليًا، راجع <a href="/products/secure-chat/">مسار مراجعة الإجابات في Secure Chat</a> للتعرّف على حدود فحص المخرجات. ولتدريب المراجع على مطابقة الادعاء بالمصدر، استخدم <a href="/governance-lab/chat-response-review/">تمرين التحقق من إجابة محادثة اصطناعية</a>.</p>}
+      {guide.slug === 'data-classification-for-ai' && index === guide.sections.length - 1 && <p>وبعد تصنيف البيانات، تصبح الحاجة إلى قناة استخدام واضحة: راجع <a href="/products/secure-chat/#capability-boundaries">حدود إدخال البيانات في المحادثة المؤسسية</a> للتمييز بين الفحص المثبت والاعتماد المؤسسي وخارطة الطريق.</p>}
       {index === guide.sections.length - 1 && productContext && <p>{productContext.lead}<a href={productContext.path}>{productContext.anchor}</a>{productContext.tail}</p>}
       {index === guide.sections.length - 1 && evidenceContext && <p>{evidenceContext.lead}<a href={evidenceContext.path}>{evidenceContext.anchor}</a>{evidenceContext.tail}{evidenceContext.extra && <> راجع <a href={evidenceContext.extra.href}>{evidenceContext.extra.anchor}</a>{evidenceContext.extra.suffix}</>}</p>}
     </section>)}

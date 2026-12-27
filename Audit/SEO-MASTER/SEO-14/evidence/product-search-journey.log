@@ -1,0 +1,13 @@
+label: product search journey
+startedAt: 2026-12-27T20:38:36.804Z
+finishedAt: new Date().toISOString()
+command: node tests/product-search-journey.mjs
+node: v22.23.5
+--- stdout ---
+{"product":"firewall","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"risk-engine","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"ledger","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+{"product":"secure-chat","events":["product_engaged","product_demo_used","trial_cta_clicked","site_click","product_contact_clicked","site_click"],"stop":true,"contact":["site_click","contact_channel_opened"]}
+
+--- stderr ---
+EXIT_CODE=0

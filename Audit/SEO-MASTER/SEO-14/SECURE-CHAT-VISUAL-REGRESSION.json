@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-27",
+  "method": "Clean HEAD baseline built in temp archive; same Playwright capture script; sharp pixel comparison at threshold >12 RGB per channel; 6 widths 320-1920; local origin only.",
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "unchanged_products": {
+    "firewall": {
+      "viewport_max_changed_ratio": 0,
+      "full_page_same_dimensions": 6,
+      "widths": 6,
+      "verdict": "PIXEL_IDENTICAL at 6 widths (viewport + full page)",
+      "pageErrors": []
+    },
+    "risk-engine": {
+      "viewport_max_changed_ratio": 0,
+      "full_page_same_dimensions": 6,
+      "widths": 6,
+      "verdict": "PIXEL_IDENTICAL at 6 widths (viewport + full page)",
+      "pageErrors": []
+    },
+    "human-gate": {
+      "viewport_max_changed_ratio": 0,
+      "full_page_same_dimensions": 6,
+      "widths": 6,
+      "verdict": "PIXEL_IDENTICAL at 6 widths (viewport + full page)",
+      "pageErrors": []
+    },
+    "ledger": {
+      "viewport_max_changed_ratio": 0,
+      "full_page_same_dimensions": 6,
+      "widths": 6,
+      "verdict": "PIXEL_IDENTICAL at 6 widths (viewport + full page)",
+      "pageErrors": []
+    }
+  },
+  "secureChat": {
+    "viewport_max_changed_ratio": 0.1562,
+    "full_page_same_dimensions": 0,
+    "widths": 6,
+    "full_page_height_changed_widths": 6,
+    "max_overflow_all_widths": 0,
+    "pageErrors": [],
+    "verdict": "INTENTIONAL_CONTENT_GROWTH — viewport change due added scope notes; full page taller at all 6 widths; no overflow; no console errors; before/after 390 viewport screenshots retained."
+  },
+  "new_resource": {
+    "path": "/resources/secure-chat-evaluation/",
+    "widths": 6,
+    "max_overflow_all_widths": 0,
+    "pageErrors": [],
+    "verdict": "NEW_PAGE_VERIFIED at 320/390/768/1024/1440/1920 — no overflow, no console errors"
+  },
+  "reducedMotionKeyboard": "Product-marketing acceptance and visual capture used reducedMotion=reduce; keyboard interaction verified by product acceptance; accessibility smoke 0 failures.",
+  "evidence": [
+    "evidence/visual/before.json",
+    "evidence/visual/after.json",
+    "evidence/visual/resource-after.json",
+    "evidence/visual/diff.jsonl",
+    "evidence/visual/secure-chat-390-viewport-before.png",
+    "evidence/visual/secure-chat-390-viewport-after.png",
+    "evidence/visual-capture.log"
+  ]
+}

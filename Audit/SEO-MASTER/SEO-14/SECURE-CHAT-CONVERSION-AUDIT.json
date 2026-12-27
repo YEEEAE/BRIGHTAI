@@ -1,0 +1,73 @@
+{
+  "auditedAt": "2026-12-27",
+  "journey": [
+    "Search",
+    "Educational content or Product page",
+    "Security understanding",
+    "Interactive demo",
+    "Trial",
+    "Qualified lead"
+  ],
+  "steps": [
+    {
+      "step": "Search -> product page",
+      "verified": "GSC /products/secure-chat/ 8 impressions/0 clicks/avg pos 15.75 (365d); historical URLs 301 to product page",
+      "status": "MEASURED LOW VOLUME"
+    },
+    {
+      "step": "Product page clarity",
+      "verified": "6485 Arabic words acceptance scope (baseline 5038); #capability-boundaries, #conversation-lifecycle, #privacy-boundaries, #ledger-boundary; FAQ 12; product-marketing acceptance 390/1440 PASS",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "step": "Security understanding",
+      "verified": "Privacy/provider/ledger/control matrix sections; claim audit; evaluation checklist link",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "step": "Interactive demo",
+      "verified": "#chat-lab three synthetic scenarios; radio interaction PASS in product-marketing and product-search-journey; analytics events product_engaged/product_demo_used now contract-accepted for secure-chat",
+      "status": "VERIFIED LOCALLY"
+    },
+    {
+      "step": "Trial CTA",
+      "verified": "/app/lab/secure-chat/ link present; lab route 302 -> sign-in with noindex in product acceptance; 48h trial policy unchanged (source); trial navigation test PASS",
+      "status": "VERIFIED LOCALLY"
+    },
+    {
+      "step": "Qualified lead",
+      "verified": "Contact link and request access path exist; pricing from source MARKETING_STARTING_PRICES.individualProduct=488 SAR/month (unchanged); no lead conversion data (GA4 403/CRM unavailable)",
+      "status": "UNKNOWN"
+    }
+  ],
+  "pricingSource": {
+    "file": "src/data/marketing-prices.mjs",
+    "individualProduct": 488,
+    "currency": "SAR",
+    "billing": "MONTHLY",
+    "source": "Explicit owner instruction received 2026-12-21",
+    "changedInSEO14": false
+  },
+  "trialPolicy": {
+    "hours": 48,
+    "syntheticData": true,
+    "changedInSEO14": false,
+    "note": "Lab requires sign-in; no private route made indexable"
+  },
+  "changesMade": [
+    "Added evaluation checklist CTA + lab guide links",
+    "Added scope notes (synthetic-only, no RAG/saved transcripts)",
+    "Added secure-chat to fixed product analytics contract and search-journey test"
+  ],
+  "boundariesRespected": [
+    "No pricing change",
+    "No trial policy change",
+    "No auth/lab access change",
+    "No private route indexable"
+  ],
+  "limitations": [
+    "Conversion and lead quality are unmeasured; no causal claims.",
+    "GA4 unavailable (403).",
+    "No customer case studies or recommendations invented."
+  ]
+}

@@ -1,0 +1,123 @@
+label: typecheck
+startedAt: 2026-12-27T20:34:55.482Z
+finishedAt: new Date().toISOString()
+command: npm run typecheck
+node: v22.23.5
+--- stdout ---
+
+> brightai-monorepo@2.0.0 typecheck
+> astro check
+
+٢٣:٣٤:٥٦ [@astrojs/node] Enabling sessions with filesystem storage
+٢٣:٣٤:٥٦ [types] Generated 54ms
+٢٣:٣٤:٥٦ [check] Getting diagnostics for Astro files in /Users/yzydalshmry/Desktop/BRIGHTAI...
+src/middleware.ts:7:10 - warning ts(6133): 'env' is declared but its value is never read.
+
+7 import { env, isPortalEnabled } from './server/kernel/env.mjs';
+           ~~~
+
+src/features/governance-lab/firewall/controller.ts:32:6 - warning ts(6196): 'RequestError' is declared but never used.
+
+32 type RequestError = { code: string; message: string };
+        ~~~~~~~~~~~~
+
+src/features/governance-lab/human-gate/presentation.ts:996:7 - warning ts(6133): 'AUDIT_TOKEN' is declared but its value is never read.
+
+996 const AUDIT_TOKEN = /^[\x21-\x7E]{1,160}$/;
+          ~~~~~~~~~~~
+
+src/features/governance-lab/secure-chat/controller.ts:19:89 - warning ts(6196): 'Conversation' is declared but never used.
+
+19   CapabilitySummary, ChatContext, ChatPhase, ChatResult, ChatScenarioCatalog, Citation, Conversation, Turn,
+                                                                                           ~~~~~~~~~~~~
+
+src/pages/app/api/trial.ts:6:63 - warning ts(6133): 'request' is declared but its value is never read.
+
+6 export const POST=kernelHandler(async(identity,workspace,body,request)=>{
+                                                                ~~~~~~~
+
+src/pages/app/api/account/deletion.ts:5:46 - warning ts(6133): 'workspace' is declared but its value is never read.
+
+5 export const POST = kernelHandler((identity, workspace, body) => mutateDeletion(identity, body), true);
+                                               ~~~~~~~~~
+
+src/scripts/developer-workbench.ts:16:23 - warning ts(6387): The signature '(commandId: string, showUI?: boolean | undefined, value?: string | undefined): boolean' of 'document.execCommand' is deprecated.
+
+16   const ok = document.execCommand('copy');
+                         ~~~~~~~~~~~
+
+src/components/ai-response/RichResponse.astro:4:15 - warning ts(6196): 'RichBlock' is declared but never used.
+
+4 import type { RichBlock, RichOutput } from '../../scripts/ai-response-renderer';
+                ~~~~~~~~~
+
+src/features/governance-lab/workspace/KernelWorkspace.astro:15:1 - warning ts(6133): 'KernelMap' is declared but its value is never read.
+
+15 import KernelMap from './KernelMap.astro';
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/pages/request-access.astro:23:28 - warning ts(6133): 'slug' is declared but its value is never read.
+
+23           {journeys.map(({ slug, name, stages }) => (
+                              ~~~~
+
+src/pages/docs/design-system/index.astro:14:1 - warning ts(6133): 'LoadingState' is declared but its value is never read.
+
+14 import LoadingState from '../../../components/design-system/LoadingState.astro';
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pages/docs/design-system/index.astro:11:1 - warning ts(6133): 'ErrorState' is declared but its value is never read.
+
+11 import ErrorState from '../../../components/design-system/ErrorState.astro';
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pages/docs/design-system/index.astro:10:1 - warning ts(6133): 'EmptyState' is declared but its value is never read.
+
+10 import EmptyState from '../../../components/design-system/EmptyState.astro';
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/pages/docs/design-system/index.astro:3:1 - warning ts(6133): 'Alert' is declared but its value is never read.
+
+3 import Alert from '../../../components/design-system/Alert.astro';
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+src/pages/knowledge/pdpl-and-ai.astro:9:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+9 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/knowledge/saudi-ai-ethics-principles.astro:8:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+8 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro:9:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+9 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/knowledge/sdaia-ai-adoption-framework.astro:8:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+8 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/knowledge/sdaia-ai-ethics-self-assessment.astro:6:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+6 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/knowledge/sdaia-generative-ai-guidelines.astro:6:7 - warning ts(6133): 'path' is declared but its value is never read.
+
+6 const path = Astro.url.pathname;
+        ~~~~
+
+src/pages/solutions/[sector].astro:17:16 - warning ts(6133): 'label' is declared but its value is never read.
+
+17 const { title, label, intro, questions, slug } = Astro.props;
+                  ~~~~~
+
+Result (387 files): 
+- 0 errors
+- 0 warnings
+- 21 hints
+
+
+--- stderr ---
+EXIT_CODE=0

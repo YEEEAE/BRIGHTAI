@@ -21,6 +21,7 @@ import {
 } from '../scripts/internal-link-quality.mjs';
 import { pageRank } from '../scripts/seo-link-authority.mjs';
 import { DEFAULT_DIST, DEFAULT_ENTRY } from '../scripts/internal-link-graph.mjs';
+import { publicPages } from '../src/server/seo/indexability.mjs';
 
 function fixture(files, pages, meta = new Map()) {
   const root = mkdtempSync(join(tmpdir(), 'internal-link-quality-'));
@@ -114,7 +115,12 @@ test('built site passes the internal link quality gate with zero blocking issues
   const detail = JSON.stringify(gate.issues.slice(0, 20), null, 2);
   assert.equal(gate.summary.blocking, 0, detail);
   const approved = JSON.parse(readFileSync(new URL('../Audit/SEO-MASTER/SEO-09/INTERNAL-LINK-GRAPH-AFTER.json', import.meta.url)));
-  assert.deepEqual(Object.keys(graph.pages).sort(), Object.keys(approved.pages).sort());
+  const currentPages = new Set(Object.keys(graph.pages));
+  // SEO-14 intentionally adds /resources/secure-chat-evaluation/. The baseline
+  // check protects against removals and requires the graph to cover the whole
+  // registry; it must not block a registered, reviewed page addition.
+  for (const path of Object.keys(approved.pages)) assert.ok(currentPages.has(path), `approved page removed: ${path}`);
+  assert.deepEqual([...currentPages].sort(), publicPages.map(page => page.path).sort());
   assert.equal(graph.summary.orphans, 0);
   assert.equal(graph.summary.weakPages, 0);
   assert.ok(graph.summary.maxDepth <= 3, `max depth ${graph.summary.maxDepth}`);

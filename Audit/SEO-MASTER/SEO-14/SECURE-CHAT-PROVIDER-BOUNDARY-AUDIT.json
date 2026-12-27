@@ -1,0 +1,85 @@
+{
+  "auditedAt": "2026-12-27",
+  "activeProvider": "groq",
+  "configuration": {
+    "GROQ_MODEL": "Runtime environment variable required; no default/hardcoded model; validated against Groq /models metadata; fail closed if missing/invalid/incompatible",
+    "modelAllowlist": "Generic multi-provider allowlist is not the active model resolver; approvedModelsFor() derives active descriptor from GROQ_MODEL + provider metadata; static APPROVED_MODELS is empty compatibility export",
+    "providerSelection": "Groq is the only active inference provider; egress allowlist applies; no silent fallback",
+    "failureHandling": "Missing/invalid config, unavailable metadata, expired approval, budget store unavailable => controlled failure before payload; no auto provider switch",
+    "quotas": "Separate Groq gateway budget store (daily/monthly USD, concurrency) + secure chat quota policy (user/tenant request/token limits); both fail closed",
+    "timeouts": "Secure chat model timeout descriptor 30,000 ms cap in GROQ_RUNTIME_POLICY; request-level abort and 504 response",
+    "streaming": "Disabled for governed secure chat (streamed:false); provider capability flagged streaming:false",
+    "groqCredentialHandling": "Server-side environment credential (canonical); legacy alias only when canonical is empty; never returned to browser, responses or logs; no value printed in this audit"
+  },
+  "approvalWindow": {
+    "state": "APPROVED_OWNER_DIRECTIVE",
+    "scope": "SYNTHETIC_ONLY",
+    "ownerDecisionRef": "BRIGHT-AI-OWNER-DIRECTIVE-R12.7-GROQ-2026-12-16",
+    "specialistSignoffStatus": "NOT_RECORDED_FOR_REMOTE_TRANSFER (control gap)",
+    "startsAt": "2026-12-16T00:00:00Z",
+    "expiresAt": "2027-03-31T00:00:00Z",
+    "tenantIds": [
+      "aigas-trial-workspace"
+    ],
+    "region": "NO_RESIDENCY_CLAIM",
+    "providerReference": "https://console.groq.com/docs/legal/services-agreement",
+    "regionReference": "https://console.groq.com/docs/your-data#data-location",
+    "noTrainingReference": "https://console.groq.com/docs/legal/services-agreement",
+    "retention": {
+      "maxContentDays": 30,
+      "contractReference": "https://console.groq.com/docs/your-data"
+    },
+    "noTraining": "true in configured approval record with provider reference; scoped to configured window, not universal"
+  },
+  "processingEnvelope": {
+    "SECURE_CHAT_TRANSIENT": {
+      "category": "CONTENT",
+      "provider": "in-process",
+      "retention": "process memory only (periodDays 0)",
+      "approved": "not a provider class"
+    },
+    "PROVIDER_PROMPT_PAYLOAD": {
+      "category": "CONTENT",
+      "provider": "groq",
+      "approval": "NOT_APPROVED",
+      "implication": "Customer prompt content cannot be sent to an external provider"
+    },
+    "SYNTHETIC_REMOTE_INFERENCE": {
+      "category": "SYNTHETIC_CONTENT",
+      "provider": "groq",
+      "approval": "APPROVED_OWNER_DIRECTIVE",
+      "controlGap": "specialist sign-off not recorded",
+      "retentionDays": 30,
+      "transfer": "outside project default via TLS synthetic only"
+    }
+  },
+  "localProvider": {
+    "model": "qwen3.5:4b (Ollama)",
+    "state": "dormant; only isolated transport tests when explicitly configured; not returned by active resolver",
+    "productionRequires": "AIGAS_SC_OLLAMA_ENROLLMENT=approved + AIGAS_SC_OLLAMA_CONNECTIVITY=approved-private + AIGAS_INFERENCE_KEY + AIGAS_MODEL_DIGEST"
+  },
+  "claimsBoundary": [
+    "Do not claim all models/providers supported",
+    "Do not claim Saudi data residency",
+    "Do not claim zero retention",
+    "Do not claim provider cannot access data",
+    "Do not claim production-ready customer processing"
+  ],
+  "tests": [
+    "tests/secure-chat.test.mjs (unapproved/expired model, secret handling)",
+    "tests/secure-chat-policy.test.mjs (expired/unavailable before fetch)",
+    "tests/secure-chat-t16.test.mjs (provider error envelopes)",
+    "tests/secure-chat-db.test.mjs (integration policy/audit)",
+    "tests/secure-chat-t16-db.test.mjs (quota atomicity)"
+  ],
+  "evidence": [
+    "src/server/secure-chat/models.mjs",
+    "src/server/secure-chat/adapter.mjs",
+    "src/server/secure-chat/ollama.mjs",
+    "src/server/ai/provider-config.mjs",
+    "src/server/governance/data-envelope.mjs",
+    "src/server/governance/remote-synthetic-policy.mjs",
+    "evidence/secure-chat-unit.log",
+    "evidence/secure-chat-db.log"
+  ]
+}

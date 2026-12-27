@@ -1,0 +1,16 @@
+  type: 'test'
+  ...
+1..1254
+# tests 1258
+# suites 1
+# pass 1253
+# fail 0
+# cancelled 0
+# skipped 5
+# todo 0
+# duration_ms 238613.671375
+ok 626 - a ready database and configured auth answer 200 # SKIP HEALTHZ_READY_DATABASE_URL not set
+ok 778 - Postgres dump/restore: restored events and operator checkpoints still verify offline # SKIP requires distinct source and target databases
+ok 797 - live governed inference (skipped: needs AIGAS_TEST_OLLAMA=1 and a running Ollama) # SKIP model not enabled/reachable
+ok 811 - a deployed target answers the same contract # SKIP
+ok 1100 - real local synthetic completion carries model, tokens and correlation # SKIP set AIGAS_T16_LIVE_SYNTHETIC=1 with a loopback Ollama model

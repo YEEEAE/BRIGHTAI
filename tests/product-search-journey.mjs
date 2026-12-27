@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 const browser = await chromium.launch({ channel: 'chrome' });
 const origin = 'http://localhost:4379';
 try {
-  for (const product of ['firewall', 'risk-engine', 'ledger']) {
+  for (const product of ['firewall', 'risk-engine', 'ledger', 'secure-chat']) {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     const path = '/products/' + product + '/';
     let root = resolve('dist/client');
@@ -53,7 +53,7 @@ try {
       }
     }
     await page.waitForFunction(() => window.__brightaiMeasurementStatus?.enabled);
-    const demoControl = product === 'firewall' ? '#inspection input[value=ALLOW]' : product === 'risk-engine' ? '#risk-sim input[value=impact]' : '#evidence-explorer input[name="ledger-event"]:last-of-type';
+    const demoControl = product === 'firewall' ? '#inspection input[value=ALLOW]' : product === 'risk-engine' ? '#risk-sim input[value=impact]' : product === 'ledger' ? '#evidence-explorer input[name="ledger-event"]:last-of-type' : '#chat-lab input[type=radio]:last-of-type';
     await page.locator(demoControl).last().check();
     await page.locator('main a[href="/app/lab/'+product+'/"]').first().click();
     await page.locator("dialog[data-lab-unavailable]").waitFor({state:"visible"});

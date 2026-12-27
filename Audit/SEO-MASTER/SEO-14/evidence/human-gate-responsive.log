@@ -1,0 +1,16 @@
+label: human gate responsive e2e
+startedAt: 2026-12-27T20:43:15.928Z
+finishedAt: new Date().toISOString()
+command: node tests/seo12-human-gate-responsive.e2e.mjs
+node: v22.23.5
+--- stdout ---
+human-gate 320px: no horizontal overflow; authority section visible; checklist link present
+human-gate 390px: no horizontal overflow; authority section visible; checklist link present
+human-gate 768px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1024px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1440px: no horizontal overflow; authority section visible; checklist link present
+human-gate 1920px: no horizontal overflow; authority section visible; checklist link present
+decision demo interaction and browser console errors: PASS
+
+--- stderr ---
+EXIT_CODE=0

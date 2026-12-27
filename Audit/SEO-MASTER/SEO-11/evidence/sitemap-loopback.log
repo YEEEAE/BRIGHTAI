@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: published sitemap contract on the production Node entry point
+    # Subtest: robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+    ok 1 - robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+      ---
+      duration_ms: 178.438042
+      type: 'test'
+      ...
+    # Subtest: legacy aliases return one permanent hop and preserve the query for GET and HEAD
+    ok 2 - legacy aliases return one permanent hop and preserve the query for GET and HEAD
+      ---
+      duration_ms: 515.821166
+      type: 'test'
+      ...
+    # Subtest: public lab guides link to the authorized sign-in destination for each product
+    ok 3 - public lab guides link to the authorized sign-in destination for each product
+      ---
+      duration_ms: 11.496458
+      type: 'test'
+      ...
+    # Subtest: all lab entries require authentication and preserve the destination
+    ok 4 - all lab entries require authentication and preserve the destination
+      ---
+      duration_ms: 29.057625
+      type: 'test'
+      ...
+    # Subtest: explicit and unknown error URLs give a real 404 with custom, noindex HTML
+    ok 5 - explicit and unknown error URLs give a real 404 with custom, noindex HTML
+      ---
+      duration_ms: 23.034208
+      type: 'test'
+      ...
+    1..5
+ok 1 - published sitemap contract on the production Node entry point
+  ---
+  duration_ms: 1117.42725
+  type: 'suite'
+  ...
+1..1
+# tests 5
+# suites 1
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1190.798792

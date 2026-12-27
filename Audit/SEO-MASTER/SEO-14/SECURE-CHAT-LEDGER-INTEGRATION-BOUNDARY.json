@@ -1,0 +1,67 @@
+{
+  "auditedAt": "2026-12-27",
+  "contractFile": "src/server/ledger/core.mjs",
+  "sourceTypes": {
+    "ledger.synthetic-lab": [
+      "synthetic.test.created",
+      "synthetic.review.recorded"
+    ],
+    "firewall": [
+      "firewall.decision.recorded"
+    ],
+    "human-gate": [
+      "human_gate.request.created",
+      "human_gate.decision.recorded",
+      "human_gate.demo_note.completed"
+    ],
+    "risk-engine": [
+      "risk_engine.asset.created",
+      "risk_engine.asset.updated",
+      "risk_engine.assessment.created"
+    ],
+    "kernel": [
+      "kernel.audit.recorded"
+    ]
+  },
+  "secureChatIsLedgerSource": false,
+  "changeFromSEO13": "No change: sourceTypes still does not include secure-chat.",
+  "whatMayBeRecorded": {
+    "mechanism": "recordKernelAuditEvidence -> recordProductEvent(source=kernel, event_type=kernel.audit.recorded)",
+    "metadataAllowlist": [
+      "synthetic",
+      "audit_ref",
+      "action",
+      "correlation_ref",
+      "run_ref",
+      "causation_ref",
+      "agent_version",
+      "provider_name",
+      "provider_model",
+      "usage_input",
+      "usage_output",
+      "usage_total"
+    ],
+    "contentStored": false,
+    "optionalDependency": "If Ledger access/grant/events unavailable, recordProductEvent returns recorded:false without blocking kernel audit; no requirement configured by default"
+  },
+  "notSupportedClaims": [
+    "Secure Chat is not a Ledger event source",
+    "No cryptographic chain/signature per chat message",
+    "No export of Secure Chat conversations through Ledger",
+    "Internal kernel audit table is not the same as Ledger verifiable evidence",
+    "Future integration is not implemented"
+  ],
+  "engineeringGap": {
+    "id": "SC-LEDGER-GAP-01",
+    "need": "If product wishes to prove per-message or per-policy-decision evidence in Ledger, define approved source type/event types, metadata allowlist, retention, UI/export contract and tests without storing message content unless separately approved.",
+    "status": "OPEN_FOR_FUTURE_ENGINEERING_REVIEW",
+    "constraintRespected": "No Ledger event type, API, or DB changed in SEO-14."
+  },
+  "evidence": [
+    "src/server/ledger/core.mjs",
+    "src/server/ledger/writer.mjs",
+    "tests/secure-chat-db.test.mjs (kernel.audit.recorded metadata only, no content; ledger not counted as secure-chat source)",
+    "tests/ledger.test.mjs",
+    "tests/ledger-db.test.mjs (phase 13 PG18 evidence, executed then; not re-run here except unit tests)"
+  ]
+}

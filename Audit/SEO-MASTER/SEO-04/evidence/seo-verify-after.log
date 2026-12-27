@@ -1,0 +1,2 @@
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"GET"}
+{"routes":83,"served200":83,"sitemap":83,"robots":12,"links":1147,"redirects":509,"gone":7,"rendered":83,"products":5,"blocking":0,"issueTypes":{},"evidence":"Audit/SEO-MASTER/SEO-04/evidence/seo-verify-after.json"}

@@ -1,0 +1,44 @@
+label: secure chat route security
+startedAt: 2026-12-27T20:40:13.148Z
+finishedAt: new Date().toISOString()
+command: node --experimental-test-module-mocks --test --test-concurrency=1 tests/secure-chat-security.e2e.mjs
+node: v22.23.5
+--- stdout ---
+TAP version 13
+# (node:26471) ExperimentalWarning: Module mocking is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Secure Chat routes with real local auth verification, Postgres and captured transports
+not ok 1 - Secure Chat routes with real local auth verification, Postgres and captured transports
+  ---
+  duration_ms: 417.934416
+  type: 'test'
+  location: '/Users/yzydalshmry/Desktop/BRIGHTAI/tests/secure-chat-security.e2e.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    {"code":"GATEWAY_POLICY_MISSING","message":"لا توجد سياسة حوكمة منشورة لهذا التنفيذ؛ رُفض الطلب قبل أي أثر.","contract":{"version":"aigas-http-v1","error":"aigas-error-v1"},"authorizationCode":"FORBIDDEN"}
+    
+    403 !== 200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 200
+  actual: 403
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/secure-chat-security.e2e.mjs:119:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 495.789042
+
+--- stderr ---
+EXIT_CODE=1

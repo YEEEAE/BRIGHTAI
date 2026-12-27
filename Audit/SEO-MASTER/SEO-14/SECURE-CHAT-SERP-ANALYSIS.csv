@@ -1,0 +1,11 @@
+﻿query,source,page,clicks,impressions,position,serp_features,competitor_notes,evidence_confidence,note
+"هل البيانات آمنة مع chatgpt","GSC query+page 365d","/knowledge/protect-company-data-chatgpt/","4","16","16.13","NOT_MEASURED","No live SERP access; GSC rows only","MEASURED_GSC","Educational intent; protect guide keeps ownership"
+"الخصوصية","GSC query+page 365d","/knowledge/protect-company-data-chatgpt/","0","1","13","NOT_MEASURED","Generic query","MEASURED_GSC",""
+"عمل","GSC query+page 365d","/knowledge/protect-company-data-chatgpt/","0","2","1","NOT_MEASURED","Ambiguous query; protected","MEASURED_GSC",""
+"الذكاء الاصطناعي المحادثة في المصارف","GSC site query 90d","UNKNOWN","0","2","46.5","NOT_MEASURED","No SERP","MEASURED_SITE_QUERY","Sector opportunity; not confirmed secure-chat page mapping"
+"حلول الذكاء الاصطناعي للمؤسسات mea","GSC site query 90d","UNKNOWN","0","8","26.25","NOT_MEASURED","No SERP","MEASURED_SITE_QUERY","Commercial opportunity; site page not exposed by GSC"
+"حلول ai للشركات","GSC site query 90d","UNKNOWN","0","1","59","NOT_MEASURED","No SERP","MEASURED_SITE_QUERY","Commercial opportunity"
+"حلول حماية البيانات","GSC site query 90d","UNKNOWN","0","1","28","NOT_MEASURED","No SERP","MEASURED_SITE_QUERY","Data protection opportunity"
+"متطلبات تخزين البيانات للذكاء الاصطناعي","GSC site query 90d","UNKNOWN","0","1","29","NOT_MEASURED","No SERP","MEASURED_SITE_QUERY","Informational privacy opportunity"
+"/products/secure-chat/ query rows","GSC page filter 90/365d","/products/secure-chat/","0","0","","NOT MEASURED","Query dimension returned 0 rows despite 8 impressions page total","MEASURED_PAGE_TOTAL_ONLY","Anonymised/low volume; not zero demand"
+"Live SERP competitor scan","N/A","N/A","","","","NOT_AVAILABLE","No live SERP tool/web search (HTTP 402); competitor pages fetched directly for category positioning only","NOT_MEASURED","Do not interpret absence as ranking data"

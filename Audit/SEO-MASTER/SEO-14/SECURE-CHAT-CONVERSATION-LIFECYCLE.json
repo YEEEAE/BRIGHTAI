@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-27",
+  "conceptualModel": "Authenticated User -> Conversation Context -> Input Policy Evaluation -> Approved Model Access -> Model Response -> Output Policy Evaluation -> Authorized Presentation",
+  "codeMapped": true,
+  "stages": [
+    {
+      "stage": "Authenticated User",
+      "code": [
+        "service.accessContext (authenticate, tenantGuard, requireProductAccess)",
+        "kernel/access.mjs"
+      ],
+      "behavior": "Membership and product access required; tenant from session",
+      "failure": "401/403"
+    },
+    {
+      "stage": "Conversation Context",
+      "code": [
+        "service.validateMessages",
+        "context.requireOwnedContext/contextReceipt",
+        "request-schemas POST /app/api/secure-chat/messages"
+      ],
+      "behavior": "Body whitelist; <=12 history turns; 24k total chars; 15-min HMAC context receipt; synthetic acknowledgement required",
+      "failure": "400 INVALID_MESSAGE/INVALID_HISTORY/SYNTHETIC_DATA_REQUIRED, 409 CHAT_CONTEXT_UNVERIFIED",
+      "note": "Client supplies history; server does not restore transcripts"
+    },
+    {
+      "stage": "Input Policy Evaluation",
+      "code": [
+        "policy.protectText (baseline)",
+        "integration.protectContext/authorizeChatContext",
+        "kernel evaluateKernelPolicy + firewall rules"
+      ],
+      "behavior": "Baseline secret block + redaction on every turn; Kernel ALLOW with no obligations; enabled ALLOW rule; DENY/WARN/ESCALATE reject; redacted output re-checked",
+      "failure": "422 SENSITIVE_CONTENT_BLOCKED, 403 CHAT_POLICY_DENIED, 503 CHAT_POLICY_INTEGRATION_REQUIRED"
+    },
+    {
+      "stage": "Quota reservation",
+      "code": [
+        "requests.reserve (requireChatStorage, pg_advisory_xact_lock, usage window, insert RESERVED)"
+      ],
+      "behavior": "Atomic per-tenant reservation; duplicate id rejected; user/tenant request/token limits; fail closed if policy/DB not ready",
+      "failure": "409 REQUEST_ALREADY_SEEN, 429 USAGE_LIMIT_REACHED, 503 USAGE_POLICY_*"
+    },
+    {
+      "stage": "Approved Model Access",
+      "code": [
+        "service.sendMessage",
+        "models.listApprovedModels/modelApprovalState",
+        "adapter.providerConfiguration"
+      ],
+      "behavior": "Model must be approved in window, tenant-scoped, provider metadata matching GROQ_MODEL; no default/fallback; final egress re-protect and context recheck",
+      "failure": "503 NO_APPROVED_MODEL/MODEL_APPROVAL_EXPIRED/PROVIDER_NOT_CONFIGURED"
+    },
+    {
+      "stage": "Model Response",
+      "code": [
+        "secureChatAgent text/tool path",
+        "adapter",
+        "service.validateCompletion"
+      ],
+      "behavior": "Single non-streaming completion; envelope and usage validated; text-only on default path; tool path limited to policy-check enrollment",
+      "failure": "502 INVALID_PROVIDER_REPLY/PROVIDER_UNAVAILABLE, 504 PROVIDER_TIMEOUT"
+    },
+    {
+      "stage": "Output Policy Evaluation",
+      "code": [
+        "service.protectModelReply/protectReply",
+        "integration.protectContext"
+      ],
+      "behavior": "Baseline + tenant Firewall re-run on model reply before disclosure; block/redact recorded",
+      "failure": "403 CHAT_POLICY_DENIED, 422 SENSITIVE_CONTENT_BLOCKED"
+    },
+    {
+      "stage": "Authorized Presentation",
+      "code": [
+        "service.sendMessage final access recheck + settleUnknown",
+        "completionEvidence"
+      ],
+      "behavior": "Recheck session/tenant/model approval; settle SUCCEEDED/CANCELLED/UNKNOWN; return text + content-free completion evidence; redacted/saved flags",
+      "failure": "403 CHAT_POLICY_DENIED, 409 REQUEST_CANCELLED, 503 SETTLEMENT_UNAVAILABLE",
+      "note": "No streaming; no persistence of message text"
+    }
+  ],
+  "states": [
+    {
+      "state": "ALLOW",
+      "behavior": "Continue to model",
+      "evidence": "integration.mjs; policy tests"
+    },
+    {
+      "state": "REDACT",
+      "behavior": "Replace matched fields, recheck, continue",
+      "evidence": "policy.mjs; integration.mjs"
+    },
+    {
+      "state": "BLOCK (input)",
+      "behavior": "Stop before provider; record content-free audit/event",
+      "evidence": "policy.mjs; integration.mjs; service.mjs"
+    },
+    {
+      "state": "BLOCK (output)",
+      "behavior": "Do not display reply; record audit event",
+      "evidence": "service.protectModelReply; service.sendMessage"
+    },
+    {
+      "state": "ESCALATE / Human Gate pause",
+      "behavior": "In default text path, tenant ESCALATE rule rejects request; in explicitly enrolled policy-check tool path a paused governed run returns CHAT_APPROVAL_REQUIRED and may create Human Gate review if access/policy configured",
+      "evidence": "integration.mjs; secure-chat-agent.mjs; review.mjs; tests/secure-chat-agent.test.mjs"
+    },
+    {
+      "state": "QUOTA EXCEEDED",
+      "behavior": "429; no auto upgrade",
+      "evidence": "requests.reserve; policy.mjs"
+    },
+    {
+      "state": "PROVIDER ERROR",
+      "behavior": "502; no auto retry/fallback",
+      "evidence": "service.mjs; adapter.mjs"
+    },
+    {
+      "state": "TIMEOUT",
+      "behavior": "504; quota may still be consumed; no auto retry",
+      "evidence": "service.mjs"
+    },
+    {
+      "state": "CANCELLED",
+      "behavior": "409; state CANCELLED; no zero-consumption claim",
+      "evidence": "service.mjs; requests.mjs"
+    },
+    {
+      "state": "MODEL UNAVAILABLE / EXPIRED",
+      "behavior": "503; nothing sent",
+      "evidence": "service.mjs; models.mjs"
+    }
+  ],
+  "noInventedTransitions": true,
+  "runtimeOrStateMachineChanged": false
+}

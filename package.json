@@ -25,7 +25,7 @@
     "trial:lifecycle": "node scripts/trial-lifecycle.mjs",
     "trial:admin": "node scripts/trial-admin.mjs",
     "test:accessibility:smoke": "node tests/accessibility-performance-smoke.mjs",
-    "test:seo": "npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/seo-url-governance.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs tests/seo-onpage-quality.test.mjs tests/internal-link-quality.test.mjs",
+    "test:seo": "npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/seo-url-governance.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs tests/seo-onpage-quality.test.mjs tests/internal-link-quality.test.mjs tests/evidence-index-integrity.test.mjs",
     "seo:verify": "npm run build && node scripts/seo-verify.mjs",
     "seo:performance:verify": "node scripts/seo-performance-verify.mjs",
     "seo:indexation:report": "node scripts/seo-indexation-report.mjs diff --before Audit/SEO-MASTER/SEO-03/INDEXATION-BASELINE-BEFORE.json --after Audit/SEO-MASTER/SEO-03/INDEXATION-BASELINE-AFTER.json --out Audit/SEO-MASTER/SEO-03/indexation-diff.json",
@@ -45,7 +45,10 @@
     "design:sanitize": "node scripts/tryjuice-guard.mjs --fix",
     "design:unpushed": "node scripts/tryjuice-guard.mjs --check --unpushed",
     "test:tryjuice": "node --test tests/tryjuice-guard.test.mjs",
-    "sync:ai-assets": "node scripts/sync-ai-assets.mjs"
+    "sync:ai-assets": "node scripts/sync-ai-assets.mjs",
+    "test:evidence": "node --test tests/evidence-index-integrity.test.mjs",
+    "evidence:index": "node scripts/seo-evidence-index.mjs --phase SEO-14 --write",
+    "evidence:check": "node scripts/seo-evidence-index.mjs --phase SEO-14 --check"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

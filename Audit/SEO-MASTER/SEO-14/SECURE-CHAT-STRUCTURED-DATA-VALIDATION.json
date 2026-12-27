@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-27",
+  "source": "dist/client/products/secure-chat/index.html",
+  "blockCount": 1,
+  "jsonValid": true,
+  "parseError": null,
+  "graphTypes": [
+    "Organization",
+    "WebSite",
+    "WebPage",
+    "BreadcrumbList",
+    "FAQPage",
+    "SoftwareApplication"
+  ],
+  "ids": [
+    "https://brightai.live/#organization",
+    "https://brightai.live/#website",
+    "https://brightai.live/products/secure-chat/",
+    "https://brightai.live/products/secure-chat/#breadcrumb",
+    "https://brightai.live/products/secure-chat/#faq",
+    "https://brightai.live/#aigas",
+    "https://brightai.live/products/secure-chat/#software"
+  ],
+  "faq": {
+    "questionCount": 12,
+    "allQuestionsVisibleInHtml": true,
+    "matchesPaaFaqs": true
+  },
+  "entityConsistency": {
+    "productId": true,
+    "partOfAigas": true,
+    "providerOrganization": true
+  },
+  "forbiddenChecked": {
+    "aggregateRating": false,
+    "review": false,
+    "offer": false
+  },
+  "visibleContentAlignment": "Product definition, FAQ answers, section headings, title and H1 match visible page. No ratings, certifications, reviews or offers in JSON-LD.",
+  "limitations": [
+    "Validated with local JSON.parse and HTML presence checks; Google Rich Results Test not available offline.",
+    "FAQPage rich-result eligibility is a Google policy matter, not guaranteed by schema presence."
+  ]
+}

@@ -1,0 +1,14 @@
+label: performance verify
+startedAt: 2026-12-27T20:38:00.200Z
+finishedAt: new Date().toISOString()
+command: npm run seo:performance:verify
+node: v22.23.5
+--- stdout ---
+
+> brightai-monorepo@2.0.0 seo:performance:verify
+> node scripts/seo-performance-verify.mjs
+
+Performance budget: 84 pages, 0 failures
+
+--- stderr ---
+EXIT_CODE=0

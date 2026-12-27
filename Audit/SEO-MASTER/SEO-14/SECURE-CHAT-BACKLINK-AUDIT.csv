@@ -1,0 +1,9 @@
+﻿metric,value,method,confidence,note
+"Referring domains","UNKNOWN","OpenSEO get_backlinks_overview attempted","NOT MEASURED","ERROR: request needs ~45 credits; account has 19 left; no credits purchased."
+"Deep backlinks to /products/secure-chat/","UNKNOWN","OpenSEO get_backlinks_profile attempted","NOT MEASURED","Same credit limit (45 needed, 19 left)."
+"Deep backlinks to /knowledge/protect-company-data-chatgpt/","UNKNOWN","OpenSEO profile not run (insufficient credits)","NOT MEASURED","No backlink index accessed."
+"Anchor text distribution","UNKNOWN","NOT MEASURED","NOT MEASURED","No backlink dataset."
+"Lost / broken links","UNKNOWN","NOT MEASURED","NOT MEASURED","No backlink dataset."
+"Unlinked mentions","UNKNOWN","Web search unavailable","NOT MEASURED","OpenCode Web Search returned HTTP 402; no free index used."
+"Competitor link intersections","UNKNOWN","NOT MEASURED","NOT MEASURED","Vendor pages fetched for positioning only; no backlink dataset."
+"GA4 / GSC link data","NOT AVAILABLE","GSC API exposes search performance, not backlinks; GA4 403","NOT MEASURED","No inferred backlinks."

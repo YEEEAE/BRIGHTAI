@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-27",
+  "blockers": [
+    {
+      "id": "LB-01",
+      "item": "secure-chat-security.e2e.mjs",
+      "status": "PRE_EXISTING_TEST_DRIFT",
+      "detail": "Test omits AIGAS_API_ORIGINS/governance policy/keyring; route path is behind PROVIDER_PROMPT_PAYLOAD NOT_APPROVED. Not modified (out of scope; product runtime unchanged).",
+      "impact": "Route-level security e2e not counted as PASS; underlying DB/tenancy/quota and unit policy tests PASS.",
+      "retry": "Update test harness to supply synthetic governance env or adjust expected envelope without weakening product"
+    },
+    {
+      "id": "LB-02",
+      "item": "secure-chat-browser.e2e.mjs",
+      "status": "PRE_EXISTING_AUTH_ROUTE_DRIFT",
+      "detail": "Test visits legacy /app/secure-chat/ (301 -> /app/lab/secure-chat/ -> server sign-in redirect); assertion expects confidential page 200. Browser CSP/telemetry behavior was verified by curl headers and security smoke; not modified.",
+      "impact": "Browser e2e not counted as PASS.",
+      "retry": "Align test to current server-gated lab route with synthetic authenticated session"
+    },
+    {
+      "id": "LB-03",
+      "item": "Live synthetic Ollama completion test",
+      "status": "NOT RUN / SKIPPED",
+      "detail": "No loopback Ollama model configured in this environment.",
+      "impact": "Provider live synthetic completion not verified here; unit/DB mocked provider tests pass.",
+      "retry": "Run with AIGAS_T16_LIVE_SYNTHETIC=1 when loopback model available"
+    },
+    {
+      "id": "LB-04",
+      "item": "Field Core Web Vitals",
+      "status": "BLOCKED",
+      "detail": "CrUX/PageSpeed quota/API key unavailable; only lab performance budget measured.",
+      "impact": "Field CWV UNKNOWN.",
+      "retry": "Post-deploy PageSpeed/CrUX query"
+    },
+    {
+      "id": "LB-05",
+      "item": "Legal review",
+      "status": "NOT COMPLETED",
+      "detail": "Regulatory mapping is engineering/editorial, not legal advice.",
+      "impact": "Criterion S14-23 PARTIAL.",
+      "retry": "Qualified Saudi counsel review"
+    }
+  ]
+}

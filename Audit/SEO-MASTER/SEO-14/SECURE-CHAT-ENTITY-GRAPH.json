@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-27",
+  "source": "src/data/product-entities.ts + page JSON-LD (identities preserved)",
+  "entities": [
+    {
+      "id": "https://brightai.live/#organization",
+      "type": "Organization",
+      "name": "مؤسسة مُشرقة BRIGHT AI",
+      "sameAs": []
+    },
+    {
+      "id": "https://brightai.live/#aigas",
+      "type": "SoftwareApplication",
+      "name": "AIGAS",
+      "partOf": "organization"
+    },
+    {
+      "id": "https://brightai.live/products/secure-chat/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Secure Chat",
+      "alternateName": [
+        "محادثة ذكاء اصطناعي مؤسسية"
+      ],
+      "isPartOf": "https://brightai.live/#aigas",
+      "category": "BusinessApplication"
+    },
+    {
+      "id": "https://brightai.live/products/firewall/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Firewall"
+    },
+    {
+      "id": "https://brightai.live/products/risk-engine/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Risk Engine"
+    },
+    {
+      "id": "https://brightai.live/products/human-gate/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Human Gate"
+    },
+    {
+      "id": "https://brightai.live/products/ledger/#software",
+      "type": "SoftwareApplication",
+      "name": "AIGAS Ledger"
+    }
+  ],
+  "conceptRelations": [
+    [
+      "BRIGHT AI",
+      "AIGAS",
+      "provider/platform"
+    ],
+    [
+      "AIGAS",
+      "AIGAS Secure Chat",
+      "hasPart"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "Enterprise AI Chat",
+      "primaryConcept"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "Governed AI Adoption",
+      "outcome/BuyerContext"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "Data Protection",
+      "capability/concern"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "AIGAS Kernel",
+      "usesPlatformLayer (identity, permissions, policies)"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "AIGAS Firewall",
+      "integratesForInputOutputPolicy (config dependent)"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "AIGAS Ledger",
+      "NO event source; kernel audit metadata only when available"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "Customer service chatbots",
+      "NOT_RELATED / disambiguated on page"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "AI chatbot builders",
+      "NOT_RELATED / disambiguated on page"
+    ],
+    [
+      "AIGAS Secure Chat",
+      "RAG platforms",
+      "NOT_EQUIVALENT / retrieval not enabled"
+    ]
+  ],
+  "disambiguation": "Secure Chat is an enterprise governed chat workspace within AIGAS; it is not a consumer chatbot, customer-service bot, chatbot builder, generic LLM gateway, or knowledge/RAG platform.",
+  "addedSameAs": [],
+  "note": "No new entities or sameAs added; identities preserved from existing product entities."
+}

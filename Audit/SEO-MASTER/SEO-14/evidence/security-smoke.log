@@ -1,0 +1,17 @@
+label: security smoke
+startedAt: 2026-12-27T20:38:00.200Z
+finishedAt: new Date().toISOString()
+command: npm run test:security:smoke
+node: v22.23.5
+--- stdout ---
+
+> brightai-monorepo@2.0.0 test:security:smoke
+> node tests/security-headers-smoke.mjs
+
+PASS: 88 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting
+
+--- stderr ---
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"GET"}
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"POST"}
+
+EXIT_CODE=0

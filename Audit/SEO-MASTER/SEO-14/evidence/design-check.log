@@ -1,0 +1,14 @@
+label: design check (secret scan)
+startedAt: 2026-12-27T20:52:59.968Z
+finishedAt: new Date().toISOString()
+command: npm run design:check
+node: v22.23.5
+--- stdout ---
+
+> brightai-monorepo@2.0.0 design:check
+> node scripts/tryjuice-guard.mjs --check
+
+OK: scanned 1300 file(s); no secret-like values found.
+
+--- stderr ---
+EXIT_CODE=0

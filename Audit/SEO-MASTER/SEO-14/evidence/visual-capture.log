@@ -1,0 +1,14 @@
+label: visual capture
+startedAt: 2026-12-27T20:43:15.932Z
+finishedAt: new Date().toISOString()
+command: node scripts/seo13-visual-capture.mjs /private/var/folders/md/ply6x_qd1k3gzt5vvg5ksnrr0000gn/T/seo14-visual
+node: v22.23.5
+--- stdout ---
+{"path":"/products/firewall/","widths":6,"maxOverflow":0,"explorer":null,"pageErrors":[]}
+{"path":"/products/risk-engine/","widths":6,"maxOverflow":0,"explorer":null,"pageErrors":[]}
+{"path":"/products/human-gate/","widths":6,"maxOverflow":0,"explorer":null,"pageErrors":[]}
+{"path":"/products/ledger/","widths":6,"maxOverflow":0,"explorer":{"present":true,"events":3,"lastVisible":true,"lastDecision":"{\n  \"event_id\": \"DEMO-9019\",\n  \"correlation_id\": \"CASE-DEMO-021\",\n  \"decision\": \"REASSESS\",\n  \"record_type\": \"synthetic_example\"\n}","firstVisible":true},"pageErrors":[]}
+{"path":"/products/secure-chat/","widths":6,"maxOverflow":0,"explorer":null,"pageErrors":[]}
+
+--- stderr ---
+EXIT_CODE=0

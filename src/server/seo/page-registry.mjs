@@ -191,6 +191,8 @@ export const publicPages = [
     ['قالب سجل مخاطر الذكاء الاصطناعي', 'قالب عربي قابل للتحرير'], 'template_download'),
   p('/resources/responsibility-evidence-matrix/', 'resource', 'editorial', 'commercial', 'مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي',
     ['مصفوفة المسؤوليات والأدلة', 'من ينفذ ومن يعتمد', 'الدليل'], 'template_download'),
+  p('/resources/secure-chat-evaluation/', 'resource', 'editorial', 'commercial', 'قائمة تقييم المحادثة المؤسسية الآمنة',
+    ['قائمة تقييم المحادثة المؤسسية', 'Secure Chat Evaluation Checklist', 'تقييم منصة محادثة ذكاء اصطناعي', 'قائمة تحقق المحادثة المؤسسية'], 'template_download'),
   p('/kernel/', 'lab', 'product', 'commercial', 'حوكمة الذكاء الاصطناعي من السياسة إلى الدليل',
     ['AIGAS Kernel', 'مختبر حوكمة الذكاء الاصطناعي', 'حوكمة الذكاء الاصطناعي', 'من السياسة إلى الدليل'], 'lab_open'),
 

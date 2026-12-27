@@ -1,0 +1,67 @@
+{
+  "methodology": "Separate Local Technical Readiness, Editorial/Semantic Readiness (0-4 rubric), Measured External Authority, and Evidence Coverage. Missing external data is UNKNOWN, not zero, and no 100/100 claim is made.",
+  "dimensions": {
+    "local_technical_readiness": {
+      "status": "VERIFIED_LOCAL",
+      "evidence": [
+        "seo:verify 84 routes/84 200/1212 links/511 redirects/7 gone/0 blocking",
+        "test:seo 51/51 (incl. evidence integrity test)",
+        "test:links 20/20",
+        "onpage 0 blocking",
+        "security smoke PASS",
+        "accessibility 0 failures",
+        "performance budget 84 pages 0 failures",
+        "Secure Chat unit 29/29",
+        "PG18 DB/T16 2 pass + 1 live-synthetic skip",
+        "pre-existing route security e2e FAIL documented"
+      ]
+    },
+    "editorial_and_semantic_readiness": {
+      "rubric": "0-4",
+      "criteria": [
+        {
+          "criterion": "Definition clarity and direct answers",
+          "score": 4,
+          "evidence": "12 visible FAQ matching FAQPage + direct capability/lifecycle/privacy answers"
+        },
+        {
+          "criterion": "Technical accuracy and claim boundaries",
+          "score": 4,
+          "evidence": "Capability matrix verified from code; 24 claims checked; unsupported claims removed/qualified; ledger/provider boundaries explicit"
+        },
+        {
+          "criterion": "Evidence provenance and sources",
+          "score": 3,
+          "evidence": "Official PDPL fetch, regulatory table, code references, test logs; legal review pending; no independent penetration test"
+        },
+        {
+          "criterion": "Topical depth and internal links",
+          "score": 4,
+          "evidence": "17 subtopics; contextual authority 2.6499% -> 4.4403%; sources 17 -> 22; anchors 12 -> 19 (simulation)"
+        },
+        {
+          "criterion": "Linkable assets and citation readiness",
+          "score": 3,
+          "evidence": "New downloadable evaluation checklist, stable IDs, tables; no backlink measurement"
+        },
+        {
+          "criterion": "E-E-A-T external proof",
+          "score": 2,
+          "evidence": "No invented customers/reviews; lacks independent mentions, case studies, third-party validation"
+        }
+      ],
+      "average": 3.33
+    },
+    "measured_external_authority": {
+      "status": "UNKNOWN",
+      "score": "NOT SCORED",
+      "evidence": "No backlink API (OpenSEO credits insufficient), keyword volume unavailable, live SERP/GEO unavailable; GSC page 8 impressions/0 clicks 365d only."
+    },
+    "evidence_coverage": {
+      "status": "PARTIAL",
+      "score": 3,
+      "evidence": "Local tests + PG18 isolated + visual before/after + hashed evidence index; gaps: pre-existing route/browser e2e drift, SEO-12/13 historical evidence missing, GA4 403, GEO/backlinks blocked, production not deployed."
+    }
+  },
+  "overall": "Local readiness demonstrated; external authority unmeasured; no aggregate 100/100 claim."
+}

@@ -31,6 +31,10 @@ logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+# SEO-14 evidence integrity: reviewed, secret-scanned evidence logs inside
+# Audit evidence folders are tracked so PASS claims stay reproducible.
+!Audit/**/evidence/*.log
+!Audit/**/evidence/**/*.log
 
 # T07 — sanitized CI reports are uploaded as artifacts, never committed
 ci-reports/

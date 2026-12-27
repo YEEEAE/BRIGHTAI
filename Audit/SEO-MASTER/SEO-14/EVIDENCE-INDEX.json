@@ -1,0 +1,2683 @@
+{
+  "schemaVersion": 2,
+  "phase": "SEO-14",
+  "generatedAt": "2026-12-27T20:53:17.715Z",
+  "testedHead": "4e42315c08c7edeb6c57b3739e00373c35ec49a5",
+  "workingTree": "local-uncommitted SEO-14 changes on top of testedHead",
+  "policy": "Every PASS claim in this phase references an existing, SHA-256-verified local file; external measurements marked UNKNOWN/BLOCKED are not counted as PASS; historical missing evidence is never recreated.",
+  "hashing": "SHA-256 over exact file bytes",
+  "sourceDigests": {
+    ".gitignore": "f540ec65bb4fb13e3fa3651577e713e1f79bbfc80e86a01097e09defbdec5663",
+    "package.json": "290a7ef7569d3cc075e43a8452c521f2735aac621e35d80bee1153e4506304c8",
+    "scripts/seo-evidence-index.mjs": "e58d74d8c6cbbb32fa6c17aff8abfecbe18f71256e276efdd22c7a187867064c",
+    "scripts/run-with-evidence.mjs": "1961645c15c62fc0bebe7f113f8714154759f621335ab5cadec042bf87ea2127",
+    "tests/evidence-index-integrity.test.mjs": "e60fa04e531737dd4af487b326f564788ffd7ab75818a73c631cbd33ce9e6f00",
+    "tests/product-search-journey.mjs": "bc84c6fefea64ad7084e04ff5e586c45ad66c56a77f9f091206d0d8fee4427f7",
+    "tests/measurement.test.mjs": "0ac100642d10bae95227c1b263d35c0e185a350275af43c29a89aadbcc2aa68b",
+    "tests/privacy-measurement.test.mjs": "4a2547f5ebcbb3bfc1b069071b3f6dd3da642956704e458cd52f615707510a6f",
+    "public/measurement-core.mjs": "aa974a23c5626b2e1fb2f70e4ee4a0478456d71b3faa9e77d7675380020b2f06",
+    "public/measurement.mjs": "51aeb4fbf2132b35cb7e773059fcc1ae264506b6204501feaa4a7d25c19928a4",
+    "src/content/product-marketing/secure-chat.md": "9ef3f023f24eceecf9b276d0e5ae9db0d7167670d54982f72107af94ab1bb505",
+    "src/pages/products/secure-chat.astro": "f9462ac468aa376795dd76a126ae38c1cb6e7d5ce5ff2dbc97e9b750200bd27e",
+    "src/data/paa-faqs.ts": "7ff5896737352d85daf17e124d11d1c2c2e4eb8b07fee295582f3c839a19e054",
+    "src/data/product-answer-briefs.ts": "5b0da081b381d54677756833eb6b18b258f9b7bc81bf09ba035fea832cafdc20",
+    "src/data/knowledge-hubs.ts": "8226875f8d882e371b19ea82e88cf48f2377cdedb42b44b33462839f866069a0",
+    "src/data/guide-product-links.ts": "54d339975a29fccacdcdc370d909549f211d5a8da0030b75887e5ea20547d89c",
+    "src/data/resources.json": "48c58fb353efb92fdefa8d3ea59b2dccc39c157771dc6b25683bc367188014f0",
+    "src/data/page-discovery.ts": "4122f8282d5fd5f31d0b0ee876e938e7d17ebea217cdf366187fb0d690da58e9",
+    "src/pages/resources/[slug].astro": "b00e4778fabb96c0a332cb0dc952b5e45eb6f999898926cc0d48a688d1799eb8",
+    "src/pages/resources/index.astro": "2470151b1720877ebe827d4bed20f182f1abb305a66eace3d6605472c2ad3087",
+    "src/pages/knowledge/protect-company-data-chatgpt.astro": "e76bfa3bc302cdcfedd2dca33492b3410ace4d4ac189b6aa69521f9a9bbcfcaf",
+    "src/pages/knowledge/prompt-injection.astro": "31461087b10a00e24ede9693233801619ef9cacdc523f464c5f258505ec2a0bb",
+    "src/pages/knowledge/ai-use-policy-employees.astro": "75d9d3defeab4b3b33998bffc6da2a06ff9ac4ba8793b52613e93bee4055abc3",
+    "src/server/seo/page-registry.mjs": "dc9fe181557f921753776f7f207388d8c0ac5a8e18bcbde3bd3d37aadd5f101d",
+    "src/server/secure-chat/policy.mjs": "e445268f73aac879803a7c79950a0971f8c6bd91e6e6b798a64dbf99e48d5592",
+    "src/server/secure-chat/service.mjs": "fcedc41ef03ef609c650613c94765afe28def10c4ff091e695eed11f91ca69f7",
+    "src/server/secure-chat/integration.mjs": "ad5a7cb3362d0f4bd73ec1611a32c7f4ec1ca1fd49b5d4fc05460c9ff24ff4a2",
+    "src/server/secure-chat/models.mjs": "bef9fccd8430539c49c6c95cdeea01c15a048753c62cfb0b5abc6b4a4cf20ef8",
+    "src/server/secure-chat/requests.mjs": "9f3bf38ecff0b30e9c4380a076ad9df48dcc2b77cbfcdad8798776b38a66e6bc",
+    "src/server/secure-chat/context.mjs": "3f904484f432be616066012212e61cc7e353dcf4edc57cf484a497c6881fd008",
+    "src/server/secure-chat/adapter.mjs": "27d9adf2df789a61e179eafaffd058e55066d21622ab7c51e1c223d22d0771a7",
+    "src/server/secure-chat/review.mjs": "dbeca93a1db90b92dd210523178ca6b1e36cecfccc3de9094321a4f95e38e420",
+    "src/server/ledger/core.mjs": "64d06be5e9f32552617da0e6f38f470ae009878cbaf1b3509fca6063d3762bb2",
+    "src/server/ledger/writer.mjs": "33fdbad6edede6275a090e34f6a51b34691c86d56e030e2faae098620928537b",
+    "src/server/ai/provider-config.mjs": "2f63e6f1ca39bec062dc397a31ce33d6ef66fdf92fe1cff5c2f7b677d44880ce",
+    "src/server/agents/secure-chat-agent.mjs": "fb87a19a13d41e6b1c53693d6192105a177e3ef17764795d7d61853b54503d1a",
+    "src/server/governance/remote-synthetic-policy.mjs": "b19a8c68686f438008d5531a78d7fbb9fccaccd161106a1c10c66c9bc66b30ea",
+    "src/pages/governance-lab/[guide].astro": "4626c6e604347247787958575040f85c180b2d9ebb3ea3ed34181cdabae3a49d",
+    "src/data/lab-guides.mjs": "9aef760b859924c7c36d7ef7002901dce4839c2dcf1f2d4b80680c20782a40db"
+  },
+  "counts": {
+    "deliverables": 49,
+    "evidenceFiles": 41,
+    "historicalMissing": 309
+  },
+  "testSummary": {
+    "status": "PASS_WITH_DOCUMENTED_PRE_EXISTING_E2E_DRIFT",
+    "suitesRun": 19,
+    "pass": 17,
+    "fail": 1,
+    "blocked": 1,
+    "skipped": 1,
+    "note": "One pre-existing route security e2e fails on missing harness env and intentionally NOT_APPROVED PROVIDER_PROMPT_PAYLOAD; one browser e2e fails on legacy path/auth redirect; neither caused by SEO-14 changes. Live Ollama synthetic test skipped (no loopback model)."
+  },
+  "historicalMissing": [
+    {
+      "phase": "SEO-01",
+      "path": "evidence/crawl.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/url-inspection.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/source-registry.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/connectors.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/chromium.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/analytics-access.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-01",
+      "path": "evidence/report-qa.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/firewall-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/firewall-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/firewall-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/firewall-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/human-gate-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/human-gate-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/human-gate-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/human-gate-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/ledger-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/ledger-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/ledger-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/ledger-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/risk-engine-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/risk-engine-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/risk-engine-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/risk-engine-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/secure-chat-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/secure-chat-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/secure-chat-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/product-acceptance/secure-chat-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/home-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/home-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/interactive-report-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/interactive-report-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/kernel-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/kernel-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/knowledge-ai-governance-saudi-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/knowledge-ai-governance-saudi-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/pricing-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/pricing-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-firewall-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-firewall-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-human-gate-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-human-gate-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-ledger-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-ledger-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-risk-engine-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-risk-engine-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-secure-chat-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/products-secure-chat-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/solutions-finance-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/screenshots/solutions-finance-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/accessibility-smoke.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/browser-check.stderr.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/browser-check.stdout.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/interactive-report-check.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/perf-verify.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/product-marketing-acceptance.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/product-tests.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/security-smoke.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/seo-verify.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/test-links.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/test-seo.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-08",
+      "path": "evidence/tests/typecheck.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/accessibility.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/authority-rerun.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/baseline-build.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/baseline-performance.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/baseline.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/contact-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/contact-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/current.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/data-handling-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/data-handling-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/docs-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/docs-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/knowledge--ai-hallucinations-controls-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/knowledge--ai-hallucinations-controls-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--privacy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--privacy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--safety-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--safety-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--transparency-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/pillars--transparency-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/privacy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/privacy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/report-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/report-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/report.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--ai-risk-register-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--ai-risk-register-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--ai-use-policy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--ai-use-policy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--responsibility-evidence-matrix-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources--responsibility-evidence-matrix-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/resources-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--enterprise-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--enterprise-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--finance-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--finance-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--government-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--government-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--healthcare-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--healthcare-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--manufacturing-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/solutions--manufacturing-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/trust-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser/trust-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser-baseline.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/browser-current.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/build.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/exits.tsv",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/link-gate-final.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/link-gate.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/links-final.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/links.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/onpage.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/performance.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/firewall-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/firewall-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/firewall-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/firewall-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/human-gate-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/human-gate-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/human-gate-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/human-gate-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/ledger-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/ledger-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/ledger-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/ledger-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/risk-engine-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/risk-engine-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/risk-engine-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/risk-engine-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/secure-chat-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/secure-chat-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/secure-chat-workbench-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products/secure-chat-workbench-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/products.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/security.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/firewall-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/firewall-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/human-gate-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/human-gate-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/ledger-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/risk-engine-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/risk-engine-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/secure-chat-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-08-historical/evidence/product-acceptance/secure-chat-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/EVIDENCE-INDEX-681b07bdd.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/link-gate.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/product-acceptance.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/seo-performance-verify.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/seo-verify.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/test-accessibility-smoke.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/test-links.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/test-security-smoke.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/test-seo.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-09-historical/typecheck.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/seo-verify.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/test-seo-final.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/test-seo.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/tool-versions.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1/typecheck.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/authority.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/contact-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/contact-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/current.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/data-handling-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/data-handling-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs--topics--ai-data-security-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs--topics--ai-data-security-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs--topics--ai-governance-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs--topics--ai-governance-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/docs-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/home-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/home-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/knowledge--ai-hallucinations-controls-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/knowledge--ai-hallucinations-controls-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-1-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-1-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-10-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-10-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-11-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-11-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-2-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-2-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-3-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-3-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-4-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-4-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-5-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-5-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-6-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-6-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-7-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-7-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-8-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-8-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-9-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-9-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/link-activation.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--privacy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--privacy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--safety-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--safety-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--transparency-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pillars--transparency-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pricing-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/pricing-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/privacy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/privacy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/report-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/report-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/report.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--ai-risk-register-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--ai-risk-register-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--ai-use-policy-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--ai-use-policy-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--responsibility-evidence-matrix-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources--responsibility-evidence-matrix-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/resources-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/risk-link-activation.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--enterprise-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--enterprise-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--finance-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--finance-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--government-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--government-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--healthcare-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--healthcare-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--manufacturing-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/solutions--manufacturing-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/trust-1440.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser/trust-390.png",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/browser.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/build.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/exits.tsv",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/link-gate.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/semantic-input.csv",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/seo-verify.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/test-links.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/test-seo.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/typecheck.txt",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-09",
+      "path": "evidence/seo-09.1-closure/viewport-pixel-comparison.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-10/EVIDENCE-INDEX.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11/EVIDENCE-INDEX.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/BEFORE-AFTER-IMPLEMENTATION.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/CHANGED-FILES.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-AUTHORITY-SCORECARD.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/DUAL-PRODUCT-EXECUTION-REGISTER.csv",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/EXTERNAL-DEPENDENCIES.csv",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/LOCAL-BLOCKERS-REGISTER.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/REGRESSION-TEST-RESULTS.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/SEO-10-FINAL-ACCEPTANCE.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/SEO-11-FINAL-ACCEPTANCE.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/SEO-11.1-EXECUTIVE-SUMMARY.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "Audit/SEO-MASTER/SEO-11.1/SEO-12-EXECUTION-HANDOFF.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "public/downloads/risk-acceptance.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "public/measurement-core.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "public/measurement.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/components/SectorContentExtension.astro",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/content/product-marketing/firewall.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/content/product-marketing/risk-engine.md",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/data/paa-faqs.ts",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/pages/knowledge/protect-company-data-chatgpt.astro",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/pages/products/risk-engine.astro",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "src/pages/solutions/[sector].astro",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-11.1",
+      "path": "tests/product-search-journey.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/accessibility-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/accessibility-smoke.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/analytics-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/analytics-tests.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/design-check.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/generate-acceptance.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/generate-deliverables-2.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/generate-deliverables-3.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/generate-deliverables.mjs",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/human-gate-content-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/human-gate-responsive-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/human-gate-responsive.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/human-gate-tests-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/human-gate-tests.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/ledger-db-tests.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/ledger-restore-test.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/performance-after.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/performance-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/performance-before.json",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/performance.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/product-marketing-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/product-marketing.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/product-search-journey.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/security-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/security-smoke.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/seo-verify-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/seo-verify.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/test-links-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/test-links.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/test-seo-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/test-seo.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/trial-and-product-tests.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/typecheck-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/typecheck.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/visual-after.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/visual-before.log",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Historical evidence missing; no PASS in SEO-14 relies on this file"
+    },
+    {
+      "phase": "SEO-13",
+      "path": "evidence/",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Named in independent review; not fabricated"
+    },
+    {
+      "phase": "SEO-12",
+      "path": "evidence/",
+      "status": "HISTORICAL_MISSING",
+      "regenerated": false,
+      "reason": "Referenced by SEO-12 EVIDENCE-INDEX; not fabricated"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "ALL-PRODUCT-AUTHORITY-IMPACT.json",
+      "bytes": 2894,
+      "sha256": "0fba90b10d645c5bd950d17347b88d5f029cc2bde480575bd91ea08c670bbf74"
+    },
+    {
+      "file": "BASELINE-FREEZE.json",
+      "bytes": 3960,
+      "sha256": "1c9e1a3fae6963a8738ec0c84882c200646bb16bf2e0a037309731548efd93dd"
+    },
+    {
+      "file": "CHANGED-FILES.md",
+      "bytes": 3084,
+      "sha256": "c264e9291889f4f34d932a5fe7d6ee81e09de98903d2fec6256d21f23658bdc1"
+    },
+    {
+      "file": "EVIDENCE-INTEGRITY-AUDIT.json",
+      "bytes": 7321,
+      "sha256": "3627aec8f8eea214006b3cc00ca8894cfebdb178ab0ee304d0f852bca8f57346"
+    },
+    {
+      "file": "EVIDENCE-RECOVERY-REGISTER.csv",
+      "bytes": 85303,
+      "sha256": "159ab87b15c9b50bc5b2636b6e452375a2527ede9396fa19d4b5f50e98e404e5"
+    },
+    {
+      "file": "EXECUTION-REGISTER.csv",
+      "bytes": 9522,
+      "sha256": "4c1f7f7db9f0d1f8d48f1226414691f7367a5832fa455a0794ceb3a6532fb966"
+    },
+    {
+      "file": "EXTERNAL-DEPENDENCIES.csv",
+      "bytes": 1294,
+      "sha256": "6ddb03146710add8b1bcd2d447f047d4bdbc698d48301f9a91b54d7e6e1a7c93"
+    },
+    {
+      "file": "FIVE-PRODUCT-CLOSURE-REPORT.md",
+      "bytes": 3567,
+      "sha256": "55b7af5e752adc202ebbeac40d64c4c719545501fb1694a45a352bd801e57b84"
+    },
+    {
+      "file": "FIVE-PRODUCT-SEARCH-AUTHORITY-SCORECARD.json",
+      "bytes": 7805,
+      "sha256": "f9d2bfd25ad1244b5b67c35bc75a8342853ea8119cc6a58fd9660f7ca8b84e12"
+    },
+    {
+      "file": "HIGH-PERFORMING-CONTENT-PROTECTION.json",
+      "bytes": 5963,
+      "sha256": "3734d3ed0574d46cf82c3a7caefd56d4124f3ac0398ba3e0aa88fed9d0ad1d4b"
+    },
+    {
+      "file": "LOCAL-BLOCKERS-REGISTER.json",
+      "bytes": 2096,
+      "sha256": "a5d31d9f9023b212e9f51e4c3cb2b5ce101ef73e45c3a6281d1be342dfa82958"
+    },
+    {
+      "file": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "bytes": 2798,
+      "sha256": "6ba8c1361f180b72b11e608a1a8252b7a28824c51ea7836c9129fe8682ad527f"
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "bytes": 6320,
+      "sha256": "d412aae9c34cfb030d3522f2b1cebc09f66935fd96b87189c7d3e886bd01c46c"
+    },
+    {
+      "file": "SECURE-CHAT-AEO-QUESTION-BANK.csv",
+      "bytes": 8533,
+      "sha256": "9f8d3b39f946a1d76a4a2a1987c8f3530b68bf4fd588183097e61373a60ad747"
+    },
+    {
+      "file": "SECURE-CHAT-AUTHORITY-SCORECARD.json",
+      "bytes": 2996,
+      "sha256": "aca112069213acfa54e48f3f395f4abd840da00014ae25e7d4f51c8aa2b717e1"
+    },
+    {
+      "file": "SECURE-CHAT-BACKLINK-AUDIT.csv",
+      "bytes": 1106,
+      "sha256": "bf7c18b4251a5eb747985504f5fda887c50fa2b09a3ebfdae65839eff5508e5a"
+    },
+    {
+      "file": "SECURE-CHAT-BACKLINK-OPPORTUNITIES.csv",
+      "bytes": 2017,
+      "sha256": "2537c79f2f71df886346b64194687f4b25c6745665c46e27a257a62490079579"
+    },
+    {
+      "file": "SECURE-CHAT-CLAIM-VERIFICATION.csv",
+      "bytes": 5809,
+      "sha256": "d279af44119739b78e8099d626aebb653b7caeb68c1066660f12a78a8c505b14"
+    },
+    {
+      "file": "SECURE-CHAT-COMPETITOR-INTELLIGENCE.csv",
+      "bytes": 5461,
+      "sha256": "3207e8ec7aff01aa3c81103dc041631e650e3a010230dfb68a8af0f73ba039af"
+    },
+    {
+      "file": "SECURE-CHAT-CONTENT-GAP-REGISTER.csv",
+      "bytes": 3293,
+      "sha256": "3072e4d82bf2990354febdb878206c0eaee6852a2ef40e528e1f7bd2442c1025"
+    },
+    {
+      "file": "SECURE-CHAT-CONTROL-MATRIX.csv",
+      "bytes": 4031,
+      "sha256": "faabed16c138967d5bdf281d8206ea68f03f27835bf975d14b966d9c33ae4644"
+    },
+    {
+      "file": "SECURE-CHAT-CONVERSATION-LIFECYCLE.json",
+      "bytes": 5618,
+      "sha256": "bcb78c08b31e611a73ba124ee13b56b44e46208122b65b199663af13311eab85"
+    },
+    {
+      "file": "SECURE-CHAT-CONVERSION-AUDIT.json",
+      "bytes": 2729,
+      "sha256": "87869febb43763f0c55d9b122341185d6ede3c902f7a163ab6cf4a82944f23bf"
+    },
+    {
+      "file": "SECURE-CHAT-CTR-OPTIMIZATION.csv",
+      "bytes": 1336,
+      "sha256": "b68f23e2486abda5b9024e683cd52f9d5c4c30c88f3462c967aa86c5184ec999"
+    },
+    {
+      "file": "SECURE-CHAT-ENTITY-GRAPH.json",
+      "bytes": 2871,
+      "sha256": "0829f29af207e11fd34cb558010a3d104fb06527291fb69ab854917ca890a46c"
+    },
+    {
+      "file": "SECURE-CHAT-GEO-BENCHMARK.json",
+      "bytes": 2089,
+      "sha256": "a83ff88184ce86c00670e2d7460aa904afe1a006aa88fd178209995746a8cad2"
+    },
+    {
+      "file": "SECURE-CHAT-GSC-BASELINE.json",
+      "bytes": 8940,
+      "sha256": "f00629c78f62437cffb60e1cb62e21d1de5ca51b8e5002402e09bb6225053f70"
+    },
+    {
+      "file": "SECURE-CHAT-INTERNAL-AUTHORITY-BEFORE-AFTER.json",
+      "bytes": 4152,
+      "sha256": "b6ffcd70613c508e7ca8c80f187b09c07cccd8d30d3bb244e05207d6a332006d"
+    },
+    {
+      "file": "SECURE-CHAT-INTERNAL-LINK-REGISTER.csv",
+      "bytes": 3691,
+      "sha256": "d18f5674cdd8bc8e109e60a55b3d3b7fdbdf2d60c511b0c84ed90f51bd7e45d0"
+    },
+    {
+      "file": "SECURE-CHAT-KEYWORD-OWNERSHIP.csv",
+      "bytes": 2297,
+      "sha256": "e0c95006cf566541f0736a7b1ddc963e23c1bf997a2da8107d1f38b8ec8a281c"
+    },
+    {
+      "file": "SECURE-CHAT-KEYWORD-UNIVERSE.csv",
+      "bytes": 18587,
+      "sha256": "0b9f05494b8dc96e23c57918ddf2119f1b4653dee8799252a97300d0a1264648"
+    },
+    {
+      "file": "SECURE-CHAT-LEDGER-INTEGRATION-BOUNDARY.json",
+      "bytes": 2483,
+      "sha256": "ce26040516f293c2a5ca8606c93f814259d5ca6904b71456aa177a8f24b725b6"
+    },
+    {
+      "file": "SECURE-CHAT-LINKABLE-ASSETS-REGISTER.csv",
+      "bytes": 1771,
+      "sha256": "eb9a48276931e78f4c3d870782c0f1b00875ed511b42b8e752b13a4d237b6d61"
+    },
+    {
+      "file": "SECURE-CHAT-OPPORTUNITY-PRIORITIES.csv",
+      "bytes": 2700,
+      "sha256": "c4c50cc8a073cdb83b7a4283299df063dd109e48e6d23b0be361fea4996c2e7e"
+    },
+    {
+      "file": "SECURE-CHAT-PRIVACY-CLAIM-AUDIT.json",
+      "bytes": 5492,
+      "sha256": "2984671d5be5047f1e854ee00f7bb9b02197633496591b9f0e30091b62ddb4b3"
+    },
+    {
+      "file": "SECURE-CHAT-PRODUCT-CAPABILITY-MATRIX.csv",
+      "bytes": 12445,
+      "sha256": "997b785a26efe248d17fe90e020ba74d747b87c2c24f23a7d8c882ebe1218f75"
+    },
+    {
+      "file": "SECURE-CHAT-PROVIDER-BOUNDARY-AUDIT.json",
+      "bytes": 4371,
+      "sha256": "60b6cfff39090ef6b2d0d1a37b6b4bb886356fd37135edae3692e4c06aa6e95e"
+    },
+    {
+      "file": "SECURE-CHAT-RANKING-PROTECTION.json",
+      "bytes": 2266,
+      "sha256": "976440f6bdcdf12d619c3e85f0018cdef088afcd6ce318f2b4c1983e39ffdf34"
+    },
+    {
+      "file": "SECURE-CHAT-REGULATORY-MAPPING.csv",
+      "bytes": 4874,
+      "sha256": "d4d5c842014eb0e0ef24f688e01e5e62c6a379dccd7871047ffc6a680f49b470"
+    },
+    {
+      "file": "SECURE-CHAT-SECTOR-MAPPING.csv",
+      "bytes": 2129,
+      "sha256": "429841867af9061f524afded33d69bad6a041e677bae5becfe747011af9a6566"
+    },
+    {
+      "file": "SECURE-CHAT-SERP-ANALYSIS.csv",
+      "bytes": 2071,
+      "sha256": "b1c2a10b1dbf7e74165fe8ae7cf2fdd71678e2cc0ecd449aeb3a816a463bd55e"
+    },
+    {
+      "file": "SECURE-CHAT-STRUCTURED-DATA-VALIDATION.json",
+      "bytes": 1377,
+      "sha256": "fa53632e6e40cc915cb1689ef91d01b495fb8765627807ed1b268337a42a455e"
+    },
+    {
+      "file": "SECURE-CHAT-TOPICAL-AUTHORITY-MAP.json",
+      "bytes": 8993,
+      "sha256": "306b6e0d2a216dac299860d0a9064b5f380ab96d43646b6ed02ef5a9135ed506"
+    },
+    {
+      "file": "SECURE-CHAT-VISUAL-REGRESSION.json",
+      "bytes": 2359,
+      "sha256": "ed2b6db19757259c837c6e21c4f0a8cce9b7c9b92e6b03233d4498e6e10c701a"
+    },
+    {
+      "file": "SEO-14-ACCEPTANCE.json",
+      "bytes": 11441,
+      "sha256": "e4cff76b81fa731af60a5d1cbba44718737cfc4918ddc0831a7b6b691cfb1ddd"
+    },
+    {
+      "file": "SEO-14-EXECUTIVE-SUMMARY.md",
+      "bytes": 8880,
+      "sha256": "5db3f9dd9c61eef20913539d8deb0af74f22de1f9ec17a7dbf7fcdf5bd67f4ec"
+    },
+    {
+      "file": "SEO-14-INTERACTIVE-REPORT.html",
+      "bytes": 16507,
+      "sha256": "3719e55c8d535714397ae64bcabcd70b969daf4ded1fa94325ba73e1792c4fac"
+    },
+    {
+      "file": "SEO-14-SECURE-CHAT-AUTHORITY-REPORT.md",
+      "bytes": 6167,
+      "sha256": "78bc89b2db664fbcb2a6a056b938b448a46896162b33616c0e1ad813f106f8df"
+    },
+    {
+      "file": "SEO-15-EXECUTION-HANDOFF.md",
+      "bytes": 5293,
+      "sha256": "fffe075d587dadba7cc698748766379f21cc2962c358efdabb80751a69573524"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/accessibility-after.log",
+      "bytes": 136939,
+      "sha256": "7061822a15ae44d9bad51895abe1c863cbb4a4a7580fc69f86aadf85011057e1"
+    },
+    {
+      "path": "evidence/after/authority-after.json",
+      "bytes": 687423,
+      "sha256": "863e75dc854bf4bd8cb7163115e9f53bdb5824d632ec3bd98dcb9884e3b37bb2"
+    },
+    {
+      "path": "evidence/after/build-after.log",
+      "bytes": 7437,
+      "sha256": "1b214dab406cac3803bc1a9bdf15ab899d244dbec68c502a340ae5e2ea2e946a"
+    },
+    {
+      "path": "evidence/before/ai-use-policy-before.html",
+      "bytes": 42099,
+      "sha256": "6ed597d2aae0981b03c2ce8674b6da7158b0105802f8ff2e67dcaa82625fe694"
+    },
+    {
+      "path": "evidence/before/authority-before.json",
+      "bytes": 672374,
+      "sha256": "6dcee7f6e67df501c7e8656b5123785d40eaf473b57a1b71daf68a14aa3b3997"
+    },
+    {
+      "path": "evidence/before/build-baseline.log",
+      "bytes": 7205,
+      "sha256": "a88795e912e1a39d001e99640cdec25398bac2e25082785efab8a672738a1ab5"
+    },
+    {
+      "path": "evidence/before/chat-request-review-before.html",
+      "bytes": 22075,
+      "sha256": "3c94f2e71a4ea3044e27148a497c7fa8050dcb206a69cc6ae022879917190d8f"
+    },
+    {
+      "path": "evidence/before/chat-response-review-before.html",
+      "bytes": 22022,
+      "sha256": "20dab39792050aaa87326e8b4d02071a67c4ccd7a62f32a4bdbc7769d8d5f443"
+    },
+    {
+      "path": "evidence/before/data-classification-before.html",
+      "bytes": 36566,
+      "sha256": "043672f04b587641b76f47bce8abebe20dea21fb897e59aff1cc4db21d2e008e"
+    },
+    {
+      "path": "evidence/before/prompt-injection-before.html",
+      "bytes": 35427,
+      "sha256": "fc08f5b5800f062ed1aac35865bc5886d77d7ec04cfc867b3f05cdf39343808e"
+    },
+    {
+      "path": "evidence/before/protect-guide-before.html",
+      "bytes": 38572,
+      "sha256": "edd5890e53b4b892307a3783258ca379234b475b5afcda43f36c9490d7d87669"
+    },
+    {
+      "path": "evidence/before/resource-ai-use-policy-before.html",
+      "bytes": 28928,
+      "sha256": "c59e76075a66c444e8fcf086b2a4dc32e78252d125fa7cccbe74c5db4fd90373"
+    },
+    {
+      "path": "evidence/before/secure-chat-before.html",
+      "bytes": 101666,
+      "sha256": "4f33060d82fd6d0e9da7ef40bd0e81b64978470620d1cf401ed8606ea9f0006a"
+    },
+    {
+      "path": "evidence/design-check.log",
+      "bytes": 333,
+      "sha256": "bb8c7cb3e827c9982a13ec1137aced3d7bc0ecd11043a837cccafba336373a2d"
+    },
+    {
+      "path": "evidence/generate-deliverables.mjs",
+      "bytes": 217002,
+      "sha256": "86bbb48bf17b40813591a4e04737c60ead0c89d0f7cb8d8d0801999cca5c8a73"
+    },
+    {
+      "path": "evidence/gsc-raw-2026-12-27.json",
+      "bytes": 8940,
+      "sha256": "f00629c78f62437cffb60e1cb62e21d1de5ca51b8e5002402e09bb6225053f70"
+    },
+    {
+      "path": "evidence/human-gate-content.log",
+      "bytes": 992,
+      "sha256": "f343cfae5dd5e4180412650c2a74a7bccfe08cb8249a12014d4011661892994c"
+    },
+    {
+      "path": "evidence/human-gate-responsive.log",
+      "bytes": 834,
+      "sha256": "a6935a613a1bdb430177b2e7301b73042a1125b80319148141285ca3211f2885"
+    },
+    {
+      "path": "evidence/ledger-regression.log",
+      "bytes": 3974,
+      "sha256": "2b105264518aada1fed57ab11d14b93bcb12759ce458e15093b8bd5d07d9f196"
+    },
+    {
+      "path": "evidence/measurement-tests.log",
+      "bytes": 4436,
+      "sha256": "db407dd134e3c8ce24311202feb366b715fbc1dc171db5e1e2b503b06292df4a"
+    },
+    {
+      "path": "evidence/onpage-check.log",
+      "bytes": 525,
+      "sha256": "94a943f27e760c516a4da52c2e16701cdccd2fc79ee4d603788b5f7aa2ab7b6d"
+    },
+    {
+      "path": "evidence/performance-after.log",
+      "bytes": 331,
+      "sha256": "a935331d4ebd9cac7e6cc5d753e0d05dfcb519bfd07f3d168bd646fd69c8fb8a"
+    },
+    {
+      "path": "evidence/product-marketing-after.log",
+      "bytes": 1098,
+      "sha256": "a8e46a0a67c34e24e0408751919fe2348b4684b5d3fba3e46b29b95a13f1a602"
+    },
+    {
+      "path": "evidence/product-navigation.log",
+      "bytes": 4517,
+      "sha256": "6742781398f35f74faf2bc8359f2195a06d1e9331a27f6c548280897c1983f7e"
+    },
+    {
+      "path": "evidence/product-search-journey.log",
+      "bytes": 1036,
+      "sha256": "9d25023fdfea30f01cfb43b308e739a86d1a21b0d6e34bd62f6affe25d90e44c"
+    },
+    {
+      "path": "evidence/secure-chat-browser.log",
+      "bytes": 1114,
+      "sha256": "c162d7d8b61d85e73975a9a6a2e201d6195b9e9f998e685c744e8ea6f9727f39"
+    },
+    {
+      "path": "evidence/secure-chat-db.log",
+      "bytes": 1423,
+      "sha256": "2238ddf8f4073a8be59e19142a8feeb3d8985bf1a61d9d974ac4208d735e6073"
+    },
+    {
+      "path": "evidence/secure-chat-security-routes.log",
+      "bytes": 1696,
+      "sha256": "e0306da35bd45f7975ce7adcabbd603f1758bc1cdfc596c0367a5f42fc9819f8"
+    },
+    {
+      "path": "evidence/secure-chat-unit.log",
+      "bytes": 6424,
+      "sha256": "22454d3f3258f81a994bf659696f61f530b7cc5efc0e60b27c987669c412043e"
+    },
+    {
+      "path": "evidence/security-smoke.log",
+      "bytes": 549,
+      "sha256": "849321b779a0f1a3e4b2083aae6ccd321e70655aa780c452cddad302d6bf9241"
+    },
+    {
+      "path": "evidence/seo-verify-after.log",
+      "bytes": 7760,
+      "sha256": "e1bec86465e51080018545020a290bf28cd10e89ad9cbcee0f4ac74747a312a8"
+    },
+    {
+      "path": "evidence/test-links-after.log",
+      "bytes": 4544,
+      "sha256": "b231690ef3e519d243bcb15ab68d611e9da00393ef3af32b6b2651f7a61bf858"
+    },
+    {
+      "path": "evidence/test-seo-after.log",
+      "bytes": 19462,
+      "sha256": "c76078131fcc459f5077c647c8a1df1c6e97c8155edf88cf25edca382be2062d"
+    },
+    {
+      "path": "evidence/typecheck-after.log",
+      "bytes": 5253,
+      "sha256": "39f5bd540c9c9b9578750c2e46520b0927bf27d747f9957ebccd0b64842b3cc5"
+    },
+    {
+      "path": "evidence/visual-capture.log",
+      "bytes": 957,
+      "sha256": "63956895203ec01e9ef488ca6edf9073b023f918751ec696643770a62eadcded"
+    },
+    {
+      "path": "evidence/visual/after.json",
+      "bytes": 17833,
+      "sha256": "8cc0742b225a8d5dfcab07e6f13007677e9af57aa46af514ad62d14fc3c81a8d"
+    },
+    {
+      "path": "evidence/visual/before.json",
+      "bytes": 17827,
+      "sha256": "7588bf54e164f4d97bcdb40d66226716dcfcc25f378dffedc52a98f6e97126c8"
+    },
+    {
+      "path": "evidence/visual/diff.jsonl",
+      "bytes": 5628,
+      "sha256": "687217dbc518dd7ed4a140004e7cd4e633a625dedf9975a5dac639779d866bc5"
+    },
+    {
+      "path": "evidence/visual/resource-after.json",
+      "bytes": 3382,
+      "sha256": "c6b6b6aa483a99e5a23801f9c149c47f50bae7d7268362012e36f71de0e6209a"
+    },
+    {
+      "path": "evidence/visual/secure-chat-390-viewport-after.png",
+      "bytes": 110763,
+      "sha256": "cd2838562e03b1cc2362651a400ea1cd5b63bbae718e360155ddebb7ba4450b2"
+    },
+    {
+      "path": "evidence/visual/secure-chat-390-viewport-before.png",
+      "bytes": 103358,
+      "sha256": "7e8011036fd1d735ce9f5a4e89868e4d4f14ee4244bfb371faa4b215dba05951"
+    }
+  ]
+}

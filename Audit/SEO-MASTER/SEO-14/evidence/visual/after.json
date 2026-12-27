@@ -1,0 +1,541 @@
+{
+  "capturedAt": "2026-12-27T20:43:16.233Z",
+  "origin": "http://127.0.0.1:55564",
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "pages": [
+    {
+      "path": "/products/firewall/",
+      "slug": "firewall",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 46870,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6411,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 38526,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6411,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 23164,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6414,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 21821,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6414,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 23800,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6414,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 23819,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Firewall · جدار حماية الذكاء الاصطناعي\nكل طلب يمر عبر\nسياسة واضحة"
+          ],
+          "sections": 13,
+          "mainWords": 6414,
+          "canonical": "https://brightai.live/products/firewall/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/products/risk-engine/",
+      "slug": "risk-engine",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 45251,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 37064,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 21586,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 20271,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 21881,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 21881,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي\nالمخاطر ليست مجهولة عندما تستطيع قياسها"
+          ],
+          "sections": 14,
+          "mainWords": 6545,
+          "canonical": "https://brightai.live/products/risk-engine/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/products/human-gate/",
+      "slug": "human-gate",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 43649,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 10,
+          "mainWords": 6315,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 35779,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 10,
+          "mainWords": 6315,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 21461,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 11,
+          "mainWords": 6366,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 20479,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 11,
+          "mainWords": 6366,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 22305,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 11,
+          "mainWords": 6366,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 22305,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Human Gate · الرقابة البشرية\nعندما يصبح القرار مهمًا، يتدخل الإنسان"
+          ],
+          "sections": 11,
+          "mainWords": 6366,
+          "canonical": "https://brightai.live/products/human-gate/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/products/ledger/",
+      "slug": "ledger",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 62347,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 23,
+          "mainWords": 8783,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 51106,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 23,
+          "mainWords": 8783,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 30604,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 24,
+          "mainWords": 8877,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 28427,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 24,
+          "mainWords": 8877,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 31793,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 24,
+          "mainWords": 8877,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 31793,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي\nلا ينتهي القرار\nعند تنفيذه"
+          ],
+          "sections": 24,
+          "mainWords": 8877,
+          "canonical": "https://brightai.live/products/ledger/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ],
+      "explorer": {
+        "present": true,
+        "events": 3,
+        "lastVisible": true,
+        "lastDecision": "{\n  \"event_id\": \"DEMO-9019\",\n  \"correlation_id\": \"CASE-DEMO-021\",\n  \"decision\": \"REASSESS\",\n  \"record_type\": \"synthetic_example\"\n}",
+        "firstVisible": true
+      }
+    },
+    {
+      "path": "/products/secure-chat/",
+      "slug": "secure-chat",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 84748,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 20,
+          "mainWords": 10607,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 68279,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 20,
+          "mainWords": 10607,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 43037,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 21,
+          "mainWords": 10692,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 39660,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 21,
+          "mainWords": 10692,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 42710,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 21,
+          "mainWords": 10692,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 42715,
+          "direction": "rtl",
+          "h1": [
+            "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية\nذكاء اصطناعي يعمل\nداخل حدود مؤسستك"
+          ],
+          "sections": 21,
+          "mainWords": 10692,
+          "canonical": "https://brightai.live/products/secure-chat/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    }
+  ]
+}

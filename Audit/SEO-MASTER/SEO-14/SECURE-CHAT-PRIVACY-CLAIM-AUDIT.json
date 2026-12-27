@@ -1,0 +1,99 @@
+{
+  "auditedAt": "2026-12-27",
+  "absoluteClaimsChecked": [
+    "100% Secure",
+    "Zero Data Leakage",
+    "Zero Retention",
+    "End-to-End Encryption",
+    "No Data Leaves Saudi Arabia",
+    "No Provider Access",
+    "Never Used for Training"
+  ],
+  "forbiddenWithoutProof": {
+    "100% Secure": {
+      "verdict": "NOT USED",
+      "reason": "No absolute security proof; baseline explicitly limited"
+    },
+    "Zero Data Leakage": {
+      "verdict": "NOT USED",
+      "reason": "No comprehensive DLP; control matrix limits"
+    },
+    "Zero Retention": {
+      "verdict": "NOT USED",
+      "reason": "Request metadata stored; provider synthetic class configured retention 30 days"
+    },
+    "End-to-End Encryption": {
+      "verdict": "NOT USED",
+      "reason": "Server-side processing; no E2EE implementation in secure-chat"
+    },
+    "No Data Leaves Saudi Arabia": {
+      "verdict": "NOT USED",
+      "reason": "No residency claim; observed provider/hosting regions outside KSA; PDPL Art.29 conditions"
+    },
+    "No Provider Access": {
+      "verdict": "NOT USED",
+      "reason": "Approved provider receives post-policy text in configured synthetic window"
+    },
+    "Never Used for Training": {
+      "verdict": "QUALIFIED ONLY",
+      "reason": "Provider terms reference exists for configured approval window; not generalised to every account/plan"
+    }
+  },
+  "dataFlows": {
+    "toProvider": "Only messages that passed baseline + tenant Firewall/Kernel policy; fail-closed if policy not ready; current approved remote path is synthetic-only; PROVIDER_PROMPT_PAYLOAD is NOT_APPROVED",
+    "staysInApp": "Ephemeral tab draft; server processes text in memory; no persistent transcript table access for runtime role; capabilities savedTranscripts=false, contentStored=false",
+    "storedInDatabase": [
+      "aigas_sc_requests: request metadata, state, token counts, model ref, policy version, timestamps",
+      "aigas_sc_cancellations: cancellation intent",
+      "aigas_kernel_policy_decisions: decision/reason/policy chain/request id, no message text",
+      "aigas_audit_events: content-free audit action/correlation/policy version",
+      "aigas_ld_events (optional if Ledger available): kernel.audit.recorded metadata only"
+    ],
+    "errorLogs": "captureServerFailure sends code/status/dependency/path/operation; tests assert no prompt/reply canaries in telemetry or logs",
+    "operationalLogs": "No message content added in service audit calls; tests assert canaries absent from DB evidence and logs"
+  },
+  "retention": {
+    "appTransient": "DATA ENVELOPE SECURE_CHAT_TRANSIENT: PROCESS_MEMORY_ONLY, retention periodDays 0, deletion PROCESS_EXIT",
+    "requestMetadata": "Retention duration NOT SPECIFIED in secure-chat source; operator policy/migration dependent; no claim",
+    "providerSynthetic": "SYNTHETIC_REMOTE_INFERENCE retention periodDays 30, basis PROVIDER_SERVICES_AGREEMENT, deletion PROVIDER_ACCOUNT_RETENTION, evidenceRef https://console.groq.com/docs/your-data",
+    "providerCustomerPayload": "PROVIDER_PROMPT_PAYLOAD NOT_APPROVED; not sent"
+  },
+  "deletion": {
+    "conversationContent": "No stored transcript to delete; draft is tab memory",
+    "requestMetadata": "No product-level DSR/delete UI found in secure-chat service; operator/DB policy required",
+    "backups": "BACKUP_SNAPSHOT DSR export/delete disabled in envelope; operator runbook required"
+  },
+  "backups": "PROVIDERS neon-backup region NOT_VERIFIED; BACKUP_SNAPSHOT DSR flags false with documented reasons",
+  "access": "Membership + product access + tenant scope; runtime role restricted; adminContentAccess=false; contentVisibility PARTICIPANT_ONLY",
+  "encryption": {
+    "inTransit": "HTTPS/TLS to provider endpoint (GROQ_CHAT_ENDPOINT) enforced by egress allowlist and fetch; no product-level E2EE claim",
+    "atRest": "Not verified in secure-chat source; database/storage provider controls apply; no claim"
+  },
+  "providerProcessing": {
+    "activeProvider": "groq (configured GROQ_MODEL; no default/fallback)",
+    "localProvider": "ollama dormant for isolated tests; not an active product resolver",
+    "terms": "provider agreements referenced in provider-config; no universal claim beyond configured approval window"
+  },
+  "crossBorder": {
+    "observedRegions": {
+      "render": "ohio",
+      "neon-postgres": "ohio (aws-us-east-2)",
+      "groq": "NOT_VERIFIED / model region NO_RESIDENCY_CLAIM"
+    },
+    "residencyClaim": "NONE — PROJECT_RESIDENCY_DEFAULT installed=false; model descriptor region NO_RESIDENCY_CLAIM",
+    "regulatoryNote": "PDPL Article 29 (official fetch 2026-12-27) permits transfer outside KSA under stated conditions (agreement/maslaha/obligation/regulation; national security; adequate protection; minimum data). Not a blanket prohibition and not a compliance certificate."
+  },
+  "pageStatements": "Page section #privacy-boundaries and FAQ explicitly describe what leaves, what is stored, what is not claimed, and provider boundary.",
+  "evidence": [
+    "src/server/secure-chat/policy.mjs",
+    "src/server/secure-chat/service.mjs",
+    "src/server/secure-chat/integration.mjs",
+    "src/server/secure-chat/requests.mjs",
+    "src/server/governance/data-envelope.mjs",
+    "src/server/ai/provider-config.mjs",
+    "src/server/governance/remote-synthetic-policy.mjs",
+    "evidence/secure-chat-unit.log",
+    "evidence/secure-chat-db.log"
+  ],
+  "legalReview": "REQUIRED — not completed; no legal advice or compliance claim."
+}

@@ -1,0 +1,193 @@
+label: secure chat unit
+startedAt: 2026-12-27T20:34:55.481Z
+finishedAt: new Date().toISOString()
+command: node --test tests/secure-chat.test.mjs tests/secure-chat-policy.test.mjs tests/secure-chat-agent.test.mjs tests/secure-chat-t16.test.mjs
+node: v22.23.5
+--- stdout ---
+TAP version 13
+# Subtest: standalone text cannot call the provider when governance refuses
+ok 1 - standalone text cannot call the provider when governance refuses
+  ---
+  duration_ms: 1.02125
+  type: 'test'
+  ...
+# Subtest: Secure Chat releases a registered tool receipt only for the current tenant
+ok 2 - Secure Chat releases a registered tool receipt only for the current tenant
+  ---
+  duration_ms: 1.398625
+  type: 'test'
+  ...
+# Subtest: context receipts bind the exact turns to tenant, participant and session
+ok 3 - context receipts bind the exact turns to tenant, participant and session
+  ---
+  duration_ms: 1.000791
+  type: 'test'
+  ...
+# Subtest: a paused plan preserves the checkpoint and makes no provider request
+ok 4 - a paused plan preserves the checkpoint and makes no provider request
+  ---
+  duration_ms: 0.155667
+  type: 'test'
+  ...
+# Subtest: provider boundary requires readable policy audit evidence
+ok 5 - provider boundary requires readable policy audit evidence
+  ---
+  duration_ms: 20.334708
+  type: 'test'
+  ...
+# Subtest: policy inspects and redacts every role while preserving immutable context
+ok 6 - policy inspects and redacts every role while preserving immutable context
+  ---
+  duration_ms: 1.084
+  type: 'test'
+  ...
+# Subtest: history deny, escalation, warning, secret and missing allow all stop egress
+ok 7 - history deny, escalation, warning, secret and missing allow all stop egress
+  ---
+  duration_ms: 12.538667
+  type: 'test'
+  ...
+# Subtest: redaction cannot become an implicit allow or expose a hidden deny
+ok 8 - redaction cannot become an implicit allow or expose a hidden deny
+  ---
+  duration_ms: 0.897792
+  type: 'test'
+  ...
+# Subtest: expired and unavailable model approval fail before any fetch
+ok 9 - expired and unavailable model approval fail before any fetch
+  ---
+  duration_ms: 0.318041
+  type: 'test'
+  ...
+# Subtest: model reply uses baseline and enforced Firewall before disclosure
+ok 10 - model reply uses baseline and enforced Firewall before disclosure
+  ---
+  duration_ms: 2.035
+  type: 'test'
+  ...
+# Subtest: valid registry shape still requires matching runtime model and server secret
+ok 11 - valid registry shape still requires matching runtime model and server secret
+  ---
+  duration_ms: 0.681625
+  type: 'test'
+  ...
+# Subtest: a well-formed completion is accepted and returns bounded usage only
+ok 12 - a well-formed completion is accepted and returns bounded usage only
+  ---
+  duration_ms: 0.807875
+  type: 'test'
+  ...
+# Subtest: malformed replies and inconsistent usage close as INVALID_PROVIDER_REPLY
+ok 13 - malformed replies and inconsistent usage close as INVALID_PROVIDER_REPLY
+  ---
+  duration_ms: 1.086292
+  type: 'test'
+  ...
+# Subtest: completion evidence names mode, model, tokens and correlation without content
+ok 14 - completion evidence names mode, model, tokens and correlation without content
+  ---
+  duration_ms: 0.600875
+  type: 'test'
+  ...
+# Subtest: text-only agent attests the contract envelope and keeps its correlation
+ok 15 - text-only agent attests the contract envelope and keeps its correlation
+  ---
+  duration_ms: 0.737042
+  type: 'test'
+  ...
+# Subtest: text-only agent refuses a malformed provider envelope and a tool-shaped reply
+ok 16 - text-only agent refuses a malformed provider envelope and a tool-shaped reply
+  ---
+  duration_ms: 0.694959
+  type: 'test'
+  ...
+# Subtest: an aborted request never yields a completion receipt
+ok 17 - an aborted request never yields a completion receipt
+  ---
+  duration_ms: 0.695334
+  type: 'test'
+  ...
+# Subtest: unknown or over-wide tool proposals are rejected before any tool step or output gate
+ok 18 - unknown or over-wide tool proposals are rejected before any tool step or output gate
+  ---
+  duration_ms: 1.521083
+  type: 'test'
+  ...
+# Subtest: trial and shared structured paths deny unapproved private and loopback processing
+ok 19 - trial and shared structured paths deny unapproved private and loopback processing
+  ---
+  duration_ms: 0.682167
+  type: 'test'
+  ...
+# Subtest: Secure Chat exposes no approved model to an arbitrary tenant
+ok 20 - Secure Chat exposes no approved model to an arbitrary tenant
+  ---
+  duration_ms: 1.165042
+  type: 'test'
+  ...
+# Subtest: missing Kernel and Firewall integration refuses dispatch with a server error
+ok 21 - missing Kernel and Firewall integration refuses dispatch with a server error
+  ---
+  duration_ms: 0.334833
+  type: 'test'
+  ...
+# Subtest: baseline blocks synthetic secrets and redacts every outgoing history item
+ok 22 - baseline blocks synthetic secrets and redacts every outgoing history item
+  ---
+  duration_ms: 1.008834
+  type: 'test'
+  ...
+# Subtest: unapproved quota fails closed
+ok 23 - unapproved quota fails closed
+  ---
+  duration_ms: 0.096083
+  type: 'test'
+  ...
+# Subtest: configured message size accepts only bounded integer limits
+ok 24 - configured message size accepts only bounded integer limits
+  ---
+  duration_ms: 0.1515
+  type: 'test'
+  ...
+# Subtest: database setup errors are mapped without exposing SQL details
+ok 25 - database setup errors are mapped without exposing SQL details
+  ---
+  duration_ms: 20.927625
+  type: 'test'
+  ...
+# Subtest: registry excludes unscoped, expired and incomplete owner approvals
+ok 26 - registry excludes unscoped, expired and incomplete owner approvals
+  ---
+  duration_ms: 4.543375
+  type: 'test'
+  ...
+# Subtest: approved quota configuration has no defaults and emergency switch closes it
+ok 27 - approved quota configuration has no defaults and emergency switch closes it
+  ---
+  duration_ms: 0.725042
+  type: 'test'
+  ...
+# Subtest: instruction-like strings carry no privileged role or tool control
+ok 28 - instruction-like strings carry no privileged role or tool control
+  ---
+  duration_ms: 1.375167
+  type: 'test'
+  ...
+# Subtest: oversized history and multibyte model limits close before provider use
+ok 29 - oversized history and multibyte model limits close before provider use
+  ---
+  duration_ms: 1.443458
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 286.766459
+
+--- stderr ---
+EXIT_CODE=0

@@ -1,0 +1,139 @@
+label: product navigation/readiness
+startedAt: 2026-12-27T20:43:15.927Z
+finishedAt: new Date().toISOString()
+command: node --test tests/product-navigation.test.mjs tests/product-readiness.test.mjs tests/human-gate-authority.test.mjs tests/human-gate.test.mjs
+node: v22.23.5
+--- stdout ---
+TAP version 13
+# Subtest: READ-ONLY status vocabulary: the engine only writes two decisions
+ok 1 - READ-ONLY status vocabulary: the engine only writes two decisions
+  ---
+  duration_ms: 0.848084
+  type: 'test'
+  ...
+# Subtest: transition allow-list permits only PENDING -> APPROVED/REJECTED
+ok 2 - transition allow-list permits only PENDING -> APPROVED/REJECTED
+  ---
+  duration_ms: 0.15425
+  type: 'test'
+  ...
+# Subtest: authorised reviewer can decide a pending request
+ok 3 - authorised reviewer can decide a pending request
+  ---
+  duration_ms: 0.201584
+  type: 'test'
+  ...
+# Subtest: roles without decide authority are refused
+ok 4 - roles without decide authority are refused
+  ---
+  duration_ms: 0.123875
+  type: 'test'
+  ...
+# Subtest: separation of duties blocks the requester from deciding their own request
+ok 5 - separation of duties blocks the requester from deciding their own request
+  ---
+  duration_ms: 0.0605
+  type: 'test'
+  ...
+# Subtest: closed and expired requests are blocked before any role check matters
+ok 6 - closed and expired requests are blocked before any role check matters
+  ---
+  duration_ms: 0.117292
+  type: 'test'
+  ...
+# Subtest: lifecycle expiry and read-only window block decisions
+ok 7 - lifecycle expiry and read-only window block decisions
+  ---
+  duration_ms: 0.128375
+  type: 'test'
+  ...
+# Subtest: binding must resolve inside the same workspace and match the asset
+ok 8 - binding must resolve inside the same workspace and match the asset
+  ---
+  duration_ms: 0.07025
+  type: 'test'
+  ...
+# Subtest: review reason codes are derived from persisted evidence only
+ok 9 - review reason codes are derived from persisted evidence only
+  ---
+  duration_ms: 0.274125
+  type: 'test'
+  ...
+# Subtest: no decision is produced for missing or malformed input
+ok 10 - no decision is produced for missing or malformed input
+  ---
+  duration_ms: 0.836292
+  type: 'test'
+  ...
+# Subtest: Human Gate input and separation of duties
+ok 11 - Human Gate input and separation of duties
+  ---
+  duration_ms: 0.562084
+  type: 'test'
+  ...
+# Subtest: Human Gate HTTP: auth first, origin, size, JSON and private errors
+ok 12 - Human Gate HTTP: auth first, origin, size, JSON and private errors
+  ---
+  duration_ms: 12.585583
+  type: 'test'
+  ...
+# Subtest: Human Gate reports missing schema and database privilege without leaking driver details
+ok 13 - Human Gate reports missing schema and database privilege without leaking driver details
+  ---
+  duration_ms: 1.637792
+  type: 'test'
+  ...
+# Subtest: Human Gate list is routed to the transaction and rejects injected fields
+ok 14 - Human Gate list is routed to the transaction and rejects injected fields
+  ---
+  duration_ms: 0.745416
+  type: 'test'
+  ...
+# Subtest: rename approval binding changes with its principal, policy, target and effect
+ok 15 - rename approval binding changes with its principal, policy, target and effect
+  ---
+  duration_ms: 0.355917
+  type: 'test'
+  ...
+# Subtest: all five product entry paths preserve only canonical allowlisted destinations
+ok 16 - all five product entry paths preserve only canonical allowlisted destinations
+  ---
+  duration_ms: 0.600416
+  type: 'test'
+  ...
+# Subtest: external, encoded, recursive and non-product return paths cannot redirect
+ok 17 - external, encoded, recursive and non-product return paths cannot redirect
+  ---
+  duration_ms: 0.103083
+  type: 'test'
+  ...
+# Subtest: only a server-authorized product and canonical tenant selector produce a destination
+ok 18 - only a server-authorized product and canonical tenant selector produce a destination
+  ---
+  duration_ms: 0.255166
+  type: 'test'
+  ...
+# Subtest: all product claims are traceable and only synthetic demonstrations are evidenced
+ok 19 - all product claims are traceable and only synthetic demonstrations are evidenced
+  ---
+  duration_ms: 8.676834
+  type: 'test'
+  ...
+# Subtest: pilot and production require independent, scoped, unexpired owner decisions
+ok 20 - pilot and production require independent, scoped, unexpired owner decisions
+  ---
+  duration_ms: 0.226458
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.222375
+
+--- stderr ---
+EXIT_CODE=0
