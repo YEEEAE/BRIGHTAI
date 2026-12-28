@@ -1,0 +1,15 @@
+{
+  "registry_count": 514,
+  "gone_count": 7,
+  "loops": [],
+  "chains": [],
+  "noncanonical_targets": [
+    "/demo/developer-workbench",
+    "/demo/developer-workbench.html",
+    "/demo/developer-workbench/",
+    "/demo/developer-workbench/index.html",
+    "/request-access/index.html",
+    "/sitemap.xml"
+  ],
+  "scope": "Local registry only; live redirect responses not exhaustively tested"
+}

@@ -1,0 +1,27 @@
+{
+  "pages": 90,
+  "invalid_json_pages": [],
+  "types": {
+    "Brand": 90,
+    "Country": 90,
+    "Organization": 90,
+    "WebPage": 79,
+    "WebSite": 90,
+    "AboutPage": 1,
+    "BreadcrumbList": 89,
+    "ListItem": 89,
+    "CollectionPage": 9,
+    "ContactPage": 1,
+    "ItemList": 4,
+    "Answer": 63,
+    "FAQPage": 63,
+    "Question": 63,
+    "Article": 33,
+    "ImageObject": 33,
+    "Thing": 6,
+    "SoftwareApplication": 5,
+    "CreativeWork": 10,
+    "Service": 1
+  },
+  "validation": "JSON parse and type inventory; project SEO regression checks schema contracts. Rich results not guaranteed."
+}

@@ -32,3 +32,7 @@ args = ["run", "server", "--port", "8000", "--stdio", "--proxy-port", "9000"]
 [mcp_servers.browser-server.env]
 ANONYMIZED_TELEMETRY = "false"
 PATH = "/Users/yzydalshmry/.local/share/uv/tools/browser-use-mcp-server/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+[mcp_servers.gsc-indexer]
+command = "/Users/yzydalshmry/.local/bin/uvx"
+args = ["--from", "gsc-indexer-mcp==0.1.0", "gsc-mcp"]

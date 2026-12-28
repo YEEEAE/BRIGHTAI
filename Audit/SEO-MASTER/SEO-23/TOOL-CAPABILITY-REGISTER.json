@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-28T13:40:08.893721+00:00",
+  "tools": [
+    {
+      "tool": "GSC HYPD",
+      "access": "READ",
+      "result": "Connected; 90 URL inspections and finalized analytics",
+      "limitation": "No indexing writes"
+    },
+    {
+      "tool": "ChatSEO",
+      "access": "READ",
+      "result": "Site listed",
+      "limitation": "No agent task or mutations"
+    },
+    {
+      "tool": "HYPD SERP",
+      "access": "BLOCKED",
+      "result": "Plan requires tool credits",
+      "limitation": "No purchase"
+    },
+    {
+      "tool": "Web search",
+      "access": "READ",
+      "result": "17 queries; geography and device unverified",
+      "limitation": "Not verified Google SERP"
+    },
+    {
+      "tool": "OpenSEO",
+      "access": "READ",
+      "result": "No brightai.live project returned",
+      "limitation": "No project created"
+    },
+    {
+      "tool": "Bing Webmaster",
+      "access": "UNAVAILABLE",
+      "result": "No connector exposed",
+      "limitation": "No index verdict"
+    },
+    {
+      "tool": "Blogger",
+      "access": "READ_PUBLIC",
+      "result": "Public feed 60 entries; no Blogger MCP exposed",
+      "limitation": "No writes"
+    },
+    {
+      "tool": "IndexNow",
+      "access": "READ",
+      "result": "MCP URL validation passed for 3 URLs; ownership check returned missing INDEXNOW_KEY_FILE",
+      "limitation": "No submissions"
+    },
+    {
+      "tool": "GA4 / PageSpeed",
+      "access": "NOT_RUN",
+      "result": "Not required for local CTR baseline; field data unknown",
+      "limitation": "No paid calls"
+    }
+  ]
+}

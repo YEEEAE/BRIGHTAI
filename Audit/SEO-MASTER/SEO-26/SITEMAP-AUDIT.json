@@ -1,0 +1,65 @@
+{
+  "local_count": 90,
+  "production_count": 90,
+  "missing": [],
+  "extra": [],
+  "duplicates": 0,
+  "xml_valid": true,
+  "index": [
+    "https://brightai.live/sitemap-0.xml"
+  ],
+  "lastmod": "Absent; no fabricated timestamps",
+  "gsc": {
+    "sitemaps": [
+      {
+        "path": "https://brightai.live/sitemap-index.xml",
+        "lastSubmitted": "2026-12-16T14:16:28.550Z",
+        "isPending": false,
+        "isSitemapsIndex": true,
+        "lastDownloaded": "2026-12-23T12:36:12.855Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "83",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://brightai.live/sitemap-0.xml",
+        "lastSubmitted": "2026-11-30T04:47:08.934Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "lastDownloaded": "2026-12-23T14:25:16.070Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "83",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "path": "https://brightai.live/sitemap.xml",
+        "lastSubmitted": "2026-11-08T16:21:15.860Z",
+        "isPending": false,
+        "isSitemapsIndex": true,
+        "lastDownloaded": "2026-12-27T21:22:18.764Z",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "83",
+            "indexed": "0"
+          }
+        ]
+      }
+    ]
+  }
+}

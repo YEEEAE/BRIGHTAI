@@ -1,0 +1,18 @@
+[
+  {
+    "item": "REC-21/24",
+    "status": "PARTIAL",
+    "evidence": "REC-LOCAL-REVIEW.json",
+    "next": "Review flagged semantic and destination coverage"
+  },
+  {
+    "item": "Metadata",
+    "status": "PROPOSED_ONLY",
+    "next": "Owner acceptance and deployment verification"
+  },
+  {
+    "item": "Regression",
+    "status": "FAIL",
+    "next": "Resolve failing checks before approval"
+  }
+]

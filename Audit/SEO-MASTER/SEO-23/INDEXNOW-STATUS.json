@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-28T13:16:44.941755+00:00",
+  "local_candidates": 1,
+  "submission": "NOT_RUN",
+  "reason": "No authorization to submit URLs",
+  "ownership_match": false,
+  "error_type": "HTTPError",
+  "plugin": "Local plugins/indexnow exists; MCP not invoked",
+  "limitation": "Local key candidate does not establish deployed ownership; no notification sent."
+}

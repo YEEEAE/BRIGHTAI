@@ -1,0 +1,722 @@
+[
+  {
+    "file": "src/pages/404.astro",
+    "route_template": "/404/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/about.astro",
+    "route_template": "/about/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/enterprise-inquiry.ts",
+    "route_template": "/api/enterprise-inquiry",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/measurement-status.ts",
+    "route_template": "/api/measurement-status",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/observability.ts",
+    "route_template": "/api/observability",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/public-demo/groq-sandbox.ts",
+    "route_template": "/api/public-demo/groq-sandbox",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/security/csp-report.ts",
+    "route_template": "/api/security/csp-report",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/api/trial-availability.ts",
+    "route_template": "/api/trial-availability",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/account/deletion.ts",
+    "route_template": "/app/api/account/deletion",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/account/export.ts",
+    "route_template": "/app/api/account/export",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/agents/orchestrations.ts",
+    "route_template": "/app/api/agents/orchestrations",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/agents/runs/[runId]/cancel.ts",
+    "route_template": "/app/api/agents/runs/[runId]/cancel",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/agents/runs/[runId]/resume.ts",
+    "route_template": "/app/api/agents/runs/[runId]/resume",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/agents/runs/[runId]/retry.ts",
+    "route_template": "/app/api/agents/runs/[runId]/retry",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/agents/runs/[runId]/step.ts",
+    "route_template": "/app/api/agents/runs/[runId]/step",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/agents/runs/[runId].ts",
+    "route_template": "/app/api/agents/runs/[runId]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/agents/runs.ts",
+    "route_template": "/app/api/agents/runs",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/firewall/agent.ts",
+    "route_template": "/app/api/firewall/agent",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/firewall/evaluate.ts",
+    "route_template": "/app/api/firewall/evaluate",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/firewall/guarded-executions.ts",
+    "route_template": "/app/api/firewall/guarded-executions",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/firewall/rules.ts",
+    "route_template": "/app/api/firewall/rules",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/human-gate/delegations/[delegationId]/revoke.ts",
+    "route_template": "/app/api/human-gate/delegations/[delegationId]/revoke",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/human-gate/delegations/index.ts",
+    "route_template": "/app/api/human-gate/delegations",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/human-gate/policy.ts",
+    "route_template": "/app/api/human-gate/policy",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/human-gate/requests/[requestId]/cancel.ts",
+    "route_template": "/app/api/human-gate/requests/[requestId]/cancel",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/human-gate/requests/[requestId]/decide.ts",
+    "route_template": "/app/api/human-gate/requests/[requestId]/decide",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/human-gate/requests/[requestId]/execute.ts",
+    "route_template": "/app/api/human-gate/requests/[requestId]/execute",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/human-gate/requests/index.ts",
+    "route_template": "/app/api/human-gate/requests",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/health.ts",
+    "route_template": "/app/api/kernel/health",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/invitations.ts",
+    "route_template": "/app/api/kernel/invitations",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/members.ts",
+    "route_template": "/app/api/kernel/members",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/pilot-report.ts",
+    "route_template": "/app/api/kernel/pilot-report",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/policies.ts",
+    "route_template": "/app/api/kernel/policies",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/products.ts",
+    "route_template": "/app/api/kernel/products",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/registry.ts",
+    "route_template": "/app/api/kernel/registry",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel/trials/[trialId]/cancel.ts",
+    "route_template": "/app/api/kernel/trials/[trialId]/cancel",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/kernel/trials/[trialId]/submit.ts",
+    "route_template": "/app/api/kernel/trials/[trialId]/submit",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/kernel/trials/index.ts",
+    "route_template": "/app/api/kernel/trials",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/kernel.ts",
+    "route_template": "/app/api/kernel",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/ledger/events/[eventId]/export.ts",
+    "route_template": "/app/api/ledger/events/[eventId]/export",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/ledger/events/[eventId]/index.ts",
+    "route_template": "/app/api/ledger/events/[eventId]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/ledger/events/[eventId]/verify.ts",
+    "route_template": "/app/api/ledger/events/[eventId]/verify",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/ledger/events/index.ts",
+    "route_template": "/app/api/ledger/events",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/operator/contracts.ts",
+    "route_template": "/app/api/operator/contracts",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/operator/trials/[trialId]/activate.ts",
+    "route_template": "/app/api/operator/trials/[trialId]/activate",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/operator/trials/[trialId]/close.ts",
+    "route_template": "/app/api/operator/trials/[trialId]/close",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/operator/trials/[trialId]/decide.ts",
+    "route_template": "/app/api/operator/trials/[trialId]/decide",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/operator/trials/[trialId]/expire.ts",
+    "route_template": "/app/api/operator/trials/[trialId]/expire",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/operator/trials/index.ts",
+    "route_template": "/app/api/operator/trials",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/actions.ts",
+    "route_template": "/app/api/risk-engine/actions",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assets/[assetId]/assessments.ts",
+    "route_template": "/app/api/risk-engine/assets/[assetId]/assessments",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assets/[assetId]/index.ts",
+    "route_template": "/app/api/risk-engine/assets/[assetId]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assets/[assetId]/revisions.ts",
+    "route_template": "/app/api/risk-engine/assets/[assetId]/revisions",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assets/[assetId]/treatments.ts",
+    "route_template": "/app/api/risk-engine/assets/[assetId]/treatments",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assets/index.ts",
+    "route_template": "/app/api/risk-engine/assets",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/assist.ts",
+    "route_template": "/app/api/risk-engine/assist",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/risk-engine/export.ts",
+    "route_template": "/app/api/risk-engine/export",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/secure-chat/messages.ts",
+    "route_template": "/app/api/secure-chat/messages",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/secure-chat/models.ts",
+    "route_template": "/app/api/secure-chat/models",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/api/trial/workspace/[...resource].ts",
+    "route_template": "/app/api/trial/workspace/[...resource]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/api/trial.ts",
+    "route_template": "/app/api/trial",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/firewall/index.astro",
+    "route_template": "/app/firewall/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/human-gate/index.astro",
+    "route_template": "/app/human-gate/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/index.astro",
+    "route_template": "/app/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/kernel/index.astro",
+    "route_template": "/app/kernel/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/lab/[section].astro",
+    "route_template": "/app/lab/[section]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/lab/index.astro",
+    "route_template": "/app/lab/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/lab/risk-engine/[assetId].astro",
+    "route_template": "/app/lab/risk-engine/[assetId]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/ledger/index.astro",
+    "route_template": "/app/ledger/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/operator/trials/index.astro",
+    "route_template": "/app/operator/trials/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/profile/index.astro",
+    "route_template": "/app/profile/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/risk-engine/[assetId].astro",
+    "route_template": "/app/risk-engine/[assetId]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/app/risk-engine/index.astro",
+    "route_template": "/app/risk-engine/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/secure-chat/index.astro",
+    "route_template": "/app/secure-chat/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/settings/index.astro",
+    "route_template": "/app/settings/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/trial/index.astro",
+    "route_template": "/app/trial/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/app/trial/workspace.astro",
+    "route_template": "/app/trial/workspace/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/accept-invitation.astro",
+    "route_template": "/auth/accept-invitation/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/api/[...operation].ts",
+    "route_template": "/auth/api/[...operation]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/auth/google/callback.ts",
+    "route_template": "/auth/google/callback",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/google/start.ts",
+    "route_template": "/auth/google/start",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/sign-in.astro",
+    "route_template": "/auth/sign-in/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/sign-up.astro",
+    "route_template": "/auth/sign-up/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/sso/callback.ts",
+    "route_template": "/auth/sso/callback",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/sso/start.ts",
+    "route_template": "/auth/sso/start",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/auth/trial/api/[...operation].ts",
+    "route_template": "/auth/trial/api/[...operation]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/auth/trial/index.astro",
+    "route_template": "/auth/trial/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/authors/[author].astro",
+    "route_template": "/authors/[author]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/authors/index.astro",
+    "route_template": "/authors/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/compliance.astro",
+    "route_template": "/compliance/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/contact.astro",
+    "route_template": "/contact/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/data-handling.astro",
+    "route_template": "/data-handling/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/demo/workshop-preview/[view].astro",
+    "route_template": "/demo/workshop-preview/[view]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/docs/api-contract.astro",
+    "route_template": "/docs/api-contract/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/docs/design-system/index.astro",
+    "route_template": "/docs/design-system/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/docs/openapi.json.ts",
+    "route_template": "/docs/openapi.json",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/docs/topics/[topic].astro",
+    "route_template": "/docs/topics/[topic]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/docs.astro",
+    "route_template": "/docs/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/governance-lab/[guide].astro",
+    "route_template": "/governance-lab/[guide]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/governance-lab/index.astro",
+    "route_template": "/governance-lab/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/healthz.ts",
+    "route_template": "/healthz",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/index.astro",
+    "route_template": "/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/kernel.astro",
+    "route_template": "/kernel/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/[article].astro",
+    "route_template": "/knowledge/[article]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/knowledge/ai-governance-saudi.astro",
+    "route_template": "/knowledge/ai-governance-saudi/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/ai-risk-assessment.astro",
+    "route_template": "/knowledge/ai-risk-assessment/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/ai-use-policy-employees.astro",
+    "route_template": "/knowledge/ai-use-policy-employees/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/iso-42001-saudi.astro",
+    "route_template": "/knowledge/iso-42001-saudi/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/pdpl-and-ai.astro",
+    "route_template": "/knowledge/pdpl-and-ai/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/prompt-injection.astro",
+    "route_template": "/knowledge/prompt-injection/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/protect-company-data-chatgpt.astro",
+    "route_template": "/knowledge/protect-company-data-chatgpt/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/saudi-ai-ethics-principles.astro",
+    "route_template": "/knowledge/saudi-ai-ethics-principles/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro",
+    "route_template": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/sdaia-ai-adoption-framework.astro",
+    "route_template": "/knowledge/sdaia-ai-adoption-framework/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/sdaia-ai-ethics-self-assessment.astro",
+    "route_template": "/knowledge/sdaia-ai-ethics-self-assessment/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/knowledge/sdaia-generative-ai-guidelines.astro",
+    "route_template": "/knowledge/sdaia-generative-ai-guidelines/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/pillars/[pillar].astro",
+    "route_template": "/pillars/[pillar]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/pricing.astro",
+    "route_template": "/pricing/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/privacy.astro",
+    "route_template": "/privacy/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/firewall.astro",
+    "route_template": "/products/firewall/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/human-gate.astro",
+    "route_template": "/products/human-gate/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/index.astro",
+    "route_template": "/products/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/ledger.astro",
+    "route_template": "/products/ledger/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/risk-engine.astro",
+    "route_template": "/products/risk-engine/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/products/secure-chat.astro",
+    "route_template": "/products/secure-chat/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/readyz.ts",
+    "route_template": "/readyz",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/request-access.astro",
+    "route_template": "/request-access/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/[slug].astro",
+    "route_template": "/resources/[slug]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/resources/ai-governance-readiness.astro",
+    "route_template": "/resources/ai-governance-readiness/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-governance-solutions-comparison.astro",
+    "route_template": "/resources/ai-governance-solutions-comparison/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-risk-calculator.astro",
+    "route_template": "/resources/ai-risk-calculator/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-risk-register.astro",
+    "route_template": "/resources/ai-risk-register/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-security-checklist.astro",
+    "route_template": "/resources/ai-security-checklist/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-use-policy-generator.astro",
+    "route_template": "/resources/ai-use-policy-generator/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/ai-use-policy.astro",
+    "route_template": "/resources/ai-use-policy/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/index.astro",
+    "route_template": "/resources/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/responsibility-evidence-matrix.astro",
+    "route_template": "/resources/responsibility-evidence-matrix/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/resources/saudi-ai-regulatory-tracker.astro",
+    "route_template": "/resources/saudi-ai-regulatory-tracker/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/services.astro",
+    "route_template": "/services/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/solutions/[sector].astro",
+    "route_template": "/solutions/[sector]",
+    "dynamic": true
+  },
+  {
+    "file": "src/pages/solutions/index.astro",
+    "route_template": "/solutions/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/status.astro",
+    "route_template": "/status/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/terms.astro",
+    "route_template": "/terms/",
+    "dynamic": false
+  },
+  {
+    "file": "src/pages/trust.astro",
+    "route_template": "/trust/",
+    "dynamic": false
+  }
+]

@@ -1,0 +1,12 @@
+query,pages,status,reason
+bright ai,/about/ | /contact/ | / | /privacy/ | /pricing/ | /products/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+حوكمة الذكاء الاصطناعي,/compliance/ | /docs/ | /docs/topics/ai-governance/ | /knowledge/ai-governance-saudi/ | /knowledge/ai-governance-financial-sector/ | /solutions/government/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+استشارات حوكمة الذكاء الاصطناعي,/docs/ | /knowledge/ai-governance-saudi/ | /solutions/government/ | /services/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+تقييم المخاطر بالذكاء الاصطناعي,/docs/topics/ai-risk/ | /knowledge/ai-risk-assessment/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/knowledge/ai-governance-healthcare/ | /solutions/healthcare/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+حوكمة الذكاء الاصطناعي في المصارف,/knowledge/ai-governance-financial-sector/ | /solutions/finance/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/ | /solutions/enterprise/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/ | /solutions/enterprise/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/ | /solutions/finance/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/saudi-ai-ethics-principles/ | /knowledge/sdaia-ai-ethics-self-assessment/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required
+سجل الذكاء الاصطناعي,/products/ledger/ | /resources/ai-risk-register/,POTENTIAL_ONLY,Multiple observed destinations; longitudinal and intent review required

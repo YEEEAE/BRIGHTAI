@@ -132,7 +132,7 @@ const checkpoints = [
             <p class="pd-answer">المسار يبدأ من قرار الموظف بالإدخال، ويمر بالقناة والأداة والمورد والنقل، وينتهي عند المخرجات والاحتفاظ. عند كل نقطة سؤال يحدد إن كانت المعالجة مضبوطة أو تحتاج توقفاً. اضغط أي نقطة لتفتح بطاقتها.</p>
             <div class="pd-journey" data-journey>
               <div class="pd-journey-scroll" tabindex="0" role="group" aria-label="مسار البيانات التفاعلي — استخدم الأسهم للتنقل بين النقاط">
-                <svg class="pd-route" viewBox="0 0 1000 230" role="group" aria-labelledby="route-title route-desc">
+                <svg class="pd-route" viewBox="0 0 1000 230" role="img" aria-labelledby="route-title route-desc">
                   <title id="route-title">مسار البيانات من الموظف إلى المخرجات عبر ست نقاط فحص</title>
                   <desc id="route-desc">رسم توضيحي اصطناعي يوضح انتقال البيانات من الموظف إلى القناة ثم الأداة فالمورد فالنقل ثم المخرجات. كل نقطة قابلة للنقر وتعرض سؤالاً وقاعدة.</desc>
                   <defs>
@@ -154,7 +154,7 @@ const checkpoints = [
                     </animateMotion>
                   </circle>
                   {checkpoints.map((cp, i) => (
-                    <g class="pd-node" data-node={i} role="button" tabindex="0" aria-controls={cp.id} aria-label={`النقطة ${cp.no}: ${cp.title}`}>
+                    <g class="pd-node" data-node={i}>
                       <circle class="pd-node-halo" cx={918 - i * 167.2} cy="118" r="34"></circle>
                       <circle class="pd-node-disc" cx={918 - i * 167.2} cy="118" r="22"></circle>
                       <text class="pd-node-no" x={918 - i * 167.2} y="124" text-anchor="middle">{cp.no}</text>
@@ -162,6 +162,9 @@ const checkpoints = [
                     </g>
                   ))}
                 </svg>
+              </div>
+              <div class="pd-node-controls" role="group" aria-label="اختيار نقطة فحص">
+                {checkpoints.map((cp, i) => <button type="button" data-node-control={i} aria-controls={cp.id} aria-pressed="false">{cp.no} {cp.label}</button>)}
               </div>
               <p class="pd-figure-note">رسم توضيحي ببيانات اصطناعية للتوضيح، ولا يمثل مساراً تقنياً أو نتيجة تقييم لحالة حقيقية. مرّر الرسم أفقياً عند الحاجة.</p>
               <div class="pd-cards">
@@ -366,6 +369,9 @@ const checkpoints = [
   .pd-route-dash { stroke: #85a92155; stroke-width: 1.5; stroke-dasharray: 3 10; fill: none; }
   .pd-route-ends text { fill: #616a4a; font-size: 12px; font-family: var(--font-arabic); }
   .pd-node { cursor: pointer; }
+  .pd-node-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+  .pd-node-controls button { font: inherit; color: var(--pd-ink); background: transparent; border: 1px solid #627a1f; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .pd-node-controls button[aria-pressed="true"], .pd-node-controls button:focus-visible { outline: 2px solid var(--pd-amber); outline-offset: 2px; }
   .pd-node-halo { fill: #85a92112; stroke: none; transition: fill 0.25s; }
   .pd-node-disc { fill: #101407; stroke: #627a1f; stroke-width: 1.5; transition: stroke 0.25s, fill 0.25s; }
   .pd-node-no { fill: #b6d562; font-family: var(--font-monospace); font-size: 13px; }
@@ -492,9 +498,11 @@ const checkpoints = [
   // Journey inspector: node click opens the matching checkpoint card.
   document.querySelectorAll<HTMLElement>('[data-journey]').forEach((root) => {
     const nodes = [...root.querySelectorAll<SVGGElement>('.pd-node')];
+    const controls = [...root.querySelectorAll<HTMLButtonElement>('[data-node-control]')];
     const cards = [...root.querySelectorAll<HTMLDetailsElement>('[data-card]')];
     const select = (index: number, scroll = false) => {
       nodes.forEach((node, i) => node.setAttribute('data-active', String(i === index)));
+      controls.forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
       cards.forEach((card, i) => {
         card.dataset.active = String(i === index);
         if (i === index) card.open = true;
@@ -504,15 +512,12 @@ const checkpoints = [
         cards[index]?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       }
     };
-    nodes.forEach((node, index) => {
-      node.addEventListener('click', () => select(index, true));
-      node.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          select(index, true);
-        }
-        if (event.key === 'ArrowLeft') { event.preventDefault(); nodes[Math.min(index + 1, nodes.length - 1)]?.focus(); }
-        if (event.key === 'ArrowRight') { event.preventDefault(); nodes[Math.max(index - 1, 0)]?.focus(); }
+    nodes.forEach((node, index) => node.addEventListener('click', () => select(index, true)));
+    controls.forEach((control, index) => {
+      control.addEventListener('click', () => select(index, true));
+      control.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); controls[Math.min(index + 1, controls.length - 1)]?.focus(); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); controls[Math.max(index - 1, 0)]?.focus(); }
       });
     });
     select(0);

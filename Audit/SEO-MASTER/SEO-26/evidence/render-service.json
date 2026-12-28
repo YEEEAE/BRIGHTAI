@@ -1,0 +1,6 @@
+[
+  {
+    "type": "text",
+    "text": "{\"autoDeploy\":\"yes\",\"autoDeployTrigger\":\"commit\",\"branch\":\"main\",\"createdAt\":\"2026-12-15T21:00:22.466165Z\",\"dashboardUrl\":\"https://dashboard.render.com/web/srv-dcgqkp8n74is73flf1dg\",\"id\":\"srv-dcgqkp8n74is73flf1dg\",\"name\":\"brightai-production\",\"notifyOnFail\":\"default\",\"ownerId\":\"tea-d7m59qbeo5us73ekdu80\",\"repo\":\"https://github.com/YEEEAE/BRIGHTAI\",\"rootDir\":\"\",\"serviceDetails\":{\"buildPlan\":\"starter\",\"cache\":{\"profile\":\"no-cache\"},\"env\":\"node\",\"envSpecificDetails\":{\"buildCommand\":\"npm ci \\u0026\\u0026 npm run build\",\"startCommand\":\"npm start\"},\"healthCheckPath\":\"/readyz/\",\"ipAllowList\":[{\"cidrBlock\":\"0.0.0.0/0\",\"description\":\"everywhere\"}],\"maintenanceMode\":{\"enabled\":false,\"uri\":\"\"},\"numInstances\":1,\"openPorts\":[],\"plan\":\"free\",\"previews\":{\"generation\":\"off\"},\"pullRequestPreviewsEnabled\":\"no\",\"region\":\"ohio\",\"renderSubdomainPolicy\":\"enabled\",\"runtime\":\"node\",\"sshAddress\":\"srv-dcgqkp8n74is73flf1dg@ssh.ohio.render.com\",\"url\":\"https://brightai-production.onrender.com\"},\"slug\":\"brightai-production\",\"suspended\":\"not_suspended\",\"suspenders\":[],\"type\":\"web_service\",\"updatedAt\":\"2026-12-28T13:19:14.021774Z\"}"
+  }
+]

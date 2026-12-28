@@ -1,0 +1,30 @@
+{
+  "local": {
+    "schema": 1,
+    "version": "2.0.0",
+    "commit": "d933b0aee4eb7cc3a161f71be0e0785653eb8be5",
+    "sourceClean": false,
+    "builtAt": "2026-12-28T13:32:57.308Z",
+    "node": "v22.23.5",
+    "packageLock": "sha256:8ada74d13e16428c913bb033d045f6b3e62010f91202259d6a3d98ffc5a99132",
+    "outputDigest": "sha256:1352cd23f8973ffa729d4e6297878fd20e22fdf8c928568f0219f7e0019eb8d9",
+    "origin": {
+      "service": "brightai-production",
+      "observedService": null,
+      "matches": null
+    }
+  },
+  "production": "UNKNOWN",
+  "reason": "HTTP headers did not expose a release SHA; HTML equality does not prove deployed commit.",
+  "compared_pages": 90,
+  "matching_fields": {
+    "title": 90,
+    "description": 90,
+    "h1": 90,
+    "canonical": 90,
+    "robots": 90,
+    "schema": 90,
+    "fingerprint": 85,
+    "links": 87
+  }
+}

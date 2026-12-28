@@ -1,0 +1,4 @@
+source,target,reason
+/solutions/government/,/resources/saudi-ai-regulatory-tracker/,تمييز المرجع التنظيمي عن صفحة القطاع
+/solutions/finance/,/resources/ai-risk-register/,ربط تقييم القطاع بقالب توثيق المخاطر
+/solutions/healthcare/,/knowledge/ai-data-residency-saudi/,توضيح مراجعة الإقامة والنقل

@@ -1,0 +1,13 @@
+url,type,google_state,local_canonical,production_status,sitemap,depth
+https://brightai.live/products/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/,200,True,1
+https://brightai.live/products/firewall/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/firewall/,200,True,1
+https://brightai.live/products/human-gate/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/human-gate/,200,True,1
+https://brightai.live/products/ledger/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/ledger/,200,True,1
+https://brightai.live/products/risk-engine/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/risk-engine/,200,True,1
+https://brightai.live/products/secure-chat/,PRODUCT,INDEXED_CONFIRMED,https://brightai.live/products/secure-chat/,200,True,1
+https://brightai.live/solutions/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/,200,True,2
+https://brightai.live/solutions/enterprise/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/enterprise/,200,True,1
+https://brightai.live/solutions/finance/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/finance/,200,True,1
+https://brightai.live/solutions/government/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/government/,200,True,1
+https://brightai.live/solutions/healthcare/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/healthcare/,200,True,1
+https://brightai.live/solutions/manufacturing/,SECTOR,INDEXED_CONFIRMED,https://brightai.live/solutions/manufacturing/,200,True,2

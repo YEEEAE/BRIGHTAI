@@ -1,0 +1,110 @@
+scope,query,page,impressions,classification,confidence
+sa,brightai official website,/about/,1,LOW_SAMPLE,LOW
+sa,bright ai,/,6,LOW_SAMPLE,LOW
+global,bright ai,/about/,1,LOW_SAMPLE,LOW
+global,brightai official website,/about/,1,LOW_SAMPLE,LOW
+global,bright ai,/contact/,1,LOW_SAMPLE,LOW
+global,bright ai,/,7,LOW_SAMPLE,LOW
+sa,bright ai,/contact/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي,/compliance/,2,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي,/compliance/,4,LOW_SAMPLE,LOW
+global,استشارات حوكمة الذكاء الاصطناعي,/docs/,1,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي,/docs/,1,LOW_SAMPLE,LOW
+global,تقييم المخاطر بالذكاء الاصطناعي,/docs/topics/ai-risk/,1,LOW_SAMPLE,LOW
+sa,تقييم المخاطر بالذكاء الاصطناعي,/docs/topics/ai-risk/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي,/docs/topics/ai-governance/,2,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,2,LOW_SAMPLE,LOW
+sa,دليل حكم الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,1,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي,/docs/topics/ai-governance/,3,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,2,LOW_SAMPLE,LOW
+global,دليل حكم الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,1,LOW_SAMPLE,LOW
+sa,استشارات حوكمة الذكاء الاصطناعي,/docs/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي,/docs/,1,LOW_SAMPLE,LOW
+global,تحليل سجلات الذكاء الاصطناعي,/knowledge/ai-audit-trail/,1,LOW_SAMPLE,LOW
+global,هل هي معتمده,/kernel/,1,LOW_SAMPLE,LOW
+global,كتابة عقد بالذكاء الاصطناعي,/knowledge/ai-contract-clauses/,1,LOW_SAMPLE,LOW
+global,استشارات حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,1,LOW_SAMPLE,LOW
+global,جمعية حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,1,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,2,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-financial-sector/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي في المصارف,/knowledge/ai-governance-financial-sector/,4,LOW_SAMPLE,LOW
+sa,كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,1,LOW_SAMPLE,LOW
+sa,هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,6,LOW_SAMPLE,LOW
+sa,استشارات حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,1,LOW_SAMPLE,LOW
+sa,جمعية حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,2,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي للرعاية الصحية,/knowledge/ai-governance-healthcare/,4,LOW_SAMPLE,LOW
+global,كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟,/knowledge/ai-governance-healthcare/,1,LOW_SAMPLE,LOW
+global,مزايا حكم البيانات في الرعاية الصحية,/knowledge/ai-governance-healthcare/,6,LOW_SAMPLE,LOW
+sa,الظهور في إجابات الذكاء الاصطناعي,/knowledge/ai-hallucinations-controls/,1,LOW_SAMPLE,LOW
+sa,تقييم المخاطر بالذكاء الاصطناعي,/knowledge/ai-risk-assessment/,2,LOW_SAMPLE,LOW
+global,الظهور في إجابات الذكاء الاصطناعي,/knowledge/ai-hallucinations-controls/,1,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي للرعاية الصحية,/knowledge/ai-governance-healthcare/,3,LOW_SAMPLE,LOW
+sa,كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟,/knowledge/ai-governance-healthcare/,1,LOW_SAMPLE,LOW
+sa,مزايا حكم البيانات في الرعاية الصحية,/knowledge/ai-governance-healthcare/,4,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-financial-sector/,1,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي في المصارف,/knowledge/ai-governance-financial-sector/,4,LOW_SAMPLE,LOW
+global,كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,3,LOW_SAMPLE,LOW
+global,كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,4,LOW_SAMPLE,LOW
+global,هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,10,MONITOR,LOW
+global,تقييم المخاطر بالذكاء الاصطناعي,/knowledge/ai-risk-assessment/,2,LOW_SAMPLE,LOW
+global,تصنيف بيانات الذكاء الاصطناعي,/knowledge/data-classification-for-ai/,5,LOW_SAMPLE,LOW
+global,iso 42001,/knowledge/iso-42001-saudi/,1,LOW_SAMPLE,LOW
+sa,iso 42001,/knowledge/iso-42001-saudi/,1,LOW_SAMPLE,LOW
+sa,تصنيف بيانات الذكاء الاصطناعي,/knowledge/data-classification-for-ai/,5,LOW_SAMPLE,LOW
+sa,عمل,/knowledge/protect-company-data-chatgpt/,2,LOW_SAMPLE,LOW
+sa,اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/saudi-ai-ethics-principles/,1,LOW_SAMPLE,LOW
+global,اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/saudi-ai-ethics-principles/,1,LOW_SAMPLE,LOW
+global,هل البيانات آمنة مع chatgpt,/knowledge/protect-company-data-chatgpt/,16,PAGE_TWO_REVIEW,MEDIUM
+global,الخصوصية,/knowledge/protect-company-data-chatgpt/,1,LOW_SAMPLE,LOW
+global,عمل,/knowledge/protect-company-data-chatgpt/,2,LOW_SAMPLE,LOW
+sa,اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/sdaia-ai-ethics-self-assessment/,1,LOW_SAMPLE,LOW
+global,bright ai,/privacy/,1,LOW_SAMPLE,LOW
+global,brightai.site,/privacy/,1,LOW_SAMPLE,LOW
+global,brighthink innovation limited,/privacy/,1,LOW_SAMPLE,LOW
+global,bright ai,/pricing/,1,LOW_SAMPLE,LOW
+sa,bright ai,/pricing/,1,LOW_SAMPLE,LOW
+global,اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/sdaia-ai-ethics-self-assessment/,1,LOW_SAMPLE,LOW
+sa,bright ai,/privacy/,1,LOW_SAMPLE,LOW
+sa,brightai.site,/privacy/,1,LOW_SAMPLE,LOW
+global,bright ai,/products/,1,LOW_SAMPLE,LOW
+sa,predictive risk engine,/products/risk-engine/,1,LOW_SAMPLE,LOW
+sa,bright firewall,/products/firewall/,1,LOW_SAMPLE,LOW
+sa,bright ai,/products/,1,LOW_SAMPLE,LOW
+sa,سجل الذكاء الاصطناعي,/products/ledger/,4,LOW_SAMPLE,LOW
+global,predictive risk engine,/products/risk-engine/,1,LOW_SAMPLE,LOW
+global,bright firewall,/products/firewall/,1,LOW_SAMPLE,LOW
+global,سجل الذكاء الاصطناعي,/products/ledger/,4,LOW_SAMPLE,LOW
+global,سجل الذكاء الاصطناعي,/resources/ai-risk-register/,1,LOW_SAMPLE,LOW
+sa,استشارات حوكمة الذكاء الاصطناعي,/services/,4,LOW_SAMPLE,LOW
+global,استشارات حوكمة الذكاء الاصطناعي,/solutions/government/,14,MONITOR,LOW
+global,حوكمة الذكاء الاصطناعي,/solutions/government/,3,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,44,PAGE_TWO_REVIEW,MEDIUM
+global,نموذج نضج حوكمة الذكاء الاصطناعي,/solutions/government/,2,LOW_SAMPLE,LOW
+global,حلول ai للشركات,/solutions/enterprise/,1,LOW_SAMPLE,LOW
+global,حلول الذكاء الاصطناعي للمؤسسات mea,/solutions/enterprise/,10,MONITOR,LOW
+global,كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,45,ZERO_CLICKS_REVIEW,MEDIUM
+global,كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,29,ZERO_CLICKS_REVIEW,MEDIUM
+sa,حلول ai للشركات,/solutions/enterprise/,1,LOW_SAMPLE,LOW
+sa,حلول الذكاء الاصطناعي للمؤسسات mea,/solutions/enterprise/,2,LOW_SAMPLE,LOW
+sa,كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,27,ZERO_CLICKS_REVIEW,MEDIUM
+sa,كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,10,MONITOR,LOW
+sa,حوكمة البيانات في المصارف,/solutions/finance/,6,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي في المصارف,/solutions/finance/,32,PAGE_TWO_REVIEW,MEDIUM
+sa,هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/solutions/finance/,16,MONITOR,LOW
+sa,الذكاء الاصطناعي السريري السعودية,/solutions/healthcare/,2,LOW_SAMPLE,LOW
+sa,الذكاء الاصطناعي الصحي,/solutions/healthcare/,2,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,48,PAGE_TWO_REVIEW,MEDIUM
+global,الذكاء الاصطناعي السريري السعودية,/solutions/healthcare/,2,LOW_SAMPLE,LOW
+global,الذكاء الاصطناعي الصحي,/solutions/healthcare/,2,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,48,PAGE_TWO_REVIEW,MEDIUM
+sa,الذكاء الاصطناعي الوكالي في التصنيع,/solutions/manufacturing/,2,LOW_SAMPLE,LOW
+global,حوكمة البيانات في المصارف,/solutions/finance/,6,LOW_SAMPLE,LOW
+global,حوكمة الذكاء الاصطناعي في المصارف,/solutions/finance/,32,PAGE_TWO_REVIEW,MEDIUM
+global,هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/solutions/finance/,22,ZERO_CLICKS_REVIEW,MEDIUM
+global,الذكاء الاصطناعي الوكالي في التصنيع,/solutions/manufacturing/,2,LOW_SAMPLE,LOW
+global,استشارات حوكمة الذكاء الاصطناعي,/services/,4,LOW_SAMPLE,LOW
+sa,استشارات حوكمة الذكاء الاصطناعي,/solutions/government/,14,MONITOR,LOW
+sa,حوكمة الذكاء الاصطناعي,/solutions/government/,3,LOW_SAMPLE,LOW
+sa,حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,44,PAGE_TWO_REVIEW,MEDIUM
+sa,نموذج نضج حوكمة الذكاء الاصطناعي,/solutions/government/,2,LOW_SAMPLE,LOW

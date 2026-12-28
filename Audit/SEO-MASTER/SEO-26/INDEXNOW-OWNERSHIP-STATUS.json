@@ -1,0 +1,8 @@
+{
+  "tool": "indexnow_check_ownership",
+  "result": "BLOCKED",
+  "reason": "Set INDEXNOW_KEY_FILE to the local ownership key file.",
+  "local": "Proposed public key file created; not deployed",
+  "public_ownership": "NOT_VERIFIED",
+  "submission": false
+}

@@ -1,0 +1,37 @@
+query,page,start,end,impressions,clicks,position,preferred_editorial_page,verdict
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/banking-ai-governance/,2026-10-31,2026-11-27,1,0,13,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/banking-ai-governance/riyadh/,2026-10-31,2026-11-27,51,0,16.96078431372549,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي في المصارف,/knowledge/ai-governance-financial-sector/,2026-11-28,2026-12-25,4,0,12.75,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/banking-ai-governance/,2026-11-28,2026-12-25,29,0,11.310344827586206,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/banking-ai-governance/riyadh/,2026-11-28,2026-12-25,15,0,20.6,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/finance/,2026-11-28,2026-12-25,32,0,14.78125,/solutions/finance/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare-ai-governance/,2026-10-31,2026-11-27,44,0,16.386363636363637,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare-ai-governance/mecca/,2026-10-31,2026-11-27,5,0,29.4,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/knowledge/ai-governance-healthcare/,2026-11-28,2026-12-25,4,0,22.5,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare-ai-governance/,2026-11-28,2026-12-25,17,0,17.764705882352942,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,2026-11-28,2026-12-25,48,0,15.979166666666666,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,2026-11-28,2026-12-25,7,0,15.714285714285714,/solutions/healthcare/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government-ai-governance/,2026-10-31,2026-11-27,70,0,15.014285714285714,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government-ai-governance/madinah/,2026-10-31,2026-11-27,2,0,20,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/manufacturing-ai-governance/,2026-10-31,2026-11-27,29,0,20.275862068965516,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government-ai-governance/,2026-11-28,2026-12-25,1,0,18,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,2026-11-28,2026-12-25,44,0,16,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,2026-11-28,2026-12-25,1,0,11,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/manufacturing-ai-governance/,2026-11-28,2026-12-25,19,0,26.68421052631579,/solutions/government/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/docs/ai-governance-saudi-arabia/,2026-10-31,2026-11-27,3,0,36,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/hub/ai-governance/,2026-10-31,2026-11-27,1,0,26,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/ai-governance-platform/,2026-10-31,2026-11-27,4,0,71,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/continuous-ai-governance/,2026-10-31,2026-11-27,7,0,83.57142857142857,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/government-ai-governance/,2026-10-31,2026-11-27,19,0,34.26315789473684,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/manufacturing-ai-governance/,2026-10-31,2026-11-27,7,0,45,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/compliance/,2026-11-28,2026-12-25,4,0,45.75,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/docs/,2026-11-28,2026-12-25,1,0,87,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/docs/topics/ai-governance/,2026-11-28,2026-12-25,3,0,69.33333333333333,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-financial-sector/,2026-11-28,2026-12-25,1,0,83,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,2026-11-28,2026-12-25,2,0,60,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/ai-governance-platform/,2026-11-28,2026-12-25,1,0,99,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/banking-ai-governance/,2026-11-28,2026-12-25,1,0,94,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/continuous-ai-governance/,2026-11-28,2026-12-25,5,0,62.4,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/government/,2026-11-28,2026-12-25,3,0,8,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/government/,2026-11-28,2026-12-25,1,0,65,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION
+حوكمة الذكاء الاصطناعي,/solutions/manufacturing-ai-governance/,2026-11-28,2026-12-25,21,0,33.095238095238095,/knowledge/ai-governance-saudi/,OBSERVED_NOT_PROOF_OF_CANNIBALIZATION

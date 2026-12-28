@@ -2,9 +2,9 @@
 > brightai-monorepo@2.0.0 typecheck
 > astro check
 
-16:17:21 [@astrojs/node] Enabling sessions with filesystem storage
-16:17:21 [types] Generated 42ms
-16:17:21 [check] Getting diagnostics for Astro files in /Users/yzydalshmry/Desktop/BRIGHTAI...
+16:30:34 [@astrojs/node] Enabling sessions with filesystem storage
+16:30:34 [types] Generated 57ms
+16:30:34 [check] Getting diagnostics for Astro files in /Users/yzydalshmry/Desktop/BRIGHTAI...
 [96msrc/middleware.ts[0m:[93m7[0m:[93m10[0m - [93mwarning[0m[90m ts(6133): [0m'env' is declared but its value is never read.
 
 [7m7[0m import { env, isPortalEnabled } from './server/kernel/env.mjs';
@@ -126,4 +126,23 @@
 
 [7m55[0m     {['أدوات محادثة عامة (ChatGPT، Gemini، Claude)','أدوات ملخصات وكتابة مؤسسية','أدوات تحليل بيانات وتقارير','أدوات برمجة مساعدة (Copilot ونحوه)','أدوات خدمة عملاء ومحادثات آلية','أدوات داخلية مبنية على واجهات نماذج'].map((label, i) => (
 [7m  [0m [93m                                                                                                                                                                                                                                       ~[0m
+
+[96msrc/pages/resources/responsibility-evidence-matrix.astro[0m:[93m96[0m:[93m125[0m - [93mwarning[0m[90m ts(6133): [0m'RaciRole' is declared but its value is never read.
+
+[7m96[0m   import { RACI_ROLES, RACI_ACTIVITIES, DEFAULT_RACI, validateRaci, type RaciMatrix, type RaciCode, type RaciActivity, type RaciRole } from '../../data/resources/raci';
+[7m  [0m [93m                                                                                                                            ~~~~~~~~[0m
+[96msrc/pages/resources/responsibility-evidence-matrix.astro[0m:[93m96[0m:[93m106[0m - [93mwarning[0m[90m ts(6133): [0m'RaciActivity' is declared but its value is never read.
+
+[7m96[0m   import { RACI_ROLES, RACI_ACTIVITIES, DEFAULT_RACI, validateRaci, type RaciMatrix, type RaciCode, type RaciActivity, type RaciRole } from '../../data/resources/raci';
+[7m  [0m [93m                                                                                                         ~~~~~~~~~~~~[0m
+
+[96msrc/pages/solutions/[sector].astro[0m:[93m17[0m:[93m16[0m - [93mwarning[0m[90m ts(6133): [0m'label' is declared but its value is never read.
+
+[7m17[0m const { title, label, intro, questions, slug } = Astro.props;
+[7m  [0m [93m               ~~~~~[0m
+
+Result (412 files): 
+- 0 errors
+- 0 warnings
+- 28 hints
 

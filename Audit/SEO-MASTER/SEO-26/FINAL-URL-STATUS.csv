@@ -1,0 +1,91 @@
+URL,Eligibility,Google_Index_Status,Exclusion_Reason,Canonical,Sitemap,Local_Fix,Deployment_Required,Reinspection_Required
+https://brightai.live/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/,True,NONE_CONFIRMED,False,False
+https://brightai.live/about/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/about/,True,NONE_CONFIRMED,False,False
+https://brightai.live/authors/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/authors/,True,NONE_CONFIRMED,False,False
+https://brightai.live/authors/brightai-team/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/authors/brightai-team/,True,NONE_CONFIRMED,False,False
+https://brightai.live/authors/yazeed-alshareef/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/authors/yazeed-alshareef/,True,NONE_CONFIRMED,False,False
+https://brightai.live/compliance/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/compliance/,True,NONE_CONFIRMED,False,False
+https://brightai.live/contact/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/contact/,True,NONE_CONFIRMED,True,False
+https://brightai.live/data-handling/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/data-handling/,True,NONE_CONFIRMED,False,False
+https://brightai.live/docs/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/docs/,True,NONE_CONFIRMED,False,False
+https://brightai.live/docs/topics/ai-data-security/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/docs/topics/ai-data-security/,True,NONE_CONFIRMED,False,False
+https://brightai.live/docs/topics/ai-governance/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/docs/topics/ai-governance/,True,NONE_CONFIRMED,False,False
+https://brightai.live/docs/topics/ai-risk/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/docs/topics/ai-risk/,True,NONE_CONFIRMED,False,False
+https://brightai.live/governance-lab/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/governance-lab/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/approval-information/,ELIGIBLE_PUBLIC_CANONICAL,BLOCKED_BY_ROBOTS,Blocked by robots.txt,https://brightai.live/governance-lab/approval-information/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/approval-review/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/governance-lab/approval-review/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/chat-request-review/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/governance-lab/chat-request-review/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/chat-response-review/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/governance-lab/chat-response-review/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/evidence-export/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/governance-lab/evidence-export/,True,NONE_CONFIRMED,False,False
+https://brightai.live/governance-lab/evidence-verification/,ELIGIBLE_PUBLIC_CANONICAL,BLOCKED_BY_ROBOTS,Blocked by robots.txt,https://brightai.live/governance-lab/evidence-verification/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/input-policy/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/governance-lab/input-policy/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/output-review/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/governance-lab/output-review/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/policy-versioning/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/governance-lab/policy-versioning/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/risk-matrix/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/governance-lab/risk-matrix/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/risk-treatment/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/governance-lab/risk-treatment/,True,NONE_CONFIRMED,False,True
+https://brightai.live/governance-lab/workspace-access/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/governance-lab/workspace-access/,True,NONE_CONFIRMED,False,True
+https://brightai.live/kernel/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/kernel/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-audit-trail/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-audit-trail/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-bias-fairness/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-bias-fairness/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-contract-clauses/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-contract-clauses/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-cybersecurity-nca/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-cybersecurity-nca/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-data-residency-saudi/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-data-residency-saudi/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-employee-training/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-employee-training/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-governance-committee-raci/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-governance-committee-raci/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-governance-financial-sector/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-governance-financial-sector/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-governance-healthcare/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-governance-healthcare/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-governance-saudi/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-governance-saudi/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-hallucinations-controls/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-hallucinations-controls/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-impact-assessment/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-impact-assessment/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-inventory-register/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-inventory-register/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-risk-assessment/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-risk-assessment/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-use-policy-employees/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-use-policy-employees/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/ai-vendor-assessment/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/ai-vendor-assessment/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/choose-ai-governance-platform/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/choose-ai-governance-platform/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/data-breach-72-hours-ai/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/data-breach-72-hours-ai/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/data-classification-for-ai/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/data-classification-for-ai/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/data-governance-vs-ai-governance/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/deepfake-policy-organizations/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/deepfake-policy-organizations/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/iso-42001-saudi/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/iso-42001-saudi/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,ELIGIBLE_PUBLIC_CANONICAL,NOT_INDEXED_CONFIRMED,Discovered - currently not indexed,https://brightai.live/knowledge/nist-ai-rmf-saudi/,True,NONE_CONFIRMED,False,True
+https://brightai.live/knowledge/pdpl-and-ai/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/pdpl-and-ai/,True,NONE_CONFIRMED,True,False
+https://brightai.live/knowledge/prompt-injection/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/prompt-injection/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/protect-company-data-chatgpt/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/protect-company-data-chatgpt/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/saudi-ai-ethics-principles/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/saudi-ai-regulators-map/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/saudi-ai-regulators-map/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,True,NONE_CONFIRMED,False,False
+https://brightai.live/knowledge/shadow-ai-detection/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/knowledge/shadow-ai-detection/,True,NONE_CONFIRMED,False,False
+https://brightai.live/pillars/privacy/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/pillars/privacy/,True,NONE_CONFIRMED,False,False
+https://brightai.live/pillars/safety/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/pillars/safety/,True,NONE_CONFIRMED,False,False
+https://brightai.live/pillars/transparency/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/pillars/transparency/,True,NONE_CONFIRMED,False,False
+https://brightai.live/pricing/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/pricing/,True,NONE_CONFIRMED,False,False
+https://brightai.live/privacy/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/privacy/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/firewall/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/firewall/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/human-gate/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/human-gate/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/ledger/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/ledger/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/risk-engine/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/risk-engine/,True,NONE_CONFIRMED,False,False
+https://brightai.live/products/secure-chat/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/products/secure-chat/,True,NONE_CONFIRMED,False,False
+https://brightai.live/resources/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/resources/,True,NONE_CONFIRMED,False,False
+https://brightai.live/resources/ai-governance-readiness/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/ai-governance-readiness/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/ai-governance-solutions-comparison/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/ai-governance-solutions-comparison/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/ai-risk-calculator/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/ai-risk-calculator/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/ai-risk-register/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/resources/ai-risk-register/,True,NONE_CONFIRMED,False,False
+https://brightai.live/resources/ai-security-checklist/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/ai-security-checklist/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/ai-use-policy-generator/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/ai-use-policy-generator/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/ai-use-policy/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/resources/ai-use-policy/,True,NONE_CONFIRMED,False,False
+https://brightai.live/resources/responsibility-evidence-matrix/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/resources/responsibility-evidence-matrix/,True,NONE_CONFIRMED,False,False
+https://brightai.live/resources/saudi-ai-regulatory-tracker/,ELIGIBLE_PUBLIC_CANONICAL,UNKNOWN,URL is unknown to Google,https://brightai.live/resources/saudi-ai-regulatory-tracker/,True,NONE_CONFIRMED,False,True
+https://brightai.live/resources/secure-chat-evaluation/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/resources/secure-chat-evaluation/,True,NONE_CONFIRMED,False,False
+https://brightai.live/services/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/services/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/enterprise/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/enterprise/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/finance/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/finance/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/government/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/government/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/healthcare/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/healthcare/,True,NONE_CONFIRMED,False,False
+https://brightai.live/solutions/manufacturing/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/solutions/manufacturing/,True,NONE_CONFIRMED,False,False
+https://brightai.live/terms/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/terms/,True,NONE_CONFIRMED,False,False
+https://brightai.live/trust/,ELIGIBLE_PUBLIC_CANONICAL,INDEXED_CONFIRMED,,https://brightai.live/trust/,True,NONE_CONFIRMED,False,False

@@ -1,0 +1,14 @@
+{
+  "http_status": {
+    "200": 90
+  },
+  "redirect_chains": 0,
+  "ssr_main_present": 90,
+  "browser_rendering": "See accessibility smoke regression log",
+  "cloudflare": "Connected; public HTTP observations only",
+  "render": "evidence/render-deploy.json",
+  "limitations": [
+    "No verified Googlebot logs",
+    "No crawl stats or WAF event access established"
+  ]
+}

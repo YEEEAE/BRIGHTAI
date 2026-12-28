@@ -1,0 +1,259 @@
+{
+  "REC-21": {
+    "question_count": 100,
+    "unique_normalized_questions": 100,
+    "similarity_candidates": [
+      {
+        "a": "BQ-001",
+        "b": "BQ-002",
+        "similarity": 0.55,
+        "family_a": "اختيار المنصة",
+        "family_b": "مشكلة المنصة",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-001",
+        "b": "BQ-003",
+        "similarity": 0.62,
+        "family_a": "اختيار المنصة",
+        "family_b": "نطاق المخزون",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-001",
+        "b": "BQ-010",
+        "similarity": 0.58,
+        "family_a": "اختيار المنصة",
+        "family_b": "الملكية والتكاليف",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-002",
+        "b": "BQ-007",
+        "similarity": 0.586,
+        "family_a": "مشكلة المنصة",
+        "family_b": "التكامل المؤسسي",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-002",
+        "b": "BQ-013",
+        "similarity": 0.597,
+        "family_a": "مشكلة المنصة",
+        "family_b": "قابلية التدقيق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-003",
+        "b": "BQ-006",
+        "similarity": 0.618,
+        "family_a": "نطاق المخزون",
+        "family_b": "إدارة السياسات",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-003",
+        "b": "BQ-010",
+        "similarity": 0.554,
+        "family_a": "نطاق المخزون",
+        "family_b": "الملكية والتكاليف",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-005",
+        "b": "BQ-013",
+        "similarity": 0.552,
+        "family_a": "الأولويات",
+        "family_b": "قابلية التدقيق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-007",
+        "b": "BQ-013",
+        "similarity": 0.564,
+        "family_a": "التكامل المؤسسي",
+        "family_b": "قابلية التدقيق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-008",
+        "b": "BQ-013",
+        "similarity": 0.593,
+        "family_a": "مؤشرات الإدارة",
+        "family_b": "قابلية التدقيق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-010",
+        "b": "BQ-013",
+        "similarity": 0.609,
+        "family_a": "الملكية والتكاليف",
+        "family_b": "قابلية التدقيق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-016",
+        "b": "BQ-017",
+        "similarity": 0.655,
+        "family_a": "اختيار الحماية",
+        "family_b": "مقارنة WAF",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-017",
+        "b": "BQ-025",
+        "similarity": 0.55,
+        "family_a": "مقارنة WAF",
+        "family_b": "زمن المعالجة",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-028",
+        "b": "BQ-030",
+        "similarity": 0.56,
+        "family_a": "اختيار إدارة المخاطر",
+        "family_b": "تحديد المخاطر",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-032",
+        "b": "BQ-033",
+        "similarity": 0.659,
+        "family_a": "مخاطر متأصلة",
+        "family_b": "مخاطر متبقية",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-042",
+        "b": "BQ-051",
+        "similarity": 0.561,
+        "family_a": "توجيه الطلب",
+        "family_b": "أثر التأخير",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-045",
+        "b": "BQ-050",
+        "similarity": 0.575,
+        "family_a": "التصعيد",
+        "family_b": "تعدد المراجعين",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-078",
+        "b": "BQ-080",
+        "similarity": 0.568,
+        "family_a": "الهوية المشتركة",
+        "family_b": "انتقال السياق",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-078",
+        "b": "BQ-083",
+        "similarity": 0.571,
+        "family_a": "الهوية المشتركة",
+        "family_b": "الحصص المشتركة",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-087",
+        "b": "BQ-098",
+        "similarity": 0.56,
+        "family_a": "حماية البيانات",
+        "family_b": "القطاع الصحي",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      },
+      {
+        "a": "BQ-094",
+        "b": "BQ-095",
+        "similarity": 0.579,
+        "family_a": "معيار ISO 42001",
+        "family_b": "معيار ISO 23894",
+        "decision": "REVIEW_DISTINCT_TASKS"
+      }
+    ],
+    "status": "PARTIAL",
+    "limit": "Distinct task labels and lexical similarity do not prove semantic equivalence; close pairs require editorial approval."
+  },
+  "REC-24": {
+    "questions_checked": 100,
+    "existing_route_count": 100,
+    "stage_checks": [
+      {
+        "stage": "problem_awareness",
+        "canonical_destination": "https://brightai.live/knowledge/ai-governance-saudi/",
+        "purpose": "فهم المشكلة والسياق",
+        "evidence": "dist/client/knowledge/ai-governance-saudi/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "solution_discovery",
+        "canonical_destination": "https://brightai.live/products/",
+        "purpose": "استكشاف فئات الحلول",
+        "evidence": "dist/client/products/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "category_evaluation",
+        "canonical_destination": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+        "purpose": "مقارنة معايير الفئات",
+        "evidence": "dist/client/resources/ai-governance-solutions-comparison/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "vendor_comparison",
+        "canonical_destination": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+        "purpose": "تحديد معايير المقارنة لا افتراض نتائجها",
+        "evidence": "dist/client/resources/ai-governance-solutions-comparison/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "technical_validation",
+        "canonical_destination": "https://brightai.live/kernel/",
+        "purpose": "بحث التبعيات والتكامل وطلب إثبات",
+        "evidence": "dist/client/kernel/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "security_assessment",
+        "canonical_destination": "https://brightai.live/resources/ai-security-checklist/",
+        "purpose": "صياغة أسئلة الأمن",
+        "evidence": "dist/client/resources/ai-security-checklist/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "procurement",
+        "canonical_destination": "https://brightai.live/pricing/",
+        "purpose": "مراجعة المعلومات العامة وطلب شروط معتمدة",
+        "evidence": "dist/client/pricing/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      },
+      {
+        "stage": "trial",
+        "canonical_destination": "https://brightai.live/request-access/",
+        "purpose": "طلب الوصول والتحقق من شروط التجربة",
+        "evidence": "dist/client/request-access/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": false
+      },
+      {
+        "stage": "purchase_consideration",
+        "canonical_destination": "https://brightai.live/contact/",
+        "purpose": "مناقشة النطاق والعرض المعتمد",
+        "evidence": "dist/client/contact/index.html; canonical link",
+        "local_file_present": true,
+        "public_indexable": true
+      }
+    ],
+    "proposed_reroutes": 12,
+    "status": "PARTIAL",
+    "limit": "Canonical existence checked; full answer coverage and commercial suitability need owner review."
+  }
+}

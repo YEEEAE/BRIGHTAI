@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "https://brightai.live/about/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "keys": [
+        "https://brightai.live/compliance/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43.5
+    },
+    {
+      "keys": [
+        "https://brightai.live/docs/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 78
+    },
+    {
+      "keys": [
+        "https://brightai.live/docs/topics/ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/ai-governance-saudi/"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 59.75
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/iso-42001-saudi/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 56
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/saudi-ai-ethics-principles/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 36
+    },
+    {
+      "keys": [
+        "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "keys": [
+        "https://brightai.live/products/risk-engine/"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 65
+    },
+    {
+      "keys": [
+        "https://brightai.live/services/"
+      ],
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 26.25
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/ai-risk-classification/"
+      ],
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 27.555555555555557
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/enterprise/"
+      ],
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 5.5
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/finance/"
+      ],
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 13.125
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/government/"
+      ],
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 24.285714285714285
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/healthcare-ai-governance/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 22
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/healthcare/"
+      ],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 16.75
+    },
+    {
+      "keys": [
+        "https://brightai.live/solutions/manufacturing/"
+      ],
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 28
+    }
+  ],
+  "row_count": 17,
+  "truncated": false,
+  "query": {
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-25",
+    "search_type": "web",
+    "data_state": "final",
+    "dimensions": [
+      "page"
+    ],
+    "row_limit": 25000,
+    "start_row": 0,
+    "countries": [
+      "sau"
+    ],
+    "estimated_data_finalized_through": "2026-12-25"
+  }
+}

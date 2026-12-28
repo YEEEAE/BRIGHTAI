@@ -1,0 +1,60 @@
+query,observed_page,editorial_intent,preferred_page,impressions,evidence
+bright ai,/about/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+bright ai,/contact/,COMMERCIAL_EVALUATION,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+bright ai,/,INFORMATIONAL,REVIEW_REQUIRED,7,GSC 90d global; filtered page query
+bright ai,/privacy/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+bright ai,/pricing/,COMMERCIAL_EVALUATION,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+bright ai,/products/,COMMERCIAL_EVALUATION,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+brightai official website,/about/,INFORMATIONAL,/about/,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/compliance/,REGULATORY_INFORMATION,/knowledge/ai-governance-saudi/,4,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/docs/,INFORMATIONAL,/knowledge/ai-governance-saudi/,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/docs/topics/ai-governance/,INFORMATIONAL,/knowledge/ai-governance-saudi/,3,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,INFORMATIONAL,/knowledge/ai-governance-saudi/,2,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-financial-sector/,INFORMATIONAL,/knowledge/ai-governance-saudi/,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي,/solutions/government/,SECTOR_EVALUATION,/knowledge/ai-governance-saudi/,3,GSC 90d global; filtered page query
+استشارات حوكمة الذكاء الاصطناعي,/docs/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+استشارات حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+استشارات حوكمة الذكاء الاصطناعي,/solutions/government/,SECTOR_EVALUATION,REVIEW_REQUIRED,14,GSC 90d global; filtered page query
+استشارات حوكمة الذكاء الاصطناعي,/services/,COMMERCIAL_EVALUATION,REVIEW_REQUIRED,4,GSC 90d global; filtered page query
+تقييم المخاطر بالذكاء الاصطناعي,/docs/topics/ai-risk/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+تقييم المخاطر بالذكاء الاصطناعي,/knowledge/ai-risk-assessment/,INFORMATIONAL,REVIEW_REQUIRED,2,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,INFORMATIONAL,/docs/topics/ai-governance/,2,GSC 90d global; filtered page query
+دليل حكم الذكاء الاصطناعي الوكالي,/docs/topics/ai-governance/,INFORMATIONAL,/docs/topics/ai-governance/,1,GSC 90d global; filtered page query
+تحليل سجلات الذكاء الاصطناعي,/knowledge/ai-audit-trail/,INFORMATIONAL,/knowledge/ai-audit-trail/,1,GSC 90d global; filtered page query
+هل هي معتمده,/kernel/,INFORMATIONAL,/kernel/,1,GSC 90d global; filtered page query
+كتابة عقد بالذكاء الاصطناعي,/knowledge/ai-contract-clauses/,INFORMATIONAL,/knowledge/ai-contract-clauses/,1,GSC 90d global; filtered page query
+جمعية حوكمة الذكاء الاصطناعي,/knowledge/ai-governance-saudi/,INFORMATIONAL,/knowledge/ai-governance-saudi/,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/knowledge/ai-governance-healthcare/,INFORMATIONAL,/solutions/healthcare/,4,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,SECTOR_EVALUATION,/solutions/healthcare/,48,GSC 90d global; filtered page query
+كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟,/knowledge/ai-governance-healthcare/,INFORMATIONAL,/knowledge/ai-governance-healthcare/,1,GSC 90d global; filtered page query
+مزايا حكم البيانات في الرعاية الصحية,/knowledge/ai-governance-healthcare/,INFORMATIONAL,/knowledge/ai-governance-healthcare/,6,GSC 90d global; filtered page query
+الظهور في إجابات الذكاء الاصطناعي,/knowledge/ai-hallucinations-controls/,INFORMATIONAL,/knowledge/ai-hallucinations-controls/,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي في المصارف,/knowledge/ai-governance-financial-sector/,INFORMATIONAL,/solutions/finance/,4,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي في المصارف,/solutions/finance/,SECTOR_EVALUATION,/solutions/finance/,32,GSC 90d global; filtered page query
+كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,INFORMATIONAL,REVIEW_REQUIRED,3,GSC 90d global; filtered page query
+كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,SECTOR_EVALUATION,REVIEW_REQUIRED,45,GSC 90d global; filtered page query
+كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,INFORMATIONAL,REVIEW_REQUIRED,4,GSC 90d global; filtered page query
+كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,/solutions/enterprise/,SECTOR_EVALUATION,REVIEW_REQUIRED,29,GSC 90d global; filtered page query
+هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/knowledge/ai-governance-financial-sector/,INFORMATIONAL,REVIEW_REQUIRED,10,GSC 90d global; filtered page query
+هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,/solutions/finance/,SECTOR_EVALUATION,REVIEW_REQUIRED,22,GSC 90d global; filtered page query
+تصنيف بيانات الذكاء الاصطناعي,/knowledge/data-classification-for-ai/,INFORMATIONAL,/knowledge/data-classification-for-ai/,5,GSC 90d global; filtered page query
+iso 42001,/knowledge/iso-42001-saudi/,REGULATORY_INFORMATION,/knowledge/iso-42001-saudi/,1,GSC 90d global; filtered page query
+اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/saudi-ai-ethics-principles/,INFORMATIONAL,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+اخلاقيات الذكاء الاصطناعي سدايا,/knowledge/sdaia-ai-ethics-self-assessment/,REGULATORY_INFORMATION,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+هل البيانات آمنة مع chatgpt,/knowledge/protect-company-data-chatgpt/,INFORMATIONAL,/knowledge/protect-company-data-chatgpt/,16,GSC 90d global; filtered page query
+الخصوصية,/knowledge/protect-company-data-chatgpt/,INFORMATIONAL,/knowledge/protect-company-data-chatgpt/,1,GSC 90d global; filtered page query
+عمل,/knowledge/protect-company-data-chatgpt/,INFORMATIONAL,/knowledge/protect-company-data-chatgpt/,2,GSC 90d global; filtered page query
+brightai.site,/privacy/,INFORMATIONAL,/privacy/,1,GSC 90d global; filtered page query
+brighthink innovation limited,/privacy/,INFORMATIONAL,/privacy/,1,GSC 90d global; filtered page query
+predictive risk engine,/products/risk-engine/,COMMERCIAL_EVALUATION,/products/risk-engine/,1,GSC 90d global; filtered page query
+bright firewall,/products/firewall/,COMMERCIAL_EVALUATION,/products/firewall/,1,GSC 90d global; filtered page query
+سجل الذكاء الاصطناعي,/products/ledger/,COMMERCIAL_EVALUATION,REVIEW_REQUIRED,4,GSC 90d global; filtered page query
+سجل الذكاء الاصطناعي,/resources/ai-risk-register/,PRACTICAL_EVALUATION,REVIEW_REQUIRED,1,GSC 90d global; filtered page query
+حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,SECTOR_EVALUATION,/solutions/government/,44,GSC 90d global; filtered page query
+نموذج نضج حوكمة الذكاء الاصطناعي,/solutions/government/,SECTOR_EVALUATION,/solutions/government/,2,GSC 90d global; filtered page query
+حلول ai للشركات,/solutions/enterprise/,SECTOR_EVALUATION,/solutions/enterprise/,1,GSC 90d global; filtered page query
+حلول الذكاء الاصطناعي للمؤسسات mea,/solutions/enterprise/,SECTOR_EVALUATION,/solutions/enterprise/,10,GSC 90d global; filtered page query
+الذكاء الاصطناعي السريري السعودية,/solutions/healthcare/,SECTOR_EVALUATION,/solutions/healthcare/,2,GSC 90d global; filtered page query
+الذكاء الاصطناعي الصحي,/solutions/healthcare/,SECTOR_EVALUATION,/solutions/healthcare/,2,GSC 90d global; filtered page query
+حوكمة البيانات في المصارف,/solutions/finance/,SECTOR_EVALUATION,/solutions/finance/,6,GSC 90d global; filtered page query
+الذكاء الاصطناعي الوكالي في التصنيع,/solutions/manufacturing/,SECTOR_EVALUATION,/solutions/manufacturing/,2,GSC 90d global; filtered page query

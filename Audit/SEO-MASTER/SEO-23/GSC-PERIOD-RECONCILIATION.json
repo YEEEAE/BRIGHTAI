@@ -1,0 +1,32 @@
+{
+  "historical": {
+    "start": "2026-11-28",
+    "end": "2026-12-25",
+    "impressions": 638,
+    "clicks": 4,
+    "ctr": 0.00626959,
+    "position": 15.9483,
+    "page_report_rows": 48,
+    "submitted_urls": 83
+  },
+  "observed": {
+    "period": "28d",
+    "start": "2026-11-28",
+    "end": "2026-12-25",
+    "data_state": "final",
+    "clicks": 4,
+    "impressions": 638,
+    "ctr": 0.006269592476489028,
+    "position": 15.948275862068966
+  },
+  "same_clicks_impressions": true,
+  "local_sitemap_count": 90,
+  "live_sitemap_count": 90,
+  "dimensions_evidence": "evidence/gsc-dimensions.json",
+  "limits": [
+    "Global includes Saudi",
+    "Anonymized queries withheld",
+    "Branded classification returned no rows; unknown, not zero",
+    "Page rows can include historical aliases; do not sum as distinct opportunities"
+  ]
+}

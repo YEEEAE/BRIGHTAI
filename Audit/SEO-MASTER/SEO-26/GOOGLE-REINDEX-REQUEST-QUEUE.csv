@@ -1,0 +1,20 @@
+url,priority,reason,action,approval,submit
+https://brightai.live/governance-lab/,P1,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/governance-lab/approval-information/,P1,Blocked by robots.txt,Reinspect live robots and request indexing only after owner review,NOT_APPROVED,False
+https://brightai.live/governance-lab/approval-review/,P1,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/governance-lab/chat-request-review/,P1,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/governance-lab/chat-response-review/,P1,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/governance-lab/evidence-verification/,P1,Blocked by robots.txt,Reinspect live robots and request indexing only after owner review,NOT_APPROVED,False
+https://brightai.live/governance-lab/input-policy/,P1,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/governance-lab/output-review/,P1,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/governance-lab/policy-versioning/,P1,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/governance-lab/risk-matrix/,P1,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/governance-lab/risk-treatment/,P1,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/governance-lab/workspace-access/,P1,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,P2,Discovered - currently not indexed,Review page value and discovery; reinspect after deployment,NOT_APPROVED,False
+https://brightai.live/resources/ai-governance-readiness/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/resources/ai-governance-solutions-comparison/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/resources/ai-risk-calculator/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/resources/ai-security-checklist/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/resources/ai-use-policy-generator/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False
+https://brightai.live/resources/saudi-ai-regulatory-tracker/,P2,URL is unknown to Google,Verify discovery and sitemap after deployment; consider owner request,NOT_APPROVED,False

@@ -1,0 +1,91 @@
+page,global_data,sa_data,google_verdict,incoming_pages,cause,hypothesis,action
+/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/about/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/authors/,NO_DATA,NO_DATA,PASS,5,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/authors/brightai-team/,OBSERVED,NO_DATA,PASS,2,OBSERVED_GSC,,Review query intent
+/authors/yazeed-alshareef/,OBSERVED,NO_DATA,PASS,2,OBSERVED_GSC,,Review query intent
+/compliance/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/contact/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/data-handling/,OBSERVED,NO_DATA,PASS,7,OBSERVED_GSC,,Review query intent
+/docs/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/docs/topics/ai-data-security/,NO_DATA,NO_DATA,PASS,10,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/docs/topics/ai-governance/,OBSERVED,OBSERVED,PASS,15,OBSERVED_GSC,,Review query intent
+/docs/topics/ai-risk/,OBSERVED,OBSERVED,PASS,6,OBSERVED_GSC,,Review query intent
+/governance-lab/,NO_DATA,NO_DATA,NEUTRAL,89,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/approval-information/,NO_DATA,NO_DATA,NEUTRAL,5,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/approval-review/,NO_DATA,NO_DATA,NEUTRAL,12,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/chat-request-review/,NO_DATA,NO_DATA,NEUTRAL,11,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/chat-response-review/,NO_DATA,NO_DATA,NEUTRAL,5,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/evidence-export/,NO_DATA,NO_DATA,PASS,9,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/evidence-verification/,NO_DATA,NO_DATA,NEUTRAL,12,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/input-policy/,NO_DATA,NO_DATA,NEUTRAL,12,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/output-review/,NO_DATA,NO_DATA,NEUTRAL,6,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/policy-versioning/,NO_DATA,NO_DATA,NEUTRAL,13,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/risk-matrix/,NO_DATA,NO_DATA,NEUTRAL,11,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/risk-treatment/,NO_DATA,NO_DATA,NEUTRAL,10,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/governance-lab/workspace-access/,NO_DATA,NO_DATA,NEUTRAL,7,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/kernel/,OBSERVED,NO_DATA,PASS,5,OBSERVED_GSC,,Review query intent
+/knowledge/ai-audit-trail/,OBSERVED,NO_DATA,PASS,19,OBSERVED_GSC,,Review query intent
+/knowledge/ai-bias-fairness/,NO_DATA,NO_DATA,PASS,6,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/ai-contract-clauses/,OBSERVED,NO_DATA,PASS,6,OBSERVED_GSC,,Review query intent
+/knowledge/ai-cybersecurity-nca/,NO_DATA,NO_DATA,PASS,10,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/ai-data-residency-saudi/,OBSERVED,NO_DATA,PASS,7,OBSERVED_GSC,,Review query intent
+/knowledge/ai-employee-training/,OBSERVED,NO_DATA,PASS,11,OBSERVED_GSC,,Review query intent
+/knowledge/ai-governance-committee-raci/,OBSERVED,NO_DATA,PASS,15,OBSERVED_GSC,,Review query intent
+/knowledge/ai-governance-financial-sector/,OBSERVED,OBSERVED,PASS,5,OBSERVED_GSC,,Review query intent
+/knowledge/ai-governance-healthcare/,OBSERVED,OBSERVED,PASS,4,OBSERVED_GSC,,Review query intent
+/knowledge/ai-governance-saudi/,OBSERVED,OBSERVED,PASS,18,OBSERVED_GSC,,Review query intent
+/knowledge/ai-hallucinations-controls/,OBSERVED,OBSERVED,PASS,5,OBSERVED_GSC,,Review query intent
+/knowledge/ai-impact-assessment/,NO_DATA,NO_DATA,PASS,16,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/ai-inventory-register/,NO_DATA,NO_DATA,PASS,14,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/ai-risk-assessment/,OBSERVED,OBSERVED,PASS,23,OBSERVED_GSC,,Review query intent
+/knowledge/ai-use-policy-employees/,OBSERVED,NO_DATA,PASS,21,OBSERVED_GSC,,Review query intent
+/knowledge/ai-vendor-assessment/,NO_DATA,NO_DATA,PASS,15,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/choose-ai-governance-platform/,NO_DATA,NO_DATA,PASS,11,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/data-breach-72-hours-ai/,NO_DATA,NO_DATA,PASS,4,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/data-classification-for-ai/,OBSERVED,OBSERVED,PASS,13,OBSERVED_GSC,,Review query intent
+/knowledge/data-governance-vs-ai-governance/,OBSERVED,OBSERVED,PASS,3,OBSERVED_GSC,,Review query intent
+/knowledge/deepfake-policy-organizations/,OBSERVED,NO_DATA,PASS,3,OBSERVED_GSC,,Review query intent
+/knowledge/iso-42001-saudi/,OBSERVED,OBSERVED,PASS,6,OBSERVED_GSC,,Review query intent
+/knowledge/nist-ai-rmf-saudi/,NO_DATA,NO_DATA,NEUTRAL,6,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/pdpl-and-ai/,OBSERVED,NO_DATA,PASS,22,OBSERVED_GSC,,Review query intent
+/knowledge/prompt-injection/,OBSERVED,NO_DATA,PASS,8,OBSERVED_GSC,,Review query intent
+/knowledge/protect-company-data-chatgpt/,OBSERVED,OBSERVED,PASS,12,OBSERVED_GSC,,Review query intent
+/knowledge/saudi-ai-ethics-principles/,OBSERVED,OBSERVED,PASS,7,OBSERVED_GSC,,Review query intent
+/knowledge/saudi-ai-law-binding-vs-guidance/,OBSERVED,NO_DATA,PASS,9,OBSERVED_GSC,,Review query intent
+/knowledge/saudi-ai-regulators-map/,NO_DATA,NO_DATA,PASS,7,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/knowledge/sdaia-ai-adoption-framework/,OBSERVED,NO_DATA,PASS,7,OBSERVED_GSC,,Review query intent
+/knowledge/sdaia-ai-ethics-self-assessment/,OBSERVED,OBSERVED,PASS,4,OBSERVED_GSC,,Review query intent
+/knowledge/sdaia-generative-ai-guidelines/,OBSERVED,NO_DATA,PASS,8,OBSERVED_GSC,,Review query intent
+/knowledge/shadow-ai-detection/,OBSERVED,NO_DATA,PASS,7,OBSERVED_GSC,,Review query intent
+/pillars/privacy/,OBSERVED,NO_DATA,PASS,89,OBSERVED_GSC,,Review query intent
+/pillars/safety/,OBSERVED,NO_DATA,PASS,89,OBSERVED_GSC,,Review query intent
+/pillars/transparency/,OBSERVED,NO_DATA,PASS,89,OBSERVED_GSC,,Review query intent
+/pricing/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/privacy/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/products/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/products/firewall/,OBSERVED,OBSERVED,PASS,37,OBSERVED_GSC,,Review query intent
+/products/human-gate/,OBSERVED,NO_DATA,PASS,32,OBSERVED_GSC,,Review query intent
+/products/ledger/,OBSERVED,OBSERVED,PASS,35,OBSERVED_GSC,,Review query intent
+/products/risk-engine/,OBSERVED,OBSERVED,PASS,38,OBSERVED_GSC,,Review query intent
+/products/secure-chat/,OBSERVED,NO_DATA,PASS,31,OBSERVED_GSC,,Review query intent
+/resources/,OBSERVED,NO_DATA,PASS,11,OBSERVED_GSC,,Review query intent
+/resources/ai-governance-readiness/,NO_DATA,NO_DATA,NEUTRAL,11,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/ai-governance-solutions-comparison/,NO_DATA,NO_DATA,NEUTRAL,2,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/ai-risk-calculator/,NO_DATA,NO_DATA,NEUTRAL,6,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/ai-risk-register/,OBSERVED,NO_DATA,PASS,22,OBSERVED_GSC,,Review query intent
+/resources/ai-security-checklist/,NO_DATA,NO_DATA,NEUTRAL,5,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/ai-use-policy-generator/,NO_DATA,NO_DATA,NEUTRAL,4,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/ai-use-policy/,OBSERVED,NO_DATA,PASS,16,OBSERVED_GSC,,Review query intent
+/resources/responsibility-evidence-matrix/,NO_DATA,NO_DATA,PASS,25,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/saudi-ai-regulatory-tracker/,NO_DATA,NO_DATA,NEUTRAL,5,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/resources/secure-chat-evaluation/,NO_DATA,NO_DATA,PASS,4,UNKNOWN,Review crawl and demand separately,Monitor; no demand inference
+/services/,OBSERVED,OBSERVED,PASS,89,OBSERVED_GSC,,Review query intent
+/solutions/,OBSERVED,NO_DATA,PASS,5,OBSERVED_GSC,,Review query intent
+/solutions/enterprise/,OBSERVED,OBSERVED,PASS,10,OBSERVED_GSC,,Review query intent
+/solutions/finance/,OBSERVED,OBSERVED,PASS,9,OBSERVED_GSC,,Review query intent
+/solutions/government/,OBSERVED,OBSERVED,PASS,10,OBSERVED_GSC,,Review query intent
+/solutions/healthcare/,OBSERVED,OBSERVED,PASS,8,OBSERVED_GSC,,Review query intent
+/solutions/manufacturing/,OBSERVED,OBSERVED,PASS,6,OBSERVED_GSC,,Review query intent
+/terms/,OBSERVED,NO_DATA,PASS,89,OBSERVED_GSC,,Review query intent
+/trust/,OBSERVED,NO_DATA,PASS,89,OBSERVED_GSC,,Review query intent

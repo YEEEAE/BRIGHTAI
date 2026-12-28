@@ -1,0 +1,98 @@
+[
+  {
+    "command": "npm run build",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:06.313076+00:00",
+    "log": "evidence/regression/01.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run typecheck",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:10.596349+00:00",
+    "log": "evidence/regression/02.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run test:seo",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:21.776668+00:00",
+    "log": "evidence/regression/03.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run test:links",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:26.090903+00:00",
+    "log": "evidence/regression/04.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run test:resources",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:26.717624+00:00",
+    "log": "evidence/regression/05.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run seo:verify",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:27.380648+00:00",
+    "log": "evidence/regression/06.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run seo:performance:verify",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:43.987336+00:00",
+    "log": "evidence/regression/07.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run test:security:smoke",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:44.558825+00:00",
+    "log": "evidence/regression/08.log",
+    "scope": "project default"
+  },
+  {
+    "command": "node scripts/seo-claim-integrity-gate.mjs --check",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:52.742323+00:00",
+    "log": "evidence/regression/09.log",
+    "scope": "project default"
+  },
+  {
+    "command": "node scripts/seo-brand-consistency-gate.mjs --check",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:53.091965+00:00",
+    "log": "evidence/regression/10.log",
+    "scope": "project default"
+  },
+  {
+    "command": "node --test tests/seo23-sector-links.test.mjs",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:18:53.225305+00:00",
+    "log": "evidence/regression/11.log",
+    "scope": "project default"
+  },
+  {
+    "command": "npm run test:accessibility:smoke",
+    "exit_code": 1,
+    "status": "FAIL",
+    "started_at": "2026-12-28T13:18:53.364151+00:00",
+    "log": "evidence/regression/12.log",
+    "scope": "90 sitemap routes"
+  }
+]

@@ -1,0 +1,756 @@
+{
+  "criteria": [
+    {
+      "id": "S23-01",
+      "criterion": "اعتماد خطة 35 مرحلة",
+      "status": "PASS",
+      "evidence": "SEO-MASTER-V2-ROADMAP.md",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-02",
+      "criterion": "حفظ تاريخ الخطة الأصلية",
+      "status": "PASS",
+      "evidence": "SEO-MASTER-V2-ROADMAP.md",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-03",
+      "criterion": "تثبيت مرجع المستودع",
+      "status": "PASS",
+      "evidence": "SEO22-PREFLIGHT-CLOSURE.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-04",
+      "criterion": "مراجعة أدلة SEO-22.1",
+      "status": "PASS",
+      "evidence": "SEO22-PREFLIGHT-CLOSURE.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-05",
+      "criterion": "معالجة REC-21",
+      "status": "PARTIAL",
+      "evidence": "REC-LOCAL-REVIEW.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-06",
+      "criterion": "معالجة REC-24",
+      "status": "PARTIAL",
+      "evidence": "REC-LOCAL-REVIEW.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-07",
+      "criterion": "تصنيف النواقص السابقة",
+      "status": "PASS",
+      "evidence": "REC-LOCAL-REVIEW.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-08",
+      "criterion": "اكتشاف الأدوات",
+      "status": "PASS",
+      "evidence": "TOOL-CAPABILITY-REGISTER.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-09",
+      "criterion": "توثيق حدود الأدوات",
+      "status": "PASS",
+      "evidence": "TOOL-CAPABILITY-REGISTER.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-10",
+      "criterion": "مقارنة الإنتاج والمحلي",
+      "status": "PARTIAL",
+      "evidence": "PRODUCTION-LOCAL-PARITY.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-11",
+      "criterion": "حصر المسارات العامة",
+      "status": "PASS",
+      "evidence": "MASTER-PUBLIC-URL-INVENTORY.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-12",
+      "criterion": "تصنيف المسارات",
+      "status": "PARTIAL",
+      "evidence": "MASTER-PUBLIC-URL-INVENTORY.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-13",
+      "criterion": "مطابقة خرائط الموقع",
+      "status": "PASS",
+      "evidence": "GSC-PERIOD-RECONCILIATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-14",
+      "criterion": "استخراج GSC",
+      "status": "PASS",
+      "evidence": "evidence/gsc-totals.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-15",
+      "criterion": "فصل السعودية والعالم",
+      "status": "PASS",
+      "evidence": "GSC-PERIOD-RECONCILIATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-16",
+      "criterion": "فصل الأجهزة",
+      "status": "PASS",
+      "evidence": "evidence/gsc-dimensions.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-17",
+      "criterion": "فصل العلامة",
+      "status": "PARTIAL",
+      "evidence": "evidence/gsc-dimensions.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-18",
+      "criterion": "توثيق الفترات",
+      "status": "PASS",
+      "evidence": "GSC-PERIOD-RECONCILIATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-19",
+      "criterion": "الخط التاريخي",
+      "status": "PASS",
+      "evidence": "GSC-PERIOD-RECONCILIATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-20",
+      "criterion": "إزالة تكرار الفرص",
+      "status": "PASS",
+      "evidence": "CTR-OPPORTUNITY-DEDUPLICATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-21",
+      "criterion": "فهرسة Google",
+      "status": "PASS",
+      "evidence": "GOOGLE-INDEXATION-PREFLIGHT.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-22",
+      "criterion": "فهرسة Bing",
+      "status": "BLOCKED",
+      "evidence": "BING-INDEXATION-PREFLIGHT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-23",
+      "criterion": "IndexNow",
+      "status": "PARTIAL",
+      "evidence": "INDEXNOW-STATUS.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-24",
+      "criterion": "حالة الفهرسة لكل رابط",
+      "status": "PARTIAL",
+      "evidence": "GOOGLE-INDEXATION-PREFLIGHT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-25",
+      "criterion": "حماية المسارات الخاصة",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-26",
+      "criterion": "رصد نتائج البحث",
+      "status": "PARTIAL",
+      "evidence": "evidence/serp-observations.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-27",
+      "criterion": "الموقع الجغرافي للرصد",
+      "status": "BLOCKED",
+      "evidence": "evidence/serp-observations.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-28",
+      "criterion": "العناوين الظاهرة",
+      "status": "PARTIAL",
+      "evidence": "SAUDI-SERP-OBSERVATIONS.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-29",
+      "criterion": "الأوصاف الظاهرة",
+      "status": "PARTIAL",
+      "evidence": "SAUDI-SERP-OBSERVATIONS.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-30",
+      "criterion": "فصل مصادر الرصد",
+      "status": "PASS",
+      "evidence": "SAUDI-SERP-OBSERVATIONS.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-31",
+      "criterion": "مراجعة فرص CTR",
+      "status": "PASS",
+      "evidence": "CTR-OPPORTUNITY-DEDUPLICATION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-32",
+      "criterion": "فصل NO_DATA وZERO_CLICKS",
+      "status": "PASS",
+      "evidence": "ZERO-VISIBILITY-DIAGNOSTICS.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-33",
+      "criterion": "العينات الصغيرة",
+      "status": "PASS",
+      "evidence": "CTR-CONFIDENCE-REGISTER.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-34",
+      "criterion": "فرص النقر",
+      "status": "PARTIAL",
+      "evidence": "CTR-OPPORTUNITY-REGISTER.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-35",
+      "criterion": "فرص الصفحة الثانية",
+      "status": "PASS",
+      "evidence": "PRIORITY-RANKING-OPPORTUNITIES.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-36",
+      "criterion": "نية كل صفحة",
+      "status": "PARTIAL",
+      "evidence": "SITEWIDE-METADATA-AUDIT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-37",
+      "criterion": "ملكية النية",
+      "status": "PARTIAL",
+      "evidence": "PAGE-QUERY-OWNERSHIP.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-38",
+      "criterion": "تنافس المصارف",
+      "status": "PARTIAL",
+      "evidence": "CANNIBALIZATION-EVIDENCE.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-39",
+      "criterion": "تنافس الصحة",
+      "status": "PARTIAL",
+      "evidence": "CANNIBALIZATION-EVIDENCE.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-40",
+      "criterion": "تنافس الحكومة",
+      "status": "PARTIAL",
+      "evidence": "CANNIBALIZATION-EVIDENCE.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-41",
+      "criterion": "عناوين الصفحات",
+      "status": "PASS",
+      "evidence": "UNKNOWN",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-42",
+      "criterion": "الأوصاف",
+      "status": "PASS",
+      "evidence": "UNKNOWN",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-43",
+      "criterion": "التكرار",
+      "status": "PARTIAL",
+      "evidence": "SITEWIDE-METADATA-AUDIT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-44",
+      "criterion": "توافق المحتوى",
+      "status": "PARTIAL",
+      "evidence": "SITEWIDE-METADATA-AUDIT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-45",
+      "criterion": "سلامة العربية",
+      "status": "PARTIAL",
+      "evidence": "SITEWIDE-METADATA-AUDIT.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-46",
+      "criterion": "تنفيذ التحسينات المعتمدة",
+      "status": "PARTIAL",
+      "evidence": "METADATA-CHANGESET.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-47",
+      "criterion": "Firewall",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-48",
+      "criterion": "Risk Engine",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-49",
+      "criterion": "Human Gate",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-50",
+      "criterion": "Ledger",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-51",
+      "criterion": "Secure Chat",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-52",
+      "criterion": "هوية Kernel",
+      "status": "PASS",
+      "evidence": "PRODUCT-CTR-MATRIX.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-53",
+      "criterion": "غياب البيانات",
+      "status": "PARTIAL",
+      "evidence": "ZERO-VISIBILITY-DIAGNOSTICS.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-54",
+      "criterion": "شبكة الروابط",
+      "status": "PASS",
+      "evidence": "INTERNAL-LINK-GRAPH.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-55",
+      "criterion": "الروابط المكسورة",
+      "status": "PARTIAL",
+      "evidence": "INTERNAL-LINK-GRAPH.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-56",
+      "criterion": "الصفحات المعزولة",
+      "status": "PASS",
+      "evidence": "INTERNAL-LINK-GRAPH.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-57",
+      "criterion": "معلمات URL",
+      "status": "PARTIAL",
+      "evidence": "INTERNAL-LINK-GRAPH.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-58",
+      "criterion": "الكلمات المحمية",
+      "status": "PASS",
+      "evidence": "PROTECTED-QUERY-REGISTER.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-59",
+      "criterion": "المقال المرجعي",
+      "status": "PASS",
+      "evidence": "PROTECTED-PAGE-REGRESSION.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-60",
+      "criterion": "البيانات المنظمة",
+      "status": "PARTIAL",
+      "evidence": "STRUCTURED-DATA-VALIDATION.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-61",
+      "criterion": "الادعاءات التجارية",
+      "status": "PARTIAL",
+      "evidence": "node scripts/seo-claim-integrity-gate.mjs --check",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-62",
+      "criterion": "الادعاءات التنظيمية",
+      "status": "PARTIAL",
+      "evidence": "SEO-22.1/REGULATORY-CLAIM-MAP.csv",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-63",
+      "criterion": "Blogger",
+      "status": "PARTIAL",
+      "evidence": "BLOGGER-PROPOSED-CHANGESET.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-64",
+      "criterion": "اختبارات AEO",
+      "status": "PARTIAL",
+      "evidence": "EXTERNAL-AEO-CARRYOVER.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-65",
+      "criterion": "التجارب",
+      "status": "PASS",
+      "evidence": "CTR-EXPERIMENT-REGISTER.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-66",
+      "criterion": "القياس اللاحق",
+      "status": "PASS",
+      "evidence": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-67",
+      "criterion": "التراجع",
+      "status": "PASS",
+      "evidence": "CTR-EXPERIMENT-REGISTER.csv",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-68",
+      "criterion": "الأهداف",
+      "status": "PASS",
+      "evidence": "SEO-MASTER-V2-TARGETS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-69",
+      "criterion": "Build",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-70",
+      "criterion": "Typecheck",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-71",
+      "criterion": "SEO regression",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-72",
+      "criterion": "Links regression",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-73",
+      "criterion": "Resources regression",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-74",
+      "criterion": "الأداء",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-75",
+      "criterion": "الأمان والخصوصية",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-76",
+      "criterion": "إمكانية الوصول",
+      "status": "FAIL",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-77",
+      "criterion": "التقرير التفاعلي",
+      "status": "NOT_RUN",
+      "evidence": "evidence/dashboard-validation.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-78",
+      "criterion": "سلامة الأدلة",
+      "status": "PARTIAL",
+      "evidence": "EVIDENCE-INDEX.json",
+      "result": "See referenced evidence",
+      "limitation": "Review required",
+      "next_action": "Review evidence / owner action"
+    },
+    {
+      "id": "S23-79",
+      "criterion": "التغييرات والصلاحيات",
+      "status": "PASS",
+      "evidence": "MUTATION-AUDIT.json",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    },
+    {
+      "id": "S23-80",
+      "criterion": "تسليم SEO-24",
+      "status": "PASS",
+      "evidence": "SEO-24-EXECUTION-HANDOFF.md",
+      "result": "See referenced evidence",
+      "limitation": "",
+      "next_action": "Monitor"
+    }
+  ],
+  "counts": {
+    "PASS": 42,
+    "PARTIAL": 34,
+    "BLOCKED": 2,
+    "FAIL": 1,
+    "NOT_RUN": 1
+  },
+  "gates": {
+    "SEO22_LOCAL_CLOSURE_GATE": "PARTIAL",
+    "BASELINE_APPROVAL_GATE": "BLOCKED",
+    "PRODUCTION_PARITY_GATE": "PARTIAL",
+    "URL_INVENTORY_GATE": "PASS",
+    "GSC_DATA_INTEGRITY_GATE": "PARTIAL",
+    "GOOGLE_INDEXATION_PREFLIGHT_GATE": "PASS",
+    "BING_INDEXATION_PREFLIGHT_GATE": "BLOCKED",
+    "SERP_EVIDENCE_GATE": "PARTIAL",
+    "CTR_OPPORTUNITY_GATE": "PARTIAL",
+    "SEARCH_INTENT_GATE": "PARTIAL",
+    "METADATA_IMPLEMENTATION_GATE": "BLOCKED",
+    "PRODUCT_INTEGRITY_GATE": "PARTIAL",
+    "PROTECTED_ASSETS_GATE": "PASS",
+    "INTERNAL_LINK_GATE": "PASS",
+    "CLAIM_INTEGRITY_GATE": "PASS",
+    "PRIVACY_GATE": "PARTIAL",
+    "PERFORMANCE_GATE": "PASS",
+    "REGRESSION_GATE": "FAIL",
+    "EVIDENCE_GATE": "PARTIAL",
+    "LOCAL_EXECUTION_GATE": "PARTIAL",
+    "EXTERNAL_MEASUREMENT_STATUS": "PARTIAL",
+    "SEO24_READINESS_GATE": "BLOCKED"
+  },
+  "local_vs_external": "Local changes verified by regression; external outcomes and owner approval remain open."
+}

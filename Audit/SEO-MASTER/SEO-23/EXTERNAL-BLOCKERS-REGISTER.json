@@ -1,0 +1,37 @@
+[
+  {
+    "item": "Bing",
+    "status": "BLOCKED",
+    "reason": "No connected Webmaster read tool"
+  },
+  {
+    "item": "Saudi SERP",
+    "status": "BLOCKED",
+    "reason": "Geography not verified; HYPD research unavailable on current plan"
+  },
+  {
+    "item": "Blogger MCP",
+    "status": "BLOCKED",
+    "reason": "No connector; public feed used read-only"
+  },
+  {
+    "item": "AEO",
+    "status": "BLOCKED",
+    "reason": "No new answer-engine observations"
+  },
+  {
+    "item": "Deployment identity",
+    "status": "BLOCKED",
+    "reason": "No release SHA in public headers"
+  },
+  {
+    "item": "IndexNow",
+    "status": "BLOCKED",
+    "reason": "Ownership not confirmed; no submissions authorized"
+  },
+  {
+    "item": "Conversions and field CWV",
+    "status": "BLOCKED",
+    "reason": "No verified GA4/CrUX data collected"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "local_public_allowed": 90,
+  "live_public_allowed": 90,
+  "live_private_examples": {
+    "/app/": true,
+    "/auth/": true,
+    "/api/": true
+  },
+  "google_reported_blocked": [
+    "https://brightai.live/governance-lab/approval-information/",
+    "https://brightai.live/governance-lab/evidence-verification/"
+  ],
+  "meta_robots_checked": 90,
+  "x_robots_checked": 90,
+  "actual_googlebot_access": "NOT_VERIFIED"
+}

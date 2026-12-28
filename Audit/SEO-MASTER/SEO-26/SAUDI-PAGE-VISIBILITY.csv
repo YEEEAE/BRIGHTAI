@@ -1,0 +1,91 @@
+url,google_state,sa_90_impressions,sa_90_clicks,sa_90_ctr,sa_90_position,visibility,observed_queries_global_90,intent
+https://brightai.live/,INDEXED_CONFIRMED,8,0,0,37.625,INDEXED_WITH_VISIBILITY,"[""bright ai"", ""brightai""]",navigational
+https://brightai.live/about/,INDEXED_CONFIRMED,1,0,0,11,INDEXED_WITH_VISIBILITY,"[""bright ai"", ""bright.ai"", ""brightai"", ""brightai official website""]",navigational
+https://brightai.live/authors/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],navigational
+https://brightai.live/authors/brightai-team/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],navigational
+https://brightai.live/authors/yazeed-alshareef/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],navigational
+https://brightai.live/compliance/,INDEXED_CONFIRMED,2,0,0,43.5,INDEXED_WITH_VISIBILITY,"[""حوكمة الذكاء الاصطناعي""]",informational
+https://brightai.live/contact/,INDEXED_CONFIRMED,1,0,0,85,INDEXED_WITH_VISIBILITY,"[""bright ai""]",transactional
+https://brightai.live/data-handling/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/docs/,INDEXED_CONFIRMED,2,0,0,78,INDEXED_WITH_VISIBILITY,"[""استشارات حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي""]",informational
+https://brightai.live/docs/topics/ai-data-security/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/docs/topics/ai-governance/,INDEXED_CONFIRMED,5,0,0,36,INDEXED_WITH_VISIBILITY,"[""حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي الوكالي"", ""دليل حكم الذكاء الاصطناعي الوكالي""]",informational
+https://brightai.live/docs/topics/ai-risk/,INDEXED_CONFIRMED,1,0,0,12,INDEXED_WITH_VISIBILITY,"[""تقييم المخاطر بالذكاء الاصطناعي""]",informational
+https://brightai.live/governance-lab/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],transactional
+https://brightai.live/governance-lab/approval-information/,BLOCKED_BY_ROBOTS,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/approval-review/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],informational
+https://brightai.live/governance-lab/chat-request-review/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/chat-response-review/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/evidence-export/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/governance-lab/evidence-verification/,BLOCKED_BY_ROBOTS,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/input-policy/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/output-review/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],informational
+https://brightai.live/governance-lab/policy-versioning/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],informational
+https://brightai.live/governance-lab/risk-matrix/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/risk-treatment/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/governance-lab/workspace-access/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],informational
+https://brightai.live/kernel/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,"[""هل هي معتمده""]",commercial
+https://brightai.live/knowledge/ai-audit-trail/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,"[""تحليل سجلات الذكاء الاصطناعي""]",informational
+https://brightai.live/knowledge/ai-bias-fairness/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-contract-clauses/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,"[""كتابة عقد بالذكاء الاصطناعي""]",commercial
+https://brightai.live/knowledge/ai-cybersecurity-nca/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-data-residency-saudi/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-employee-training/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-governance-committee-raci/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-governance-financial-sector/,INDEXED_CONFIRMED,12,0,0,12.083333333333334,INDEXED_WITH_VISIBILITY,"[""حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي في المصارف"", ""كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟"", ""كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟"", ""هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟""]",informational
+https://brightai.live/knowledge/ai-governance-healthcare/,INDEXED_CONFIRMED,8,0,0,12.875,INDEXED_WITH_VISIBILITY,"[""حوكمة الذكاء الاصطناعي للرعاية الصحية"", ""كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟"", ""مزايا حكم البيانات في الرعاية الصحية""]",informational
+https://brightai.live/knowledge/ai-governance-saudi/,INDEXED_CONFIRMED,4,0,0,59.75,INDEXED_WITH_VISIBILITY,"[""استشارات حوكمة الذكاء الاصطناعي"", ""جمعية حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي""]",informational
+https://brightai.live/knowledge/ai-hallucinations-controls/,INDEXED_CONFIRMED,1,0,0,31,INDEXED_WITH_VISIBILITY,"[""الظهور في إجابات الذكاء الاصطناعي""]",informational
+https://brightai.live/knowledge/ai-impact-assessment/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-inventory-register/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-risk-assessment/,INDEXED_CONFIRMED,2,0,0,65,INDEXED_WITH_VISIBILITY,"[""تقييم المخاطر بالذكاء الاصطناعي""]",informational
+https://brightai.live/knowledge/ai-use-policy-employees/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/ai-vendor-assessment/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/knowledge/choose-ai-governance-platform/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/knowledge/data-breach-72-hours-ai/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/data-classification-for-ai/,INDEXED_CONFIRMED,3,0,0,27,INDEXED_WITH_VISIBILITY,"[""تصنيف بيانات الذكاء الاصطناعي""]",informational
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,INDEXED_CONFIRMED,2,0,0,28.5,INDEXED_WITH_VISIBILITY,[],informational
+https://brightai.live/knowledge/deepfake-policy-organizations/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/iso-42001-saudi/,INDEXED_CONFIRMED,1,0,0,56,INDEXED_WITH_VISIBILITY,"[""iso 42001""]",informational
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,NOT_INDEXED_CONFIRMED,,,,,NOT_INDEXED,[],informational
+https://brightai.live/knowledge/pdpl-and-ai/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/prompt-injection/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/protect-company-data-chatgpt/,INDEXED_CONFIRMED,2,0,0,1,INDEXED_WITH_VISIBILITY,"[""هل البيانات آمنة مع chatgpt"", ""الخصوصية"", ""عمل""]",informational
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,INDEXED_CONFIRMED,1,0,0,36,INDEXED_WITH_VISIBILITY,"[""اخلاقيات الذكاء الاصطناعي سدايا""]",informational
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/saudi-ai-regulators-map/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,INDEXED_CONFIRMED,1,0,0,65,INDEXED_WITH_VISIBILITY,"[""اخلاقيات الذكاء الاصطناعي سدايا""]",informational
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/knowledge/shadow-ai-detection/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/pillars/privacy/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/pillars/safety/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/pillars/transparency/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational
+https://brightai.live/pricing/,INDEXED_CONFIRMED,1,0,0,77,INDEXED_WITH_VISIBILITY,"[""bright ai""]",commercial
+https://brightai.live/privacy/,INDEXED_CONFIRMED,2,0,0,22,INDEXED_WITH_VISIBILITY,"[""bright ai"", ""brightai.site"", ""brighthink innovation limited""]",navigational
+https://brightai.live/products/,INDEXED_CONFIRMED,1,0,0,90,INDEXED_WITH_VISIBILITY,"[""bright ai""]",commercial
+https://brightai.live/products/firewall/,INDEXED_CONFIRMED,1,0,0,5,INDEXED_WITH_VISIBILITY,"[""bright firewall""]",commercial
+https://brightai.live/products/human-gate/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/products/ledger/,INDEXED_CONFIRMED,4,0,0,8,INDEXED_WITH_VISIBILITY,"[""سجل الذكاء الاصطناعي""]",commercial
+https://brightai.live/products/risk-engine/,INDEXED_CONFIRMED,1,0,0,65,INDEXED_WITH_VISIBILITY,"[""predictive risk engine""]",commercial
+https://brightai.live/products/secure-chat/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/resources/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/resources/ai-governance-readiness/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],commercial
+https://brightai.live/resources/ai-governance-solutions-comparison/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],commercial
+https://brightai.live/resources/ai-risk-calculator/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],commercial
+https://brightai.live/resources/ai-risk-register/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,"[""سجل الذكاء الاصطناعي""]",commercial
+https://brightai.live/resources/ai-security-checklist/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],commercial
+https://brightai.live/resources/ai-use-policy-generator/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],commercial
+https://brightai.live/resources/ai-use-policy/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/resources/responsibility-evidence-matrix/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/resources/saudi-ai-regulatory-tracker/,UNKNOWN,,,,,UNKNOWN_INDEXATION,[],informational
+https://brightai.live/resources/secure-chat-evaluation/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/services/,INDEXED_CONFIRMED,4,0,0,26.25,INDEXED_WITH_VISIBILITY,"[""استشارات حوكمة الذكاء الاصطناعي""]",commercial
+https://brightai.live/solutions/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],commercial
+https://brightai.live/solutions/enterprise/,INDEXED_CONFIRMED,1,0,0,30,INDEXED_WITH_VISIBILITY,"[""حلول ai للشركات"", ""حلول الذكاء الاصطناعي للمؤسسات mea"", ""كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟"", ""كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟""]",commercial
+https://brightai.live/solutions/finance/,INDEXED_CONFIRMED,54,0,0,11.25925925925926,INDEXED_WITH_VISIBILITY,"[""حوكمة البيانات في المصارف"", ""حوكمة الذكاء الاصطناعي في المصارف"", ""هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟""]",commercial
+https://brightai.live/solutions/government/,INDEXED_CONFIRMED,6,0,0,27.666666666666668,INDEXED_WITH_VISIBILITY,"[""استشارات حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي"", ""حوكمة الذكاء الاصطناعي للحكومات"", ""نموذج نضج حوكمة الذكاء الاصطناعي""]",commercial
+https://brightai.live/solutions/healthcare/,INDEXED_CONFIRMED,6,0,0,17,INDEXED_WITH_VISIBILITY,"[""الذكاء الاصطناعي السريري السعودية"", ""الذكاء الاصطناعي الصحي"", ""حوكمة الذكاء الاصطناعي للرعاية الصحية""]",commercial
+https://brightai.live/solutions/manufacturing/,INDEXED_CONFIRMED,2,0,0,28,INDEXED_WITH_VISIBILITY,"[""الذكاء الاصطناعي الوكالي في التصنيع""]",commercial
+https://brightai.live/terms/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],navigational
+https://brightai.live/trust/,INDEXED_CONFIRMED,,,,,INDEXED_WITHOUT_REPORTED_VISIBILITY,[],informational

@@ -1,0 +1,14 @@
+
+> brightai-monorepo@2.0.0 test:accessibility:smoke
+> node tests/accessibility-performance-smoke.mjs
+
+file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/accessibility-performance-smoke.mjs:49
+      throw new Error(`Astro preview exited with code ${preview.exitCode}`);
+            ^
+
+Error: Astro preview exited with code 1
+    at waitForServer (file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/accessibility-performance-smoke.mjs:49:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/accessibility-performance-smoke.mjs:79:3
+
+Node.js v22.23.5

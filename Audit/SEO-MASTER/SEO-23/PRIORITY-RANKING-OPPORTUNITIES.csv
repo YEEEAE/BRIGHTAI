@@ -1,0 +1,5 @@
+scope,start,end,query,page,impressions,clicks,ctr,position,classification,confidence,intent,protected,evidence,brand_type,query_intent
+global,2026-09-27,2026-12-25,هل البيانات آمنة مع chatgpt,/knowledge/protect-company-data-chatgpt/,16,4,0.25,16.125,PAGE_TWO_REVIEW,MEDIUM,INFORMATIONAL,YES,evidence/gsc-page-queries.json,NON_BRANDED_HEURISTIC,INFORMATIONAL_OR_UNKNOWN
+global,2026-09-27,2026-12-25,حوكمة الذكاء الاصطناعي للحكومات,/solutions/government/,44,0,0,16,PAGE_TWO_REVIEW,MEDIUM,SECTOR_EVALUATION,YES,evidence/gsc-page-queries.json,NON_BRANDED_HEURISTIC,SECTOR
+global,2026-09-27,2026-12-25,حوكمة الذكاء الاصطناعي للرعاية الصحية,/solutions/healthcare/,48,0,0,15.979166666666666,PAGE_TWO_REVIEW,MEDIUM,SECTOR_EVALUATION,YES,evidence/gsc-page-queries.json,NON_BRANDED_HEURISTIC,SECTOR
+global,2026-09-27,2026-12-25,حوكمة الذكاء الاصطناعي في المصارف,/solutions/finance/,32,0,0,14.78125,PAGE_TWO_REVIEW,MEDIUM,SECTOR_EVALUATION,YES,evidence/gsc-page-queries.json,NON_BRANDED_HEURISTIC,SECTOR

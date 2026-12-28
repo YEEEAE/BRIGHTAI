@@ -1,0 +1,150 @@
+{
+  "scope": "local pre-edit build versus final build",
+  "rows": [
+    {
+      "page": "/about/",
+      "resolved": "/about/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/docs/topics/ai-governance/",
+      "resolved": "/docs/topics/ai-governance/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/hub/ai-governance/",
+      "resolved": "/docs/topics/ai-governance/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/kernel/",
+      "resolved": "/kernel/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/ai-governance-financial-sector/",
+      "resolved": "/knowledge/ai-governance-financial-sector/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/ai-governance-healthcare/",
+      "resolved": "/knowledge/ai-governance-healthcare/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/pdpl-and-ai/",
+      "resolved": "/knowledge/pdpl-and-ai/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/protect-company-data-chatgpt/",
+      "resolved": "/knowledge/protect-company-data-chatgpt/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/sdaia-ai-adoption-framework/",
+      "resolved": "/knowledge/sdaia-ai-adoption-framework/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "resolved": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/products/",
+      "resolved": "/products/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/products/firewall/",
+      "resolved": "/products/firewall/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/products/human-gate/",
+      "resolved": "/products/human-gate/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/products/ledger/",
+      "resolved": "/products/ledger/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/products/risk-engine/",
+      "resolved": "/products/risk-engine/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/solutions/finance/",
+      "resolved": "/solutions/finance/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/solutions/government/",
+      "resolved": "/solutions/government/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    },
+    {
+      "page": "/solutions/healthcare/",
+      "resolved": "/solutions/healthcare/",
+      "present": true,
+      "title_unchanged": true,
+      "canonical_unchanged": true,
+      "h1_unchanged": true
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,553 @@
+{
+  "mode": "PUBLIC_FEED_READ_ONLY",
+  "count": 60,
+  "posts": [
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/protect-company-data-chatgpt-saudi.html",
+      "title": "حماية بيانات شركتك من ChatGPT وأدوات الذكاء الاصطناعي في السعودية",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/ai-risk-register-saudi-companies.html",
+      "title": "إدارة مخاطر الذكاء الاصطناعي في الشركات السعودية: سجل مخاطر يشتغل فعلياً",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/data-sovereignty-local-ai-saudi.html",
+      "title": "سيادة البيانات والذكاء الاصطناعي المحلي في السعودية: متى تحتاجه شركتك؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/ai-agents-security-saudi-companies.html",
+      "title": "أمن وكلاء الذكاء الاصطناعي AI Agents في الشركات السعودية: الصلاحيات أولاً",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/sdaia-ai-ethics-principles-companies.html",
+      "title": "مبادئ سدايا لأخلاقيات الذكاء الاصطناعي: كيف تطبقها شركتك فعلياً؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/pdpl-ai-saudi-companies.html",
+      "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي في السعودية: وش يلزم شركتك؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/human-oversight-ai-saudi.html",
+      "title": "الرقابة البشرية على الذكاء الاصطناعي في السعودية: بوابة موافقات صح، مو زر تأكيد",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/iso-42001-saudi-companies-guide.html",
+      "title": "ISO 42001 في السعودية: وش يطلب من شركتك فعلياً وكيف تبدأ؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/shadow-ai-risks-saudi-companies.html",
+      "title": "Shadow AI في السعودية: وش مخاطره على الشركات وكيف تتعامل معه صح؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/prompt-injection-protection-enterprises.html",
+      "title": "حماية المؤسسات من Prompt Injection: لماذا لا تكفي فلاتر الكلمات المفتاحية؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/ai-governance-saudi-arabia.html",
+      "title": "حوكمة الذكاء الاصطناعي في السعودية: من المبادئ إلى ضوابط قابلة للتدقيق",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": null,
+      "action": "KEEP"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/aigas.html",
+      "title": "تجربة أدوات حوكمة وأمن الذكاء الاصطناعي في السعودية قبل الشراء | مختبر AIGAS",
+      "legacy_lab_links": [
+        "https://brightai.live/demo/governance/",
+        "https://brightai.live/demo/governance/"
+      ],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": "https://brightai.live/governance-lab/",
+      "action": "REVIEW_LEGACY_LINK"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2026/12/blog-post.html",
+      "title": "حوكمة الذكاء الاصطناعي في السعودية: دليل المؤسسات للأمن والامتثال",
+      "legacy_lab_links": [
+        "https://brightai.live/demo/governance/"
+      ],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": false,
+      "proposed_replacement": "https://brightai.live/governance-lab/",
+      "action": "REVIEW_LEGACY_LINK"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_71.html",
+      "title": "نموذج مقترح لحوكمة تقنيات وتطبيقات الذكاء الاصطناعي في دول مجلس التعاون الخليجي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/2024_18.html",
+      "title": "الذكاء الاصطناعي في 2024: تقرير شامل ومفصل",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/2024.html",
+      "title": "الذكاء الاصطناعي التوليدي في دول مجلس التعاون الخليجي: تقرير عام 2024",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/6.html",
+      "title": "أبرز 6 دول عربية استثمارًا في الذكاء الاصطناعي والتكنولوجيا",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_81.html",
+      "title": "توجهات خليجية نحو الذكاء الاصطناعي: استراتيجيات وتحديات",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_26.html",
+      "title": "مستقبل الذكاء الاصطناعي: BrightAIi.com تقود الطريق",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_26.html",
+      "title": "كيف تبدأ رحلتك في تعلم الذكاء الاصطناعي؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_86.html",
+      "title": "تحديات تطبيق الذكاء الاصطناعي وكيفية التغلب عليها",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_89.html",
+      "title": "كيف يساعد الذكاء الاصطناعي في تحسين تجربة العملاء؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_25.html",
+      "title": "أحدث التقنيات في الذكاء الاصطناعي التي أبهرت العالم",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_4.html",
+      "title": "BrightAIi.com: شريكك الموثوق للابتكار في الذكاء الاصطناعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/2025_18.html",
+      "title": "كيف يمكن للذكاء الاصطناعي تعزيز استراتيجيات التسويق في 2025؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/chatgpt-dall-e.html",
+      "title": "فهم النماذج التوليدية: كيف تعمل ChatGPT وDALL-E؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/2025.html",
+      "title": "كيف يُغيّر الذكاء الاصطناعي مستقبل الأعمال في 2025؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_79.html",
+      "title": "الذكاء الاصطناعي في التمويل: تحولات جذرية وتحديات مستقبلية",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_54.html",
+      "title": "الذكاء الاصطناعي في التمويل: مستقبل الخدمات المالية",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_95.html",
+      "title": "الذكاء الاصطناعي في التمويل: تقنيات مبتكرة لتغيير قواعد اللعبة",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_12.html",
+      "title": "دور الذكاء الاصطناعي في تحويل قطاع التمويل",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_66.html",
+      "title": "الذكاء الاصطناعي في قطاع التمويل: كيف يعيد تشكيل الخدمات المالية؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_76.html",
+      "title": "دور الذكاء الاصطناعي في قطاع الرعاية الصحية: كيف يعيد تشكيل مستقبل الطب؟ ",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_27.html",
+      "title": "الذكاء الاصطناعي في قطاع التعليم: كيف يعيد تشكيل مستقبل التعلم؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_82.html",
+      "title": "الذكاء الاصطناعي في قطاع الترفيه: كيف يعيد تشكيل صناعة الألعاب والسينما؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_50.html",
+      "title": "دور الذكاء الاصطناعي في قطاع السياحة: كيف يعيد تشكيل تجربة السفر؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_21.html",
+      "title": "الذكاء الاصطناعي في قطاع الزراعة: كيف يعيد تشكيل مستقبل الزراعة الذكية؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_2.html",
+      "title": "\"الذكاء الاصطناعي في قطاع الطاقة: كيف يعيد تشكيل مستقبل الطاقة المستدامة؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_6.html",
+      "title": "الذكاء الاصطناعي في قطاع التجزئة: كيف يعيد تشكيل تجربة التسوق؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_53.html",
+      "title": "الذكاء الاصطناعي في قطاع النقل: كيف يعيد تشكيل مستقبل التنقل؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_52.html",
+      "title": "الذكاء الاصطناعي في الصناعة: كيف يعيد تشكيل عمليات التصنيع؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_44.html",
+      "title": "الذكاء الاصطناعي في التسويق الرقمي: كيف يعيد تشكيل استراتيجيات التسويق؟",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_88.html",
+      "title": "الذكاء الاصطناعي في الرعاية الصحية: كيف يعيد تشكيل مستقبل الطب",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_47.html",
+      "title": "الذكاء الاصطناعي في التعليم: كيف يعيد تشكيل مستقبل التعلم",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_19.html",
+      "title": "الذكاء الاصطناعي في صناعة الترفيه: كيف يغير المشهد الإبداعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_13.html",
+      "title": "الذكاء الاصطناعي في تحسين استدامة الأعمال والبيئة",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post_18.html",
+      "title": "الذكاء الاصطناعي في تحسين تجربة المستخدم",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_18.html",
+      "title": "ذكاء اصطناعي, BrightAIi.com, تقنية, تعلم الآلة, مستقبل الذكاء الاصطناعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 14,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom.html",
+      "title": "أحدث تطورات الذكاء الاصطناعي وتأثيرها على المستقبل | BrightAIi.com",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 11,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/blog-post.html",
+      "title": "الذكاء الاصطناعي والتكنولوجيا – تحولات جذرية في عالمنا",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 5,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/ai-brightaiicom-nlp-nlp-siri-alexa.html",
+      "title": "## الذكاء الاصطناعي والتكنولوجيا",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/ai-deep-learning-generative-models-gans.html",
+      "title": "الذكاء الاصطناعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/1-dall-e-2-midjourney-stable-diffusion.html",
+      "title": " الذكاء الاصطناعي والتكنولوجيا",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/deep-learning-generative-ai.html",
+      "title": "عصر النهضة الرقمي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/ai-1-gpt-4-dall-e-2-midjourney-2-3.html",
+      "title": ": الذكاء الاصطناعي والتكنولوجيا: تحولات مستمرة في عالمنا الرقمي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/gpt-4-brightaiicom-brightaiicom.html",
+      "title": " الذكاء الاصطناعي والتكنولوجيا – تحولات متسارعة في عالم متغير",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 2,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/llms-generative-ai-brightaiicom.html",
+      "title": "## رحلة استكشافية في عالم الذكاء الاصطناعي والتكنولوجيا",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 1,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom-nlp-siri-alexa-brightaiicom.html",
+      "title": "## صعود العقل الاصطناعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 2,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_REL"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom-llms-gpt-4-bard.html",
+      "title": "**مقدمة: عصر التحول الرقمي وتأثير الذكاء الاصطناعي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    },
+    {
+      "url": "https://brightai-live.blogspot.com/2025/01/1-gpt-4-brightaiicom-2-brightaiicom-3.html",
+      "title": "آخر التطورات في مجال الذكاء الاصطناعي والتكنولوجي",
+      "legacy_lab_links": [],
+      "blank_without_explicit_noopener": 0,
+      "legacy_domain": true,
+      "proposed_replacement": null,
+      "action": "REVIEW_IDENTITY"
+    }
+  ],
+  "external_mutations": 0,
+  "note": "Review targets and noreferrer privacy trade-offs with owner; modern _blank behavior does not establish a vulnerability."
+}

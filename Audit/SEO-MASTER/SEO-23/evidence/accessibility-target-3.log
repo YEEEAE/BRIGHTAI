@@ -1,0 +1,1295 @@
+
+> brightai-monorepo@2.0.0 test:accessibility:smoke
+> node tests/accessibility-performance-smoke.mjs
+
+{
+  "checkedAt": "2026-12-28T13:30:12.508Z",
+  "origin": "http://127.0.0.1:4321",
+  "pages": 3,
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+            "nodes": 1,
+            "nodeDetails": [
+              {
+                "target": [
+                  "g[data-node=\"5\"]"
+                ],
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+                "html": "<g class=\"pd-node\" data-node=\"5\" role=\"button\" tabindex=\"0\" aria-controls=\"cp-6\" aria-label=\"المخرجات 06 — كم تبقى وكيف تنحذف؟\" data-astro-cid-ozgwkw23=\"\" data-active=\"false\">"
+              }
+            ]
+          }
+        ],
+        "passes": 31,
+        "incomplete": 3
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "نظام حماية البيانات الشخصية (PDPL) والذكاء الاصطناعي: متى يصبح إدخال البيانات في أداة معالجة خاضعة ل"
+          },
+          {
+            "level": 2,
+            "text": "إجابات عن أسئلة البحث"
+          },
+          {
+            "level": 3,
+            "text": "ما هي مخاطر الذكاء الاصطناعي على الخصوصية؟"
+          },
+          {
+            "level": 3,
+            "text": "هل الذكاء الاصطناعي يتجسس علينا؟"
+          },
+          {
+            "level": 2,
+            "text": "متى يدخل الاستخدام في النطاق؟"
+          },
+          {
+            "level": 2,
+            "text": "البيانات والمعالجة والأدوار"
+          },
+          {
+            "level": 2,
+            "text": "كيف تحدد المتحكم والمعالج؟"
+          },
+          {
+            "level": 2,
+            "text": "رحلة البيانات من الموظف إلى النموذج: ست نقاط يجب أن تسأل عنها"
+          },
+          {
+            "level": 3,
+            "text": "شجرة قرار: هل ينطبق PDPL على حالتي؟"
+          },
+          {
+            "level": 2,
+            "text": "المسوغ أولًا، ثم شروط الموافقة"
+          },
+          {
+            "level": 2,
+            "text": "النقل: اختر النص والنسخة قبل الضمان"
+          },
+          {
+            "level": 2,
+            "text": "الحقوق والإتلاف والإبلاغ عن الحادث"
+          },
+          {
+            "level": 2,
+            "text": "مثال اصطناعي: تلخيص سيرة ذاتية"
+          },
+          {
+            "level": 3,
+            "text": "خطوتك التالية وحدودها"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة"
+          },
+          {
+            "level": 3,
+            "text": "هل أستطيع إدخال بيانات عميل في أداة AI؟"
+          },
+          {
+            "level": 3,
+            "text": "هل حذف الأسماء يجعل البيانات خارج النظام؟"
+          },
+          {
+            "level": 3,
+            "text": "هل أحتاج موافقة صريحة في كل حالة؟"
+          },
+          {
+            "level": 3,
+            "text": "هل الحساب المؤسسي أو إيقاف التدريب يكفي؟"
+          },
+          {
+            "level": 2,
+            "text": "النسخ والمراجع المعتمدة لهذا الشرح"
+          },
+          {
+            "level": 2,
+            "text": "المصادر: النوع والنسخة والنطاق"
+          },
+          {
+            "level": 3,
+            "text": "نظام حماية البيانات الشخصية — النص المعدل، سدايا"
+          },
+          {
+            "level": 3,
+            "text": "اللائحة التنفيذية — النص الرسمي في أم القرى"
+          },
+          {
+            "level": 3,
+            "text": "لائحة النقل — قرار 1840، أم القرى"
+          },
+          {
+            "level": 3,
+            "text": "سدايا: دليل النظام لجهات التحكم والمعالجة — تاريخ النفاذ"
+          },
+          {
+            "level": 2,
+            "text": "خطوتك التالية"
+          },
+          {
+            "level": 3,
+            "text": "قالب سياسة استخدام الذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "تجربة Firewall التعليمية وحدودها"
+          },
+          {
+            "level": 3,
+            "text": "تواصل لمناقشة نطاق الاستخدام والمراجعة"
+          },
+          {
+            "level": 2,
+            "text": "أكمل الصورة"
+          },
+          {
+            "level": 3,
+            "text": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟"
+          },
+          {
+            "level": 3,
+            "text": "بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "فهرس الدليل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 99,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 126,
+        "lcpMs": 1512,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.0003062284469604492,
+            "atMs": 1465,
+            "sources": [
+              {
+                "node": "primary-navigation",
+                "previous": {
+                  "x": 48,
+                  "y": 16.84375,
+                  "width": 1016,
+                  "height": 74.296875,
+                  "top": 16.84375,
+                  "right": 1064,
+                  "bottom": 91.140625,
+                  "left": 48
+                },
+                "current": {
+                  "x": 216.578125,
+                  "y": 11.5,
+                  "width": 847.421875,
+                  "height": 85,
+                  "top": 11.5,
+                  "right": 1064,
+                  "bottom": 96.5,
+                  "left": 216.578125
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.000022174803415934243,
+            "atMs": 1524,
+            "sources": [
+              {
+                "node": "lab-link__pulse",
+                "previous": {
+                  "x": 150.578125,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 194.578125,
+                  "bottom": 76,
+                  "left": 150.578125
+                },
+                "current": {
+                  "x": 158.40625,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 202.40625,
+                  "bottom": 76,
+                  "left": 158.40625
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 92,
+                  "y": 45.203125,
+                  "width": 66.578125,
+                  "height": 21,
+                  "top": 45.203125,
+                  "right": 158.578125,
+                  "bottom": 66.203125,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              },
+              {
+                "node": "SPAN",
+                "previous": {
+                  "x": 92,
+                  "y": 44.203125,
+                  "width": 66.578125,
+                  "height": 19.59375,
+                  "top": 44.203125,
+                  "right": 158.578125,
+                  "bottom": 63.796875,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 56,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 24
+      },
+      "cssCoverage": {
+        "allRuleBytes": 140281,
+        "usedRuleBytes": 30385,
+        "estimatedUnusedPercent": 78.3,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 7821,
+            "unusedPercent": 89.2
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/pdpl-and-ai.Cjj2BjUr.css",
+            "totalBytes": 20895,
+            "usedBytes": 11520,
+            "unusedPercent": 44.9
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2476,
+            "unusedPercent": 86.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 659,
+            "unusedPercent": 96.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GuideSources.M_S_oP-n.css",
+            "totalBytes": 273,
+            "usedBytes": 272,
+            "unusedPercent": 0.4
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/AnswerUnits.sWIAj48G.css",
+            "totalBytes": 243,
+            "usedBytes": 158,
+            "unusedPercent": 35
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 35,
+        "incomplete": 3
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "قانون الذكاء الاصطناعي في السعودية: الملزم مقابل الإرشادي"
+          },
+          {
+            "level": 2,
+            "text": "إجابات عن أسئلة البحث"
+          },
+          {
+            "level": 3,
+            "text": "كيف توثق امتثال أنظمة الذكاء الاصطناعي للمتطلبات السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما هي المسؤولية القانونية عن استخدام الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 2,
+            "text": "الزبدة"
+          },
+          {
+            "level": 2,
+            "text": "تعريف مباشر"
+          },
+          {
+            "level": 2,
+            "text": "الجواب المباشر: هل يوجد قانون للذكاء الاصطناعي في السعودية؟"
+          },
+          {
+            "level": 2,
+            "text": "ما الملزم أصلاً: أنظمة عامة تنطبق على الذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "1. نظام حماية البيانات الشخصية (PDPL)"
+          },
+          {
+            "level": 3,
+            "text": "2. الأمن السيبراني"
+          },
+          {
+            "level": 3,
+            "text": "3. المنظم القطاعي"
+          },
+          {
+            "level": 3,
+            "text": "4. الملكية الفكرية والأنظمة الأخرى"
+          },
+          {
+            "level": 2,
+            "text": "ما الإرشادي: وثائق سدايا ومبادئها"
+          },
+          {
+            "level": 3,
+            "text": "مبادئ أخلاقيات الذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "مبادئ الذكاء الاصطناعي التوليدي"
+          },
+          {
+            "level": 3,
+            "text": "إطار التبني والإطار الوطني لإدارة المخاطر"
+          },
+          {
+            "level": 2,
+            "text": "ما المطروح أو المسودات: ماذا يوجد فعلاً الآن؟"
+          },
+          {
+            "level": 3,
+            "text": "1. مسودة سياسة الذكاء الاصطناعي المسؤول"
+          },
+          {
+            "level": 3,
+            "text": "2. مسودة سياسة الذكاء الاصطناعي أولاً"
+          },
+          {
+            "level": 3,
+            "text": "3. مشروع نظام المراكز العالمية للذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "ما لا نعرفه بعد"
+          },
+          {
+            "level": 2,
+            "text": "كيف تتصرف منشأة في ظل الغموض: ابنِ على الأعلى متطلباً"
+          },
+          {
+            "level": 3,
+            "text": "معنى «ابنِ على الأعلى متطلباً»"
+          },
+          {
+            "level": 3,
+            "text": "أخطاء شائعة"
+          },
+          {
+            "level": 2,
+            "text": "متى تحتاج استشارة قانونية متخصصة؟"
+          },
+          {
+            "level": 2,
+            "text": "جدول: الوثيقة، ملزمة أم لا، من أصدرها، وما علاقتها بك"
+          },
+          {
+            "level": 2,
+            "text": "الأسئلة الشائعة"
+          },
+          {
+            "level": 3,
+            "text": "هل يوجد قانون خاص بالذكاء الاصطناعي في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "هل إرشادات سدايا ملزمة؟"
+          },
+          {
+            "level": 3,
+            "text": "هل أتعرض لعقوبة إذا خالفتها؟"
+          },
+          {
+            "level": 3,
+            "text": "هل ينطبق PDPL على الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف أعرف إذا صدر نظام جديد؟"
+          },
+          {
+            "level": 2,
+            "text": "اقرأ بعد هذا"
+          },
+          {
+            "level": 2,
+            "text": "المراجع"
+          },
+          {
+            "level": 2,
+            "text": "خطوتك التالية"
+          },
+          {
+            "level": 3,
+            "text": "مصفوفة المسؤوليات والأدلة"
+          },
+          {
+            "level": 3,
+            "text": "تجربة Human Gate التعليمية وحدودها"
+          },
+          {
+            "level": 3,
+            "text": "تواصل لمناقشة نطاق الاستخدام والمراجعة"
+          },
+          {
+            "level": 2,
+            "text": "أكمل الصورة"
+          },
+          {
+            "level": 3,
+            "text": "خريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية"
+          },
+          {
+            "level": 3,
+            "text": "PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟"
+          },
+          {
+            "level": 3,
+            "text": "ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "فهرس الدليل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 92,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 8,
+        "lcpMs": 220,
+        "cls": 0,
+        "layoutShifts": [],
+        "inpProxyMs": 40,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 23
+      },
+      "cssCoverage": {
+        "allRuleBytes": 139903,
+        "usedRuleBytes": 36438,
+        "estimatedUnusedPercent": 74,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 8561,
+            "unusedPercent": 88.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/saudi-ai-law-binding-vs-guidance.Dy4ZnVOf.css",
+            "totalBytes": 21852,
+            "usedBytes": 17387,
+            "unusedPercent": 20.4
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2449,
+            "unusedPercent": 86.7
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 659,
+            "unusedPercent": 96.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3268,
+            "unusedPercent": 39
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/AnswerUnits.sWIAj48G.css",
+            "totalBytes": 243,
+            "usedBytes": 158,
+            "unusedPercent": 35
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/knowledge/sdaia-generative-ai-guidelines/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 32,
+        "incomplete": 3
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "مبادئ الذكاء الاصطناعي التوليدي من سدايا: نسخة العموم مقابل نسخة الجهات الحكومية"
+          },
+          {
+            "level": 2,
+            "text": "الزبدة"
+          },
+          {
+            "level": 2,
+            "text": "تعريف مباشر"
+          },
+          {
+            "level": 2,
+            "text": "الزبدة: وش الوثيقتين ومن المقصود بكل وحدة؟"
+          },
+          {
+            "level": 3,
+            "text": "مبادئ الذكاء الاصطناعي التوليدي للعموم"
+          },
+          {
+            "level": 3,
+            "text": "مبادئ الذكاء الاصطناعي التوليدي للجهات الحكومية"
+          },
+          {
+            "level": 2,
+            "text": "أيهما ينطبق على منشأتك؟ (شجرة قرار)"
+          },
+          {
+            "level": 2,
+            "text": "أهم الفروقات بين النسختين"
+          },
+          {
+            "level": 3,
+            "text": "مرجع المبادئ والمخاطر لكل من يستخدم أداة توليدية"
+          },
+          {
+            "level": 3,
+            "text": "مرجع الضوابط على البيانات الحكومية والأدوار داخل الجهة"
+          },
+          {
+            "level": 2,
+            "text": "مثلث الاستخدام: مسموح، بشروط، ممنوع (أمثلة من العمل اليومي)"
+          },
+          {
+            "level": 3,
+            "text": "صياغة وتلخيص محتوى عام"
+          },
+          {
+            "level": 3,
+            "text": "محتوى تسويقي وصور وترجمة"
+          },
+          {
+            "level": 3,
+            "text": "بيانات محمية أو انتحال هوية"
+          },
+          {
+            "level": 3,
+            "text": "عمل على بيانات عامة أو مفتوحة"
+          },
+          {
+            "level": 3,
+            "text": "مسودات تمس المستفيد أو تحليل بيانات"
+          },
+          {
+            "level": 3,
+            "text": "بيانات مصنفة أو قرارات حاسمة"
+          },
+          {
+            "level": 2,
+            "text": "المخاطر التي تعالجها الإرشادات (الخصوصية، الدقة، الملكية الفكرية، التزييف)"
+          },
+          {
+            "level": 3,
+            "text": "الخصوصية وتسرب البيانات"
+          },
+          {
+            "level": 3,
+            "text": "الدقة والهلوسة"
+          },
+          {
+            "level": 3,
+            "text": "الملكية الفكرية"
+          },
+          {
+            "level": 3,
+            "text": "التزييف العميق والتضليل"
+          },
+          {
+            "level": 2,
+            "text": "كيف تطبّقها داخل منشأتك: سياسة، تدريب، أدوات معتمدة"
+          },
+          {
+            "level": 2,
+            "text": "علاقتها بحماية البيانات وPDPL"
+          },
+          {
+            "level": 2,
+            "text": "الأسئلة الشائعة والمراجع"
+          },
+          {
+            "level": 3,
+            "text": "هل الإرشادات ملزمة؟"
+          },
+          {
+            "level": 3,
+            "text": "هل أقدر أستخدم ChatGPT في الشغل؟"
+          },
+          {
+            "level": 3,
+            "text": "الفرق بين النسختين؟"
+          },
+          {
+            "level": 3,
+            "text": "هل تشمل الصور والأكواد؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف أطبّقها بدون فريق كبير؟"
+          },
+          {
+            "level": 2,
+            "text": "اقرأ بعد هذا"
+          },
+          {
+            "level": 2,
+            "text": "المراجع"
+          },
+          {
+            "level": 2,
+            "text": "خطوتك التالية"
+          },
+          {
+            "level": 3,
+            "text": "قالب سياسة استخدام الذكاء الاصطناعي"
+          },
+          {
+            "level": 3,
+            "text": "أسئلة حوكمة الذكاء الاصطناعي في الجهات الحكومية"
+          },
+          {
+            "level": 3,
+            "text": "تجربة Secure Chat التعليمية وحدودها"
+          },
+          {
+            "level": 3,
+            "text": "تواصل لمناقشة نطاق الاستخدام والمراجعة"
+          },
+          {
+            "level": 2,
+            "text": "أكمل الصورة"
+          },
+          {
+            "level": 3,
+            "text": "سياسة استخدام الذكاء الاصطناعي للموظفين"
+          },
+          {
+            "level": 3,
+            "text": "حماية بيانات المنشأة عند استخدام ChatGPT"
+          },
+          {
+            "level": 3,
+            "text": "هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "فهرس الدليل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 79,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 3,
+        "lcpMs": 124,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.000313323974609375,
+            "atMs": 123,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 373.640625,
+                  "y": 836.21875,
+                  "width": 598.765625,
+                  "height": 63.78125,
+                  "top": 836.21875,
+                  "right": 972.40625,
+                  "bottom": 900,
+                  "left": 373.640625
+                },
+                "current": {
+                  "x": 326.5,
+                  "y": 827.21875,
+                  "width": 646.0625,
+                  "height": 72.78125,
+                  "top": 827.21875,
+                  "right": 972.5625,
+                  "bottom": 900,
+                  "left": 326.5
+                }
+              },
+              {
+                "node": "lab-link__pulse",
+                "previous": {
+                  "x": 150.578125,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 194.578125,
+                  "bottom": 76,
+                  "left": 150.578125
+                },
+                "current": {
+                  "x": 158.40625,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 202.40625,
+                  "bottom": 76,
+                  "left": 158.40625
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 92,
+                  "y": 45.203125,
+                  "width": 66.578125,
+                  "height": 21,
+                  "top": 45.203125,
+                  "right": 158.578125,
+                  "bottom": 66.203125,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 200,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 22
+      },
+      "cssCoverage": {
+        "allRuleBytes": 144817,
+        "usedRuleBytes": 42841,
+        "estimatedUnusedPercent": 70.4,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 8087,
+            "unusedPercent": 88.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/sdaia-generative-ai-guidelines.b-06TIuP.css",
+            "totalBytes": 27363,
+            "usedBytes": 24343,
+            "unusedPercent": 11
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2386,
+            "unusedPercent": 87.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 659,
+            "unusedPercent": 96.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/auth/sign-up/ (mobile target-size)",
+      "violations": [],
+      "unavailableLinks": 3
+    },
+    {
+      "path": "/docs/design-system/ (error association)",
+      "errorAssociation": {
+        "invalid": true,
+        "errorReferenced": true,
+        "errorVisible": true
+      }
+    },
+    {
+      "path": "/docs/design-system/ (dialog interaction)",
+      "focusTrap": {
+        "wrapsForward": true,
+        "wrapsBackward": true,
+        "activeAfterForward": {
+          "tag": "button",
+          "id": "",
+          "insideDialog": true
+        },
+        "focusRemainsTrapped": true
+      }
+    }
+  ],
+  "failures": [
+    "/knowledge/pdpl-and-ai/: label-content-name-mismatch(serious)"
+  ]
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Accessibility/performance smoke failures
++ actual - expected
+
++ [
++   '/knowledge/pdpl-and-ai/: label-content-name-mismatch(serious)'
++ ]
+- []
+
+    at file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/accessibility-performance-smoke.mjs:314:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ '/knowledge/pdpl-and-ai/: label-content-name-mismatch(serious)' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

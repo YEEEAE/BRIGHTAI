@@ -1,0 +1,7 @@
+{
+  "local_budget": "PASS",
+  "before": "Not measured with the same final build conditions",
+  "after": "See regression/07.log",
+  "field_cwv": "UNKNOWN",
+  "claim": "No measured performance improvement claimed"
+}

@@ -1,0 +1,68 @@
+
+> brightai-monorepo@2.0.0 test:resources
+> node --test tests/resources-functional.test.mjs
+
+TAP version 13
+# Subtest: readiness bank has 36 unique questions across the required weighted axes
+ok 1 - readiness bank has 36 unique questions across the required weighted axes
+  ---
+  duration_ms: 0.732833
+  type: 'test'
+  ...
+# Subtest: readiness distinguishes zero, unknown, N/A, missing, invalid, and critical gaps
+ok 2 - readiness distinguishes zero, unknown, N/A, missing, invalid, and critical gaps
+  ---
+  duration_ms: 1.597375
+  type: 'test'
+  ...
+# Subtest: all 25 risk cells use the stated ranges and invalid values fail closed
+ok 3 - all 25 risk cells use the stated ranges and invalid values fail closed
+  ---
+  duration_ms: 0.617625
+  type: 'test'
+  ...
+# Subtest: risk signals never silently change inherent score and residual risk is independently checked
+ok 4 - risk signals never silently change inherent score and residual risk is independently checked
+  ---
+  duration_ms: 0.115958
+  type: 'test'
+  ...
+# Subtest: security checklist and default RACI have usable coverage and catch missing assignments
+ok 5 - security checklist and default RACI have usable coverage and catch missing assignments
+  ---
+  duration_ms: 0.378167
+  type: 'test'
+  ...
+# Subtest: Arabic shaping preserves logical text and lam-alef is only formed for lam plus alef
+ok 6 - Arabic shaping preserves logical text and lam-alef is only formed for lam plus alef
+  ---
+  duration_ms: 98.816166
+  type: 'test'
+  ...
+# Subtest: DOCX and XLSX exports are valid stored ZIP packages with Arabic RTL and working workbook features
+ok 7 - DOCX and XLSX exports are valid stored ZIP packages with Arabic RTL and working workbook features
+  ---
+  duration_ms: 2.937875
+  type: 'test'
+  ...
+# Subtest: CSV cells stay quoted and spreadsheet formula prefixes are neutralized
+ok 8 - CSV cells stay quoted and spreadsheet formula prefixes are neutralized
+  ---
+  duration_ms: 0.151708
+  type: 'test'
+  ...
+# Subtest: PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout
+ok 9 - PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout
+  ---
+  duration_ms: 345.210875
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 593.79775

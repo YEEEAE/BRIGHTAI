@@ -1,0 +1,82 @@
+[
+  {
+    "command": "npm run build",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:02.332983+00:00",
+    "log": "evidence/regression/01.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run typecheck",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:05.827769+00:00",
+    "log": "evidence/regression/02.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run test:seo",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:17.628173+00:00",
+    "log": "evidence/regression/03.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run test:links",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:22.198621+00:00",
+    "log": "evidence/regression/04.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run test:resources",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:23.460010+00:00",
+    "log": "evidence/regression/05.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run seo:verify",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:32:24.228488+00:00",
+    "log": "evidence/regression/06.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run seo:performance:verify",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:33:13.815286+00:00",
+    "log": "evidence/regression/07.log",
+    "scope": "local"
+  },
+  {
+    "command": "npm run test:security:smoke",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:33:14.442515+00:00",
+    "log": "evidence/regression/08.log",
+    "scope": "local"
+  },
+  {
+    "command": "node scripts/seo-claim-integrity-gate.mjs --check",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:33:26.593387+00:00",
+    "log": "evidence/regression/09.log",
+    "scope": "local"
+  },
+  {
+    "command": "node scripts/seo-brand-consistency-gate.mjs --check",
+    "exit_code": 0,
+    "status": "PASS",
+    "started_at": "2026-12-28T13:33:26.831374+00:00",
+    "log": "evidence/regression/10.log",
+    "scope": "local"
+  }
+]

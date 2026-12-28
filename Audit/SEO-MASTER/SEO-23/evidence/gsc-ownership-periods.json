@@ -1,0 +1,702 @@
+[
+  {
+    "query": "حوكمة الذكاء الاصطناعي في المصارف",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-27",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي في المصارف"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 13
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/"
+          ],
+          "clicks": 0,
+          "impressions": 51,
+          "ctr": 0,
+          "position": 16.96078431372549
+        }
+      ],
+      "row_count": 2,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-10-31",
+        "end_date": "2026-11-27",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي في المصارف"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي في المصارف",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي في المصارف"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 12.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 29,
+          "ctr": 0,
+          "position": 11.310344827586206
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/"
+          ],
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 20.6
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/"
+          ],
+          "clicks": 0,
+          "impressions": 32,
+          "ctr": 0,
+          "position": 14.78125
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي في المصارف"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-27",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي للرعاية الصحية"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 44,
+          "ctr": 0,
+          "position": 16.386363636363637
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/mecca/"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 29.4
+        }
+      ],
+      "row_count": 2,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-10-31",
+        "end_date": "2026-11-27",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي للرعاية الصحية"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي للرعاية الصحية"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 22.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 17.764705882352942
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/"
+          ],
+          "clicks": 0,
+          "impressions": 48,
+          "ctr": 0,
+          "position": 15.979166666666666
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 15.714285714285714
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي للرعاية الصحية"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي للحكومات",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-27",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي للحكومات"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 70,
+          "ctr": 0,
+          "position": 15.014285714285714
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/madinah/"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 20
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 29,
+          "ctr": 0,
+          "position": 20.275862068965516
+        }
+      ],
+      "row_count": 3,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-10-31",
+        "end_date": "2026-11-27",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي للحكومات"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي للحكومات",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي للحكومات"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 18
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/"
+          ],
+          "clicks": 0,
+          "impressions": 44,
+          "ctr": 0,
+          "position": 16
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 26.68421052631579
+        }
+      ],
+      "row_count": 4,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي للحكومات"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-10-31",
+      "end_date": "2026-11-27",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-governance-saudi-arabia/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 36
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 26
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 71
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 83.57142857142857
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 34.26315789473684
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 45
+        }
+      ],
+      "row_count": 6,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-10-31",
+        "end_date": "2026-11-27",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "query": "حوكمة الذكاء الاصطناعي",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "equals",
+          "expression": "حوكمة الذكاء الاصطناعي"
+        }
+      ],
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/compliance/"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 45.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 87
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 69.33333333333333
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 83
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-saudi/"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 60
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 99
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 94
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 62.4
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/"
+          ],
+          "clicks": 0,
+          "impressions": 21,
+          "ctr": 0,
+          "position": 33.095238095238095
+        }
+      ],
+      "row_count": 11,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [
+          "page"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "filters": [
+          {
+            "dimension": "query",
+            "operator": "equals",
+            "expression": "حوكمة الذكاء الاصطناعي"
+          }
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  }
+]

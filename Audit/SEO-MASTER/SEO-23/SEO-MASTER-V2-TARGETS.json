@@ -1,0 +1,77 @@
+{
+  "status": "STRATEGIC_TARGETS_NOT_RESULTS",
+  "targets": [
+    {
+      "metric": "public URL inventory",
+      "target": "100%",
+      "denominator": "union of discovered public URLs",
+      "observed": 90
+    },
+    {
+      "metric": "technical indexability",
+      "target": "100%",
+      "denominator": "eligible canonical local URLs",
+      "observed": 90
+    },
+    {
+      "metric": "Google indexation",
+      "target": "100%",
+      "denominator": "eligible canonical URLs",
+      "observed": 71
+    },
+    {
+      "metric": "Bing indexation",
+      "target": "100%",
+      "denominator": "eligible canonical URLs",
+      "observed": "UNKNOWN"
+    },
+    {
+      "metric": "broken internal links",
+      "target": "0",
+      "denominator": "internal edges",
+      "observed": "See link graph and project tests"
+    },
+    {
+      "metric": "unexplained canonical errors",
+      "target": "0",
+      "denominator": "eligible URLs",
+      "observed": 0
+    },
+    {
+      "metric": "orphan pages",
+      "target": "0",
+      "denominator": "eligible URLs",
+      "observed": 0
+    },
+    {
+      "metric": "commercial keywords top 10",
+      "target": "90%",
+      "denominator": "approved priority commercial keyword set",
+      "observed": "UNKNOWN"
+    },
+    {
+      "metric": "commercial keywords top 3",
+      "target": "60%",
+      "denominator": "approved priority commercial keyword set",
+      "observed": "UNKNOWN"
+    },
+    {
+      "metric": "strategic keywords position 1",
+      "target": "30%",
+      "denominator": "approved strategic keyword set",
+      "observed": "UNKNOWN"
+    },
+    {
+      "metric": "documented search intent",
+      "target": "100%",
+      "denominator": "eligible canonical URLs",
+      "observed": 90
+    },
+    {
+      "metric": "organic conversion growth",
+      "target": "continuous",
+      "denominator": "GA4 attributed organic conversions",
+      "observed": "UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+BRIGHTAI listening on 127.0.0.1:52934 origin=brightai-production
+
+> brightai-monorepo@2.0.0 test:accessibility:smoke
+> node tests/accessibility-performance-smoke.mjs
+

@@ -1,0 +1,8 @@
+{
+  "tool": "indexnow_validate",
+  "count": 90,
+  "tool_response": "evidence/indexnow-all.json",
+  "independent_checks": "HTTPS host, uniqueness, canonical, public HTTP and sitemap checked in parity",
+  "public_http_ok": 90,
+  "submission": false
+}

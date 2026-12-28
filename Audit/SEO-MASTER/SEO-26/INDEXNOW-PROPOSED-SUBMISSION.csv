@@ -1,0 +1,4 @@
+url,change_type,actual_change_date,deployment,validation,ownership,eligible_for_submission,approval
+https://brightai.live/knowledge/pdpl-and-ai/,LOCAL_CONTENT_CHANGE,2026-12-28T13:30:15.530670+00:00,NOT_DEPLOYED,FORMAT_VALIDATED,NOT_PUBLICLY_VERIFIED,False,NOT_APPROVED
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,LOCAL_CONTENT_CHANGE,2026-12-28T13:22:02.888314+00:00,NOT_DEPLOYED,FORMAT_VALIDATED,NOT_PUBLICLY_VERIFIED,False,NOT_APPROVED
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,LOCAL_CONTENT_CHANGE,2026-12-28T13:22:02.910158+00:00,NOT_DEPLOYED,FORMAT_VALIDATED,NOT_PUBLICLY_VERIFIED,False,NOT_APPROVED

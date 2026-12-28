@@ -1,0 +1,9 @@
+{
+  "historical_rows": 487,
+  "historical_distinct_full_keys": 385,
+  "current_raw": 113,
+  "current_distinct": 109,
+  "key": "scope, normalized query, canonical page, period",
+  "overlap": "Global includes Saudi; never sum scopes. Historical rows are not added to current rows.",
+  "thresholds": "Low sample <10 impressions; page 2 11–20 average position and >=10; zero clicks >=20 impressions and position <=10. Heuristics, no causal claim."
+}

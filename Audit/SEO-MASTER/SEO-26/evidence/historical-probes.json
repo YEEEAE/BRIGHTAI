@@ -1,0 +1,135 @@
+[
+  {
+    "url": "https://brightai.live/404/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/authors/nasser-alabdullah/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/blog/category/%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+    "status": 200,
+    "final": "https://brightai.live/knowledge/ai-governance-saudi/",
+    "redirects": [
+      {
+        "status": 301,
+        "url": "https://brightai.live/knowledge/ai-governance-saudi/"
+      }
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+    "content_type": "text/html; charset=utf-8",
+    "x_robots": ""
+  },
+  {
+    "url": "https://brightai.live/docs/openapi.json",
+    "status": 200,
+    "final": "https://brightai.live/docs/openapi.json",
+    "redirects": [],
+    "robots": [],
+    "canonical": "",
+    "content_type": "application/json; charset=utf-8",
+    "x_robots": ""
+  },
+  {
+    "url": "https://brightai.live/docs/pdpl-ai-complete-guide/",
+    "status": 200,
+    "final": "https://brightai.live/knowledge/pdpl-and-ai/",
+    "redirects": [
+      {
+        "status": 301,
+        "url": "https://brightai.live/knowledge/pdpl-and-ai/"
+      }
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+    "content_type": "text/html; charset=utf-8",
+    "x_robots": ""
+  },
+  {
+    "url": "https://brightai.live/events/ai-governance-day/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/go/whatsapp/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/hub/ai-governance/",
+    "status": 200,
+    "final": "https://brightai.live/docs/topics/ai-governance/",
+    "redirects": [
+      {
+        "status": 301,
+        "url": "https://brightai.live/docs/topics/ai-governance/"
+      }
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "canonical": "https://brightai.live/docs/topics/ai-governance/",
+    "content_type": "text/html; charset=utf-8",
+    "x_robots": ""
+  },
+  {
+    "url": "https://brightai.live/hub/compliance/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/hub/solutions/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/lp/government/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/newsletter/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/referral/",
+    "status": 404,
+    "redirects": [],
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "url": "https://brightai.live/status/",
+    "status": 200,
+    "final": "https://brightai.live/status/",
+    "redirects": [],
+    "robots": [
+      "noindex, follow"
+    ],
+    "canonical": "https://brightai.live/status/",
+    "content_type": "text/html",
+    "x_robots": "noindex, follow"
+  }
+]

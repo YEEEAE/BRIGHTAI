@@ -1,0 +1,33 @@
+{
+  "pages": 90,
+  "proposed": 7,
+  "keep": 83,
+  "ctr_candidates_global": 3,
+  "ranking_candidates_global": 4,
+  "google_pass": 71,
+  "no_data": 32,
+  "sa_no_data": 60,
+  "protected": 29,
+  "tests": {
+    "npm run build": "PASS",
+    "npm run typecheck": "PASS",
+    "npm run test:seo": "PASS",
+    "npm run test:links": "PASS",
+    "npm run test:resources": "PASS",
+    "npm run seo:verify": "PASS",
+    "npm run seo:performance:verify": "PASS",
+    "npm run test:security:smoke": "PASS",
+    "node scripts/seo-claim-integrity-gate.mjs --check": "PASS",
+    "node scripts/seo-brand-consistency-gate.mjs --check": "PASS",
+    "node --test tests/seo23-sector-links.test.mjs": "PASS",
+    "npm run test:accessibility:smoke": "FAIL"
+  },
+  "head": "d933b0aee4eb7cc3a161f71be0e0785653eb8be5",
+  "acceptance": {
+    "PASS": 42,
+    "PARTIAL": 34,
+    "BLOCKED": 2,
+    "FAIL": 1,
+    "NOT_RUN": 1
+  }
+}
