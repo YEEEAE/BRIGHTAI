@@ -1,0 +1,16 @@
+{
+  "local_code": [
+    "src/server/seo/indexnow-discovery.mjs",
+    "scripts/seo-indexnow-plan.mjs",
+    "scripts/lib/indexnow-journal.mjs",
+    "tests/indexnow-discovery.test.mjs"
+  ],
+  "local_evidence": "Audit/SEO-MASTER/SEO-27/",
+  "external_writes": 0,
+  "commits": 0,
+  "pushes": 0,
+  "deployments": 0,
+  "indexnow_submissions": 0,
+  "google_requests": 0,
+  "notes": "Only read-only connector and public HTTP calls. Existing production deployment was observed."
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://brightai.live/healthz/",
+  "status": 200,
+  "fields": {
+    "status": "ok",
+    "version": "2.0.0",
+    "commit": "c8ef8a89f4d7d2b092619a12b128fd21061c9563"
+  }
+}

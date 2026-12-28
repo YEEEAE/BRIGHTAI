@@ -1,0 +1,290 @@
+[
+  {
+    "tool": "gsc-indexer-mcp",
+    "actual_tools": [
+      "mcp__gsc_indexer__gsc_audit",
+      "mcp__gsc_indexer__gsc_check_status",
+      "mcp__gsc_indexer__gsc_detect_browsers",
+      "mcp__gsc_indexer__gsc_doctor",
+      "mcp__gsc_indexer__gsc_find_unindexed",
+      "mcp__gsc_indexer__gsc_job_status",
+      "mcp__gsc_indexer__gsc_list_sites",
+      "mcp__gsc_indexer__gsc_performance",
+      "mcp__gsc_indexer__gsc_quota",
+      "mcp__gsc_indexer__gsc_request_indexing",
+      "mcp__gsc_indexer__gsc_setup",
+      "mcp__gsc_indexer__gsc_start_indexing_job",
+      "mcp__gsc_indexer__gsc_stop_job",
+      "mcp__gsc_indexer__gsc_submit_sitemaps",
+      "mcp__gsc_indexer__gsc_use_browser"
+    ],
+    "authentication": "NOT_CONFIGURED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Read list/status/quota attempted; no OAuth client",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No submissions or setup invoked",
+    "actual_result": "Read list/status/quota attempted; no OAuth client",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "IndexNow",
+    "actual_tools": [
+      "mcp__indexnow__indexnow_check_ownership",
+      "mcp__indexnow__indexnow_submit",
+      "mcp__indexnow__indexnow_validate"
+    ],
+    "authentication": "PARTIAL",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "validate 90; ownership tool requires INDEXNOW_KEY_FILE",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Public file independently verified; submit requires owner approval",
+    "actual_result": "validate 90; ownership tool requires INDEXNOW_KEY_FILE",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Google Search Console HYPD",
+    "actual_tools": [
+      "mcp__codex_apps__hypd_ai_for_search_console_gsc_inspect_url",
+      "mcp__codex_apps__hypd_ai_for_search_console_gsc_list_sitemaps",
+      "mcp__codex_apps__hypd_ai_for_search_console_gsc_list_sites",
+      "mcp__codex_apps__hypd_ai_for_search_console_gsc_page_query_breakdown",
+      "mcp__codex_apps__hypd_ai_for_search_console_gsc_query_search_analytics"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Site owner, 90 inspections, sitemaps and performance read",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Google quota not reported; recent performance provisional",
+    "actual_result": "Site owner, 90 inspections, sitemaps and performance read",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Bing Webmaster Tools",
+    "actual_tools": [],
+    "authentication": "NOT_VERIFIED",
+    "input_schema": "UNAVAILABLE",
+    "output_schema": "UNAVAILABLE",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Browser redirected to public about page",
+    "write_capabilities": "UNKNOWN",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No authenticated property or inspection API available",
+    "actual_result": "Browser redirected to public about page",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "ChatSEO",
+    "actual_tools": [
+      "mcp__codex_apps__chatseo_list_sites"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "brightai.live listed, GSC linked",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Site metadata only; no write",
+    "actual_result": "brightai.live listed, GSC linked",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "OpenSEO",
+    "actual_tools": [
+      "mcp__codex_apps__openseo_list_projects"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "No brightai.live project returned",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No project created; research credits not spent",
+    "actual_result": "No brightai.live project returned",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "VibeSEO",
+    "actual_tools": [
+      "mcp__codex_apps__seo_keywords_by_vibeseo_list_projects"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "brightai.live project returned",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Project listing only",
+    "actual_result": "brightai.live project returned",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Ahrefs",
+    "actual_tools": [
+      "mcp__codex_apps__ahrefs_public_domain_rating_free"
+    ],
+    "authentication": "NOT_VERIFIED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Free endpoint advertised; not invoked",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No index inspection; quota and subscription unverified",
+    "actual_result": "Free endpoint advertised; not invoked",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Semrush",
+    "actual_tools": [
+      "mcp__codex_apps__semrush_projects_list"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Project returned; API units left 0",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No paid research invoked",
+    "actual_result": "Project returned; API units left 0",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Firecrawl",
+    "actual_tools": [
+      "mcp__codex_apps__firecrawl_firecrawl_credit_usage"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Current credit balance 1746",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No paid crawl invoked",
+    "actual_result": "Current credit balance 1746",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Playwright",
+    "actual_tools": [
+      "mcp__playwright__browser_navigate"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Bing public page opened; local Chrome smoke passed",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No authenticated Bing session",
+    "actual_result": "Bing public page opened; local Chrome smoke passed",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Browser MCP",
+    "actual_tools": [
+      "mcp__playwright__browser_navigate"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Playwright used for Bing public UI",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Read only",
+    "actual_result": "Playwright used for Bing public UI",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Cloudflare",
+    "actual_tools": [
+      "mcp__codex_apps__cloudflare_execute"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Active zone read via GET /zones",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No settings or WAF logs changed",
+    "actual_result": "Active zone read via GET /zones",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Render",
+    "actual_tools": [
+      "mcp__codex_apps__render_list_deploys"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "Live deploy c8ef8a89 and service read",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "Read only",
+    "actual_result": "Live deploy c8ef8a89 and service read",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Blogger",
+    "actual_tools": [],
+    "authentication": "NOT_DISCOVERED",
+    "input_schema": "UNAVAILABLE",
+    "output_schema": "UNAVAILABLE",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "No Blogger tool in available inventory",
+    "write_capabilities": "UNKNOWN",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No changes",
+    "actual_result": "No Blogger tool in available inventory",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  },
+  {
+    "tool": "Keyword and SERP",
+    "actual_tools": [
+      "mcp__codex_apps__seo_keywords_by_vibeseo_list_projects"
+    ],
+    "authentication": "CONNECTED",
+    "input_schema": "TOOL-SCHEMAS.json: exec tool declarations",
+    "output_schema": "TOOL-SCHEMAS.json: declared result or CallToolResult; unspecified fields remain provider-defined",
+    "properties": "See DISCOVERY-TOOL-RESULTS.json and ADDITIONAL-DISCOVERY-RESULTS.json",
+    "read_capabilities": "VibeSEO project listing only",
+    "write_capabilities": "Some providers expose write tools; not authorized here",
+    "quota": "UNKNOWN unless reported in discovery results",
+    "cost": "No purchase or paid operation authorized",
+    "restrictions": "No paid keyword or SERP requests",
+    "actual_result": "VibeSEO project listing only",
+    "evidence": "DISCOVERY-TOOL-RESULTS.json; ADDITIONAL-DISCOVERY-RESULTS.json"
+  }
+]

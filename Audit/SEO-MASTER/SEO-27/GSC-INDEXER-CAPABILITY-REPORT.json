@@ -1,0 +1,16 @@
+{
+  "tool": "gsc-indexer-mcp",
+  "authentication": "NOT_CONFIGURED",
+  "property_discovery": "gsc_list_sites returned not_configured",
+  "inspection": "gsc_check_status returned not_configured",
+  "quota": "gsc_quota returned empty local store; no account quota established",
+  "reporting": "gsc_performance declared, unavailable with current auth",
+  "sitemap_discovery": "gsc_list_sites does not fetch sitemaps; HYPD list_sitemaps used",
+  "sitemap_submission": "gsc_submit_sitemaps declared; not invoked",
+  "live_url_test": "Not provided by gsc_check_status; inspection reads indexed version",
+  "indexing_request": "gsc_request_indexing and gsc_start_indexing_job declared; not invoked or approved",
+  "google_indexing_api": "No eligible JobPosting or livestream identified in audited pages; UNSUPPORTED_FOR_STANDARD_PAGES",
+  "batch": "gsc_check_status accepts URL array; concurrency optional",
+  "fallback": "HYPD read-only Google inspection",
+  "policy": "https://developers.google.com/search/apis/indexing-api/v3/quickstart/"
+}

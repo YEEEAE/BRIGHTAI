@@ -1,0 +1,732 @@
+{
+  "status": "PARTIAL",
+  "counts": {
+    "PASS": 60,
+    "PARTIAL": 12,
+    "BLOCKED": 5,
+    "NOT_APPLICABLE": 1,
+    "NOT_RUN": 2
+  },
+  "criteria": [
+    {
+      "id": "S27-01",
+      "expected": "حفظ مواصفات التنفيذ كاملة.",
+      "actual": "Original attachment preserved byte-for-byte",
+      "status": "PASS",
+      "evidence": "EXECUTION-SPEC.md",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-02",
+      "expected": "حفظ معايير القبول الثمانين.",
+      "actual": "80 unique IDs extracted",
+      "status": "PASS",
+      "evidence": "ACCEPTANCE-SPEC.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-03",
+      "expected": "التحقق من سلامة المواصفات باستخدام SHA-256.",
+      "actual": "Both specification hashes verified",
+      "status": "PASS",
+      "evidence": "SPEC-INTEGRITY.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-04",
+      "expected": "اعتماد ترتيب SEO MASTER V3.",
+      "actual": "V3 sequence recorded",
+      "status": "PASS",
+      "evidence": "SEO-MASTER-V3-STATUS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-05",
+      "expected": "مراجعة أدلة SEO-26.",
+      "actual": "SEO-26 evidence reviewed across 60 checks",
+      "status": "PASS",
+      "evidence": "SEO26-RECOVERY-GATE.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-06",
+      "expected": "معالجة نواقص SEO-26 المحلية.",
+      "actual": "Missing local SEO-26 closure artifacts reconstructed as recovery evidence",
+      "status": "PARTIAL",
+      "evidence": "SEO26-RECOVERY-GATE.json",
+      "limitations": "Missing local SEO-26 closure artifacts reconstructed as recovery evidence",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-07",
+      "expected": "توثيق النواقص الخارجية السابقة.",
+      "actual": "Prior external limitations retained",
+      "status": "PASS",
+      "evidence": "EXTERNAL-BLOCKERS-REGISTER.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-08",
+      "expected": "اكتشاف أدوات MCP الفعلية.",
+      "actual": "Actual available tool declarations and read results recorded",
+      "status": "PASS",
+      "evidence": "MCP-CAPABILITY-MATRIX.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-09",
+      "expected": "اكتشاف وظائف gsc-indexer-mcp.",
+      "actual": "Indexer functions inspected and read probes attempted",
+      "status": "PASS",
+      "evidence": "GSC-INDEXER-CAPABILITY-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-10",
+      "expected": "التحقق من توافق استخدام الأداة مع سياسات Google.",
+      "actual": "Standard pages excluded from Google Indexing API",
+      "status": "PASS",
+      "evidence": "GSC-INDEXER-CAPABILITY-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-11",
+      "expected": "التحقق من Google property.",
+      "actual": "HYPD returned sc-domain property with siteOwner",
+      "status": "PASS",
+      "evidence": "GOOGLE-PROPERTY-REGISTER.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-12",
+      "expected": "التحقق من Bing property.",
+      "actual": "Bing public page available; authenticated property unverified",
+      "status": "BLOCKED",
+      "evidence": "BING-PROPERTY-REGISTER.json",
+      "limitations": "Bing public page available; authenticated property unverified",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-13",
+      "expected": "توثيق الصلاحيات والحصص.",
+      "actual": "Indexer quota unavailable; provider quota not exposed",
+      "status": "PARTIAL",
+      "evidence": "MCP-CAPABILITY-MATRIX.json",
+      "limitations": "Indexer quota unavailable; provider quota not exposed",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-14",
+      "expected": "حصر جميع المسارات المصدرية.",
+      "actual": "Source files and dynamic templates enumerated",
+      "status": "PASS",
+      "evidence": "SOURCE-ROUTE-REGISTER.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-15",
+      "expected": "حصر جميع المسارات المولدة.",
+      "actual": "Built HTML and registry reconciled with sitemap",
+      "status": "PASS",
+      "evidence": "MASTER-URL-INVENTORY.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-16",
+      "expected": "زحف الإنتاج.",
+      "actual": "90 public pages crawled over HTTPS",
+      "status": "PASS",
+      "evidence": "PUBLIC-CRAWL-EVIDENCE.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-17",
+      "expected": "حصر خرائط الموقع.",
+      "actual": "Index and child sitemap parsed",
+      "status": "PASS",
+      "evidence": "SITEMAP-SYNCHRONIZATION-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-18",
+      "expected": "حصر الروابط التاريخية.",
+      "actual": "Historical redirect inventory merged; not every historical alias recrawled",
+      "status": "PARTIAL",
+      "evidence": "MASTER-URL-INVENTORY.csv",
+      "limitations": "Historical redirect inventory merged; not every historical alias recrawled",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-19",
+      "expected": "تصنيف جميع الروابط.",
+      "actual": "All discovered URLs classified",
+      "status": "PASS",
+      "evidence": "URL-ELIGIBILITY-REGISTER.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-20",
+      "expected": "تحديد الصفحات العامة المؤهلة.",
+      "actual": "90 eligible canonical pages",
+      "status": "PASS",
+      "evidence": "MASTER-URL-INVENTORY.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-21",
+      "expected": "حماية المسارات الخاصة.",
+      "actual": "Private paths excluded and security smoke passed",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-22",
+      "expected": "مقارنة الإنتاج بالنسخة المحلية.",
+      "actual": "90 compared; contact has edge-transformed links and content fingerprint",
+      "status": "PARTIAL",
+      "evidence": "PRODUCTION-LOCAL-PARITY.csv",
+      "limitations": "90 compared; contact has edge-transformed links and content fingerprint",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-23",
+      "expected": "فحص Google ضمن الصلاحيات المتاحة.",
+      "actual": "90 Google inspections returned",
+      "status": "PASS",
+      "evidence": "GOOGLE-URL-INSPECTION-RAW.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-24",
+      "expected": "فحص Bing ضمن الصلاحيات المتاحة.",
+      "actual": "No authenticated Bing property or inspection access",
+      "status": "BLOCKED",
+      "evidence": "BING-PROPERTY-REGISTER.json",
+      "limitations": "No authenticated Bing property or inspection access",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-25",
+      "expected": "حفظ أدلة Google الخام.",
+      "actual": "Raw Google inspection results retained",
+      "status": "PASS",
+      "evidence": "GOOGLE-URL-INSPECTION-RAW.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-26",
+      "expected": "حفظ أدلة Bing الخام.",
+      "actual": "No Bing inspection results available",
+      "status": "BLOCKED",
+      "evidence": "BING-URL-INSPECTION-RAW.json",
+      "limitations": "No Bing inspection results available",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-27",
+      "expected": "حساب تغطية فحص Google.",
+      "actual": "Google inspection coverage 90/90",
+      "status": "PASS",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-28",
+      "expected": "حساب تغطية فحص Bing.",
+      "actual": "Bing inspection coverage 0/90 recorded as unavailable",
+      "status": "PASS",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-29",
+      "expected": "حساب فهرسة Google المؤكدة.",
+      "actual": "71/90 confirmed indexed by Google",
+      "status": "PASS",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-30",
+      "expected": "حساب فهرسة Bing المؤكدة.",
+      "actual": "Bing confirmed count is an evidence lower bound only",
+      "status": "PARTIAL",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "Bing confirmed count is an evidence lower bound only",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-31",
+      "expected": "حساب الفهرسة المشتركة.",
+      "actual": "No dual confirmations without Bing evidence",
+      "status": "PARTIAL",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "No dual confirmations without Bing evidence",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-32",
+      "expected": "فصل الحالات المجهولة.",
+      "actual": "Unknown separate from reported exclusions",
+      "status": "PASS",
+      "evidence": "GOOGLE-INDEXATION-MASTER.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-33",
+      "expected": "تحليل اختلافات المحركين.",
+      "actual": "Engine differences cannot be established without Bing",
+      "status": "BLOCKED",
+      "evidence": "DUAL-ENGINE-INDEXATION-MATRIX.csv",
+      "limitations": "Engine differences cannot be established without Bing",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-34",
+      "expected": "تشخيص أسباب الاستبعاد.",
+      "actual": "Google reported reasons recorded; Bing causes unknown",
+      "status": "PARTIAL",
+      "evidence": "ROOT-CAUSE-ANALYSIS.csv",
+      "limitations": "Google reported reasons recorded; Bing causes unknown",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-35",
+      "expected": "معالجة أخطاء canonical المثبتة.",
+      "actual": "No confirmed current Google canonical mismatch",
+      "status": "NOT_APPLICABLE",
+      "evidence": "CANONICAL-MISMATCH-REGISTER.json",
+      "limitations": "No confirmed current Google canonical mismatch",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-36",
+      "expected": "معالجة أخطاء Sitemap.",
+      "actual": "90/90 live sitemap coverage",
+      "status": "PASS",
+      "evidence": "SITEMAP-SYNCHRONIZATION-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-37",
+      "expected": "مراجعة lastmod.",
+      "actual": "No fabricated lastmod dates added",
+      "status": "PASS",
+      "evidence": "SITEMAP-SYNCHRONIZATION-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-38",
+      "expected": "التحقق من robots.txt.",
+      "actual": "Live robots and public path rules reviewed",
+      "status": "PASS",
+      "evidence": "CRAWL-ACCESSIBILITY-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-39",
+      "expected": "التحقق من Meta robots.",
+      "actual": "Meta robots compared across eligible pages",
+      "status": "PASS",
+      "evidence": "PRODUCTION-LOCAL-PARITY.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-40",
+      "expected": "التحقق من X-Robots-Tag.",
+      "actual": "X-Robots-Tag recorded for live responses",
+      "status": "PASS",
+      "evidence": "PRODUCTION-LOCAL-PARITY.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-41",
+      "expected": "تشخيص أخطاء HTTP.",
+      "actual": "Public HTTP status recorded for 90 pages",
+      "status": "PASS",
+      "evidence": "CRAWL-ACCESSIBILITY-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-42",
+      "expected": "مراجعة تحديات الزحف.",
+      "actual": "No challenges observed in audit crawl; verified crawler logs unavailable",
+      "status": "PARTIAL",
+      "evidence": "CRAWL-ACCESSIBILITY-REPORT.json",
+      "limitations": "No challenges observed in audit crawl; verified crawler logs unavailable",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-43",
+      "expected": "مراجعة SSR.",
+      "actual": "SSR content fingerprints collected",
+      "status": "PASS",
+      "evidence": "PUBLIC-CRAWL-EVIDENCE.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-44",
+      "expected": "مراجعة البنية الحالية لـ IndexNow.",
+      "actual": "Existing ownership file and readiness script reviewed",
+      "status": "PASS",
+      "evidence": "INDEXNOW-ARCHITECTURE-AUDIT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-45",
+      "expected": "استخدام indexnow_validate.",
+      "actual": "Actual indexnow_validate invoked for 90 URLs",
+      "status": "PASS",
+      "evidence": "INDEXNOW-VALIDATION-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-46",
+      "expected": "استخدام indexnow_check_ownership.",
+      "actual": "Ownership tool blocked by missing local configuration; public file verified independently",
+      "status": "PARTIAL",
+      "evidence": "INDEXNOW-OWNERSHIP-STATUS.json",
+      "limitations": "Ownership tool blocked by missing local configuration; public file verified independently",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-47",
+      "expected": "التحقق من نطاق صلاحية المفتاح.",
+      "actual": "Public root key scope covers candidate",
+      "status": "PASS",
+      "evidence": "INDEXNOW-OWNERSHIP-STATUS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-48",
+      "expected": "إعداد قائمة الإرسال.",
+      "actual": "One changed public URL in dry-run queue",
+      "status": "PASS",
+      "evidence": "INDEXNOW-SUBMISSION-QUEUE.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-49",
+      "expected": "إثبات تغير الروابط المرشحة.",
+      "actual": "Candidate compared against prior public crawl and current deployment",
+      "status": "PASS",
+      "evidence": "DEPLOYMENT-CHANGE-MANIFEST.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-50",
+      "expected": "منع إرسال الروابط المحلية غير المنشورة.",
+      "actual": "Unpublished URLs blocked in tests",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-51",
+      "expected": "منع إرسال الروابط الخاصة.",
+      "actual": "Private URL exclusions tested",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-52",
+      "expected": "منع الإرسال المكرر غير المبرر.",
+      "actual": "Deduplication tested; unverified history blocks submission",
+      "status": "PASS",
+      "evidence": "INDEXNOW-DRY-RUN-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-53",
+      "expected": "تطبيق بوابة موافقة المالك.",
+      "actual": "Approval digest gate tested; submission disabled",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-54",
+      "expected": "تنفيذ الإرسال المعتمد فقط عند توفر الموافقة.",
+      "actual": "No independent owner approval received",
+      "status": "NOT_RUN",
+      "evidence": "INDEXNOW-APPROVAL-REGISTER.json",
+      "limitations": "No independent owner approval received",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-55",
+      "expected": "توثيق الاستجابات الفعلية عند الإرسال.",
+      "actual": "No external submission response exists",
+      "status": "NOT_RUN",
+      "evidence": "INDEXNOW-SUBMISSION-RESULTS.json",
+      "limitations": "No external submission response exists",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-56",
+      "expected": "فصل نجاح الإشعار عن نجاح الفهرسة.",
+      "actual": "Notification and indexation states kept separate",
+      "status": "PASS",
+      "evidence": "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-57",
+      "expected": "إعداد Google reindex queue.",
+      "actual": "19 Google results queued for manual review",
+      "status": "PASS",
+      "evidence": "GOOGLE-REINDEX-REQUEST-QUEUE.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-58",
+      "expected": "منع الاستخدام غير المؤهل لـ Google Indexing API.",
+      "actual": "No unsupported Google Indexing API submission",
+      "status": "PASS",
+      "evidence": "GSC-INDEXER-CAPABILITY-REPORT.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-59",
+      "expected": "تنفيذ Content fingerprinting محليًا.",
+      "actual": "Semantic fingerprint manifest generated",
+      "status": "PASS",
+      "evidence": "CONTENT-FINGERPRINT-MANIFEST.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-60",
+      "expected": "تنفيذ Change detection محليًا.",
+      "actual": "New, updated and removed URL detection tested",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-61",
+      "expected": "تنفيذ Deduplication وIdempotency.",
+      "actual": "Receipt deduplication and idempotency tested",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-62",
+      "expected": "تنفيذ Dry-run mode.",
+      "actual": "Dry-run does not call transport",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-63",
+      "expected": "تنفيذ Retry policy.",
+      "actual": "Bounded retry and rate limit tested",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-64",
+      "expected": "ربط الإشعارات بالنشر الفعلي.",
+      "actual": "Live canonical, status and content hash required",
+      "status": "PASS",
+      "evidence": "INDEXNOW-DRY-RUN-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-65",
+      "expected": "التحقق من المنتجات الخمسة.",
+      "actual": "Five product pages checked in Google; Bing unknown",
+      "status": "PARTIAL",
+      "evidence": "PRODUCT-INDEXATION-MATRIX.csv",
+      "limitations": "Five product pages checked in Google; Bing unknown",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-66",
+      "expected": "التحقق من القطاعات والحلول.",
+      "actual": "Sector pages checked in Google; Bing unknown",
+      "status": "PARTIAL",
+      "evidence": "SECTOR-INDEXATION-MATRIX.csv",
+      "limitations": "Sector pages checked in Google; Bing unknown",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-67",
+      "expected": "التحقق من الوثائق والموارد.",
+      "actual": "Documentation and resources checked in Google; Bing unknown",
+      "status": "PARTIAL",
+      "evidence": "DOCUMENT-RESOURCE-INDEXATION.csv",
+      "limitations": "Documentation and resources checked in Google; Bing unknown",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-68",
+      "expected": "معالجة الصفحات المعزولة المؤهلة.",
+      "actual": "No eligible orphan in local link graph",
+      "status": "PASS",
+      "evidence": "ORPHAN-PAGE-REGISTER.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-69",
+      "expected": "حماية الكلمات السابقة والمقال المرجعي.",
+      "actual": "29 protected keywords retained; protected article unchanged",
+      "status": "PASS",
+      "evidence": "RANKING-PROTECTION.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-70",
+      "expected": "استخراج بيانات Google السعودية.",
+      "actual": "Saudi performance separately retrieved for six windows",
+      "status": "PASS",
+      "evidence": "GOOGLE-SA-Baseline.csv",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-71",
+      "expected": "استخراج بيانات Bing السعودية عند توفرها.",
+      "actual": "Bing Saudi performance requires authenticated access",
+      "status": "BLOCKED",
+      "evidence": "BING-SA-Baseline.csv",
+      "limitations": "Bing Saudi performance requires authenticated access",
+      "next_action": "Resolve stated limitation with owner where required"
+    },
+    {
+      "id": "S27-72",
+      "expected": "تنفيذ الإصلاحات المحلية المثبتة.",
+      "actual": "Local IndexNow planning and safety checks implemented",
+      "status": "PASS",
+      "evidence": "INDEXNOW-AUTOMATION-DESIGN.md",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-73",
+      "expected": "نجاح Production build وTypecheck.",
+      "actual": "Build and typecheck exit zero",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-74",
+      "expected": "نجاح SEO وLink وResource regressions.",
+      "actual": "SEO, link and resource regressions exit zero",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-75",
+      "expected": "نجاح اختبارات IndexNow المحلية.",
+      "actual": "IndexNow readiness and planning tests pass",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-76",
+      "expected": "سلامة الأداء والأمان والخصوصية.",
+      "actual": "Local performance budget, security and accessibility smoke pass",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-77",
+      "expected": "اكتمال التقرير التفاعلي.",
+      "actual": "Standalone interactive Arabic dashboard generated and browser tested",
+      "status": "PASS",
+      "evidence": "SEO-27-INTERACTIVE-REPORT.html",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-78",
+      "expected": "سلامة الأدلة والمجاميع وسجل الصلاحيات.",
+      "actual": "Evidence hashes, counts and mutation record generated",
+      "status": "PASS",
+      "evidence": "EVIDENCE-INDEX.json",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-79",
+      "expected": "إعداد خطة إعادة الفحص بعد النشر والإرسال.",
+      "actual": "Day 1–90 reinspection schedule prepared",
+      "status": "PASS",
+      "evidence": "POST-SUBMISSION-REINSPECTION-PLAN.md",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    },
+    {
+      "id": "S27-80",
+      "expected": "إعداد تسليم SEO-28.",
+      "actual": "SEO-28 handoff prepared without starting next stage",
+      "status": "PASS",
+      "evidence": "SEO-28-EXECUTION-HANDOFF.md",
+      "limitations": "Scope limited to recorded evidence",
+      "next_action": "Monitor on change"
+    }
+  ]
+}

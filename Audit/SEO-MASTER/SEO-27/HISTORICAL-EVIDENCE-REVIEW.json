@@ -1,0 +1,1156 @@
+{
+  "scope": "Read-only historical evidence scan; current measurements are in SEO-27",
+  "seo23_acceptance_counts": {
+    "PASS": 42,
+    "PARTIAL": 34,
+    "BLOCKED": 2,
+    "FAIL": 1,
+    "NOT_RUN": 1
+  },
+  "seo26_historical": {
+    "eligible": 90,
+    "inspections": 90,
+    "indexed": 71,
+    "regression_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "missing_seo26": [
+    "SEO-26-EXECUTIVE-SUMMARY.md",
+    "SEO-26-ACCEPTANCE.json",
+    "SEO-27-EXECUTION-HANDOFF.md"
+  ],
+  "files": [
+    {
+      "path": "SEO-23/ACTUAL-SNIPPET-REGISTER.csv",
+      "bytes": 46414,
+      "sha256": "700a9375930e7e0fc0332ff7d92e3fc403e0878b88047270859b456860513949",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/BING-INDEXATION-PREFLIGHT.csv",
+      "bytes": 7429,
+      "sha256": "5cb1a9630f61c9354820b6626a334295d21c642217a19fa709404ddaae8a6cac",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/BLOGGER-PROPOSED-CHANGESET.json",
+      "bytes": 23862,
+      "sha256": "200d771ddb57398e3f7f1e491a1be7f3de139ba5963785c7ea9a906bf3efc16b",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/BUYER-QUESTION-REVIEW.csv",
+      "bytes": 39110,
+      "sha256": "0bf054e52e045ee264a9e3d874cc27c60b7aba76a7fb396da2b0708f20817d5e",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/CANNIBALIZATION-EVIDENCE.csv",
+      "bytes": 2634,
+      "sha256": "1466de273fc598ec7d2395b4185c7e899ac4bfd52c84651a6236ee4daebb9ca8",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/CHANGED-FILES.md",
+      "bytes": 503,
+      "sha256": "daa7f440d33d56b290c35e79f225d81f0193ef7a22cb270a1b51ae26215d7f36",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/CTR-CONFIDENCE-REGISTER.csv",
+      "bytes": 11418,
+      "sha256": "0dea88f72b8c1571387133c4915101fddab4a541712147eadbb7c575bc69296b",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/CTR-EXPERIMENT-REGISTER.csv",
+      "bytes": 1555,
+      "sha256": "d2ec81fa42edf06b092503b2a617e751a91f6443ae47950119e6f8918a82671c",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/CTR-OPPORTUNITY-DEDUPLICATION.json",
+      "bytes": 448,
+      "sha256": "c27506a9cbeac9ca1258a220d47a3d7645800ac7984a922ae648b34694ca522a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/CTR-OPPORTUNITY-REGISTER.csv",
+      "bytes": 24987,
+      "sha256": "7781a153c69c86e4cbd430998efff8773eab9460aa493ff588e65ce40df99963",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/EXTERNAL-AEO-CARRYOVER.json",
+      "bytes": 1857,
+      "sha256": "abece85ffa4207c5a4b69c1bdfd6d2704d3c867631da5946d5e6e979a9bbbb13",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/EXTERNAL-BLOCKERS-REGISTER.json",
+      "bytes": 839,
+      "sha256": "47afd05805820f49de6dac86a658b74c8640b3f334e07951d26bc93476afa6a4",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/GOOGLE-INDEXATION-PREFLIGHT.csv",
+      "bytes": 29811,
+      "sha256": "b8859fdd5cecdaec7407e2016fce5f7489ff415d4c02f4a87b45324b475fe6a6",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/GSC-GLOBAL-BASELINE.csv",
+      "bytes": 542,
+      "sha256": "4df38ba662be1c6bc0036e8de7262aeb57f36d721030b94c9e5aecca11a7b46f",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/GSC-PERIOD-RECONCILIATION.json",
+      "bytes": 833,
+      "sha256": "f36f4227401793658f4e3f55e1202e1f637fcf30128343ef01568fd32d68a37a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/GSC-SA-Baseline.csv",
+      "bytes": 543,
+      "sha256": "67a88ca04fb34dec93defbb2cd123540a7baff747a21520c6ea547aefa944be1",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/HISTORICAL-CTR-REVIEW.csv",
+      "bytes": 94572,
+      "sha256": "58e2ed9cac5428b7dedecf75fe0be54d9e1063fd8fc3aa1b9fd1cd2fcdc63f75",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/INDEXNOW-STATUS.json",
+      "bytes": 373,
+      "sha256": "a3e998d65b74df148cc8c9c1c021abe7f47701e635c9d8b70fe3f85e462f0bca",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/INTERNAL-LINK-CHANGES.csv",
+      "bytes": 384,
+      "sha256": "2d15c57c692d606099e93f40d1fc1d2b320ffeca4dbbf59470ab6e8f1c2ffb01",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/INTERNAL-LINK-GRAPH.json",
+      "bytes": 593048,
+      "sha256": "f655b4d1330f3bf0efa080a77733a620cfe26311a222e87a23b96ef4d214d762",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/LOCAL-BLOCKERS-REGISTER.json",
+      "bytes": 399,
+      "sha256": "f86924684c90bc029f428929129f3d5edc1212eb61bc8f8466f01a7f44ee0203",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/MASTER-PUBLIC-URL-INVENTORY.csv",
+      "bytes": 81672,
+      "sha256": "8c5b5602549da6e1d4f9ccbad1a88d02a8346a95cb09f9d5bfbdf21c94b4cf39",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/METADATA-BEFORE-AFTER.csv",
+      "bytes": 8082,
+      "sha256": "04f3de258cf63cf8e9ba9145a9221c580769710ec9cd4bd0f632840fc1ca90f7",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/METADATA-CHANGESET.json",
+      "bytes": 11051,
+      "sha256": "81d2293b5f50c05c2f3090aabc02fd43015eeeed66c422000062a257f7f38188",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/MUTATION-AUDIT.json",
+      "bytes": 607,
+      "sha256": "57e63100d6f350e700c0c81b6b7f62e5f16ec75ba8e10a25bd5b48cdf32f2d1f",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/OWNER-ACTION-REQUEST.md",
+      "bytes": 754,
+      "sha256": "79550b8973731a69be14ae28129b0a3fbfadcc869030fa89a4bc46a1f7bfccab",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/PAGE-QUERY-OWNERSHIP.csv",
+      "bytes": 9396,
+      "sha256": "fd2653e3264a5d20a096171baaa6b4b651c94dec90a6f257e4227fef8b115774",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/PERFORMANCE-BEFORE-AFTER.json",
+      "bytes": 214,
+      "sha256": "f55850ac552eac06a5234ddae00a77c63757e6cee18d0b2c7c8bdfe0b41732a8",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "bytes": 1010,
+      "sha256": "d410842f436999425ad3a80d2ec08b6f92892bcd02a94f051ac5eff0a2fc3272",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/PRIORITY-RANKING-OPPORTUNITIES.csv",
+      "bytes": 1104,
+      "sha256": "dbd43be411d3eff6ab91c296804c59619d1e7bd4a3e94a6a70964c98fb5a399f",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/PRODUCT-CTR-MATRIX.csv",
+      "bytes": 8413,
+      "sha256": "b4a5ba8fefe8bcb2e0b058d9f770101d656dfb4c88141394d707c6eb3bfe483f",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/PRODUCTION-FINGERPRINT.json",
+      "bytes": 850,
+      "sha256": "baa7fb4dedace668fac870db7ee776e2844b01ce6d0c8469532367ce15884f8f",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/PRODUCTION-LOCAL-PARITY.csv",
+      "bytes": 12568,
+      "sha256": "b2bc3bdf00b5c75fe591a531974d3654d0375dc721396d54ba7dc38922cb341e",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/PROTECTED-PAGE-REGRESSION.json",
+      "bytes": 4015,
+      "sha256": "82e5466935167cb7f13e2429437667480e2f8966007f4f482d5310d618146cbd",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/PROTECTED-QUERY-REGISTER.json",
+      "bytes": 24583,
+      "sha256": "9d0b43f8cb26c7d1f176a165532aeccff4bef13792aef49ff4b1cb3570226d0e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/REC-LOCAL-REVIEW.json",
+      "bytes": 8741,
+      "sha256": "03df1dd03c3452796124d9df7fa7e05b24e289d335a23a242c597f5abf58f35e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/REGRESSION-TEST-RESULTS.json",
+      "bytes": 2694,
+      "sha256": "f8833ba8a257d8e72a7e48c6dbfdbaaaad8b481cc16515e6090444b03db151fe",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/SAUDI-KEYWORD-INTELLIGENCE.csv",
+      "bytes": 5751,
+      "sha256": "c04da786d88321da8c5ea2de723c3ab3352dbc58ff3bf1d014ee54c0c0bb9f9b",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/SAUDI-SERP-OBSERVATIONS.csv",
+      "bytes": 111686,
+      "sha256": "f5384a994adb7326eac5a8d7383b5f8370b9f9fa812afec16357a7d06fe69dab",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/SEARCH-OWNERSHIP-PERIODS.csv",
+      "bytes": 6860,
+      "sha256": "ceb6bab1a2f23b1a95dbe89d85ac75b3c8d574ab6d8642334d3a002c36750537",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/SECTOR-CTR-MATRIX.csv",
+      "bytes": 6900,
+      "sha256": "117aa76c05a3a2b7650537665358d139d28451d865becaa9168ac2f66bf6c88a",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/SEO-23-ACCEPTANCE.json",
+      "bytes": 22948,
+      "sha256": "de8269c4978686918ac2b71f3f56e64db3359ee6dd159e4729f3b84fd6c47731",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/SEO-23-EXECUTIVE-SUMMARY.md",
+      "bytes": 1487,
+      "sha256": "b25f812843f8996808cfe3dacfb4d29e4ebdc57eba6534596c657d626f9e2b47",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/SEO-23-INTERACTIVE-REPORT.html",
+      "bytes": 273039,
+      "sha256": "8132a4d520288729850ab1baea3acf8776aad1ad0bfaf0dc7ffc3f568f06ba8c",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/SEO-23-MASTER-REPORT.md",
+      "bytes": 2320,
+      "sha256": "0497598d01d67afb86e38da8490089bbf055178d9a78c940687dec4363d7baa5",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/SEO-24-EXECUTION-HANDOFF.md",
+      "bytes": 413,
+      "sha256": "93ca38d02cadc2c69e38ee24b90bb37f873c2fc84496b64803d49600a148bcc5",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/SEO-MASTER-V2-ROADMAP.md",
+      "bytes": 2277,
+      "sha256": "4748194bbe38bced1f97c0be1b4d5f2f2495f5dd5baa1d6f2daa9dcac150a2cf",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/SEO-MASTER-V2-TARGETS.json",
+      "bytes": 1939,
+      "sha256": "ffca4b06c54e6be585b00d7728ae25ab1e3084d1f8a8783f282a7d7bf835b997",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/SEO22-PREFLIGHT-CLOSURE.json",
+      "bytes": 11921,
+      "sha256": "a17739e5e9ceb6402a2882bcee75bf0dce746b6196adcf165612495426a97632",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/SEO23-BASELINE-FREEZE.json",
+      "bytes": 1090,
+      "sha256": "442584bfff6af16592ea4d80b60e2e024065be727e503a63fdb6126f2a8eec87",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/SITEWIDE-METADATA-AUDIT.csv",
+      "bytes": 94742,
+      "sha256": "c98df9ef4ed803fa5a958441c1498ec4324f95f7edba11a0203bbd681adc6956",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/STRUCTURED-DATA-VALIDATION.json",
+      "bytes": 607,
+      "sha256": "5e6217464467a560ddf7ea481942c2c3c35dc5663fffeac5af323646660f2b6d",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/TOOL-CAPABILITY-REGISTER.json",
+      "bytes": 1583,
+      "sha256": "018986c1fa6121f2ce02fa82adc0e8a1b5f3bb3626586032db62af5e49528d82",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/ZERO-VISIBILITY-DIAGNOSTICS.csv",
+      "bytes": 9246,
+      "sha256": "4c150d93f867a33a89206f3ddad5bc8cbce2897f16e91ac817beca90bf62b811",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-23/analysis.py",
+      "bytes": 62713,
+      "sha256": "bcf61a4c5939d2503d68c95f7ddc41e647cca6238bcbd14c71a51ee289e0f8f0",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/crawl.py",
+      "bytes": 5660,
+      "sha256": "20e4a78771d71e9d36a9012b80f77c05fe094dab0ec09145c1a624eb5cfc283a",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/dashboard-test.mjs",
+      "bytes": 1885,
+      "sha256": "4f75aa2c27ad646aa8aa5acda868212e40714877ac538157525607a21bed259f",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-after-first-fix.log",
+      "bytes": 878894,
+      "sha256": "16629eaa1f2377b781b76ff4a2b54bceb8c362c313e7b5339fc78df5fc7db751",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-before-fix.log",
+      "bytes": 891260,
+      "sha256": "1c3cc2548bf6955435da98ea59f28ce0ef7aa645469f3e1ffe49ff4eba40e993",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-second-fix.log",
+      "bytes": 878894,
+      "sha256": "16629eaa1f2377b781b76ff4a2b54bceb8c362c313e7b5339fc78df5fc7db751",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-target-1.log",
+      "bytes": 39841,
+      "sha256": "7b05571117a772c509823cf8bae58ec58d33534fb8948984eb040ff2ac244593",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-target-2.log",
+      "bytes": 40713,
+      "sha256": "f7e6901e1bac3d23d24476ff094a59276a15ebadf79684a25fa94e7c0d981aae",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/accessibility-target-3.log",
+      "bytes": 38406,
+      "sha256": "1f3eb41374c23e898ec3170e7c29e1eae2d240f055532c20c396dc6f2dbe1b16",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/blogger-public-feed.json",
+      "bytes": 1183128,
+      "sha256": "680f6832a1e5521a1baa332bd28940ae1ad41070c8d4831cadc12f4505bfc3ff",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/dashboard-validation.json",
+      "bytes": 202,
+      "sha256": "696e45447d6283ec3472b37004d800bc691abdbaa1a1a41d2119b3eb1e3f5524",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/google-inspections.json",
+      "bytes": 121222,
+      "sha256": "1e0587c04d57094381080fa295a3f6293901e57797d7817bef2274439ec30758",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/gsc-dimensions.json",
+      "bytes": 118346,
+      "sha256": "b9d551cb355496ddae63179b133e5ef46dd6b71fdaf57fd9544febe90406e91a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/gsc-ownership-periods.json",
+      "bytes": 17593,
+      "sha256": "8f1938c3a52a4e39a1f98755deaacf5a876140dab6b3244784ea11b45ce9d03e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/gsc-page-queries.json",
+      "bytes": 267746,
+      "sha256": "72aeef2fe7d14b1ff3b952719cfee1fe292ff9ee11b1435cf0bf9f9b6d0ddfe5",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/gsc-totals.json",
+      "bytes": 16527,
+      "sha256": "f062fbf220af253b99be43f7788ade2b89c085b83939ca3b1bed4ae64300f4d7",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/indexnow-readonly.json",
+      "bytes": 210,
+      "sha256": "8a38a288700e0f73a9746a08b0df8d100aa2071fee9db156926d8003dbe29d18",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/pdpl-keyboard-validation.json",
+      "bytes": 95,
+      "sha256": "b2dc538964a966d8af09a5a55d608be73530b8eb43257e239c8eb968b50f58a8",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/production-crawl.json",
+      "bytes": 409809,
+      "sha256": "02a739f0f08658d47af5200b6712da9f874eacc2eae741c5e7074e03a90b0d85",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/production-robots.txt",
+      "bytes": 1267,
+      "sha256": "0679ea94ecfcda7b3e23bf518b8f4de6f042fb8db1d341e37fe4f327b566eaac",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/production-sitemap-index.xml",
+      "bytes": 184,
+      "sha256": "4aa4d864ca302cf873bb50e54d79f5dc5cb322ca39a110b9552f844865bdeb3f",
+      "check": "XML_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/production-sitemap.xml",
+      "bytes": 6649,
+      "sha256": "be5127544eb9b3840ee7a80095545e4a63afb57c01a7209714f7eb86331535db",
+      "check": "XML_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/regression/01.log",
+      "bytes": 7063,
+      "sha256": "678c279dce822ccb93f380cfa58987cd212104d00b9c212a53a8a4931151629a",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/02.log",
+      "bytes": 9404,
+      "sha256": "d06bd955706470d2cce7533ce108a99c5137fe3cb68678720e702fb1ca388bc6",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/03.log",
+      "bytes": 23836,
+      "sha256": "d83928ee9b8da6d99007b79e2187d0215055397840fb88850e21692df939e19d",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/04.log",
+      "bytes": 4367,
+      "sha256": "b4b64d448e444713d3511513906bbb2e8587c4712d485772b111cfbdac6e343b",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/05.log",
+      "bytes": 2342,
+      "sha256": "d130072ccec3473dfc0a475c43beb2bbde6e53e8e2cf91f37fdcb26528d059f9",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/06.log",
+      "bytes": 7370,
+      "sha256": "9ad3fb5f802f9449afaa1bbfd860180aa985497e2452d957b5eb75c7900019cf",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/07.log",
+      "bytes": 134,
+      "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/08.log",
+      "bytes": 358,
+      "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/09.log",
+      "bytes": 42,
+      "sha256": "6be52df05f4f52e67e2e8ae81ebd2a90a217a8a3871cd9fc5ab6578fa55866bd",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/10.log",
+      "bytes": 68,
+      "sha256": "c7d2bdd5133657eab0ae2931067ff810d7232eaebec4daaad9327c91fecc8533",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/11.log",
+      "bytes": 829,
+      "sha256": "75303ea9555f561d89c1bfa55470a3a63c830bf4767dae037cb98c0ea24010d8",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression/12.log",
+      "bytes": 841886,
+      "sha256": "4ed136ea000cddc3016deaaa48d57c93c8f23bc7282084081c31cb6c0f452bfb",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-before-a11y-fix.json",
+      "bytes": 2694,
+      "sha256": "e8fd437a7050ebc5f37b6c1631e109b488e5cde30fbc8c100c2fb17af5356e83",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/01.log",
+      "bytes": 7059,
+      "sha256": "b169ebf648f428d2d7456299ad41c5254ed23d5f093dd6018d4fb7e305911abb",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/02.log",
+      "bytes": 9404,
+      "sha256": "3e31c7b6c964f0e346ec43176ba8210401db98a4f3e00bb1a930746f7424e4e0",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/03.log",
+      "bytes": 25395,
+      "sha256": "b4722cc0d1bfbd1fa1700fb9b59b4b8150898fd99c17f400b84483cf6d97d5b9",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/04.log",
+      "bytes": 4368,
+      "sha256": "e3c9a46b93f047bff9de0d74d8460891fe56c5b28462ce03bf7d3e6ad7ec5616",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/05.log",
+      "bytes": 2344,
+      "sha256": "254a331e567a70d367320c20b9794dad249ade5e0bbfc4a4b91f27133e261d7f",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/06.log",
+      "bytes": 7734,
+      "sha256": "40b898c3341b2e185492e548bd6821aa65480eb1982ecb12690f562b38296b77",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/07.log",
+      "bytes": 134,
+      "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/08.log",
+      "bytes": 569,
+      "sha256": "f64d69b61f88db0bc34a8f00ce0e9f8da1f5974846bbbf38c81922cffd3ce754",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/09.log",
+      "bytes": 42,
+      "sha256": "6be52df05f4f52e67e2e8ae81ebd2a90a217a8a3871cd9fc5ab6578fa55866bd",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/10.log",
+      "bytes": 68,
+      "sha256": "c7d2bdd5133657eab0ae2931067ff810d7232eaebec4daaad9327c91fecc8533",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/11.log",
+      "bytes": 829,
+      "sha256": "29198ab14d30f84cb9137a6c792360f347078e70def4edd33b1a3832b8cae867",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/12.log",
+      "bytes": 640,
+      "sha256": "b5c616411ad5405b6dfce92e1974c2b1e2abd0d0602691a8d70fdc3f2321549e",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-23/evidence/regression-sandbox/results.json",
+      "bytes": 2694,
+      "sha256": "76a50bfd8df9952d48c1ef922b822b09eabba21098e4b0bc0df6627834d11fae",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/serp-observations.json",
+      "bytes": 355709,
+      "sha256": "9e0eb282948946361bc618ce5519d5cf3109d98eabf60ae1896cc3bd2cd2b0f1",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/summary.json",
+      "bytes": 899,
+      "sha256": "66583b8d67024ac49137644039ea46cbd5fcf441279b12f43a8a825050b8e29b",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/evidence/web-search.json",
+      "bytes": 101416,
+      "sha256": "8210ba98d670a360ec63d9a90610141ee40c06965e48ef913121f00bef322c72",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-23/regression.py",
+      "bytes": 1845,
+      "sha256": "8f83ff7615fca521e17d1bfaff24103cda07bd8027a8659fc8a5564426b2d298",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/BASELINE-FREEZE.json",
+      "bytes": 997,
+      "sha256": "3c939d2759211acd2417fcda9a6e6b4f61d8b88b647156169c3a619785386f93",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/CANONICAL-MISMATCH-REGISTER.csv",
+      "bytes": 29,
+      "sha256": "6eb2344691323156663062911f9765475cea65059cb7a87783aafcd286af6181",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/CONTENT-INDEXABILITY-AUDIT.csv",
+      "bytes": 33452,
+      "sha256": "4b0b7e8c4ca8959736af5375a65b1f22ec209a9eca37aae4c44c7889259734dd",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/CRAWL-ACCESSIBILITY-REPORT.json",
+      "bytes": 370,
+      "sha256": "0cde88747952f9621bb8246939fe388f28d3545021c85be170be166128be55bc",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/DUPLICATE-URL-REGISTER.csv",
+      "bytes": 60093,
+      "sha256": "3e394844553d33f42715f9502dfceaa16507ee1e1234e9719b85a521b3d568fb",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/EXECUTION-SPEC.md",
+      "bytes": 26065,
+      "sha256": "bc67fa3cf99ae4b8561f1e0eaef7e28038ed1ea95bdf64bb6c19300272e21746",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/FINAL-URL-STATUS.csv",
+      "bytes": 16397,
+      "sha256": "438520b3a7e1e29095156383d0177ede598ddad1cb26faa313a7b04ff23f23d1",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/GOOGLE-INDEXATION-MASTER.csv",
+      "bytes": 53307,
+      "sha256": "28aece12331d6a55c5377ff7b6e06acb0ae0c8877c447ce3c186854c3dbf0764",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/GOOGLE-INDEXATION-SCORECARD.json",
+      "bytes": 1245,
+      "sha256": "69c336304214ec5349a93dacb8cc4f51e2b94d1a87936c41aba4cb4830f81180",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/GOOGLE-PROPERTY-REGISTER.json",
+      "bytes": 1501,
+      "sha256": "1590320896245d8855f5ef06191af968d55d371015883acd9256d0da66340e62",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/GOOGLE-REINDEX-REQUEST-QUEUE.csv",
+      "bytes": 3320,
+      "sha256": "24ac6f57bb8fe4fc28fee3e9590861cc09a7834260e8f5b308fc38926f29e94d",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/GOOGLE-URL-INSPECTION-RAW.json",
+      "bytes": 125716,
+      "sha256": "83a88cc7dd7b5b353d437845203e9361937224b29da625f25cc1e93e407ea1e0",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/GSC-BASELINE.csv",
+      "bytes": 87106,
+      "sha256": "5058540212c9cf62febe36ce63cdd833f90f3256c1e0c8955e986c2e25f61cb5",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/INDEXATION-EXCLUSION-REGISTER.csv",
+      "bytes": 6770,
+      "sha256": "897c9064a212fa7093e29fffff282cd48c89fdffe45840c4ae234d6a033f66ea",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/INDEXATION-RECOVERY-REGISTER.csv",
+      "bytes": 6770,
+      "sha256": "897c9064a212fa7093e29fffff282cd48c89fdffe45840c4ae234d6a033f66ea",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/INDEXNOW-OWNERSHIP-STATUS.json",
+      "bytes": 256,
+      "sha256": "908936b53320aad5829d45283d80a84431d358293e423c826031054b26bd27a3",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/INDEXNOW-PROPOSED-SUBMISSION.csv",
+      "bytes": 654,
+      "sha256": "6804f66e4dcb255a586c81bf1e0864621463b14ed67f09062aa77a654a7ec55b",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/INDEXNOW-VALIDATION-RESULTS.json",
+      "bytes": 249,
+      "sha256": "8febc2c9f77129ea9288e29961548f5b4903a8c50273f95794da2244259973b8",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/INTERNAL-LINK-GRAPH.json",
+      "bytes": 506434,
+      "sha256": "fc13698ac122b4c76cbb32a0a0e2a9aebd37c97e26d154e9b181e99b229b1686",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/MASTER-URL-INVENTORY.csv",
+      "bytes": 73447,
+      "sha256": "3d6bda3ecb0828201a168d9a9729c7785bc028aaabe5ce8f41ec29155140523c",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/ORPHAN-PAGE-REGISTER.csv",
+      "bytes": 18,
+      "sha256": "2d2ca553ec7b7f83075888d6da5312a138b6259aa9099f2d56b3368f7b9232c0",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/PRODUCT-INDEXATION-MATRIX.csv",
+      "bytes": 1513,
+      "sha256": "2a0eea6838f86cb30e5fac42067bb7dc1bff5bb332b5ff4bdbead20e49ece378",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/PRODUCTION-LOCAL-PARITY.csv",
+      "bytes": 145557,
+      "sha256": "50592d196b49e1f01c3d13518f89738f88d00aa7945bc5ff5561a069870bbaea",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/RANKING-PROTECTION.json",
+      "bytes": 1707,
+      "sha256": "f0516d00a3bf43540584cee7adaf52b5df4e56d4282da6059e11efbac9838eeb",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/REDIRECT-VALIDATION.json",
+      "bytes": 396,
+      "sha256": "4fdf18733f59093ddfb7eed06d9efedaade38194587c0aaa4124a255013339f8",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/REGRESSION-TEST-RESULTS.json",
+      "bytes": 2123,
+      "sha256": "07f41b08ad32cd750be8ce1c90d4c08dd26ead7b0e45ab59086dc82f7eb47ce1",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/ROBOTS-VALIDATION.json",
+      "bytes": 421,
+      "sha256": "e42fa454ca3fba840fecaaab5d71373e70c20ea83dd4cb48e97d4b23f70d1077",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/ROOT-CAUSE-ANALYSIS.csv",
+      "bytes": 6770,
+      "sha256": "897c9064a212fa7093e29fffff282cd48c89fdffe45840c4ae234d6a033f66ea",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/SAUDI-PAGE-VISIBILITY.csv",
+      "bytes": 14226,
+      "sha256": "8b0c2a13003f15a20ed27bc9a728915c9e32d790e14615c4aec85f5995079325",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/SEO23-CARRYOVER-REGISTER.json",
+      "bytes": 2506,
+      "sha256": "821771e6ef189e0865b956721871fb47cd46662f52d8f144324caeda215f8fe9",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/SITEMAP-AUDIT.json",
+      "bytes": 1587,
+      "sha256": "4ace0d53442ef2aa1c095cfb5a062e57f781df09cd50124e654756c23820e610",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/SITEMAP-URL-RECONCILIATION.csv",
+      "bytes": 12040,
+      "sha256": "c1d342003a4c8f4380a47e2fa460a73c98fa884d6c89f94843ca86d4f0b21ae0",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/SOURCE-ROUTE-REGISTER.json",
+      "bytes": 19442,
+      "sha256": "aa0f88b1e9bbbe10d1441b31e7d4631b6df6a4d851f60e160303182abf774368",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/URL-ELIGIBILITY-REGISTER.csv",
+      "bytes": 73447,
+      "sha256": "3d6bda3ecb0828201a168d9a9729c7785bc028aaabe5ce8f41ec29155140523c",
+      "check": "CSV_READABLE"
+    },
+    {
+      "path": "SEO-26/analyze.py",
+      "bytes": 22686,
+      "sha256": "bd8c05e3a2eaa9100cec467dda316c226e25f5796012fdc3ad2c63693cde54ba",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/crawl.py",
+      "bytes": 2429,
+      "sha256": "b334813a2c105a8aff982e36e5e1fde1df74be297940bda88f4eda0739f86cdb",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/build.log",
+      "bytes": 7058,
+      "sha256": "7a2726b563d260dc225798894d4056da9ec3ff6b7246f9b47f7e526fa9863e32",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/cloudflare-zones.json",
+      "bytes": 5489,
+      "sha256": "2546e802e0c515cc88b6cf7098eca4b1877602ea58365714568d51f27bb27fcc",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/cloudflare.json",
+      "bytes": 23,
+      "sha256": "3b55c9ccb6180a78eb92cd92e6df9d461ee4a07d4959b5692bcbb563d3e27022",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/crawl.log",
+      "bytes": 152,
+      "sha256": "95c41873bd7c89b48f80efe6e779faa35e48e68108b7708dbd7cf8a6c8ec546c",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/firecrawl-balance.json",
+      "bytes": 155,
+      "sha256": "d7bf33c223fc246c37ba64a3be4542bdbeb69c43d3657460cbbc6ddbaa9ba65a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-180-global.json",
+      "bytes": 44002,
+      "sha256": "74f17ca2a20b7c9882340898a1ca2a456bb39e11e50bd93727fdd4ddbb840113",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-180-sa.json",
+      "bytes": 14045,
+      "sha256": "470c7ad38d98eceeeb83c230e4f9aa1062fde86ad950d051f149110fc7a9eba4",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-28-global.json",
+      "bytes": 27149,
+      "sha256": "a3f95eab33de6ff27fa068fd6fe919daa9e334baba7059a4e8abf9ef77dba618",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-28-sa.json",
+      "bytes": 9058,
+      "sha256": "47d0261957926ec34031c05db0d0d88f87cef680b6db0ab3eafcc3af01c1098e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-365-global.json",
+      "bytes": 44002,
+      "sha256": "37ae82716bc803dc9e070a64fde8a716b5ca4aad418af1aca490d456fcff68d3",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-365-sa.json",
+      "bytes": 14045,
+      "sha256": "54fbb6f245f2fb0f4265d9463facb18cbe87907fbef8319213e9039b96205c7d",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-480-global.json",
+      "bytes": 44002,
+      "sha256": "338425cb4ec74a89e639d1fe303b58b8a6ef395ec62bc4acbe37e35b5184c35a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-480-sa.json",
+      "bytes": 14045,
+      "sha256": "9dc80a0dcc21947e1cc29b9b6bf09281f5e684d9e32b03568ca7293a98eada6e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-7-global.json",
+      "bytes": 13921,
+      "sha256": "db966a627d5e79d4b465009613412bbc7c24805509c462c454ceeb907abbec60",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-7-sa.json",
+      "bytes": 3371,
+      "sha256": "2c879430c8e89ccc017a9bebc0eef5cf87063786f9783afa269eab3eba530c75",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-90-global.json",
+      "bytes": 39707,
+      "sha256": "106a71774c3659410266b77c313d948ceb9f98b7809152653fe0abde4258668e",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-90-sa.json",
+      "bytes": 12928,
+      "sha256": "1c64da21792af223adc317e7019b5a3f78942fec7359e38fe9c9119cb5e8bbe6",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/gsc-page-queries.json",
+      "bytes": 91092,
+      "sha256": "2d160024263d058d31323e74ed0b7ac524a441fbb7db4abd98702ee3d3ad443c",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/historical-probes.json",
+      "bytes": 3463,
+      "sha256": "be92b4b80f8920bdce031159720774723f4bcf7995566c88a8075721249c0e14",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/historical-probes.log",
+      "bytes": 3464,
+      "sha256": "b807604356373bb7b453236485eb000e1cf9a73da50f5940bd30cbfc42a5e8b3",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/indexnow-all.json",
+      "bytes": 4883,
+      "sha256": "4c7ca98f7231ad890a6d2b059a07dc2ec3bacb58ebc5c68a4b22671e0aed8c76",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/indexnow.json",
+      "bytes": 169,
+      "sha256": "fe8fe084172f6966b135a0ec99e06067d0a5484261038924df1397b3e158da8b",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/inspections.json",
+      "bytes": 125715,
+      "sha256": "1f95faf17247ba85437afe5ab9551d4bcd4e6ff4ee03b7064f3bac4041581e6a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/production-crawl.json",
+      "bytes": 410009,
+      "sha256": "217424615d24095bccb66ed8ded422cb5d497176cb822359e4d1aa479b4c868a",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/production-robots.txt",
+      "bytes": 1267,
+      "sha256": "0679ea94ecfcda7b3e23bf518b8f4de6f042fb8db1d341e37fe4f327b566eaac",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/production-sitemap-0.xml",
+      "bytes": 6649,
+      "sha256": "be5127544eb9b3840ee7a80095545e4a63afb57c01a7209714f7eb86331535db",
+      "check": "XML_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/production-sitemap-index.xml",
+      "bytes": 184,
+      "sha256": "4aa4d864ca302cf873bb50e54d79f5dc5cb322ca39a110b9552f844865bdeb3f",
+      "check": "XML_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/registry.json",
+      "bytes": 55476,
+      "sha256": "828d4a8b1781984630d01ef7ec5fc048b9727533f66ce7a8b3b121c0895c3b21",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/regression/01.log",
+      "bytes": 7057,
+      "sha256": "b7fd28a2070fd1eccfcd941a3110fff28ece0c239af18f7ac3967ccc37bea520",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/02.log",
+      "bytes": 9404,
+      "sha256": "3eee3fed3f427c87925ea4ef3289216f133c01689994edbc8a6c055164317a74",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/03.log",
+      "bytes": 23829,
+      "sha256": "5fe14232e41f63938cac2f020d529717ecfa002b96d5e1b94f8b0df39fd18222",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/04.log",
+      "bytes": 4368,
+      "sha256": "97f01f7d3917007c1ce25d276c4d9387dc9e745e3b415e3c4c28f4f290448b39",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/05.log",
+      "bytes": 2341,
+      "sha256": "853913a7c60bb8e26b07ec1e44a7a03e8bb7685926b4ce49bc5455db2984ae27",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/06.log",
+      "bytes": 7477,
+      "sha256": "7f6366d4a50ce40373a830838bc5abe788aa4c8f0d61674358d170b9530f522b",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/07.log",
+      "bytes": 134,
+      "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/08.log",
+      "bytes": 358,
+      "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/09.log",
+      "bytes": 42,
+      "sha256": "6be52df05f4f52e67e2e8ae81ebd2a90a217a8a3871cd9fc5ab6578fa55866bd",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/10.log",
+      "bytes": 68,
+      "sha256": "c7d2bdd5133657eab0ae2931067ff810d7232eaebec4daaad9327c91fecc8533",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression/11.log",
+      "bytes": 167,
+      "sha256": "76dfca42d1311cfc4e884b23fbb0738f77233d1a7fd18947b74ea44f35ec27ec",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/regression-run.log",
+      "bytes": 291,
+      "sha256": "49121570fc95cb36cd7a8056f903a379e022f7566ef8277b3edcfbf2004fbf70",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/evidence/render-deploy.json",
+      "bytes": 1309,
+      "sha256": "b73a064192213140b8a35938a7d60a45e4f9bf6e8bb06ae1ad806c53b1f5b092",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/render-service.json",
+      "bytes": 1311,
+      "sha256": "c5aac98c837fa741d96a667f0f775786a75ae6c2a436f11ce9c73222b7fc8c69",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/evidence/sitemaps.json",
+      "bytes": 1241,
+      "sha256": "9c32a28b9a0029a7efb195547956f0f872ba9c928fd82fdfdd4c69b0d00de53c",
+      "check": "JSON_VALID"
+    },
+    {
+      "path": "SEO-26/inspect_history.py",
+      "bytes": 2303,
+      "sha256": "6335690f17a42135b264ddafd268165a2eccdda48ca958f19151776d78af3957",
+      "check": "HASHED"
+    },
+    {
+      "path": "SEO-26/regression.py",
+      "bytes": 2727,
+      "sha256": "165021691b80976b69b3366d017d9dedca4f0b63496c984b9dc0c06fa963d4d1",
+      "check": "HASHED"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "browser": "159.0.8154.113",
+  "rows": 90,
+  "criteria": 80,
+  "search": "PASS",
+  "filtering": "PASS",
+  "sorting": "PASS",
+  "rtl": "PASS",
+  "mobileOverflow": false,
+  "errors": [],
+  "dashboardSha256": "bde984dba20cdd669a048b6b383818f8b1f1c810982d5d3ce9888d9955d0ad8a"
+}

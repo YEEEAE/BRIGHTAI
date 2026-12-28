@@ -1,0 +1,9 @@
+{
+  "resolved": [
+    "IndexNow deployment-aware dry-run planning, private URL exclusion, deduplication and retry tests"
+  ],
+  "observations": [
+    "Contact page differs due to Cloudflare email link rewriting; no security settings changed"
+  ],
+  "unknown_dispositions": 0
+}

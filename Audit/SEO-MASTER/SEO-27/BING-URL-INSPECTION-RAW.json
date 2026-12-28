@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "inspections": [],
+  "reason": "Bing Webmaster Tools redirected to public about page; no authenticated property or inspection API exposed",
+  "evidence": "ADDITIONAL-DISCOVERY-RESULTS.json"
+}

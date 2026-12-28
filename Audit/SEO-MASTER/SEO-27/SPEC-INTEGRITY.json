@@ -1,0 +1,8 @@
+{
+  "criteria": 80,
+  "unique": 80,
+  "sha256": {
+    "EXECUTION-SPEC.md": "25d6246f2276ba12b479e24e686f1d4b45421f5d9a203e38122e177608fe738a",
+    "ACCEPTANCE-SPEC.json": "6a527286ca0258c90b241aea40fba056cd00ea6ef0c81694a67b695a8fdd5e28"
+  }
+}

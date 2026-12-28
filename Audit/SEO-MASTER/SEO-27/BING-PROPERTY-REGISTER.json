@@ -1,0 +1,7 @@
+{
+  "status": "NOT_VERIFIED",
+  "property": null,
+  "browser": "https://www.bing.com/webmasters/about",
+  "reason": "No authenticated property or Bing connector discovered",
+  "owner_action": "Sign in to Bing Webmaster Tools, verify https://brightai.live/, export URL Inspection and Search Performance and sitemap reports."
+}

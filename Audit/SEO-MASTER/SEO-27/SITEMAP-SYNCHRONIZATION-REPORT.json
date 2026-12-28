@@ -1,0 +1,14 @@
+{
+  "local_count": 90,
+  "live_count": 90,
+  "missing": [],
+  "extra": [],
+  "xml_valid": true,
+  "index_locations": [
+    "https://brightai.live/sitemap-0.xml"
+  ],
+  "lastmod": "Present only if source emits it; no synthetic dates",
+  "google_submitted": "GOOGLE-PROPERTY-REGISTER.json",
+  "bing_submitted": "UNKNOWN",
+  "robots_reference": true
+}

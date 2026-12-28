@@ -1,0 +1,123 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "started_at": "2026-12-28T14:25:55.761351+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/01.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "started_at": "2026-12-28T14:25:58.478598+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/02.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:seo"
+    ],
+    "started_at": "2026-12-28T14:26:06.489347+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/03.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:links"
+    ],
+    "started_at": "2026-12-28T14:26:10.070075+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/04.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:resources"
+    ],
+    "started_at": "2026-12-28T14:26:10.642994+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/05.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "seo:verify"
+    ],
+    "started_at": "2026-12-28T14:26:11.283539+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/06.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "seo:performance:verify"
+    ],
+    "started_at": "2026-12-28T14:26:22.472293+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/07.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:security:smoke"
+    ],
+    "started_at": "2026-12-28T14:26:22.964132+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/08.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "tests/seo-indexnow-readiness.test.mjs",
+      "tests/indexnow-discovery.test.mjs"
+    ],
+    "started_at": "2026-12-28T14:26:29.618379+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/09.log",
+    "scope": "LOCAL"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "test:accessibility:smoke"
+    ],
+    "started_at": "2026-12-28T14:26:30.017704+00:00",
+    "exit_code": 0,
+    "status": "PASS",
+    "log": "evidence/regression/10.log",
+    "scope": "LOCAL"
+  }
+]

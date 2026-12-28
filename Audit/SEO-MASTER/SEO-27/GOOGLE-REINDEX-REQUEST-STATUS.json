@@ -1,0 +1,7 @@
+{
+  "status": "NOT_RUN",
+  "count": 0,
+  "queue": "GOOGLE-REINDEX-REQUEST-QUEUE.csv",
+  "policy": "Owner reviews changed production pages and current exclusion reasons in official Search Console. No Google Indexing API for ordinary pages.",
+  "documentation": "https://developers.google.com/search/apis/indexing-api/v3/quickstart/"
+}

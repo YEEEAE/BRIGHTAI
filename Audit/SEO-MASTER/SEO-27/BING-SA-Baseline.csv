@@ -1,0 +1,7 @@
+scope,days,status,reason
+SA,7,UNAVAILABLE,No authenticated Bing property
+SA,28,UNAVAILABLE,No authenticated Bing property
+SA,90,UNAVAILABLE,No authenticated Bing property
+SA,180,UNAVAILABLE,No authenticated Bing property
+SA,365,UNAVAILABLE,No authenticated Bing property
+SA,480,UNAVAILABLE,No authenticated Bing property

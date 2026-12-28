@@ -1,0 +1,2319 @@
+[
+  {
+    "scope": "GLOBAL",
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+            "MOBILE"
+          ],
+          "clicks": 3,
+          "impressions": 11,
+          "ctr": 0.2727272727272727,
+          "position": 15.090909090909092
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "MOBILE"
+          ],
+          "clicks": 2,
+          "impressions": 18,
+          "ctr": 0.1111111111111111,
+          "position": 34.72222222222222
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+            "DESKTOP"
+          ],
+          "clicks": 1,
+          "impressions": 8,
+          "ctr": 0.125,
+          "position": 13.375
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/",
+            "DESKTOP"
+          ],
+          "clicks": 1,
+          "impressions": 25,
+          "ctr": 0.04,
+          "position": 42.48
+        },
+        {
+          "keys": [
+            "https://brightai.live/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 37.7
+        },
+        {
+          "keys": [
+            "https://brightai.live/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "keys": [
+            "https://brightai.live/404/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 74
+        },
+        {
+          "keys": [
+            "https://brightai.live/about/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 30.4
+        },
+        {
+          "keys": [
+            "https://brightai.live/about/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 27
+        },
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/answer/pdpl-ai-compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 83
+        },
+        {
+          "keys": [
+            "https://brightai.live/assessment/ai-governance-readiness/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-governance-framework-saudi-model/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 30
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-healthcare-saudi/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-vision-2030-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 7.857142857142857
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/enhance-privacy-pdpl-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 28
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/pdpl-audit/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/pdpl-data/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 16.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-90-day-implementation-plan/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 20.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-90-day-implementation-plan/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 23
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-audit-checklist-preparedness/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 41.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/compliance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 58
+        },
+        {
+          "keys": [
+            "https://brightai.live/contact/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 85
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 78
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-audit-readiness/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-governance-saudi-arabia/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 38,
+          "ctr": 0,
+          "position": 28.92105263157895
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-governance-saudi-arabia/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 27
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/pdpl-ai-complete-guide/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 54.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 5.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 55.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 40,
+          "ctr": 0,
+          "position": 28.45
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 20.428571428571427
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/sales-deck/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/agentic-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 138,
+          "ctr": 0,
+          "position": 25.456521739130434
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 72,
+          "ctr": 0,
+          "position": 25.11111111111111
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/approvals/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 8.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/compliance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/connectors/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 78
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-audit-trail/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 4
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-contract-clauses/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 18.875
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 2.9230769230769234
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 7.571428571428571
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 15
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 59.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-hallucinations-controls/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 31
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 23
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 22
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 17
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 28
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 28.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/iso-42001-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 56
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 36
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/pdpl-statement/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 70.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/pdpl-statement/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 46.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/pricing/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 77
+        },
+        {
+          "keys": [
+            "https://brightai.live/privacy/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 36.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 90
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/ledger/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/ledger/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 7.666666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/services/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 26.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/services/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 26
+        },
+        {
+          "keys": [
+            "https://brightai.live/sitemap/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 27.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-audit-trail/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 22.88888888888889
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-audit-trail/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 41,
+          "ctr": 0,
+          "position": 7.170731707317073
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-audit-trail/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 10.333333333333334
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.9
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 17.88235294117647
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 20,
+          "ctr": 0,
+          "position": 14.65
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 93,
+          "ctr": 0,
+          "position": 17.989247311827956
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 70,
+          "ctr": 0,
+          "position": 19.728571428571428
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 13,
+          "ctr": 0,
+          "position": 78.84615384615384
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 74.4
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 38,
+          "ctr": 0,
+          "position": 4.289473684210526
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 36,
+          "ctr": 0,
+          "position": 8.805555555555555
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 6.363636363636363
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 30
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 12.789473684210526
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 31,
+          "ctr": 0,
+          "position": 11.258064516129032
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 6.8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 192,
+          "ctr": 0,
+          "position": 21.536458333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 114,
+          "ctr": 0,
+          "position": 22.149122807017545
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/madinah/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 22.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/madinah/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 21
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 39,
+          "ctr": 0,
+          "position": 16.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 17.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 44.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 19.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 52,
+          "ctr": 0,
+          "position": 18.076923076923077
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 56,
+          "ctr": 0,
+          "position": 17.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/jeddah/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 28.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 29.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 29.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 22,
+          "ctr": 0,
+          "position": 21.045454545454547
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 30,
+          "ctr": 0,
+          "position": 15.866666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 14
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 20
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 89,
+          "ctr": 0,
+          "position": 29.528089887640448
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 27,
+          "ctr": 0,
+          "position": 25.40740740740741
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 29
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 27
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75
+        }
+      ],
+      "row_count": 120,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-27",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "all",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    }
+  },
+  {
+    "scope": "SA",
+    "result": {
+      "rows": [
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/",
+            "DESKTOP"
+          ],
+          "clicks": 1,
+          "impressions": 22,
+          "ctr": 0.045454545454545456,
+          "position": 42.63636363636363
+        },
+        {
+          "keys": [
+            "https://brightai.live/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 42.714285714285715
+        },
+        {
+          "keys": [
+            "https://brightai.live/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 2
+        },
+        {
+          "keys": [
+            "https://brightai.live/404/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 74
+        },
+        {
+          "keys": [
+            "https://brightai.live/about/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/answer/ai-firewall-saudi-ar/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 11
+        },
+        {
+          "keys": [
+            "https://brightai.live/answer/pdpl-ai-compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 83
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-governance-framework-saudi-model/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 30
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-healthcare-saudi/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/ai-vision-2030-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 7.857142857142857
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/pdpl-audit/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/pdpl-data/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 29
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-90-day-implementation-plan/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 20.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-90-day-implementation-plan/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 23
+        },
+        {
+          "keys": [
+            "https://brightai.live/blog/sdaia-audit-checklist-preparedness/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "keys": [
+            "https://brightai.live/compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 43.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/contact/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 85
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 78
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-governance-saudi-arabia/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 38,
+          "ctr": 0,
+          "position": 28.92105263157895
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-governance-saudi-arabia/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 27
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 89
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/ai-risk-management/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 48
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/pdpl-ai-complete-guide/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 54.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 7
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 54
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 16,
+          "ctr": 0,
+          "position": 25.4375
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/en/sales-deck/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 132,
+          "ctr": 0,
+          "position": 25.833333333333332
+        },
+        {
+          "keys": [
+            "https://brightai.live/hub/ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 69,
+          "ctr": 0,
+          "position": 25
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/compliance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 8.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/compliance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 6
+        },
+        {
+          "keys": [
+            "https://brightai.live/kernel/connectors/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 78
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 24.6
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 6,
+          "ctr": 0,
+          "position": 1.6666666666666665
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 10.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 15
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-governance-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 59.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-hallucinations-controls/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 31
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/ai-risk-assessment/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 23
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 22
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 25
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 28
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 28.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/iso-42001-saudi/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 56
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 1
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 36
+        },
+        {
+          "keys": [
+            "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/pdpl-statement/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 70.75
+        },
+        {
+          "keys": [
+            "https://brightai.live/pdpl-statement/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 81.33333333333333
+        },
+        {
+          "keys": [
+            "https://brightai.live/pricing/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 77
+        },
+        {
+          "keys": [
+            "https://brightai.live/privacy/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 22
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 90
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 5
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/ledger/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 9
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/ledger/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 7.666666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/products/risk-engine/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 65
+        },
+        {
+          "keys": [
+            "https://brightai.live/services/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 26.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/services/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 26
+        },
+        {
+          "keys": [
+            "https://brightai.live/sitemap/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 27.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-audit-trail/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 26.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-audit-trail/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 12.571428571428571
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-firewall/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 8.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-governance-platform/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 3,
+          "ctr": 0,
+          "position": 10.333333333333334
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 10,
+          "ctr": 0,
+          "position": 33.9
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/ai-risk-classification/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 42.642857142857146
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 15,
+          "ctr": 0,
+          "position": 19.2
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 20,
+          "ctr": 0,
+          "position": 14.65
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 93,
+          "ctr": 0,
+          "position": 17.989247311827956
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 70,
+          "ctr": 0,
+          "position": 19.728571428571428
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 8,
+          "ctr": 0,
+          "position": 85.125
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/continuous-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 100
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 17,
+          "ctr": 0,
+          "position": 5.235294117647059
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 14,
+          "ctr": 0,
+          "position": 6.285714285714286
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 9,
+          "ctr": 0,
+          "position": 5.333333333333333
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 30
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 12.789473684210526
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 30,
+          "ctr": 0,
+          "position": 11.466666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/finance/",
+            "TABLET"
+          ],
+          "clicks": 0,
+          "impressions": 5,
+          "ctr": 0,
+          "position": 4.2
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 180,
+          "ctr": 0,
+          "position": 21.18888888888889
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 104,
+          "ctr": 0,
+          "position": 19.923076923076923
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/madinah/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 22.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government-ai-governance/madinah/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 21
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 39,
+          "ctr": 0,
+          "position": 16.666666666666664
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 17.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 44.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 19.25
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 52,
+          "ctr": 0,
+          "position": 18.076923076923077
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 56,
+          "ctr": 0,
+          "position": 17.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/jeddah/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 28.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 29.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 29.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 22,
+          "ctr": 0,
+          "position": 21.045454545454547
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 30,
+          "ctr": 0,
+          "position": 15.866666666666667
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 4,
+          "ctr": 0,
+          "position": 15.5
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 20
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 88,
+          "ctr": 0,
+          "position": 29.568181818181817
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 26,
+          "ctr": 0,
+          "position": 25.96153846153846
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 29
+        },
+        {
+          "keys": [
+            "https://brightai.live/solutions/manufacturing/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 27
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "DESKTOP"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 12
+        },
+        {
+          "keys": [
+            "https://brightai.live/tools/ai-risk-register/",
+            "MOBILE"
+          ],
+          "clicks": 0,
+          "impressions": 2,
+          "ctr": 0,
+          "position": 75
+        }
+      ],
+      "row_count": 107,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-27",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "all",
+        "dimensions": [
+          "page",
+          "device"
+        ],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    }
+  }
+]

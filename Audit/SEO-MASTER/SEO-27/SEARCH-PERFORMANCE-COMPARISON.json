@@ -1,0 +1,12 @@
+{
+  "google": "GOOGLE-PERFORMANCE-RAW.json",
+  "queries": "GOOGLE-QUERY-RAW.json (global, 90d, observed pages)",
+  "device": "GOOGLE-DEVICE-RAW.json (90d)",
+  "bing": "UNAVAILABLE",
+  "max_window": "480-day approximation within Google retention",
+  "limitations": [
+    "Google hides anonymized queries",
+    "Observed pages are not all eligible pages",
+    "No Bing dimensions available"
+  ]
+}

@@ -1,0 +1,1546 @@
+{
+  "previous": [
+    {
+      "url": "https://brightai.live/",
+      "hash": "7d82c91e8981c9cfaa10e8cc422a8eb07f74918ee0bd543ef37a6662b1e59227",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/about/",
+      "hash": "7780768062a298074bc90c806c564f82c62c431db71037216a99cff1432d3095",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/",
+      "hash": "8936d59f582b27c63192754dab2b78d0098acf3f440ef0b3036405978d0f6b43",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/brightai-team/",
+      "hash": "cbea354d8679f4ef727b65a6e206a0291d176166a6a9f8398250d27b5ca62b22",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/yazeed-alshareef/",
+      "hash": "99d0eb0dcf728edb21ce134047a2e56f75ddf6e42fbf7090ee087711e3983f51",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/compliance/",
+      "hash": "387833056e9ea055368ad7d62d88e7c7c7567a9c55194988952031100df9be5f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/contact/",
+      "hash": "56442942a34465f5e10e9bf1514b5b3b1c3779c15d45ad3438d8f21f6ea565c4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/data-handling/",
+      "hash": "933977c8fbf7623ae3c8cad28312ecc6e97db8e8481c54a9636807e05f4cc1ed",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/",
+      "hash": "4861757478b39a787bcc5774d043f823782330fce697ce164e5f8275ef1bb7d6",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-data-security/",
+      "hash": "2c502f00da0758af3e1e74a09122e0b6f8a43865cb5a73b05ac5080505f8ee0c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-governance/",
+      "hash": "5cef382ba5b5ff56cdad735b25138efe69f0775c0f387074ca02aa3fe73c8ff6",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-risk/",
+      "hash": "07ea2ae0c446aec6c603c3afe1d1cef563f6399c00a163615abaca8d32c6a7e2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/",
+      "hash": "ddeeb73e732cf26d222c0ac8604bbb13104c532d969a021b104c7bfcea68883d",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-information/",
+      "hash": "95345cf58ce7663883fafa6481b44f74404db83b3a2a80a95fb4ce33b0064079",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-review/",
+      "hash": "168eb94529fbf171c7f17c016efe7915cbc7304deea71e6cd4043e657b49f0de",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review/",
+      "hash": "b55feb07c8108accbdfdf99dd6cc5c6440f27f9a12bad72df1f49d9bf6804772",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review/",
+      "hash": "2243e7fe76b3c506c25c2a7e8c7aa6a1fdf4ae5bbacd8a2e381d49c28cc750b1",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export/",
+      "hash": "2513fd11a2338082649772324c738953a00772ef65e77161a7374c62c09d0ec4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification/",
+      "hash": "ae2b02f20b03da67d1559925aa1f51cd8ed481ab647e1d6c6b4837b2d8449f2f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy/",
+      "hash": "34eb8b4563026d2b329198376f870a919ae25becc28640da2ef7b4cfc3e009d2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review/",
+      "hash": "591d563141f238afa9463b240e366f46f7e77d79f88b394e9984d848b9a1300a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning/",
+      "hash": "4f3168e2aa762ec0cdc4d8f75868ba9eb97100ef73df66576140c8e1b38d10d2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix/",
+      "hash": "032841d6834fb607befa0872183a4d03fd0c89f19567d84933942170c400f78b",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment/",
+      "hash": "011ae2d867a910bf1840fa387c8c27e6eb68034c4817515726db8436851ef8a2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access/",
+      "hash": "f738aab8b37aaa36aaadd679aafe389bfbdee0cb3997e166f12e630d84f233af",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/kernel/",
+      "hash": "8b6a723140196f7e12cce2702017fdedffab317a127af805fe367371bae1bcce",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-audit-trail/",
+      "hash": "c4c6dddf6f534021820a9b7763b3d3c295a654c2a3b3eeed583933bdb94f25c5",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "hash": "f4b8cbd37123daf55984db1b44ea588b654e20c3160634d5bdd3ecb6e9e00c15",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "hash": "d04dbf61af382a8e9b5d9898edab6080de72a9d56a5622c0888f863dd802b7e7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "hash": "4bec37089b8caedf0a38470d61e3f53662b092b816ccb5fcf599b8e8e749a63c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "hash": "891284bd6bc6db45925d46071c0455739de418e592bdf4fdbda79eb58766c2da",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-employee-training/",
+      "hash": "a705ffc0e0bcf8e1d6ff5272203caaa9c99ae0409d89e8728a265602f06539cd",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "hash": "05e44b7dbc2467d80ce3e7567910586ec4cee1fb4e6473ce157c14163f335c14",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "hash": "9b47d3fee800e97f3f81503014ec567cad73a578f255353c1026cd7649216d5e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "hash": "f4795b9d0a2e928c6c442c29d9943f072f026a12fb340fd46f11d4768848b4f8",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "hash": "97368bdd6f4bfca4af1daa39d2d887ca721d6d49e65826d7d53868b40677ea27",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "hash": "c563637f7dec1bff75cdb633d386f1a153a80427f365e090d518b452eebd2e1a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "hash": "d8e4f4efb79178d7492dea315748cc89ec17ec8de0e6185bcb7dde463340726b",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-inventory-register/",
+      "hash": "4805c22148728ce187c4a5c4bf67ae63b84ecfabc7da476d84f74affb7de6a3f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "hash": "4a65ead6c8d0c1a2fde3062352757ab84fbfb8d43570d2537213d7c9532a3a13",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "hash": "7ae638f062a61e950b0fc2f8740ef0bea22d762f08cffd657420a335f2db7f63",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "hash": "5ee9343a4f9b87eda3666de997b569252fc876e707a2e3278380187876e8e14e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "hash": "31ee225ee1e3f73cf36ced431c140999b079f1919b24ef95676879f30b9bc6a4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "hash": "dfca2d279266e1ca5afd3a685e394e0e8a4024f158e5178a259f9e554473e6be",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "hash": "068892ce2ede1c6ac1e6e2e5abf3b528506df9a4760821be09ac7093a34ad4eb",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "hash": "daaec105ccde73dc1f5091777a1dfc78ec6f511112e80b715e567012db1d0b58",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "hash": "54dc3e091a4cf5b55749cc33718e369ed1ffd8937809c3cd62f5ca925c4cb04f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "hash": "603f1f9c0cfca578b5eb552b2890e96cb7c41be1ba2485fc5b93f291fe116906",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "hash": "7665b3fd55e512c8d9e1b2a65555c8fca0000e9adfd8933c17f23a5638fbd89e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "hash": "c6c34be2a2a34cfcfc3189fd1a435ce6c7004381b0178dcb151d96c117b45569",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/prompt-injection/",
+      "hash": "2c42ef0a93129d8b382570b35fb94db417c7d8a903998ec4571cad3cd9c3ca97",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "hash": "115d590b5d6560665ec6456175ce819d0421f6ca8fdf1dca21db70f36b702019",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "hash": "4e39752606052b4cf9171c808330d916b7c9672573519120091ca645139ac6ed",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "hash": "b2145bbbdc93e7125df4a81083d04e61c6afc2425626eee8280cdf91ad4aa884",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "hash": "081047498ea7def98530d9072b96211f292632895322a0a599b2aecc97c1e50c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "hash": "a666483449a753467762b587e55fee2b011d2dee7eaf65f86b9e0bd822834c6a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "hash": "001d25d1f184867b79d229eef19d2354c7a64c9af7a2299db4190470a9fdf98e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "hash": "c3e053c29b49ed52614f32404ef9a390e7d0b3d61292592006733cb8da5c419c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "hash": "af4fa49b20e5070296ed817adc928ba99931804f726640bf30b2400c5d0eef71",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/privacy/",
+      "hash": "f2decf709f6d6bc19a0a34d55d9850c563ab2fbf563e4fbe192cabfa08c6aac7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/safety/",
+      "hash": "dab75fb6359700eb61b9e6952680a3bdc250b24f18a5865f3774b0513d26cee1",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/transparency/",
+      "hash": "246efc5905625b91999b7e69869b9bd6ef6662cc248f151318cd80185bd65522",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "hash": "2d91864b4721183ae9064ce469bf9b2f370a4118523e848790f2c3884744c18c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/privacy/",
+      "hash": "d134126820b4eea52d6c2b38b6ad00a9950465f9318fa849f0268a6b65d95db8",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "hash": "e67e882a1388b701338d9bb9e806ab97b7b2e8163961c998b4fc9db97b32f72f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "hash": "0f1d5c3208310591aa0ebce2784583053e5b470bbdf25143fb7dba238bc85c75",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/human-gate/",
+      "hash": "8b09c19387f9ab567cd00509e46979281276843c24c03613f6d0e205b368cc71",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/ledger/",
+      "hash": "4979b47107b463cc4f867077a21b7174fdb98921dd4c979382ef2b2dab96607c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/risk-engine/",
+      "hash": "04a1a160e73212b331f7c34904fc571519b93659a6929c063e2a17728e0e8672",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/secure-chat/",
+      "hash": "3a36891b870ac4815b8993caeba1137894c500b8a3ecfcb15c2318e9b6695301",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/",
+      "hash": "9e4d9b6ef3afc8b6d61477e7565df71ec431d5dcb0adaf20b8fc3131b9fd034c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-readiness/",
+      "hash": "f671781ef29a41e384e956f3afb7b9921a746139f07133464a395cc97d78e9a9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "hash": "0b6664a88241e25475332c4e729ca1cf183c5429b43c1b02d8b9843f2f535557",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-calculator/",
+      "hash": "e9a869824acd1a771e43c033d28449d23642c447dbb37cf9546213f039dda895",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-register/",
+      "hash": "f2d2fec164ede546be24fd74672e31201f03d6b23cd887a419b054c47f021d50",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-security-checklist/",
+      "hash": "ed892b9f77d5583437fcdbc1abcb03ca7dbfbefa0497519e4935c34a95f522e9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy-generator/",
+      "hash": "674f8e57ae955300ff1669117fc206c625632dffec2a82e3639aed6938e473aa",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy/",
+      "hash": "94b322dc1172f87b21c435e2318f9ace198a41229bedb5db7eb5d39b8d048aa4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "hash": "a5069b78e53efa9f68a7f78cf301bb9d7967320fc5e27aae765aac947fddf3b7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "hash": "b890e24ac94cbf18ad5629315381b9fe10f6c665097238184be082732d83b447",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/secure-chat-evaluation/",
+      "hash": "fc3dd8aa7e465aabcdd5ffcf4c9ac9eb85dfefb6ab7776f408570caccecf2552",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/services/",
+      "hash": "54ce653c7a9764812c32da5fc8bfaf0a3f47ecfcc4484c4b90a03d69270680e0",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "hash": "40550225dd0066c51f087cdd0c794a270842eb19575b92e8064e014e9501adff",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/enterprise/",
+      "hash": "945c51abfd2a8a6cfec9994cefed71874e2fae7315583641577a1cbd555dd8d9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/finance/",
+      "hash": "b684de7be6699bb7def2b6ffd5658273a490b4bfed3a6e08adc43501fc7b725c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "hash": "64efc6898aa4a5ed5eba5bd46274c15615c30e30f4fcef9ded630ed331474e6e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/healthcare/",
+      "hash": "9cdf24c3bb5d624f5eae7480d826ff6cd599f26fb3189472821415f234c61999",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/manufacturing/",
+      "hash": "85ae694fb33c5b7df976c55c01c10f1ea9a25071dcba99edee2673c323c50e6e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/terms/",
+      "hash": "dba9275a46a9225979036632713744dfca6ab9f04e164c8778925d8b0c92dbc5",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/trust/",
+      "hash": "2351c9a31fdc7cb356b26e1f181f18fd839a194ac581e4ff4c9fdde058664f3b",
+      "public": true
+    }
+  ],
+  "current": [
+    {
+      "url": "https://brightai.live/",
+      "hash": "7d82c91e8981c9cfaa10e8cc422a8eb07f74918ee0bd543ef37a6662b1e59227",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/about/",
+      "hash": "7780768062a298074bc90c806c564f82c62c431db71037216a99cff1432d3095",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/",
+      "hash": "8936d59f582b27c63192754dab2b78d0098acf3f440ef0b3036405978d0f6b43",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/brightai-team/",
+      "hash": "cbea354d8679f4ef727b65a6e206a0291d176166a6a9f8398250d27b5ca62b22",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/authors/yazeed-alshareef/",
+      "hash": "99d0eb0dcf728edb21ce134047a2e56f75ddf6e42fbf7090ee087711e3983f51",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/compliance/",
+      "hash": "387833056e9ea055368ad7d62d88e7c7c7567a9c55194988952031100df9be5f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/contact/",
+      "hash": "56442942a34465f5e10e9bf1514b5b3b1c3779c15d45ad3438d8f21f6ea565c4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/data-handling/",
+      "hash": "933977c8fbf7623ae3c8cad28312ecc6e97db8e8481c54a9636807e05f4cc1ed",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/",
+      "hash": "4861757478b39a787bcc5774d043f823782330fce697ce164e5f8275ef1bb7d6",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-data-security/",
+      "hash": "2c502f00da0758af3e1e74a09122e0b6f8a43865cb5a73b05ac5080505f8ee0c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-governance/",
+      "hash": "5cef382ba5b5ff56cdad735b25138efe69f0775c0f387074ca02aa3fe73c8ff6",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-risk/",
+      "hash": "07ea2ae0c446aec6c603c3afe1d1cef563f6399c00a163615abaca8d32c6a7e2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/",
+      "hash": "ddeeb73e732cf26d222c0ac8604bbb13104c532d969a021b104c7bfcea68883d",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-information/",
+      "hash": "95345cf58ce7663883fafa6481b44f74404db83b3a2a80a95fb4ce33b0064079",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-review/",
+      "hash": "168eb94529fbf171c7f17c016efe7915cbc7304deea71e6cd4043e657b49f0de",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review/",
+      "hash": "b55feb07c8108accbdfdf99dd6cc5c6440f27f9a12bad72df1f49d9bf6804772",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review/",
+      "hash": "2243e7fe76b3c506c25c2a7e8c7aa6a1fdf4ae5bbacd8a2e381d49c28cc750b1",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export/",
+      "hash": "2513fd11a2338082649772324c738953a00772ef65e77161a7374c62c09d0ec4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification/",
+      "hash": "ae2b02f20b03da67d1559925aa1f51cd8ed481ab647e1d6c6b4837b2d8449f2f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy/",
+      "hash": "34eb8b4563026d2b329198376f870a919ae25becc28640da2ef7b4cfc3e009d2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review/",
+      "hash": "591d563141f238afa9463b240e366f46f7e77d79f88b394e9984d848b9a1300a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning/",
+      "hash": "4f3168e2aa762ec0cdc4d8f75868ba9eb97100ef73df66576140c8e1b38d10d2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix/",
+      "hash": "032841d6834fb607befa0872183a4d03fd0c89f19567d84933942170c400f78b",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment/",
+      "hash": "011ae2d867a910bf1840fa387c8c27e6eb68034c4817515726db8436851ef8a2",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access/",
+      "hash": "f738aab8b37aaa36aaadd679aafe389bfbdee0cb3997e166f12e630d84f233af",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/kernel/",
+      "hash": "8b6a723140196f7e12cce2702017fdedffab317a127af805fe367371bae1bcce",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-audit-trail/",
+      "hash": "c4c6dddf6f534021820a9b7763b3d3c295a654c2a3b3eeed583933bdb94f25c5",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "hash": "f4b8cbd37123daf55984db1b44ea588b654e20c3160634d5bdd3ecb6e9e00c15",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "hash": "d04dbf61af382a8e9b5d9898edab6080de72a9d56a5622c0888f863dd802b7e7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "hash": "4bec37089b8caedf0a38470d61e3f53662b092b816ccb5fcf599b8e8e749a63c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "hash": "891284bd6bc6db45925d46071c0455739de418e592bdf4fdbda79eb58766c2da",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-employee-training/",
+      "hash": "a705ffc0e0bcf8e1d6ff5272203caaa9c99ae0409d89e8728a265602f06539cd",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "hash": "05e44b7dbc2467d80ce3e7567910586ec4cee1fb4e6473ce157c14163f335c14",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "hash": "9b47d3fee800e97f3f81503014ec567cad73a578f255353c1026cd7649216d5e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "hash": "f4795b9d0a2e928c6c442c29d9943f072f026a12fb340fd46f11d4768848b4f8",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "hash": "97368bdd6f4bfca4af1daa39d2d887ca721d6d49e65826d7d53868b40677ea27",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "hash": "c563637f7dec1bff75cdb633d386f1a153a80427f365e090d518b452eebd2e1a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "hash": "d8e4f4efb79178d7492dea315748cc89ec17ec8de0e6185bcb7dde463340726b",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-inventory-register/",
+      "hash": "4805c22148728ce187c4a5c4bf67ae63b84ecfabc7da476d84f74affb7de6a3f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "hash": "4a65ead6c8d0c1a2fde3062352757ab84fbfb8d43570d2537213d7c9532a3a13",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "hash": "7ae638f062a61e950b0fc2f8740ef0bea22d762f08cffd657420a335f2db7f63",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "hash": "5ee9343a4f9b87eda3666de997b569252fc876e707a2e3278380187876e8e14e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "hash": "31ee225ee1e3f73cf36ced431c140999b079f1919b24ef95676879f30b9bc6a4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "hash": "dfca2d279266e1ca5afd3a685e394e0e8a4024f158e5178a259f9e554473e6be",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "hash": "068892ce2ede1c6ac1e6e2e5abf3b528506df9a4760821be09ac7093a34ad4eb",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "hash": "daaec105ccde73dc1f5091777a1dfc78ec6f511112e80b715e567012db1d0b58",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "hash": "54dc3e091a4cf5b55749cc33718e369ed1ffd8937809c3cd62f5ca925c4cb04f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "hash": "603f1f9c0cfca578b5eb552b2890e96cb7c41be1ba2485fc5b93f291fe116906",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "hash": "7665b3fd55e512c8d9e1b2a65555c8fca0000e9adfd8933c17f23a5638fbd89e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "hash": "90db6d3440f3524f64b9f122b860811e3eb17c6609f4abd09e43be353dc618a5",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/prompt-injection/",
+      "hash": "2c42ef0a93129d8b382570b35fb94db417c7d8a903998ec4571cad3cd9c3ca97",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "hash": "115d590b5d6560665ec6456175ce819d0421f6ca8fdf1dca21db70f36b702019",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "hash": "4e39752606052b4cf9171c808330d916b7c9672573519120091ca645139ac6ed",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "hash": "b2145bbbdc93e7125df4a81083d04e61c6afc2425626eee8280cdf91ad4aa884",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "hash": "081047498ea7def98530d9072b96211f292632895322a0a599b2aecc97c1e50c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "hash": "a666483449a753467762b587e55fee2b011d2dee7eaf65f86b9e0bd822834c6a",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "hash": "001d25d1f184867b79d229eef19d2354c7a64c9af7a2299db4190470a9fdf98e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "hash": "c3e053c29b49ed52614f32404ef9a390e7d0b3d61292592006733cb8da5c419c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "hash": "af4fa49b20e5070296ed817adc928ba99931804f726640bf30b2400c5d0eef71",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/privacy/",
+      "hash": "f2decf709f6d6bc19a0a34d55d9850c563ab2fbf563e4fbe192cabfa08c6aac7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/safety/",
+      "hash": "dab75fb6359700eb61b9e6952680a3bdc250b24f18a5865f3774b0513d26cee1",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pillars/transparency/",
+      "hash": "246efc5905625b91999b7e69869b9bd6ef6662cc248f151318cd80185bd65522",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "hash": "2d91864b4721183ae9064ce469bf9b2f370a4118523e848790f2c3884744c18c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/privacy/",
+      "hash": "d134126820b4eea52d6c2b38b6ad00a9950465f9318fa849f0268a6b65d95db8",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "hash": "e67e882a1388b701338d9bb9e806ab97b7b2e8163961c998b4fc9db97b32f72f",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "hash": "0f1d5c3208310591aa0ebce2784583053e5b470bbdf25143fb7dba238bc85c75",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/human-gate/",
+      "hash": "8b09c19387f9ab567cd00509e46979281276843c24c03613f6d0e205b368cc71",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/ledger/",
+      "hash": "4979b47107b463cc4f867077a21b7174fdb98921dd4c979382ef2b2dab96607c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/risk-engine/",
+      "hash": "04a1a160e73212b331f7c34904fc571519b93659a6929c063e2a17728e0e8672",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/products/secure-chat/",
+      "hash": "3a36891b870ac4815b8993caeba1137894c500b8a3ecfcb15c2318e9b6695301",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/",
+      "hash": "9e4d9b6ef3afc8b6d61477e7565df71ec431d5dcb0adaf20b8fc3131b9fd034c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-readiness/",
+      "hash": "f671781ef29a41e384e956f3afb7b9921a746139f07133464a395cc97d78e9a9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "hash": "0b6664a88241e25475332c4e729ca1cf183c5429b43c1b02d8b9843f2f535557",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-calculator/",
+      "hash": "e9a869824acd1a771e43c033d28449d23642c447dbb37cf9546213f039dda895",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-register/",
+      "hash": "f2d2fec164ede546be24fd74672e31201f03d6b23cd887a419b054c47f021d50",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-security-checklist/",
+      "hash": "ed892b9f77d5583437fcdbc1abcb03ca7dbfbefa0497519e4935c34a95f522e9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy-generator/",
+      "hash": "674f8e57ae955300ff1669117fc206c625632dffec2a82e3639aed6938e473aa",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy/",
+      "hash": "94b322dc1172f87b21c435e2318f9ace198a41229bedb5db7eb5d39b8d048aa4",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "hash": "a5069b78e53efa9f68a7f78cf301bb9d7967320fc5e27aae765aac947fddf3b7",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "hash": "b890e24ac94cbf18ad5629315381b9fe10f6c665097238184be082732d83b447",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/resources/secure-chat-evaluation/",
+      "hash": "fc3dd8aa7e465aabcdd5ffcf4c9ac9eb85dfefb6ab7776f408570caccecf2552",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/services/",
+      "hash": "54ce653c7a9764812c32da5fc8bfaf0a3f47ecfcc4484c4b90a03d69270680e0",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "hash": "40550225dd0066c51f087cdd0c794a270842eb19575b92e8064e014e9501adff",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/enterprise/",
+      "hash": "945c51abfd2a8a6cfec9994cefed71874e2fae7315583641577a1cbd555dd8d9",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/finance/",
+      "hash": "b684de7be6699bb7def2b6ffd5658273a490b4bfed3a6e08adc43501fc7b725c",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "hash": "64efc6898aa4a5ed5eba5bd46274c15615c30e30f4fcef9ded630ed331474e6e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/healthcare/",
+      "hash": "9cdf24c3bb5d624f5eae7480d826ff6cd599f26fb3189472821415f234c61999",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/solutions/manufacturing/",
+      "hash": "85ae694fb33c5b7df976c55c01c10f1ea9a25071dcba99edee2673c323c50e6e",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/terms/",
+      "hash": "dba9275a46a9225979036632713744dfca6ab9f04e164c8778925d8b0c92dbc5",
+      "public": true
+    },
+    {
+      "url": "https://brightai.live/trust/",
+      "hash": "2351c9a31fdc7cb356b26e1f181f18fd839a194ac581e4ff4c9fdde058664f3b",
+      "public": true
+    }
+  ],
+  "live": [
+    {
+      "url": "https://brightai.live/",
+      "hash": "7d82c91e8981c9cfaa10e8cc422a8eb07f74918ee0bd543ef37a6662b1e59227",
+      "status": 200,
+      "canonical": "https://brightai.live/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/about/",
+      "hash": "7780768062a298074bc90c806c564f82c62c431db71037216a99cff1432d3095",
+      "status": 200,
+      "canonical": "https://brightai.live/about/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/authors/",
+      "hash": "8936d59f582b27c63192754dab2b78d0098acf3f440ef0b3036405978d0f6b43",
+      "status": 200,
+      "canonical": "https://brightai.live/authors/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/authors/brightai-team/",
+      "hash": "cbea354d8679f4ef727b65a6e206a0291d176166a6a9f8398250d27b5ca62b22",
+      "status": 200,
+      "canonical": "https://brightai.live/authors/brightai-team/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/authors/yazeed-alshareef/",
+      "hash": "99d0eb0dcf728edb21ce134047a2e56f75ddf6e42fbf7090ee087711e3983f51",
+      "status": 200,
+      "canonical": "https://brightai.live/authors/yazeed-alshareef/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/compliance/",
+      "hash": "387833056e9ea055368ad7d62d88e7c7c7567a9c55194988952031100df9be5f",
+      "status": 200,
+      "canonical": "https://brightai.live/compliance/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/contact/",
+      "hash": "35da7aa09ed37af537cf4ff62703ee6fc2e10545170b335acaa1411e8d1de0ed",
+      "status": 200,
+      "canonical": "https://brightai.live/contact/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/data-handling/",
+      "hash": "933977c8fbf7623ae3c8cad28312ecc6e97db8e8481c54a9636807e05f4cc1ed",
+      "status": 200,
+      "canonical": "https://brightai.live/data-handling/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/docs/",
+      "hash": "4861757478b39a787bcc5774d043f823782330fce697ce164e5f8275ef1bb7d6",
+      "status": 200,
+      "canonical": "https://brightai.live/docs/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-data-security/",
+      "hash": "2c502f00da0758af3e1e74a09122e0b6f8a43865cb5a73b05ac5080505f8ee0c",
+      "status": 200,
+      "canonical": "https://brightai.live/docs/topics/ai-data-security/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-governance/",
+      "hash": "5cef382ba5b5ff56cdad735b25138efe69f0775c0f387074ca02aa3fe73c8ff6",
+      "status": 200,
+      "canonical": "https://brightai.live/docs/topics/ai-governance/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/docs/topics/ai-risk/",
+      "hash": "07ea2ae0c446aec6c603c3afe1d1cef563f6399c00a163615abaca8d32c6a7e2",
+      "status": 200,
+      "canonical": "https://brightai.live/docs/topics/ai-risk/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/",
+      "hash": "ddeeb73e732cf26d222c0ac8604bbb13104c532d969a021b104c7bfcea68883d",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-information/",
+      "hash": "95345cf58ce7663883fafa6481b44f74404db83b3a2a80a95fb4ce33b0064079",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/approval-information/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/approval-review/",
+      "hash": "168eb94529fbf171c7f17c016efe7915cbc7304deea71e6cd4043e657b49f0de",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/approval-review/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-request-review/",
+      "hash": "b55feb07c8108accbdfdf99dd6cc5c6440f27f9a12bad72df1f49d9bf6804772",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/chat-request-review/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/chat-response-review/",
+      "hash": "2243e7fe76b3c506c25c2a7e8c7aa6a1fdf4ae5bbacd8a2e381d49c28cc750b1",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/chat-response-review/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-export/",
+      "hash": "2513fd11a2338082649772324c738953a00772ef65e77161a7374c62c09d0ec4",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/evidence-export/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/evidence-verification/",
+      "hash": "ae2b02f20b03da67d1559925aa1f51cd8ed481ab647e1d6c6b4837b2d8449f2f",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/evidence-verification/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/input-policy/",
+      "hash": "34eb8b4563026d2b329198376f870a919ae25becc28640da2ef7b4cfc3e009d2",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/input-policy/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/output-review/",
+      "hash": "591d563141f238afa9463b240e366f46f7e77d79f88b394e9984d848b9a1300a",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/output-review/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/policy-versioning/",
+      "hash": "4f3168e2aa762ec0cdc4d8f75868ba9eb97100ef73df66576140c8e1b38d10d2",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/policy-versioning/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-matrix/",
+      "hash": "032841d6834fb607befa0872183a4d03fd0c89f19567d84933942170c400f78b",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/risk-matrix/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/risk-treatment/",
+      "hash": "011ae2d867a910bf1840fa387c8c27e6eb68034c4817515726db8436851ef8a2",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/risk-treatment/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/governance-lab/workspace-access/",
+      "hash": "f738aab8b37aaa36aaadd679aafe389bfbdee0cb3997e166f12e630d84f233af",
+      "status": 200,
+      "canonical": "https://brightai.live/governance-lab/workspace-access/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/kernel/",
+      "hash": "8b6a723140196f7e12cce2702017fdedffab317a127af805fe367371bae1bcce",
+      "status": 200,
+      "canonical": "https://brightai.live/kernel/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-audit-trail/",
+      "hash": "c4c6dddf6f534021820a9b7763b3d3c295a654c2a3b3eeed583933bdb94f25c5",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-audit-trail/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "hash": "f4b8cbd37123daf55984db1b44ea588b654e20c3160634d5bdd3ecb6e9e00c15",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "hash": "d04dbf61af382a8e9b5d9898edab6080de72a9d56a5622c0888f863dd802b7e7",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "hash": "4bec37089b8caedf0a38470d61e3f53662b092b816ccb5fcf599b8e8e749a63c",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "hash": "891284bd6bc6db45925d46071c0455739de418e592bdf4fdbda79eb58766c2da",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-employee-training/",
+      "hash": "a705ffc0e0bcf8e1d6ff5272203caaa9c99ae0409d89e8728a265602f06539cd",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-employee-training/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "hash": "05e44b7dbc2467d80ce3e7567910586ec4cee1fb4e6473ce157c14163f335c14",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "hash": "9b47d3fee800e97f3f81503014ec567cad73a578f255353c1026cd7649216d5e",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "hash": "f4795b9d0a2e928c6c442c29d9943f072f026a12fb340fd46f11d4768848b4f8",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "hash": "97368bdd6f4bfca4af1daa39d2d887ca721d6d49e65826d7d53868b40677ea27",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "hash": "c563637f7dec1bff75cdb633d386f1a153a80427f365e090d518b452eebd2e1a",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "hash": "d8e4f4efb79178d7492dea315748cc89ec17ec8de0e6185bcb7dde463340726b",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-inventory-register/",
+      "hash": "4805c22148728ce187c4a5c4bf67ae63b84ecfabc7da476d84f74affb7de6a3f",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-inventory-register/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "hash": "4a65ead6c8d0c1a2fde3062352757ab84fbfb8d43570d2537213d7c9532a3a13",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "hash": "7ae638f062a61e950b0fc2f8740ef0bea22d762f08cffd657420a335f2db7f63",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "hash": "5ee9343a4f9b87eda3666de997b569252fc876e707a2e3278380187876e8e14e",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "hash": "31ee225ee1e3f73cf36ced431c140999b079f1919b24ef95676879f30b9bc6a4",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "hash": "dfca2d279266e1ca5afd3a685e394e0e8a4024f158e5178a259f9e554473e6be",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "hash": "068892ce2ede1c6ac1e6e2e5abf3b528506df9a4760821be09ac7093a34ad4eb",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "hash": "daaec105ccde73dc1f5091777a1dfc78ec6f511112e80b715e567012db1d0b58",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "hash": "54dc3e091a4cf5b55749cc33718e369ed1ffd8937809c3cd62f5ca925c4cb04f",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "hash": "603f1f9c0cfca578b5eb552b2890e96cb7c41be1ba2485fc5b93f291fe116906",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "hash": "7665b3fd55e512c8d9e1b2a65555c8fca0000e9adfd8933c17f23a5638fbd89e",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "hash": "90db6d3440f3524f64b9f122b860811e3eb17c6609f4abd09e43be353dc618a5",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/prompt-injection/",
+      "hash": "2c42ef0a93129d8b382570b35fb94db417c7d8a903998ec4571cad3cd9c3ca97",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/prompt-injection/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "hash": "115d590b5d6560665ec6456175ce819d0421f6ca8fdf1dca21db70f36b702019",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "hash": "4e39752606052b4cf9171c808330d916b7c9672573519120091ca645139ac6ed",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "hash": "b2145bbbdc93e7125df4a81083d04e61c6afc2425626eee8280cdf91ad4aa884",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "hash": "081047498ea7def98530d9072b96211f292632895322a0a599b2aecc97c1e50c",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "hash": "a666483449a753467762b587e55fee2b011d2dee7eaf65f86b9e0bd822834c6a",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "hash": "001d25d1f184867b79d229eef19d2354c7a64c9af7a2299db4190470a9fdf98e",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "hash": "c3e053c29b49ed52614f32404ef9a390e7d0b3d61292592006733cb8da5c419c",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "hash": "af4fa49b20e5070296ed817adc928ba99931804f726640bf30b2400c5d0eef71",
+      "status": 200,
+      "canonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/pillars/privacy/",
+      "hash": "f2decf709f6d6bc19a0a34d55d9850c563ab2fbf563e4fbe192cabfa08c6aac7",
+      "status": 200,
+      "canonical": "https://brightai.live/pillars/privacy/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/pillars/safety/",
+      "hash": "dab75fb6359700eb61b9e6952680a3bdc250b24f18a5865f3774b0513d26cee1",
+      "status": 200,
+      "canonical": "https://brightai.live/pillars/safety/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/pillars/transparency/",
+      "hash": "246efc5905625b91999b7e69869b9bd6ef6662cc248f151318cd80185bd65522",
+      "status": 200,
+      "canonical": "https://brightai.live/pillars/transparency/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/pricing/",
+      "hash": "2d91864b4721183ae9064ce469bf9b2f370a4118523e848790f2c3884744c18c",
+      "status": 200,
+      "canonical": "https://brightai.live/pricing/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/privacy/",
+      "hash": "d134126820b4eea52d6c2b38b6ad00a9950465f9318fa849f0268a6b65d95db8",
+      "status": 200,
+      "canonical": "https://brightai.live/privacy/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/",
+      "hash": "e67e882a1388b701338d9bb9e806ab97b7b2e8163961c998b4fc9db97b32f72f",
+      "status": 200,
+      "canonical": "https://brightai.live/products/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/firewall/",
+      "hash": "0f1d5c3208310591aa0ebce2784583053e5b470bbdf25143fb7dba238bc85c75",
+      "status": 200,
+      "canonical": "https://brightai.live/products/firewall/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/human-gate/",
+      "hash": "8b09c19387f9ab567cd00509e46979281276843c24c03613f6d0e205b368cc71",
+      "status": 200,
+      "canonical": "https://brightai.live/products/human-gate/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/ledger/",
+      "hash": "4979b47107b463cc4f867077a21b7174fdb98921dd4c979382ef2b2dab96607c",
+      "status": 200,
+      "canonical": "https://brightai.live/products/ledger/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/risk-engine/",
+      "hash": "04a1a160e73212b331f7c34904fc571519b93659a6929c063e2a17728e0e8672",
+      "status": 200,
+      "canonical": "https://brightai.live/products/risk-engine/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/products/secure-chat/",
+      "hash": "3a36891b870ac4815b8993caeba1137894c500b8a3ecfcb15c2318e9b6695301",
+      "status": 200,
+      "canonical": "https://brightai.live/products/secure-chat/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/",
+      "hash": "9e4d9b6ef3afc8b6d61477e7565df71ec431d5dcb0adaf20b8fc3131b9fd034c",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-readiness/",
+      "hash": "f671781ef29a41e384e956f3afb7b9921a746139f07133464a395cc97d78e9a9",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-governance-readiness/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "hash": "0b6664a88241e25475332c4e729ca1cf183c5429b43c1b02d8b9843f2f535557",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-calculator/",
+      "hash": "e9a869824acd1a771e43c033d28449d23642c447dbb37cf9546213f039dda895",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-risk-calculator/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-register/",
+      "hash": "f2d2fec164ede546be24fd74672e31201f03d6b23cd887a419b054c47f021d50",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-risk-register/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-security-checklist/",
+      "hash": "ed892b9f77d5583437fcdbc1abcb03ca7dbfbefa0497519e4935c34a95f522e9",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-security-checklist/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy-generator/",
+      "hash": "674f8e57ae955300ff1669117fc206c625632dffec2a82e3639aed6938e473aa",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-use-policy-generator/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy/",
+      "hash": "94b322dc1172f87b21c435e2318f9ace198a41229bedb5db7eb5d39b8d048aa4",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/ai-use-policy/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "hash": "a5069b78e53efa9f68a7f78cf301bb9d7967320fc5e27aae765aac947fddf3b7",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "hash": "b890e24ac94cbf18ad5629315381b9fe10f6c665097238184be082732d83b447",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/resources/secure-chat-evaluation/",
+      "hash": "fc3dd8aa7e465aabcdd5ffcf4c9ac9eb85dfefb6ab7776f408570caccecf2552",
+      "status": 200,
+      "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/services/",
+      "hash": "54ce653c7a9764812c32da5fc8bfaf0a3f47ecfcc4484c4b90a03d69270680e0",
+      "status": 200,
+      "canonical": "https://brightai.live/services/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/",
+      "hash": "40550225dd0066c51f087cdd0c794a270842eb19575b92e8064e014e9501adff",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/enterprise/",
+      "hash": "945c51abfd2a8a6cfec9994cefed71874e2fae7315583641577a1cbd555dd8d9",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/enterprise/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/finance/",
+      "hash": "b684de7be6699bb7def2b6ffd5658273a490b4bfed3a6e08adc43501fc7b725c",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/finance/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/government/",
+      "hash": "64efc6898aa4a5ed5eba5bd46274c15615c30e30f4fcef9ded630ed331474e6e",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/government/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/healthcare/",
+      "hash": "9cdf24c3bb5d624f5eae7480d826ff6cd599f26fb3189472821415f234c61999",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/healthcare/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/solutions/manufacturing/",
+      "hash": "85ae694fb33c5b7df976c55c01c10f1ea9a25071dcba99edee2673c323c50e6e",
+      "status": 200,
+      "canonical": "https://brightai.live/solutions/manufacturing/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/terms/",
+      "hash": "dba9275a46a9225979036632713744dfca6ab9f04e164c8778925d8b0c92dbc5",
+      "status": 200,
+      "canonical": "https://brightai.live/terms/",
+      "indexable": true
+    },
+    {
+      "url": "https://brightai.live/trust/",
+      "hash": "2351c9a31fdc7cb356b26e1f181f18fd839a194ac581e4ff4c9fdde058664f3b",
+      "status": 200,
+      "canonical": "https://brightai.live/trust/",
+      "indexable": true
+    }
+  ],
+  "ownership": {
+    "verified": true,
+    "host": "brightai.live",
+    "scope": "/",
+    "evidence": "PUBLIC-OWNERSHIP-HTTP.json"
+  },
+  "historyVerified": false,
+  "receipts": []
+}

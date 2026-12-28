@@ -1,0 +1,15 @@
+{
+  "http_status": {
+    "200": 90
+  },
+  "robots_google_allowed": 90,
+  "robots_bing_allowed": 90,
+  "ssr_main_fingerprints": 90,
+  "challenge_observations": "No 403/429 in public audit crawl; not evidence of actual crawler access",
+  "cloudflare": "Active zone, read-only; WAF events not inspected",
+  "render": "PRODUCTION-BUILD-FINGERPRINT.json",
+  "limitations": [
+    "No verified Googlebot/Bingbot logs",
+    "Contact links rewritten by Cloudflare email protection"
+  ]
+}

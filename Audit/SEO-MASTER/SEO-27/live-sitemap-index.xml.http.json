@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "final": "https://brightai.live/sitemap-index.xml",
+  "redirects": [],
+  "headers": {
+    "x-robots-tag": null,
+    "etag": "W/\"b8-1a2bcee42c8\"",
+    "last-modified": "Mon, 28 Dec 2026 13:54:21 GMT",
+    "x-release-sha": null,
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC"
+  }
+}

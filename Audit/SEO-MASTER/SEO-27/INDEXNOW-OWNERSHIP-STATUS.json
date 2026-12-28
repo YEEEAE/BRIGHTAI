@@ -1,0 +1,13 @@
+{
+  "tool": "indexnow_check_ownership",
+  "tool_status": "BLOCKED",
+  "tool_reason": "INDEXNOW_KEY_FILE not configured",
+  "independent_public_verification": {
+    "verified": true,
+    "host": "brightai.live",
+    "scope": "/",
+    "evidence": "PUBLIC-OWNERSHIP-HTTP.json"
+  },
+  "key_scope": "/",
+  "submission": false
+}

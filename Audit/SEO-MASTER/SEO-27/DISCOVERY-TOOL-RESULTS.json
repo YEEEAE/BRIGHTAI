@@ -1,0 +1,161 @@
+{
+  "gscIndexerSites": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"error\":\"not_configured\",\"fix\":\"No OAuth client is configured. Run gsc_setup() to download the bundled client, or set GSC_MCP_CLIENT_ID and GSC_MCP_CLIENT_SECRET to use your own.\"}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "ok": false,
+        "error": "not_configured",
+        "fix": "No OAuth client is configured. Run gsc_setup() to download the bundled client, or set GSC_MCP_CLIENT_ID and GSC_MCP_CLIENT_SECRET to use your own."
+      }
+    },
+    "isError": false
+  },
+  "gscIndexerQuota": {
+    "content": [
+      {
+        "type": "text",
+        "text": "[]"
+      }
+    ],
+    "structuredContent": {
+      "result": []
+    },
+    "isError": false
+  },
+  "indexnowOwnershipTool": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Set INDEXNOW_KEY_FILE to the local ownership key file."
+      }
+    ],
+    "isError": true
+  },
+  "indexnowValidate": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"host\":\"brightai.live\",\"count\":90,\"urls\":[\"https://brightai.live/\",\"https://brightai.live/about/\",\"https://brightai.live/authors/\",\"https://brightai.live/authors/brightai-team/\",\"https://brightai.live/authors/yazeed-alshareef/\",\"https://brightai.live/compliance/\",\"https://brightai.live/contact/\",\"https://brightai.live/data-handling/\",\"https://brightai.live/docs/\",\"https://brightai.live/docs/topics/ai-data-security/\",\"https://brightai.live/docs/topics/ai-governance/\",\"https://brightai.live/docs/topics/ai-risk/\",\"https://brightai.live/governance-lab/\",\"https://brightai.live/governance-lab/approval-information/\",\"https://brightai.live/governance-lab/approval-review/\",\"https://brightai.live/governance-lab/chat-request-review/\",\"https://brightai.live/governance-lab/chat-response-review/\",\"https://brightai.live/governance-lab/evidence-export/\",\"https://brightai.live/governance-lab/evidence-verification/\",\"https://brightai.live/governance-lab/input-policy/\",\"https://brightai.live/governance-lab/output-review/\",\"https://brightai.live/governance-lab/policy-versioning/\",\"https://brightai.live/governance-lab/risk-matrix/\",\"https://brightai.live/governance-lab/risk-treatment/\",\"https://brightai.live/governance-lab/workspace-access/\",\"https://brightai.live/kernel/\",\"https://brightai.live/knowledge/ai-audit-trail/\",\"https://brightai.live/knowledge/ai-bias-fairness/\",\"https://brightai.live/knowledge/ai-contract-clauses/\",\"https://brightai.live/knowledge/ai-cybersecurity-nca/\",\"https://brightai.live/knowledge/ai-data-residency-saudi/\",\"https://brightai.live/knowledge/ai-employee-training/\",\"https://brightai.live/knowledge/ai-governance-committee-raci/\",\"https://brightai.live/knowledge/ai-governance-financial-sector/\",\"https://brightai.live/knowledge/ai-governance-healthcare/\",\"https://brightai.live/knowledge/ai-governance-saudi/\",\"https://brightai.live/knowledge/ai-hallucinations-controls/\",\"https://brightai.live/knowledge/ai-impact-assessment/\",\"https://brightai.live/knowledge/ai-inventory-register/\",\"https://brightai.live/knowledge/ai-risk-assessment/\",\"https://brightai.live/knowledge/ai-use-policy-employees/\",\"https://brightai.live/knowledge/ai-vendor-assessment/\",\"https://brightai.live/knowledge/choose-ai-governance-platform/\",\"https://brightai.live/knowledge/data-breach-72-hours-ai/\",\"https://brightai.live/knowledge/data-classification-for-ai/\",\"https://brightai.live/knowledge/data-governance-vs-ai-governance/\",\"https://brightai.live/knowledge/deepfake-policy-organizations/\",\"https://brightai.live/knowledge/iso-42001-saudi/\",\"https://brightai.live/knowledge/nist-ai-rmf-saudi/\",\"https://brightai.live/knowledge/pdpl-and-ai/\",\"https://brightai.live/knowledge/prompt-injection/\",\"https://brightai.live/knowledge/protect-company-data-chatgpt/\",\"https://brightai.live/knowledge/saudi-ai-ethics-principles/\",\"https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/\",\"https://brightai.live/knowledge/saudi-ai-regulators-map/\",\"https://brightai.live/knowledge/sdaia-ai-adoption-framework/\",\"https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/\",\"https://brightai.live/knowledge/sdaia-generative-ai-guidelines/\",\"https://brightai.live/knowledge/shadow-ai-detection/\",\"https://brightai.live/pillars/privacy/\",\"https://brightai.live/pillars/safety/\",\"https://brightai.live/pillars/transparency/\",\"https://brightai.live/pricing/\",\"https://brightai.live/privacy/\",\"https://brightai.live/products/\",\"https://brightai.live/products/firewall/\",\"https://brightai.live/products/human-gate/\",\"https://brightai.live/products/ledger/\",\"https://brightai.live/products/risk-engine/\",\"https://brightai.live/products/secure-chat/\",\"https://brightai.live/resources/\",\"https://brightai.live/resources/ai-governance-readiness/\",\"https://brightai.live/resources/ai-governance-solutions-comparison/\",\"https://brightai.live/resources/ai-risk-calculator/\",\"https://brightai.live/resources/ai-risk-register/\",\"https://brightai.live/resources/ai-security-checklist/\",\"https://brightai.live/resources/ai-use-policy-generator/\",\"https://brightai.live/resources/ai-use-policy/\",\"https://brightai.live/resources/responsibility-evidence-matrix/\",\"https://brightai.live/resources/saudi-ai-regulatory-tracker/\",\"https://brightai.live/resources/secure-chat-evaluation/\",\"https://brightai.live/services/\",\"https://brightai.live/solutions/\",\"https://brightai.live/solutions/enterprise/\",\"https://brightai.live/solutions/finance/\",\"https://brightai.live/solutions/government/\",\"https://brightai.live/solutions/healthcare/\",\"https://brightai.live/solutions/manufacturing/\",\"https://brightai.live/terms/\",\"https://brightai.live/trust/\"]}"
+      }
+    ]
+  },
+  "googleSites": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sites\":[{\"site_url\":\"sc-domain:brightai.live\",\"permission_level\":\"siteOwner\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "sites": [
+        {
+          "site_url": "sc-domain:brightai.live",
+          "permission_level": "siteOwner"
+        }
+      ]
+    },
+    "isError": false
+  },
+  "googleSitemaps": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sitemaps\":[{\"path\":\"https://brightai.live/sitemap-index.xml\",\"lastSubmitted\":\"2026-12-16T14:16:28.550Z\",\"isPending\":false,\"isSitemapsIndex\":true,\"lastDownloaded\":\"2026-12-23T12:36:12.855Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]},{\"path\":\"https://brightai.live/sitemap-0.xml\",\"lastSubmitted\":\"2026-11-30T04:47:08.934Z\",\"isPending\":false,\"isSitemapsIndex\":false,\"type\":\"sitemap\",\"lastDownloaded\":\"2026-12-23T14:25:16.070Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]},{\"path\":\"https://brightai.live/sitemap.xml\",\"lastSubmitted\":\"2026-11-08T16:21:15.860Z\",\"isPending\":false,\"isSitemapsIndex\":true,\"lastDownloaded\":\"2026-12-27T21:22:18.764Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]}]}"
+      }
+    ],
+    "structuredContent": {
+      "sitemaps": [
+        {
+          "path": "https://brightai.live/sitemap-index.xml",
+          "lastSubmitted": "2026-12-16T14:16:28.550Z",
+          "isPending": false,
+          "isSitemapsIndex": true,
+          "lastDownloaded": "2026-12-23T12:36:12.855Z",
+          "warnings": "0",
+          "errors": "0",
+          "contents": [
+            {
+              "type": "web",
+              "submitted": "83",
+              "indexed": "0"
+            }
+          ]
+        },
+        {
+          "path": "https://brightai.live/sitemap-0.xml",
+          "lastSubmitted": "2026-11-30T04:47:08.934Z",
+          "isPending": false,
+          "isSitemapsIndex": false,
+          "type": "sitemap",
+          "lastDownloaded": "2026-12-23T14:25:16.070Z",
+          "warnings": "0",
+          "errors": "0",
+          "contents": [
+            {
+              "type": "web",
+              "submitted": "83",
+              "indexed": "0"
+            }
+          ]
+        },
+        {
+          "path": "https://brightai.live/sitemap.xml",
+          "lastSubmitted": "2026-11-08T16:21:15.860Z",
+          "isPending": false,
+          "isSitemapsIndex": true,
+          "lastDownloaded": "2026-12-27T21:22:18.764Z",
+          "warnings": "0",
+          "errors": "0",
+          "contents": [
+            {
+              "type": "web",
+              "submitted": "83",
+              "indexed": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "isError": false
+  },
+  "renderDeploys": {
+    "content": [
+      {
+        "type": "text",
+        "text": "[{\"commit\":{\"createdAt\":\"2026-12-28T13:53:43Z\",\"id\":\"c8ef8a89f4d7d2b092619a12b128fd21061c9563\",\"message\":\"update site\"},\"createdAt\":\"2026-12-28T13:53:56.210988Z\",\"finishedAt\":\"2026-12-28T13:55:16.400182Z\",\"id\":\"dep-dcp6jt6q1p3s73dv5a2g\",\"startedAt\":\"2026-12-28T13:53:56.183861Z\",\"status\":\"live\",\"trigger\":\"new_commit\",\"updatedAt\":\"2026-12-28T13:55:47.689675Z\"},{\"commit\":{\"createdAt\":\"2026-12-28T13:17:32Z\",\"id\":\"d933b0aee4eb7cc3a161f71be0e0785653eb8be5\",\"message\":\"update site\"},\"createdAt\":\"2026-12-28T13:17:40.6256Z\",\"finishedAt\":\"2026-12-28T13:19:13.883672Z\",\"id\":\"dep-dcp62t6q1p3s73dua98g\",\"startedAt\":\"2026-12-28T13:17:40.599024Z\",\"status\":\"deactivated\",\"trigger\":\"new_commit\",\"updatedAt\":\"2026-12-28T13:55:16.399091Z\"},{\"commit\":{\"createdAt\":\"2026-12-28T12:45:23Z\",\"id\":\"f19459750ac971c6f3362e6381a7be1ca22324e9\",\"message\":\"update site\"},\"createdAt\":\"2026-12-28T12:45:33.55702Z\",\"finishedAt\":\"2026-12-28T12:47:19.047031Z\",\"id\":\"dep-dcp5jrfb9u1s73frg33g\",\"startedAt\":\"2026-12-28T12:45:33.528145Z\",\"status\":\"deactivated\",\"trigger\":\"new_commit\",\"updatedAt\":\"2026-12-28T13:19:13.882811Z\"}]\n\n cursor: --ydVhaIfJ9qcmZiOXUxczczZnJnMzNn"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "openSeoProjects": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Projects for brightai.live (0):\nNo project for brightai.live among 1. If it is new, ask the user to confirm, then call create_project with domain brightai.live; omit domain here to list every project."
+      }
+    ],
+    "structuredContent": {
+      "projects": [],
+      "meta": {
+        "url": "https://app.openseo.so/"
+      }
+    },
+    "isError": false
+  },
+  "chatSeoSites": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"sites\":[{\"id\":\"58b004ac-471b-4ffb-a69e-70e56db4f9d8\",\"domain\":\"brightai.live\",\"profileStatus\":\"FRESH\",\"gscLinked\":true}],\"total\":1,\"limit\":10,\"offset\":0}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

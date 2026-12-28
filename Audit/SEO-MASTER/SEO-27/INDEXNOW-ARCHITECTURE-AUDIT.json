@@ -1,0 +1,18 @@
+{
+  "existing": [
+    "scripts/seo-indexnow-readiness.mjs",
+    "public ownership file"
+  ],
+  "new": [
+    "src/server/seo/indexnow-discovery.mjs",
+    "scripts/seo-indexnow-plan.mjs"
+  ],
+  "external_transport": "NOT_CONFIGURED",
+  "public_ownership": {
+    "verified": true,
+    "host": "brightai.live",
+    "scope": "/",
+    "evidence": "PUBLIC-OWNERSHIP-HTTP.json"
+  },
+  "automatic_submission": false
+}

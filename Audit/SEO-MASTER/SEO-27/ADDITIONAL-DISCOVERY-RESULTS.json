@@ -1,0 +1,149 @@
+{
+  "bingBrowser": {
+    "content": [
+      {
+        "type": "text",
+        "text": "### Ran Playwright code\n```js\nawait page.goto('https://www.bing.com/webmasters/');\n```\n### Page\n- Page URL: https://www.bing.com/webmasters/about\n- Page Title: Bing Webmaster Tools\n- Console: 0 errors, 2 warnings\n### Snapshot r1\n- [Snapshot](.playwright-mcp/page-2026-12-28T14-04-57-867Z.yml)\n### Events\n- New console entries: .playwright-mcp/console-2026-12-28T14-04-47-519Z.log#L1-L2"
+      }
+    ]
+  },
+  "gscIndexerCheck": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"error\":\"not_configured\",\"fix\":\"No OAuth client is configured. Run gsc_setup() to download the bundled client, or set GSC_MCP_CLIENT_ID and GSC_MCP_CLIENT_SECRET to use your own.\"}"
+      }
+    ],
+    "isError": false
+  },
+  "openSeo": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Projects for brightai.live (0):\nNo project for brightai.live among 1. If it is new, ask the user to confirm, then call create_project with domain brightai.live; omit domain here to list every project."
+      }
+    ],
+    "structuredContent": {
+      "projects": [],
+      "meta": {
+        "url": "https://app.openseo.so/"
+      }
+    },
+    "isError": false
+  },
+  "cloudflare": [
+    {
+      "id": "84f10ab197fbc115d772951fd43dc52a",
+      "name": "brightai.live",
+      "status": "active",
+      "permissions": [
+        "#zone:read",
+        "#organization:read",
+        "#worker:read",
+        "#analytics:read",
+        "#zone_settings:read",
+        "#domain:read",
+        "#stream:read",
+        "#image:read",
+        "#r2_bucket:read",
+        "#dns_records:read",
+        "#zone_versioning:read",
+        "#page_shield:read",
+        "#ssl:read",
+        "#zaraz:read",
+        "#vectorize:read",
+        "#blocks:read",
+        "#waf:read",
+        "#logs:read",
+        "#http_applications:read",
+        "#cfone:read",
+        "#cf1_integration:read",
+        "#cds:read",
+        "#casb:read",
+        "#api_gateway:read",
+        "#access:read",
+        "#r2_bucket_item:read",
+        "#r2_bucket_warehouse:read",
+        "#r2_bucket_warehouse_sql:read",
+        "#web3:read",
+        "#waitingroom:read",
+        "#auditlogs:read",
+        "#teams:read",
+        "#teams_brex:read",
+        "#teams_device:read",
+        "#resilience:read",
+        "#dex:read",
+        "#cds_compute_account:read",
+        "#member:read",
+        "#query_cache:read",
+        "#magic:read",
+        "#lb:read",
+        "#integration:read",
+        "#healthchecks:read",
+        "#fbm:read",
+        "#ces_submissions:read",
+        "#ces_policies:read",
+        "#ces_search:read",
+        "#ces_phishguard:read",
+        "#ces_settings:read",
+        "#ces_analytics:read"
+      ]
+    }
+  ],
+  "firecrawl": {
+    "remainingCredits": 1746,
+    "planCredits": 1000,
+    "billingPeriodStart": "2026-12-10T23:22:22.956Z",
+    "billingPeriodEnd": "2027-01-10T23:22:22.956Z"
+  },
+  "semrush": {
+    "data": [
+      {
+        "domain": "brightai.live",
+        "domain_unicode": "brightai.live",
+        "owner_id": 31393366,
+        "permissions": {
+          "delete": true,
+          "downgraded": false,
+          "edit": true,
+          "read": true,
+          "share": true
+        },
+        "project_id": 31814241,
+        "project_name": "brightai.live",
+        "tools": [
+          {
+            "name": "tracking"
+          },
+          {
+            "name": "siteaudit"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "format": "json",
+      "pagination": {
+        "count": 1,
+        "limit": 100
+      },
+      "url": "https://www.semrush.com/projects/?display_limit=100&domain=brightai.live&scope=all",
+      "usage": {
+        "api_units": 0,
+        "api_units_left": 0
+      }
+    }
+  },
+  "vibeseo": [
+    {
+      "id": 7536,
+      "name": "brightai.live",
+      "domain": "brightai.live",
+      "slug": "brightai-live",
+      "isActive": true,
+      "autopilot": false,
+      "createdAt": "2026-12-16T17:21:49.668956Z",
+      "updatedAt": "2026-12-16T17:21:49.668956Z"
+    }
+  ]
+}

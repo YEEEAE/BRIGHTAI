@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-12-28T14:19:34.916426+00:00",
+  "head": "c8ef8a89f4d7d2b092619a12b128fd21061c9563",
+  "production": {
+    "url": "https://brightai.live/healthz/",
+    "status": 200,
+    "fields": {
+      "status": "ok",
+      "version": "2.0.0",
+      "commit": "c8ef8a89f4d7d2b092619a12b128fd21061c9563"
+    }
+  },
+  "local_build": {
+    "schema": 1,
+    "version": "2.0.0",
+    "commit": "c8ef8a89f4d7d2b092619a12b128fd21061c9563",
+    "sourceClean": false,
+    "builtAt": "2026-12-28T14:17:32.380Z",
+    "node": "v22.23.5",
+    "packageLock": "sha256:8ada74d13e16428c913bb033d045f6b3e62010f91202259d6a3d98ffc5a99132",
+    "outputDigest": "sha256:76bb1f0fd489eb418e43bb8c14dd0803e127123b9a746782a06f936a4ddf752e",
+    "origin": {
+      "service": "brightai-production",
+      "observedService": null,
+      "matches": null
+    }
+  },
+  "prior_baseline": "SEO-26/BASELINE-FREEZE.json",
+  "inventory": 697,
+  "eligible": 90
+}

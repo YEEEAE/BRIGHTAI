@@ -1,0 +1,10 @@
+{
+  "tool": "indexnow_validate",
+  "count": 90,
+  "result_ref": "DISCOVERY-TOOL-RESULTS.json",
+  "independent_checks": {
+    "canonical_matches": 90,
+    "http_200": 90
+  },
+  "tool_scope": "URL format and configured host; no notifications"
+}

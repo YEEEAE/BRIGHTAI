@@ -1,0 +1,5 @@
+{
+  "status": "NOT_APPLICABLE",
+  "attempts": [],
+  "policy": "429/500/502/503/504 only; bounded exponential delay, respect Retry-After; maximum four retries"
+}

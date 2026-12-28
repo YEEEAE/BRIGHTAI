@@ -1,0 +1,6 @@
+{
+  "scope": "Local budget, no page code changed in SEO-27",
+  "before": "SEO-26/REGRESSION-TEST-RESULTS.json: historical budget PASS",
+  "after": "evidence/regression/07.log: 90 pages, 0 failures",
+  "limitation": "No controlled timing comparison or field CWV measured; budget pass is not a performance improvement claim."
+}

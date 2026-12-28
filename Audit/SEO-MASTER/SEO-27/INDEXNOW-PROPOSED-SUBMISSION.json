@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+    "change_type": "UPDATED",
+    "change_evidence": "SEO-26 public crawl vs current public crawl",
+    "content_fingerprint": "90db6d3440f3524f64b9f122b860811e3eb17c6609f4abd09e43be353dc618a5",
+    "actual_change_timestamp": "2026-12-28T13:55:16.400182Z (Render deployment)",
+    "deployment": "LIVE_VERIFIED",
+    "validation": "FORMAT_AND_PUBLIC_PARITY_CHECKED",
+    "ownership": "PUBLIC_FILE_MATCH",
+    "priority": "P2",
+    "previous_submission": "UNKNOWN",
+    "duplicate_status": "HISTORY_UNVERIFIED",
+    "approval": "AWAITING_OWNER_APPROVAL",
+    "blockers": "SUBMISSION_HISTORY_UNVERIFIED",
+    "idempotency_key": "d6a00dad9da349d2ac71a97f06dd0e472262ba95393546594972dc095fa34c5e"
+  }
+]

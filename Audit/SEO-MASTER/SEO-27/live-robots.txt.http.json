@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "final": "https://brightai.live/robots.txt",
+  "redirects": [],
+  "headers": {
+    "x-robots-tag": null,
+    "etag": "W/\"4f3-1a2bcee17d0\"",
+    "last-modified": "Mon, 28 Dec 2026 13:54:10 GMT",
+    "x-release-sha": null,
+    "server": "cloudflare",
+    "cf-cache-status": "REVALIDATED"
+  }
+}

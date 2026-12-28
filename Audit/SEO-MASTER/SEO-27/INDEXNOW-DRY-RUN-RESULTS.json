@@ -1,0 +1,17 @@
+{
+  "mode": "DRY_RUN",
+  "externalSubmissionEnabled": false,
+  "digest": "cbdd8d3fbce60ba3db47e4ab408d1eb32ca3c13c47a26a8d7488fae1c8978e1c",
+  "approval": "AWAITING_OWNER_APPROVAL",
+  "rows": [
+    {
+      "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "type": "UPDATED",
+      "hash": "90db6d3440f3524f64b9f122b860811e3eb17c6609f4abd09e43be353dc618a5",
+      "idempotencyKey": "d6a00dad9da349d2ac71a97f06dd0e472262ba95393546594972dc095fa34c5e",
+      "reasons": [
+        "SUBMISSION_HISTORY_UNVERIFIED"
+      ]
+    }
+  ]
+}

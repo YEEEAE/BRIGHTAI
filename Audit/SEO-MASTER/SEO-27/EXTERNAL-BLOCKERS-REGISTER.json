@@ -1,0 +1,29 @@
+{
+  "blockers": [
+    {
+      "area": "Bing",
+      "status": "BLOCKED",
+      "action": "Verify property in Bing Webmaster Tools and export URL inspection and search performance"
+    },
+    {
+      "area": "IndexNow tool",
+      "status": "BLOCKED",
+      "action": "Configure INDEXNOW_KEY_FILE for the tool; public file independently matched"
+    },
+    {
+      "area": "IndexNow approval",
+      "status": "AWAITING_OWNER_APPROVAL",
+      "action": "Confirm prior submission history and approve exact queue digest separately"
+    },
+    {
+      "area": "gsc-indexer-mcp",
+      "status": "NOT_CONFIGURED",
+      "action": "Configure OAuth locally if this specific connector is desired; HYPD inspection succeeded"
+    },
+    {
+      "area": "Crawl identity",
+      "status": "NOT_VERIFIED",
+      "action": "Provide read-only Cloudflare and Render logs for SEO-28"
+    }
+  ]
+}
