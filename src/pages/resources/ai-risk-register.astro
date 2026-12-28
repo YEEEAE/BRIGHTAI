@@ -1,0 +1,190 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/ai-risk-register/';
+const title = 'سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي بمعادلات حقيقية';
+const description = 'قالب سجل مخاطر الذكاء الاصطناعي بصيغة XLSX جاهز للاستخدام: معادلات حساب الدرجة والمخاطر المتبقية، قوائم منسدلة، تنسيق شرطي، مصفوفة 5×5، وسجل معالجة ومراجعة، مع نسخة Markdown/CSV.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork', name: 'سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي', description, url,
+  encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', inLanguage: 'ar-SA',
+  isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/',
+  publisher: { '@id': 'https://brightai.live/#organization' },
+};
+const faq = [
+  { q: 'الملف XLSX حقيقي أم CSV بامتداد آخر؟', a: 'ملف XLSX حقيقي مبني ببنية Office Open XML مع معادلات فعلية وقوائم منسدلة وتنسيق شرطي وورقة لكل غرض. وليس CSV ولا يحتوي وحدات ماكرو.' },
+  { q: 'لماذا تظهر الخلايا فارغة لبعض المخاطر؟', a: 'إذا تركت الاحتمالية أو الأثر فارغين تبقى الدرجة فارغة، حتى لا يُعرض صف غير مكتمل كخطر منخفض. املأ القيمتين لتظهر الدرجة.' },
+  { q: 'هل المعادلات تعمل في Excel و Google Sheets؟', a: 'نعم. المعادلات IF وOR مستخدمة في الصيغة القياسية. تفتح القوائم والتحقق في Excel مباشرة، وGoogle Sheets يستورد التنسيق الأساسي.' },
+  { q: 'هل يمكنني حذف صف المثال؟', a: 'نعم. صف المثال في ورقة Risk Register وورقة Example Data اصطناعي بالكامل وموضّح؛ احذفه قبل الاستخدام الحقيقي.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'سجل المخاطر Excel' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / قالب Excel / نسخة 1.1 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي</h1>
+<p class="resource-lead">سجل مخاطر عملي بست أوراق: تعليمات، سجل المخاطر بمعادلات حساب الدرجة والمخاطر المتبقية، مصفوفة 5×5، إجراءات المعالجة، سجل المراجعات، ومثال اصطناعي. نزّل النسخة الجاهزة أو ابنِ نسخة من صفوفك.</p>
+<p class="resource-note">القالب استرشادي للتقييم الذاتي وتنظيم العمل؛ ليس نموذجًا معتمدًا من جهة تنظيمية ولا شهادة امتثال. راجع القيم مع المختص قبل الاعتماد.</p>
+
+<nav class="resource-downloads" aria-label="ملفات الأصل">
+  <a class="resource-action" href="/resources/v1.1-2026-12-28/ai-risk-register-xlsx-template.xlsx" download>تنزيل قالب XLSX (المعادلات + القوائم)</a>
+  <a href="/resources/v1.0-2026-11-17/ai-risk-register-template.csv" download>تنزيل نسخة CSV (نسخة 1.0 السابقة)</a>
+  <a href="/resources/v1.0-2026-11-17/ai-risk-register-example.csv" download>تنزيل مثال CSV اصطناعي</a>
+  <a href="#builder">ابنِ XLSX من صفوفك</a>
+  <a href="#columns">حقول السجل</a>
+</nav>
+
+<section id="builder" aria-labelledby="builder-heading">
+<h2 id="builder-heading">بناء نسخة من صفوفك (اختياري)</h2>
+<p>أضف صفوفك هنا أو الصق CSV، ثم نزّل XLSX يحتوي صفوفك مع المعادلات والقوائم. تُحسب الدرجة الأولى داخل الملف بالمعادلة لا بالموقع.</p>
+<div class="resource-tool" data-register-tool>
+  <div class="tool-grid">
+    <div><label for="reg-id">معرف الخطر</label><input id="reg-id" type="text" value="R-001" maxlength="20" /></div>
+    <div><label for="reg-name">اسم الخطر</label><input id="reg-name" type="text" maxlength="120" placeholder="مثال: تسرب بيانات في ملخص" /></div>
+    <div><label for="reg-usecase">حالة الاستخدام</label><input id="reg-usecase" type="text" maxlength="120" placeholder="UC-001" /></div>
+    <div><label for="reg-owner">مالك العمل</label><input id="reg-owner" type="text" maxlength="80" /></div>
+    <div><label for="reg-lik">الاحتمالية (1–5)</label><select id="reg-lik"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div><label for="reg-imp">الأثر (1–5)</label><select id="reg-imp"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+  </div>
+  <p class="tool-note" data-reg-preview>اكتب اسم الخطر على الأقل لإضافته.</p>
+  <div class="tool-actions">
+    <button type="button" data-reg-add>أضف الصف</button>
+    <button type="button" class="secondary" data-reg-build>تنزيل XLSX بصفوفي</button>
+    <button type="button" class="secondary" data-reg-clear>مسح الصفوف</button>
+  </div>
+  <p class="tool-status" data-reg-status></p>
+  <p class="tool-error" data-reg-error hidden role="alert"></p>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+  <ul data-reg-list></ul>
+  <details><summary>استيراد CSV</summary>
+    <p class="tool-note">الصق CSV بعناوين الأعمدة (Risk ID, Risk Name, Use Case, Business Owner, AI System, Data Classification, Risk Category, Risk Description, Likelihood, Impact, Existing Controls, Control Effectiveness, Residual Likelihood, Residual Impact, Risk Owner, Mitigation Action, Due Date, Status, Evidence, Review Date, Approval).</p>
+    <label for="reg-csv" class="sr-only">نص CSV</label>
+    <textarea id="reg-csv" rows="5"></textarea>
+    <button type="button" class="secondary" data-reg-import>استيراد CSV</button>
+  </details>
+</div>
+</section>
+
+<section id="sheets">
+<h2>أوراق الملف</h2>
+<ol>
+  <li><strong>Instructions</strong> — شرح المقياس والتصنيف وحدود الاستخدام.</li>
+  <li><strong>Risk Register</strong> — الصفوف الرئيسية (23 حقلًا) مع معادلة الدرجة الأولى: IF(OR(I="",J=""),"",I×J) ومعادلة المتبقي: IF(OR(N="",O=""),"",N×O).</li>
+  <li><strong>Risk Matrix</strong> — مصفوفة 5×5 مرجعية مع تلوين التصنيف.</li>
+  <li><strong>Mitigation Actions</strong> — إجراءات المعالجة والمالك والموعد والدليل.</li>
+  <li><strong>Review Log</strong> — سجل المراجعات والقرارات.</li>
+  <li><strong>Example Data</strong> — صف مثال اصطناعي موضّح.</li>
+</ol>
+<p>الملف مجمّد العناوين، بفلاتر، وقوائم منسدلة للتصنيف والأثر والاحتمالية والحالة. تنسيق شرطي يلوّن الدرجة الأولى والمتبقية حسب النطاق.</p>
+</section>
+
+<section id="columns">
+<h2>حقول السجل</h2>
+<p>Risk ID · Risk Name · Use Case · Business Owner · AI System · Data Classification · Risk Category · Risk Description · Likelihood · Impact · Inherent Risk · Existing Controls · Control Effectiveness · Residual Likelihood · Residual Impact · Residual Risk · Risk Owner · Mitigation Action · Due Date · Status · Evidence · Review Date · Approval.</p>
+</section>
+
+<section>
+<h2>المنهجية والحدود</h2>
+<p>الدرجة = الاحتمالية × الأثر على سلّم 1–5: 1–4 منخفض، 5–9 متوسط، 10–16 مرتفع، 17–25 حرج. المخاطر المتبقية تُقدّر مستقلة بعد الضوابط. لا تخفض الخطر لمجرد وجود ضابط عبر إفادته؛ وثّق النتيجة بدليل.</p>
+<p>القالب استرشادي، ليس تقييمًا تنظيميًا ولا امتثالًا لأي إطار. يُستخدم في الصحة والمالية والحكومة بعد تخصيص القيم والمراجعين.</p>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الأدلة والقطاعات المرتبطة</h2>
+<ul>
+  <li><a href="/knowledge/ai-risk-assessment/">دليل تقييم مخاطر الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/ai-inventory-register/">سجل جرد استخدامات الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/pdpl-and-ai/">الخصوصية والبيانات الشخصية</a></li>
+  <li><a href="/knowledge/ai-audit-trail/">سجل التدقيق — ما الذي يحفظه كدليل</a></li>
+  <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-governance-readiness/">تقييم جاهزية الحوكمة</a></li>
+  <li><a href="/products/risk-engine/">Risk Engine — إدارة مخاطر الذكاء الاصطناعي</a></li>
+</ul>
+</section>
+
+<section>
+<h2>النسخة والترخيص والاستشهاد</h2>
+<p>الإصدار 1.1، بتاريخ 2026-12-28 (نسخة Excel). النسخة 1.0 (CSV/Markdown) بتاريخ 2026-11-17 وتبقى متاحة. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «سجل مخاطر الذكاء الاصطناعي»، الإصدار 1.1، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section>
+<h2>الخطوة التالية</h2>
+<p>بعد إكمال السجل، استخدم <a href="/resources/ai-risk-calculator/">حاسبة المخاطر</a> لتقدير حالة واحدة بتفصيل، واربط كل خطر ب<a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة</a> ليعرف المسؤولون من ينفذ وما الدليل المطلوب.</p>
+</section>
+</article>
+<script>
+  import { buildRiskRegisterXlsx, parseRegisterCsv, blankRegisterRow, type RegisterRow } from '../../lib/resources/risk-register';
+  import { downloadBytes, announce } from '../../lib/resources/download';
+
+  const root = document.querySelector<HTMLElement>('[data-register-tool]');
+  if (root) {
+    let rows: RegisterRow[] = [];
+    const el = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const errorEl = el<HTMLElement>('[data-reg-error]');
+    const statusEl = el<HTMLElement>('[data-reg-status]');
+    const live = el<HTMLElement>('[data-live-region]');
+    const preview = el<HTMLElement>('[data-reg-preview]');
+    const list = el<HTMLElement>('[data-reg-list]');
+    const read = () => {
+      const val = (sel: string) => (root.querySelector(sel) as HTMLInputElement | HTMLSelectElement).value.trim();
+      const lik = val('#reg-lik'), imp = val('#reg-imp');
+      return {
+        id: val('#reg-id') || `R-${String(rows.length + 1).padStart(3, '0')}`, name: val('#reg-name'), useCase: val('#reg-usecase'),
+        owner: val('#reg-owner'), system: '', dataClass: 'داخلي', category: 'أمن', description: '',
+        likelihood: lik ? Number(lik) as 1 | 2 | 3 | 4 | 5 : '', impact: imp ? Number(imp) as 1 | 2 | 3 | 4 | 5 : '',
+        controls: '', effectiveness: 'غير مقيمة', residualLikelihood: '' as const, residualImpact: '' as const,
+        riskOwner: '', action: '', due: '', status: 'مفتوح', evidence: '', review: '', approval: 'بانتظار الاعتماد',
+      } as RegisterRow;
+    };
+    const refresh = () => {
+      list.innerHTML = '';
+      for (const row of rows) {
+        const li = document.createElement('li');
+        li.textContent = `${row.id} — ${row.name}${row.likelihood && row.impact ? ` (${row.likelihood}×${row.impact}=${row.likelihood * row.impact})` : ' (بلا تقدير بعد)'}`;
+        list.appendChild(li);
+      }
+      preview.textContent = rows.length ? `${rows.length} صف جاهز للتصدير.` : 'اكتب اسم الخطر على الأقل لإضافته.';
+    };
+    el<HTMLButtonElement>('[data-reg-add]').addEventListener('click', () => {
+      const row = read();
+      if (!row.name) { errorEl.hidden = false; errorEl.textContent = 'اسم الخطر مطلوب.'; return; }
+      errorEl.hidden = true;
+      rows.push({ ...row, id: row.id === `R-${String(rows.length + 1).padStart(3, '0')}` ? row.id : row.id || `R-${String(rows.length + 1).padStart(3, '0')}` });
+      refresh();
+      statusEl.textContent = 'أُضيف الصف.';
+      announce('أُضيف الصف.');
+      const nameInput = root.querySelector<HTMLInputElement>('#reg-name'); if (nameInput) nameInput.value = '';
+    });
+    el<HTMLButtonElement>('[data-reg-build]').addEventListener('click', () => {
+      errorEl.hidden = true;
+      try {
+        const bytes = buildRiskRegisterXlsx({ rows, includeExample: rows.length === 0 });
+        downloadBytes(bytes, 'ai-risk-register.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        statusEl.textContent = `نُزّل ملف XLSX بصفوفك (${rows.length} صفًا إضافيًا + صف مثال${rows.length ? ' مُدرج' : ' فقط'}).`;
+        announce('نُزّل ملف XLSX.');
+      } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء الملف: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); }
+    });
+    el<HTMLButtonElement>('[data-reg-clear]').addEventListener('click', () => {
+      if (!window.confirm('مسح جميع الصفوف المضافة في هذه الجلسة؟')) return;
+      rows = []; refresh(); statusEl.textContent = 'مُسحت الصفوف المضافة.'; live.textContent = 'مُسح الصفوف.';
+    });
+    el<HTMLButtonElement>('[data-reg-import]').addEventListener('click', () => {
+      errorEl.hidden = true;
+      const text = el<HTMLTextAreaElement>('#reg-csv').value;
+      const parsed = parseRegisterCsv(text);
+      if (!parsed.length) { errorEl.hidden = false; errorEl.textContent = 'لم يُعثر على صفوف صالحة في النص المُلصق.'; return; }
+      rows.push(...parsed);
+      refresh(); statusEl.textContent = `استورد ${parsed.length} صفًا.`; announce(`استورد ${parsed.length} صفًا.`);
+    });
+    void blankRegisterRow;
+    refresh();
+  }
+</script>
+</PageShell>

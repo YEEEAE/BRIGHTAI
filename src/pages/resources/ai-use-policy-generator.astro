@@ -1,0 +1,239 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/ai-use-policy-generator/';
+const title = 'مولد سياسة استخدام الذكاء الاصطناعي — قالب عربي قابل للتخصيص';
+const description = 'أنشئ مسودة سياسة استخدام الذكاء الاصطناعي لمنشأتك بالعربية خلال دقائق: استمارة قصيرة، معاينة مباشرة، وتنزيل DOCX وPDF وقالب فارغ. لا يُرسل أي شيء إلى خادم.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork',
+  name: 'مولد سياسة استخدام الذكاء الاصطناعي',
+  description, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+  inLanguage: 'ar-SA', isAccessibleForFree: true,
+  publisher: { '@id': 'https://brightai.live/#organization' },
+};
+const faq = [
+  { q: 'هل السياسة المولدة وثيقة قانونية معتمدة؟', a: 'لا. هي مسودة تنظيمية أولية لنقطة البداية، تحتاج تخصيصًا ومراجعة من المختصين والجهة القانونية والاعتماد الداخلي قبل الاستخدام.' },
+  { q: 'هل تُرسل بيانات المنشأة إلى خادم؟', a: 'لا. تُولّد السياسة داخل متصفحك فقط، ولا تُرسل المدخلات إلى أي خادم أو خدمة تحليل. لا تُدخل تفاصيل سرية.' },
+  { q: 'ما صيغ التنزيل المتاحة؟', a: 'DOCX قابل للتحرير في Word، وPDF عربي، وقالب فارغ جاهز للتعديل، ونسخة نصية للنسخ.' },
+  { q: 'هل يمكن استخدام السياسة في مؤسسة حكومية أو مالية؟', a: 'يمكن استخدامها كنقطة بداية، لكن المتطلبات القطاعية والتنظيمية الملزمة يجب أن تضاف من مصادرها الرسمية.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'مولد السياسة' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / أداة توليد / نسخة 1.0 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>مولد سياسة استخدام الذكاء الاصطناعي</h1>
+<p class="resource-lead">حوّل قواعد استخدام الذكاء الاصطناعي في منشأتك إلى مسودة سياسة عربية جاهزة للمراجعة: أجب عن استمارة قصيرة واحصل على معاينة مباشرة، ثم نزّل DOCX أو PDF أو ابدأ من القالب الفارغ.</p>
+<p class="resource-note">المخرج مسودة تنظيمية أولية وليست وثيقة قانونية معتمدة. راجع البنود مع المختصين واعتمدها داخليًا قبل النفاذ. لا تُدخل بيانات سرية في الحقول؛ لا تحتاج الأداة إليها.</p>
+
+<nav class="resource-downloads" aria-label="الإجراءات">
+  <a class="resource-action" href="/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.md" download>تنزيل القالب الفارغ (Markdown)</a>
+  <a href="/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.docx" download>تنزيل القالب الفارغ (DOCX)</a>
+  <a href="#tool">توليد سياسة مخصصة</a>
+  <a href="#methodology">محتوى السياسة</a>
+</nav>
+
+<section id="tool" aria-labelledby="tool-heading">
+<h2 id="tool-heading">الاستمارة</h2>
+<form class="resource-tool" data-policy-form novalidate>
+  <div class="tool-grid">
+    <div><label for="pol-org">اسم المنشأة <span class="tool-note">(اختياري)</span></label><input id="pol-org" name="organization" type="text" autocomplete="organization" placeholder="[اسم المنشأة]" /></div>
+    <div><label for="pol-sector">القطاع <span class="tool-note">(اختياري)</span></label><input id="pol-sector" name="sector" type="text" placeholder="مثال: تقنية المعلومات، الصحة، التجزئة" /></div>
+    <div><label for="pol-size">حجم المنشأة</label><select id="pol-size" name="size"><option value="unspecified">غير محدد</option><option value="small">صغيرة (أقل من 50)</option><option value="medium">متوسطة (50–250)</option><option value="large">كبيرة (أكثر من 250)</option></select></div>
+    <div><label for="pol-id">معرف السياسة</label><input id="pol-id" name="policyId" type="text" value="POL-AI-001" maxlength="40" /></div>
+    <div><label for="pol-date">تاريخ النفاذ</label><input id="pol-date" name="effectiveDate" type="date" /></div>
+    <div><label for="pol-owner">مسؤول مراجعة السياسة <span class="tool-note">(دور أو لقب)</span></label><input id="pol-owner" name="reviewOwner" type="text" maxlength="80" placeholder="مثال: مدير الحوكمة" /></div>
+    <div><label for="pol-allowance">مستوى السماح بالاستخدام</label><select id="pol-allowance" name="allowance"><option value="conservative">مقيد بالأغراض المكتوبة</option><option value="balanced" selected>متوازن (موصى به للبداية)</option><option value="permissive">واسع مع ضوابط</option></select></div>
+    <div><label for="pol-sharing">قيود مشاركة البيانات</label><select id="pol-sharing" name="sharing"><option value="no-external">لا مشاركة خارج الأدوات المعتمدة</option><option value="approved-tools" selected>مشاركة الداخلية بعد التصنيف</option><option value="anonymized">مجهولة الهوية فقط</option></select></div>
+    <div><label for="pol-approval">سلطة الاعتماد</label><select id="pol-approval" name="approval"><option value="unspecified">غير محدد</option><option value="manager">المدير المباشر</option><option value="committee">لجنة حوكمة الذكاء الاصطناعي</option><option value="security">مسؤول الأمن السيبراني</option></select></div>
+    <div><label for="pol-cycle">دورية المراجعة</label><select id="pol-cycle" name="reviewCycle"><option value="unspecified">غير محدد</option><option value="quarterly">كل ثلاثة أشهر</option><option value="semiannual">كل ستة أشهر</option><option value="annual">سنويًا</option><option value="on-change">عند التغيير أو الحادث</option></select></div>
+  </div>
+  <fieldset class="tool-fieldset-plain">
+    <legend>أنواع أدوات الذكاء الاصطناعي المستخدمة</legend>
+    {['أدوات محادثة عامة (ChatGPT، Gemini، Claude)','أدوات ملخصات وكتابة مؤسسية','أدوات تحليل بيانات وتقارير','أدوات برمجة مساعدة (Copilot ونحوه)','أدوات خدمة عملاء ومحادثات آلية','أدوات داخلية مبنية على واجهات نماذج'].map((label, i) => (
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="tools" value={label} /><span>{label}</span></label>
+    ))}
+  </fieldset>
+  <fieldset class="tool-fieldset-plain">
+    <legend>أنواع البيانات التي قد تُدخل في الأدوات</legend>
+    {['بيانات عامة منشورة','بيانات داخلية غير حساسة','بيانات عملاء','بيانات موظفين','بيانات مالية','بيانات صحية أو فئات حساسة'].map(label => (
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="dataTypes" value={label} /><span>{label}</span></label>
+    ))}
+  </fieldset>
+  <div class="tool-actions">
+    <button type="submit">أنشئ المعاينة</button>
+    <button type="button" class="secondary" data-policy-preview-btn>تحديث المعاينة</button>
+    <button type="button" class="secondary" data-policy-docx>تنزيل DOCX</button>
+    <button type="button" class="secondary" data-policy-pdf>تنزيل PDF</button>
+    <button type="button" class="secondary" data-policy-copy>نسخ النص</button>
+    <button type="button" class="secondary" data-policy-print>طباعة</button>
+  </div>
+  <p class="tool-error" data-policy-error hidden role="alert"></p>
+  <p class="tool-status" data-policy-status></p>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+</form>
+<div data-policy-preview hidden></div>
+</section>
+
+<section id="methodology">
+<h2>محتوى السياسة</h2>
+<p>تغطي كل مسودة 18 قسمًا: الهدف، نطاق التطبيق، التعريفات، الأدوار والمسؤوليات، الاستخدامات المسموحة، الاستخدامات المحظورة، حماية البيانات، البيانات الشخصية والحساسة، استخدام الأدوات الخارجية، المراجعة البشرية، التحقق من دقة المخرجات، الملكية الفكرية، الإبلاغ عن الحوادث، إدارة الاستثناءات، التدريب والتوعية، المراجعة الدورية، سجل الإصدارات، وجدول الاعتماد والتوقيع.</p>
+<p>القسم 4 من قالب الاستخدام (السياسة الأصلية) متاح للقراءة كجدول في <a href="/resources/ai-use-policy/">قالب سياسة استخدام الذكاء الاصطناعي</a>، مع مثال اصطناعي كامل وملفات Markdown للتنزيل.</p>
+</section>
+
+<section>
+<h2>حدود الاستخدام</h2>
+<ul>
+  <li>المسودة نقطة بداية وليست استشارة قانونية ولا وثيقة معتمدة.</li>
+  <li>يجب مواءمة السياسة مع متطلبات القطاع والأنظمة المنطبقة واعتمادها داخليًا.</li>
+  <li>لا تُرسل المدخلات إلى أي خادم؛ الحساب محلي في المتصفح.</li>
+  <li>راجع البنود المتعلقة بالبيانات الشخصية مع مسؤول حماية البيانات قبل الاعتماد.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.0، بتاريخ 2026-12-28. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «مولد سياسة استخدام الذكاء الاصطناعي»، الإصدار 1.0، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section id="related">
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/resources/ai-use-policy/">قالب سياسة استخدام الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-governance-readiness/">تقييم جاهزية حوكمة الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/ai-use-policy-employees/">سياسة استخدام الذكاء الاصطناعي للموظفين — دليل</a></li>
+  <li><a href="/knowledge/ai-employee-training/">تدريب الموظفين على الذكاء الاصطناعي</a></li>
+</ul>
+</section>
+</article>
+<script>
+  import { generatePolicy, policyAsPlainText, POLICY_DEFAULTS, type PolicyInputs } from '../../data/resources/policy-generator';
+  import { buildDocx } from '../../lib/resources/docx';
+  import { buildPdf } from '../../lib/resources/pdf';
+  import { downloadBytes, announce } from '../../lib/resources/download';
+
+  const form = document.querySelector<HTMLFormElement>('[data-policy-form]');
+  const preview = document.querySelector<HTMLElement>('[data-policy-preview]');
+  const errorEl = document.querySelector<HTMLElement>('[data-policy-error]')!;
+  const statusEl = document.querySelector<HTMLElement>('[data-policy-status]')!;
+  const live = document.querySelector<HTMLElement>('[data-live-region]')!;
+  const FORM_TOOLS = () => [...(form?.querySelectorAll<HTMLInputElement>('input[name="tools"]:checked') ?? [])].map(i => i.value);
+  const FORM_DATA = () => [...(form?.querySelectorAll<HTMLInputElement>('input[name="dataTypes"]:checked') ?? [])].map(i => i.value);
+  const readInputs = (): PolicyInputs => {
+    const data = new FormData(form!);
+    const get = (key: keyof PolicyInputs) => String(data.get(key) ?? '');
+    return {
+      ...POLICY_DEFAULTS,
+      organization: get('organization'), sector: get('sector'),
+      size: (get('size') || 'unspecified') as PolicyInputs['size'],
+      approval: (get('approval') || 'unspecified') as PolicyInputs['approval'],
+      reviewOwner: get('reviewOwner'), reviewCycle: (get('reviewCycle') || 'unspecified') as PolicyInputs['reviewCycle'],
+      allowance: (get('allowance') || 'balanced') as PolicyInputs['allowance'],
+      sharing: (get('sharing') || 'approved-tools') as PolicyInputs['sharing'],
+      policyId: get('policyId') || 'POL-AI-001', effectiveDate: get('effectiveDate'),
+      tools: FORM_TOOLS(), dataTypes: FORM_DATA(),
+    };
+  };
+  const render = () => {
+    if (!form || !preview) return null;
+    const input = readInputs();
+    const policy = generatePolicy(input);
+    preview.hidden = false;
+    preview.innerHTML = '';
+    const heading = document.createElement('h3');
+    heading.textContent = policy.title;
+    preview.appendChild(heading);
+    const meta = document.createElement('ul');
+    for (const item of policy.meta) { const li = document.createElement('li'); li.textContent = `${item.label}: ${item.value}`; meta.appendChild(li); }
+    preview.appendChild(meta);
+    for (const section of policy.sections) {
+      const el = document.createElement('section');
+      el.className = 'tool-fieldset-plain';
+      const h = document.createElement('h4');
+      h.textContent = section.title;
+      el.appendChild(h);
+      for (const p of section.paragraphs) { const para = document.createElement('p'); para.textContent = p; el.appendChild(para); }
+      if (section.bullets) { const ul = document.createElement('ul'); for (const b of section.bullets) { const li = document.createElement('li'); li.textContent = b; ul.appendChild(li); } el.appendChild(ul); }
+      preview.appendChild(el);
+    }
+    const note = document.createElement('p'); note.className = 'tool-note';
+    note.textContent = 'تحقق قبل الاعتماد: ' + policy.checklist.join(' '); preview.appendChild(note);
+    return { input, policy };
+  };
+  form?.addEventListener('input', () => { statusEl.textContent = 'تغيرت المدخلات؛ اضغط «أنشئ المعاينة» لتحديث النص.'; });
+  form?.addEventListener('submit', event => {
+    event.preventDefault(); errorEl.hidden = true;
+    const result = render();
+    if (!result) return;
+    statusEl.textContent = 'أُنشئت المعاينة في متصفحك دون إرسال أي بيانات.';
+    live.textContent = 'حُدّثت معاينة السياسة.';
+    preview?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.querySelector('[data-policy-preview-btn]')?.addEventListener('click', () => { const r = render(); if (r) live.textContent = 'حُدّثت المعاينة.'; });
+  const filenameBase = () => {
+    const org = (readInputs().organization || 'brightai').replace(/[^\p{L}\p{N}\-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    return `ai-use-policy-${org || 'draft'}`;
+  };
+  const sectionToDocx = (policy: ReturnType<typeof generatePolicy>) => ({
+    title: policy.title,
+    subject: 'مسودة سياسة استخدام الذكاء الاصطناعي',
+    blocks: [
+      ...policy.meta.map(m => ({ kind: 'paragraph' as const, text: `${m.label}: ${m.value}` })),
+      ...policy.sections.flatMap(section => [
+        { kind: 'heading' as const, level: 1 as const, text: section.title },
+        ...section.paragraphs.map(p => ({ kind: 'paragraph' as const, text: p })),
+        ...(section.bullets ? [{ kind: 'list' as const, items: section.bullets }] : []),
+      ]),
+      { kind: 'note' as const, text: 'حدود الاستخدام: هذه مسودة تنظيمية أولية تحتاج تخصيصًا ومراجعة من المختصين قبل الاعتماد؛ ليست استشارة قانونية ولا وثيقة معتمدة.' },
+      { kind: 'paragraph' as const, text: '© 2026 BRIGHTAI — CC BY 4.0 — https://brightai.live/resources/ai-use-policy-generator/' },
+    ],
+  });
+  document.querySelector('[data-policy-docx]')?.addEventListener('click', () => {
+    errorEl.hidden = true;
+    try {
+      const result = render(); if (!result) return;
+      const doc = buildDocx(sectionToDocx(result.policy));
+      downloadBytes(doc, `${filenameBase()}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      statusEl.textContent = 'نُزّل ملف DOCX في متصفحك.';
+      announce('نُزّل ملف DOCX.');
+    } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء ملف DOCX: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); }
+  });
+  document.querySelector('[data-policy-pdf]')?.addEventListener('click', async () => {
+    errorEl.hidden = true; statusEl.textContent = 'جارٍ إنشاء PDF…';
+    try {
+      const result = render(); if (!result) return;
+      const pdf = await buildPdf({
+        title: result.policy.title,
+        subtitle: 'مسودة تنظيمية أولية — تحتاج مراجعة واعتمادًا داخليًا — ليست استشارة قانونية',
+        footer: 'BRIGHTAI — brightai.live/resources/ai-use-policy-generator/ — CC BY 4.0',
+        blocks: [
+          ...result.policy.meta.map(m => ({ kind: 'paragraph' as const, text: `${m.label}: ${m.value}` })),
+          ...result.policy.sections.flatMap(section => [
+            { kind: 'heading' as const, level: 1 as const, text: section.title },
+            ...section.paragraphs.map(p => ({ kind: 'paragraph' as const, text: p })),
+            ...(section.bullets ? section.bullets.map(b => ({ kind: 'bullet' as const, text: b })) : []),
+          ]),
+          { kind: 'paragraph' as const, text: '© 2026 BRIGHTAI — CC BY 4.0 — https://brightai.live/resources/ai-use-policy-generator/' },
+        ],
+      });
+      downloadBytes(pdf, `${filenameBase()}.pdf`, 'application/pdf');
+      statusEl.textContent = 'نُزّل ملف PDF في متصفحك.';
+      announce('نُزّل ملف PDF.');
+    } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء PDF: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); statusEl.textContent = ''; }
+  });
+  document.querySelector('[data-policy-copy]')?.addEventListener('click', async () => {
+    const result = render(); if (!result) return;
+    try { await navigator.clipboard.writeText(policyAsPlainText(result.policy)); statusEl.textContent = 'نُسخ نص السياسة إلى الحافظة.'; announce('نُسخ نص السياسة.'); }
+    catch { statusEl.textContent = 'تعذر النسخ إلى الحافظة في هذا المتصفح.'; }
+  });
+  document.querySelector('[data-policy-print]')?.addEventListener('click', () => { render(); window.print(); });
+</script>
+</PageShell>

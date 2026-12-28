@@ -1,0 +1,201 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/responsibility-evidence-matrix/';
+const title = 'مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي (RACI)';
+const description = 'مصفوفة RACI حوكمة الذكاء الاصطناعي قابلة للتخصيص: 10 أدوار و11 نشاطًا، تحقق من صاحب الاعتماد والمسؤول والتضارب، تصدير Excel وCSV وطباعة.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork', name: 'مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي', description, url,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'ar-SA', isAccessibleForFree: true,
+  publisher: { '@id': 'https://brightai.live/#organization' },
+};
+const faq = [
+  { q: 'ما الفرق بين R و A و C و I؟', a: 'R مسؤول عن التنفيذ، A صاحب الاعتماد الواحد الذي يملك القرار، C يُستشار، I يُبلَّغ. نموذج BRIGHTAI يفضّل صاحب اعتماد واحد لكل نشاط.' },
+  { q: 'كيف يتغير النموذج في مؤسسة صغيرة؟', a: 'يمكن دمج الأدوار (مثل مسؤول الذكاء الاصطناعي والأمن) مع الحفاظ على فصل مسؤول الاعتماد عن المنفذ في الأنشطة الحرجة.' },
+  { q: 'هل يمكن تصدير المصفوفة؟', a: 'نعم: XLSX أو CSV أو طباعة، والملفات تُبنى داخل متصفحك.' },
+  { q: 'هل النموذج إلزامي؟', a: 'لا. هو نقطة بداية قابلة للتخصيص وفق الهيكل التنظيمي؛ واعتمادها الداخلي مسؤولية المؤسسة.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'مصفوفة المسؤوليات RACI' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / أداة تخصيص / نسخة 1.1 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي</h1>
+<p class="resource-lead">حدد في كل نشاط من أنشطة حوكمة الذكاء الاصطناعي من ينفذ (R)، ومن يعتمد (A)، ومن يُستشار (C)، ومن يُبلَّغ (I). تتحقق الأداة من غياب المسؤول أو صاحب الاعتماد ومن تعدد أصحاب الاعتماد ومن التضارب المحتمل، ثم تصدّر المصفوفة Excel أو CSV أو تطبعها.</p>
+<p class="resource-note">النموذج قابل للتخصيص وفق هيكل مؤسستك؛ ليس إطارًا إلزاميًا ولا اعتمادًا لمسؤولياتك الداخلية.</p>
+
+<nav class="resource-downloads" aria-label="ملفات الأصل">
+  <a class="resource-action" href="/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv" download>تنزيل القالب الأصلي (CSV)</a>
+  <a href="/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv" download>تنزيل المثال الاصطناعي</a>
+  <a href="#tool">تخصيص المصفوفة</a>
+</nav>
+
+<section id="tool" aria-labelledby="tool-heading">
+<h2 id="tool-heading">تخصيص المصفوفة</h2>
+<p>انقر الخلية لتدويرها: فارغ ← R ← A ← C ← I ← فارغ. النموذج الافتراضي مقترح لبداية عمل؛ عدّله بحرية.</p>
+<div class="resource-tool" data-raci-tool>
+  <div data-raci-table></div>
+  <div class="tool-actions">
+    <button type="button" data-raci-validate>تحقق من المسؤوليات</button>
+    <button type="button" class="secondary" data-raci-xlsx>تنزيل Excel</button>
+    <button type="button" class="secondary" data-raci-csv>تنزيل CSV</button>
+    <button type="button" class="secondary" data-raci-print>طباعة</button>
+    <button type="button" class="secondary" data-raci-reset>إرجاع الافتراضي</button>
+  </div>
+  <p class="tool-error" data-raci-error hidden role="alert"></p>
+  <p class="tool-status" data-raci-status></p>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+  <div data-raci-result hidden></div>
+</div>
+</section>
+
+<section id="methodology">
+<h2>المنهجية</h2>
+<ol>
+  <li>الأدوار: الإدارة التنفيذية، مسؤول الذكاء الاصطناعي، الأمن السيبراني، حماية البيانات، القانونية، المخاطر، تقنية المعلومات، مالك حالة الاستخدام، المراجع البشري، التدقيق الداخلي.</li>
+  <li>الأنشطة: اعتماد حالة الاستخدام، تقييم المخاطر، مراجعة البيانات، اختيار المورد، اعتماد النموذج، معالجة الحوادث، مراجعة المخرجات، الموافقة البشرية، إدارة التحديثات، مراجعة الأدلة، إيقاف حالة الاستخدام.</li>
+  <li>التحقق يرصد: غياب R، غياب A، تعدد A في نموذج صاحب الاعتماد الواحد، غياب C/I، وتضاربًا محتملًا بين دور رقابي ودور تنفيذي.</li>
+  <li>الأخطاء (error) تمنع اعتبار المصفوفة مكتملة؛ التحذيرات تنبه ولا تمنع.</li>
+</ol>
+</section>
+
+<section>
+<h2>حدود الاستخدام</h2>
+<ul>
+  <li>المصفوفة استرشادية وتحتاج تخصيصًا وفق الهيكل التنظيمي والسياسات الداخلية.</li>
+  <li>لا تُعد اعتمادًا قانونيًا ولا انتقالًا للمسؤولية النظامية.</li>
+  <li>في المؤسسات الصغيرة يمكن دمج الأدوار مع توثيق الدمج وفصل الاعتماد عن التنفيذ.</li>
+</ul>
+</section>
+
+<section>
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.1، بتاريخ 2026-12-28 (يوسّع القالب الأصلي 1.0 بتاريخ 2026-11-17). © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي»، الإصدار 1.1، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section>
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/resources/ai-use-policy/">قالب سياسة استخدام الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-risk-register/">سجل مخاطر الذكاء الاصطناعي — Excel</a></li>
+  <li><a href="/knowledge/ai-governance-committee-raci/">لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI — دليل</a></li>
+  <li><a href="/resources/ai-governance-readiness/">تقييم جاهزية الحوكمة</a></li>
+  <li><a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a></li>
+</ul>
+</section>
+</article>
+<script>
+  import { RACI_ROLES, RACI_ACTIVITIES, DEFAULT_RACI, validateRaci, type RaciMatrix, type RaciCode, type RaciActivity, type RaciRole } from '../../data/resources/raci';
+  import { buildXlsx } from '../../lib/resources/xlsx';
+  import { downloadBytes, downloadText, announce } from '../../lib/resources/download';
+
+  const root = document.querySelector<HTMLElement>('[data-raci-tool]');
+  if (root) {
+    const CODES: (RaciCode | '')[] = ['', 'R', 'A', 'C', 'I'];
+    let matrix: RaciMatrix = structuredClone(DEFAULT_RACI);
+    const table = root.querySelector<HTMLElement>('[data-raci-table]')!;
+    const errorEl = root.querySelector<HTMLElement>('[data-raci-error]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-raci-status]')!;
+    const live = root.querySelector<HTMLElement>('[data-live-region]')!;
+    const result = root.querySelector<HTMLElement>('[data-raci-result]')!;
+    const render = () => {
+      table.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'resource-table';
+      wrapper.setAttribute('role', 'region'); wrapper.setAttribute('aria-label', 'مصفوفة RACI؛ يمكن تمريرها أفقيًا'); wrapper.tabIndex = 0;
+      const el = document.createElement('table');
+      const caption = document.createElement('caption');
+      caption.textContent = 'مصفوفة RACI — انقر خلية لتدويرها';
+      el.appendChild(caption);
+      const thead = document.createElement('thead'); const headRow = document.createElement('tr');
+      const corner = document.createElement('th'); corner.scope = 'col'; corner.textContent = 'النشاط'; headRow.appendChild(corner);
+      for (const role of RACI_ROLES) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = role.title; headRow.appendChild(th); }
+      thead.appendChild(headRow); el.appendChild(thead);
+      const tbody = document.createElement('tbody');
+      for (const activity of RACI_ACTIVITIES) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = activity.title; tr.appendChild(th);
+        for (const role of RACI_ROLES) {
+          const td = document.createElement('td');
+          const code = (matrix[activity.id]?.[role.id] ?? '') as RaciCode | '';
+          td.textContent = code || '·';
+          td.dataset.activity = activity.id; td.dataset.role = role.id;
+          td.dataset.code = code;
+          td.style.cursor = 'pointer';
+          td.title = `${activity.title} — ${role.title}: ${code || 'فارغ'}`;
+          td.addEventListener('click', () => {
+            const current = (matrix[activity.id]?.[role.id] ?? '') as RaciCode | '';
+            const next = CODES[(CODES.indexOf(current) + 1) % CODES.length];
+            if (!matrix[activity.id]) matrix[activity.id] = {};
+            if (next) matrix[activity.id]![role.id] = next;
+            else delete matrix[activity.id]![role.id];
+            render();
+          });
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      el.appendChild(tbody); wrapper.appendChild(el); table.appendChild(wrapper);
+    };
+    const validate = () => {
+      const validation = validateRaci(matrix);
+      result.hidden = false;
+      result.innerHTML = '';
+      statusEl.textContent = validation.valid ? 'المصفوفة مكتملة: لا توجد أخطاء بنيوية.' : 'المصفوفة تحتوي أخطاء يجب إصلاحها قبل اعتمادها.';
+      const stats = document.createElement('p');
+      stats.className = validation.valid ? 'tool-success' : 'tool-error';
+      stats.textContent = `${validation.stats.activities} نشاطًا · ${validation.stats.assigned} بُدئ تنفيذها · ${validation.issues.filter(i => i.severity === 'error').length} خطأ · ${validation.stats.warnings} تحذير.`;
+      result.appendChild(stats);
+      if (!validation.issues.length) { const p = document.createElement('p'); p.textContent = 'لا توجد ملاحظات: لكل نشاط R وA، وتحقق الفصل.'; result.appendChild(p); return validation; }
+      const ul = document.createElement('ul');
+      for (const issue of validation.issues) {
+        const li = document.createElement('li');
+        li.textContent = `${issue.activityTitle}: ${issue.message}`;
+        if (issue.severity === 'warning') li.style.color = '#ffd479';
+        ul.appendChild(li);
+      }
+      result.appendChild(ul);
+      live.textContent = `اكتمل التحقق: ${validation.issues.length} ملاحظة.`;
+      return validation;
+    };
+    root.querySelector('[data-raci-validate]')?.addEventListener('click', () => { errorEl.hidden = true; validate(); });
+    root.querySelector('[data-raci-reset]')?.addEventListener('click', () => {
+      if (!window.confirm('إرجاع المصفوفة إلى الافتراضي؟')) return;
+      matrix = structuredClone(DEFAULT_RACI); render(); result.hidden = true; statusEl.textContent = 'أُعيدت المصفوفة الافتراضية.'; announce('أُعيدت المصفوفة الافتراضية.');
+    });
+    root.querySelector('[data-raci-print]')?.addEventListener('click', () => window.print());
+    root.querySelector('[data-raci-csv]')?.addEventListener('click', () => {
+      const headers = ['النشاط', ...RACI_ROLES.map(role => role.title)];
+      const rows = RACI_ACTIVITIES.map(activity => [activity.title, ...RACI_ROLES.map(role => matrix[activity.id]?.[role.id] ?? '')]);
+      const csv = [headers, ...rows].map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadText(csv, 'ai-governance-raci-matrix.csv', 'text/csv;charset=utf-8');
+      statusEl.textContent = 'نُزّل ملف CSV.'; announce('نُزّل ملف CSV.');
+    });
+    root.querySelector('[data-raci-xlsx]')?.addEventListener('click', () => {
+      errorEl.hidden = true;
+      try {
+        const columns = [{ header: 'النشاط', width: 28 }, ...RACI_ROLES.map(role => ({ header: role.title, width: 16 }))];
+        const rows = RACI_ACTIVITIES.map(activity => ({ cells: [{ text: activity.title }, ...RACI_ROLES.map(role => ({ text: matrix[activity.id]?.[role.id] ?? '' }))] }));
+        const validation = validateRaci(matrix);
+        const issues = validation.issues.map(issue => ({ cells: [{ text: issue.activityTitle }, { text: issue.severity === 'error' ? 'خطأ' : 'تحذير' }, { text: issue.message }] }));
+        const xlsx = buildXlsx({ sheets: [
+          { name: 'RACI Matrix', columns, rows, freezeHeader: true, autofilter: true, rightToLeft: true },
+          { name: 'Validation', columns: [{ header: 'النشاط', width: 28 }, { header: 'النوع', width: 10 }, { header: 'الملاحظة', width: 60 }], rows: issues.length ? issues : [{ cells: [{ text: 'لا ملاحظات' }, { text: '' }, { text: 'المصفوفة مكتملة.' }] }], freezeHeader: true, rightToLeft: true },
+          { name: 'Legend', columns: [{ header: 'الرمز', width: 10 }, { header: 'المعنى', width: 60 }], rows: [{ cells: [{ text: 'R' }, { text: 'مسؤول عن التنفيذ' }] }, { cells: [{ text: 'A' }, { text: 'صاحب الاعتماد' }] }, { cells: [{ text: 'C' }, { text: 'يُستشار' }] }, { cells: [{ text: 'I' }, { text: 'يُبلَّغ' }] }], rightToLeft: true },
+        ] });
+        downloadBytes(xlsx, 'ai-governance-raci-matrix.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        statusEl.textContent = 'نُزّل ملف Excel.'; announce('نُزّل ملف Excel.');
+      } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء الملف: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); }
+    });
+    render();
+  }
+</script>
+</PageShell>

@@ -287,8 +287,32 @@ export const pageDiscovery: Readonly<Partial<Record<string, PageDiscovery>>> = {
     next: { href: "/governance-lab/policy-versioning/", label: "جرّب توثيق النسخة المعتمدة بعد تعبئة القالب" },
   },
   "/resources/ai-risk-register/": {
-    description: "نزّل سجل مخاطر الذكاء الاصطناعي بالعربية. اربط الخطر بحالة الاستخدام والضابط والاختبار، وسجّل مالك المعالجة وقرار قبول الخطر المتبقي.",
-    next: { href: "/governance-lab/risk-treatment/", label: "املأ سجل المخاطر باستخدام نتيجة تمرين معالجة" },
+    description: "نزّل سجل مخاطر الذكاء الاصطناعي Excel عربي بمعادلات حقيقية: الدرجة الأولى والمخاطر المتبقية، مصفوفة 5×5، وإجراءات معالجة ومراجعة.",
+    next: { href: "/resources/ai-risk-calculator/", label: "قيّم خطر حالة استخدام واحدة بالحاسبة التفاعلية" },
+  },
+  "/resources/ai-use-policy-generator/": {
+    description: "أنشئ مسودة سياسة استخدام الذكاء الاصطناعي لمنشأتك بالعربية خلال دقائق: استمارة قصيرة، معاينة مباشرة، وتنزيل DOCX وPDF وقالب فارغ.",
+    next: { href: "/resources/ai-use-policy/", label: "راجع القالب الأصلي ونص البنود ومثال التطبيق" },
+  },
+  "/resources/ai-governance-readiness/": {
+    description: "اختبار جاهزية الذكاء الاصطناعي للشركات: 36 سؤالًا عبر ستة محاور، نتيجة لكل محور، فجوات، وخطة تحسين 30/60/90 يومًا مع PDF.",
+    next: { href: "/resources/ai-use-policy-generator/", label: "عالج فجوة السياسة بمسودة عربية قابلة للتخصيص" },
+  },
+  "/resources/ai-risk-calculator/": {
+    description: "حاسبة مخاطر الذكاء الاصطناعي بمصفوفة 5×5: احتمالية وأثر، إشارات سياق، مخاطر متبقية، وضوابط مقترحة مع تقرير PDF.",
+    next: { href: "/resources/ai-risk-register/", label: "انقل نتيجة التقييم إلى سجل مخاطر Excel" },
+  },
+  "/resources/ai-security-checklist/": {
+    description: "قائمة تحقق أمن الذكاء الاصطناعي من 42 بندًا عمليًا عبر 12 محورًا، مع التغطية والبنود الحرجة وقائمة إجراءات وCSV وPDF.",
+    next: { href: "/resources/ai-risk-register/", label: "وثّق المخاطر المفتوحة في سجل مخاطر Excel" },
+  },
+  "/resources/saudi-ai-regulatory-tracker/": {
+    description: "مرصد أنظمة الذكاء الاصطناعي في السعودية: PDPL وسدايا وNCA وNDMO وISO 42001 وNIST AI RMF مع فصل الملزم عن الإرشادي وروابط المصادر الرسمية.",
+    next: { href: "/knowledge/saudi-ai-law-binding-vs-guidance/", label: "اقرأ دليل الفرق بين المتطلب الملزم والإرشادي" },
+  },
+  "/resources/ai-governance-solutions-comparison/": {
+    description: "قارن أنواع حلول حوكمة الذكاء الاصطناعي: AI Gateway وAI Firewall ومنصة الحوكمة والرقابة البشرية والمخاطر والأدلة والمحادثات المؤسسية.",
+    next: { href: "/resources/ai-governance-readiness/", label: "حدّد فجواتك قبل اختيار نوع الحل" },
   },
   "/resources/ai-use-policy/": {
     description: "نزّل قالب سياسة استخدام الذكاء الاصطناعي بالعربية. املأ قواعد الأدوات والبيانات والموافقات والاستثناءات، وحدّد قناة الإبلاغ ومسؤول النسخة.",

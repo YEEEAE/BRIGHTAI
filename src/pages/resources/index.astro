@@ -1,18 +1,88 @@
 ---
 import PageShell from '../../components/PageShell.astro';
-import assets from '../../data/resources.json';
+import { RESOURCE_CATALOG } from '../../data/resource-catalog';
 import '../../styles/resources.css';
 export const prerender = true;
+const types = [...new Set(RESOURCE_CATALOG.map(r => r.typeLabel))];
+const topics = [...new Set(RESOURCE_CATALOG.map(r => r.topic))];
+const roles = [...new Set(RESOURCE_CATALOG.map(r => r.role))];
+const formats = [...new Set(RESOURCE_CATALOG.flatMap(r => r.formats))];
 ---
-<PageShell title="أصول حوكمة الذكاء الاصطناعي العربية | BRIGHTAI" description="أصول عربية أصلية: سياسة استخدام AI وسجل مخاطر ومصفوفة مسؤوليات وأدلة وقائمة تقييم المحادثة المؤسسية، مع ملفات قابلة للتحرير وأمثلة اصطناعية دون اشتراط بريد." crumbs={[{name:'الأصول العملية'}]}>
+<PageShell title="مركز موارد وأدوات حوكمة الذكاء الاصطناعي | BRIGHTAI" description="مركز عربي موحد لأدوات وقوالب وأدلة حوكمة الذكاء الاصطناعي: تقييم الجاهزية، مولد السياسة، حاسبة المخاطر، سجل Excel، قائمة الفحص، مصفوفة RACI، والمرصد التنظيمي — بلا حساب وبلا إرسال بيانات." crumbs={[{name:'مركز الموارد'}]}>
 <div class="resource-library" dir="rtl">
-<p class="resource-kicker">BRIGHTAI / أدوات العمل / إصدارات موثقة</p>
-<h1>أصول حوكمة الذكاء الاصطناعي العربية</h1>
-<p class="resource-lead">ابدأ بسياسة، وثّق الخطر، اربط المسؤولية بالدليل، ثم قيّم منصة المحادثة بأدلة واضحة. أصول عربية أصلية تكمل أدلة الموقع، متاحة للقراءة والتنزيل دون حساب أو بريد.</p>
-<div class="resource-grid">{assets.map((a,i)=><article><p class="resource-kicker">0{i+1} / {a.format.toUpperCase()} + HTML</p><h2><a href={`/resources/${a.slug}/`}>{a.title}</a></h2><p>{a.summary}</p><a class="resource-action" href={`/resources/${a.slug}/`} aria-label={`افتح القالب والملفات: ${a.title}`}>افتح القالب والملفات ←</a></article>)}</div>
-<section><h2>كيف تتصل الأصول ببعضها؟</h2>
-  <p>ترتبط قوالب حوكمة الذكاء الاصطناعي بثلاث خطوات. توضح سياسة الاستخدام ما تسمح به المنشأة، ويسجل <a href="/resources/ai-risk-register/">قالب المخاطر</a> أثر القرارات، وتربط مصفوفة المسؤوليات كل ضابط بمن ينفذه والدليل الذي يثبت ذلك.</p><p>أعطِ السياسة معرفًا مثل POL-001 والاستخدام UC-001. اربط صف الخطر R-001 بهما، ثم سجّل النشاط ACT-001 والدليل E-001 في المصفوفة. اجعل الدليل في مستودعك المقيد؛ لا تضع بيانات حساسة في نسخة عامة.</p><p>وعند اختبار الضابط المستخرج من القالب، توضح <a href="/products/risk-engine/">إدارة المخاطر</a> و<a href="/products/ledger/">سجل أدلة القرار</a> و<a href="/products/secure-chat/">المحادثة المؤسسية</a> الأدوار المستهدفة في منظومة AIGAS وحدود التحقق.</p></section>
-<section><h2>الترخيص والحدود</h2>
-  <p>عند تخصيص قوالب حوكمة الذكاء الاصطناعي لمنشأتك، سجّل مع كل تعديل من اعتمده وتاريخ مراجعته. أدرج نسخة القالب التي بدأت منها عند تداول الملف.</p><p>© 2026 BRIGHTAI. نصوص هذه الأصول وملفاتها تحت <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: يسمح بالنسخ والتعديل والاستخدام التجاري مع نسب الأصل ورابط الترخيص وبيان التعديلات، دون الإيحاء بتأييد الناشر. الترخيص لا يشمل شعار الموقع أو مواد الغير المرتبطة.</p><p>هذه أدوات تنظيم عمل تحتاج تخصيصًا ومراجعة واعتمادًا داخليًا؛ ليست نموذجًا معتمدًا من SDAIA أو شهادة امتثال أو استشارة قانونية.</p></section>
+<p class="resource-kicker">BRIGHTAI / مركز الموارد / أدوات مجانية</p>
+<h1>مركز موارد وأدوات حوكمة الذكاء الاصطناعي</h1>
+<p class="resource-lead">أدوات وقوالب وأدلة عربية مجانية لمسؤولي الحوكمة والأمن وحماية البيانات والموارد البشرية والمخاطر والالتزام: قيّم جاهزيتك، ولّد سياسة، احسب الخطر، نزّل قالب Excel، وافحص ضوابط الأمن. كلها تعمل في متصفحك دون حساب أو إرسال بيانات.</p>
+<p class="resource-note">هذه موارد تقييم ذاتي واسترشادية وليست شهادات امتثال أو استشارات قانونية. ننصح بمراجعة المختص قبل الاعتماد المؤثر.</p>
+
+<nav class="resource-downloads" aria-label="الإجراءات">
+  <a class="resource-action" href="#catalog">استعرض الموارد ({RESOURCE_CATALOG.length})</a>
+  <a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a>
+  <a href="/knowledge/ai-governance-saudi/">دليل الحوكمة في السعودية</a>
+</nav>
+
+<section id="catalog" aria-labelledby="catalog-heading">
+<h2 id="catalog-heading">الموارد والأدوات</h2>
+<div class="resource-tool no-print" data-hub>
+  <div class="tool-filters">
+    <label>بحث<input type="search" data-hub-search placeholder="ابحث في الاسم أو الوصف أو الفائدة" /></label>
+    <label>نوع المورد<select data-hub-type><option value="">الكل</option>{types.map(t=><option value={t}>{t}</option>)}</select></label>
+    <label>الموضوع<select data-hub-topic><option value="">الكل</option>{topics.map(t=><option value={t}>{t}</option>)}</select></label>
+    <label>الدور<select data-hub-role><option value="">الكل</option>{roles.map(t=><option value={t}>{t}</option>)}</select></label>
+    <label>صيغة التحميل<select data-hub-format><option value="">الكل</option>{formats.map(t=><option value={t}>{t}</option>)}</select></label>
+  </div>
+  <p class="tool-status" data-hub-count>{RESOURCE_CATALOG.length} موردًا ظاهرًا</p>
 </div>
+<div class="resource-cards" data-hub-cards>
+{RESOURCE_CATALOG.map(r=>(
+  <article class="resource-card resource-list-item" data-title={`${r.title} ${r.summary} ${r.benefit}`} data-type={r.typeLabel} data-topic={r.topic} data-role={r.role} data-formats={r.formats.join(' ')}>
+    <div class="resource-card-meta"><span class="tool-chip">{r.typeLabel}</span><span class="tool-chip">{r.formats.join(' · ')}</span></div>
+    <h3><a href={r.url}>{r.title}</a></h3>
+    <p>{r.summary}</p>
+    <p class="tool-note">{r.benefit}</p>
+    <p class="tool-note">الإصدار {r.version} · تحديث {r.updatedAt} · {r.usageTime}</p>
+    <a class="resource-action" href={r.url} aria-label={`${r.cta}: ${r.title}`}>{r.cta} ←</a>
+  </article>
+))}
+</div>
+<p data-hub-empty hidden class="tool-warning">لا توجد موارد تطابق البحث. جرّب إزالة بعض الفلاتر.</p>
+</section>
+
+<section>
+<h2>كيف تتصل الموارد ببعضها؟</h2>
+<p>ابدأ بـ<a href="/resources/ai-governance-readiness/">تقييم الجاهزية</a> لتعرف الفجوات، ثم اعتمد سياسة عبر <a href="/resources/ai-use-policy-generator/">مولد السياسة</a>، وثّق الخطر في <a href="/resources/ai-risk-register/">سجل المخاطر</a>، وحدد المسؤوليات عبر <a href="/resources/responsibility-evidence-matrix/">مصفوفة RACI</a>، وتحقق من الضوابط بـ<a href="/resources/ai-security-checklist/">قائمة الفحص الأمني</a>.</p>
+<p>عند تخصيص قوالب حوكمة الذكاء الاصطناعي لمنشأتك، سجّل مع كل تعديل من اعتمده وتاريخ مراجعته. أدرج نسخة القالب التي بدأت منها عند تداول الملف.</p>
+</section>
+
+<section>
+<h2>الخصوصية والترخيص</h2>
+<p>الأدوات التفاعلية تعمل داخل متصفحك؛ لا تُرسل الإجابات إلى خادم ولا إلى مزود ذكاء اصطناعي ولا إلى أدوات تحليل. لا تحتاج إلى بريد أو حساب.</p>
+<p>© 2026 BRIGHTAI. نصوص هذه الأصول وملفاتها تحت <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: يسمح بالنسخ والتعديل والاستخدام التجاري مع نسب الأصل ورابط الترخيص وبيان التعديلات. الترخيص لا يشمل شعار الموقع أو مواد الغير.</p>
+</section>
+</div>
+<script>
+const hub=document.querySelector<HTMLElement>('[data-hub]');
+if(hub){
+ const search=hub.querySelector<HTMLInputElement>('[data-hub-search]')!;
+ const type=hub.querySelector<HTMLSelectElement>('[data-hub-type]')!;
+ const topic=hub.querySelector<HTMLSelectElement>('[data-hub-topic]')!;
+ const role=hub.querySelector<HTMLSelectElement>('[data-hub-role]')!;
+ const format=hub.querySelector<HTMLSelectElement>('[data-hub-format]')!;
+ const cards=[...document.querySelectorAll<HTMLElement>('[data-hub-cards] .resource-card')];
+ const count=document.querySelector<HTMLElement>('[data-hub-count]')!;
+ const empty=document.querySelector<HTMLElement>('[data-hub-empty]')!;
+ const norm=(s: unknown)=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
+ function filter(){
+  let visible=0;
+  for(const c of cards){
+   const ok=(!search.value||norm(c.dataset.title).includes(norm(search.value)))&&(!type.value||c.dataset.type===type.value)&&(!topic.value||c.dataset.topic===topic.value)&&(!role.value||c.dataset.role===role.value)&&(!format.value||(c.dataset.formats??'').includes(format.value));
+   c.hidden=!ok; if(ok)visible++;
+  }
+  count.textContent=`${visible} موردًا ظاهرًا من ${cards.length}`;
+  empty.hidden=visible>0;
+ }
+ for(const el of [search,type,topic,role,format])el.addEventListener('input',filter);
+ filter();
+}
+</script>
 </PageShell>

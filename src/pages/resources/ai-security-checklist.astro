@@ -1,0 +1,223 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/ai-security-checklist/';
+const title = 'قائمة فحص أمن الذكاء الاصطناعي — 42 بندًا عمليًا للتحقق';
+const description = 'قائمة فحص عربية من 42 بندًا عبر 12 محورًا لتقييم أمن الذكاء الاصطناعي: حماية البيانات، تصنيف المعلومات، الوصول، المدخلات، المخرجات، حقن التعليمات، الموردين، الموافقات، السجلات، الحوادث، إدارة النماذج، المراجعة.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork', name: 'قائمة فحص أمن الذكاء الاصطناعي', description, url,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'ar-SA', isAccessibleForFree: true,
+  publisher: { '@id': 'https://brightai.live/#organization' },
+};
+const faq = [
+  { q: 'هل هذه القائمة شهادة أمنية؟', a: 'لا. هي قائمة فحص استرشادية للتقييم الذاتي، وليست شهادة أمنية ولا إثبات امتثال لأي إطار تنظيمي.' },
+  { q: 'كم بندًا فيها وكيف تُقيّم؟', a: '42 بندًا عبر 12 محورًا. لكل بند إجابة: مطبّق، مطبّق جزئيًا، غير مطبّق، غير منطبق، بحاجة إلى تحقق. تُحتسب التغطية على البنود المنطبقة فقط.' },
+  { q: 'هل يمكنني تصدير النتائج؟', a: 'نعم: تنزيل CSV بآمن للبنود وإجاباتها، أو طباعة الصفحة، أو تنزيلها PDF.' },
+  { q: 'هل تُرسل إجاباتي إلى أي خادم؟', a: 'لا. تُحسب النتائج داخل متصفحك فقط.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'قائمة فحص الأمن' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / قائمة فحص / نسخة 1.0 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>قائمة فحص أمن الذكاء الاصطناعي</h1>
+<p class="resource-lead">42 بندًا عمليًا عبر 12 محورًا لتقييم ضوابط أمن الذكاء الاصطناعي في منشأتك: من تصنيف البيانات والوصول إلى حقن التعليمات وإدارة النماذج. اختر حالة كل بند لتحصل على التغطية والبنود الحرجة المفتوحة وقائمة إجراءات.</p>
+<p class="resource-note">قائمة فحص للتقييم الذاتي؛ ليست شهادة أمنية ولا إثبات امتثال. لا تُدخل بيانات حساسة.</p>
+
+<nav class="resource-downloads">
+  <a class="resource-action" href="#tool">ابدأ الفحص</a>
+  <a href="#areas">محاور الفحص</a>
+  <a href="#faq">الأسئلة الشائعة</a>
+</nav>
+
+<section id="tool" aria-labelledby="tool-heading">
+<h2 id="tool-heading">الفحص</h2>
+<div class="resource-tool" data-checklist-tool>
+  <p class="tool-status" data-check-summary>0 من 42 بندًا مجاب · التغطية 0%</p>
+  <div class="tool-progress" role="progressbar" aria-label="تغطية الفحص" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-check-progress><span></span></div>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+  <form data-check-form novalidate>
+    <div data-check-items></div>
+    <div class="tool-actions">
+      <button type="submit">اعرض النتيجة</button>
+      <button type="button" class="secondary" data-check-csv>تصدير CSV</button>
+      <button type="button" class="secondary" data-check-pdf>تنزيل PDF</button>
+      <button type="button" class="secondary" data-check-print>طباعة</button>
+      <button type="button" class="secondary" data-check-reset>إعادة الضبط</button>
+    </div>
+    <p class="tool-error" data-check-error hidden role="alert"></p>
+    <p class="tool-status" data-check-status></p>
+  </form>
+  <div data-check-result hidden aria-live="polite">
+    <h3>النتيجة</h3>
+    <p><strong data-check-count>0</strong> بندًا مطبقًا من <span data-check-applicable>42</span> منطبق · التغطية <strong data-check-coverage>0%</strong></p>
+    <p data-check-note></p>
+    <h3>البنود الحرجة المفتوحة</h3>
+    <div data-check-critical></div>
+    <h3>قائمة الإجراءات</h3>
+    <ol data-check-actions></ol>
+    <h3>التغطية حسب المحور</h3>
+    <div data-check-areas></div>
+  </div>
+</div>
+</section>
+
+<section id="areas">
+<h2>محاور الفحص</h2>
+<ol>
+  <li>حماية البيانات</li><li>تصنيف المعلومات</li><li>إدارة الوصول</li><li>حماية المدخلات</li>
+  <li>التحكم في المخرجات</li><li>مخاطر حقن التعليمات (Prompt Injection) دفاعيًا</li><li>إدارة الموردين</li>
+  <li>الموافقات البشرية</li><li>تسجيل الأحداث</li><li>الاستجابة للحوادث</li><li>إدارة النماذج</li><li>المراجعة الدورية</li>
+</ol>
+</section>
+
+<section>
+<h2>المنهجية والحدود</h2>
+<p>تغطي القائمة ضوابط أساسية عملية بأولويات: حرجة، مرتفعة، متوسطة. التغطية = البنود المجيبة ÷ البنود المنطبقة. البنود «غير منطبق» تُستبعد من المقام. تُعرض البنود الحرجة المفتوحة دائمًا منفصلة عن النتيجة العامة.</p>
+<p>القائمة استرشادية؛ لا تقدّم تقييمًا تنظيميًا ولا تغني عن اختبار الضوابط أو ممثل أمن مستقل.</p>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.0، بتاريخ 2026-12-28. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «قائمة فحص أمن الذكاء الاصطناعي»، الإصدار 1.0، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section>
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-risk-register/">سجل مخاطر الذكاء الاصطناعي — Excel</a></li>
+  <li><a href="/knowledge/prompt-injection/">دليل حقن التعليمات</a></li>
+  <li><a href="/knowledge/data-classification-for-ai/">تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/ai-vendor-assessment/">تقييم موردي الذكاء الاصطناعي</a></li>
+  <li><a href="/products/firewall/">AI Firewall — جدار حماية الذكاء الاصطناعي</a></li>
+  <li><a href="/products/ledger/">Ledger — سجل تدقيق الذكاء الاصطناعي</a></li>
+</ul>
+</section>
+</article>
+<script>
+  import { CHECK_ITEMS, CHECK_AREAS, CHECK_STATUS_LABELS, scoreChecklist, type CheckStatus } from '../../data/resources/security-checklist';
+  import { buildPdf } from '../../lib/resources/pdf';
+  import { downloadText, downloadBytes, announce } from '../../lib/resources/download';
+
+  const root = document.querySelector<HTMLElement>('[data-checklist-tool]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-check-form]')!;
+    const items = root.querySelector<HTMLElement>('[data-check-items]')!;
+    const summary = root.querySelector<HTMLElement>('[data-check-summary]')!;
+    const progress = root.querySelector<HTMLElement>('[data-check-progress]')!;
+    const errorEl = root.querySelector<HTMLElement>('[data-check-error]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-check-status]')!;
+    const live = root.querySelector<HTMLElement>('[data-live-region]')!;
+    const result = root.querySelector<HTMLElement>('[data-check-result]')!;
+    const STATUSES: CheckStatus[] = ['implemented', 'partial', 'not_implemented', 'not_applicable', 'needs_verification'];
+    items.innerHTML = CHECK_AREAS.map(area => {
+      const areaItems = CHECK_ITEMS.filter(item => item.area === area.id);
+      return `<fieldset data-area="${area.id}"><legend>${area.title}</legend>${areaItems.map(item => `
+        <div class="tool-question" data-item-id="${item.id}">
+          <fieldset>
+            <legend>${item.id} · ${item.title} <span class="tool-chip" data-sev="${item.priority}">${item.priority === 'critical' ? 'حرج' : item.priority === 'high' ? 'مرتفع' : 'متوسط'}</span></legend>
+            <p class="q-help">${item.description}</p>
+            <details><summary>لماذا يهم؟ والدليل المتوقع</summary><p>${item.why}</p><p class="tool-note">الدليل المتوقع: ${item.evidence}</p><p class="tool-note">إجراء التحسين: ${item.action}</p>${item.related ? `<p><a href="${item.related}">مورد مرتبط</a></p>` : ''}</details>
+            <div class="tool-options">${STATUSES.map(status => `<label><input type="radio" name="${item.id}" value="${status}" /><span>${CHECK_STATUS_LABELS[status]}</span></label>`).join('')}</div>
+          </fieldset>
+        </div>`).join('')}</fieldset>`;
+    }).join('');
+    const answers = (): Record<string, CheckStatus> => {
+      const map: Record<string, CheckStatus> = {};
+      for (const item of CHECK_ITEMS) {
+        const checked = form.querySelector<HTMLInputElement>(`input[name="${item.id}"]:checked`);
+        if (checked) map[item.id] = checked.value as CheckStatus;
+      }
+      return map;
+    };
+    const refresh = () => {
+      const map = answers();
+      const scored = scoreChecklist(map);
+      const pct = Math.round(scored.coverage * 100);
+      progress.style.setProperty('--p', String(pct));
+      progress.setAttribute('aria-valuenow', String(pct));
+      summary.textContent = `${scored.completed} من ${scored.applicable} بندًا مطبّقًا · التغطية ${pct}% · حرجة مفتوحة: ${scored.openCritical.length}`;
+      return scored;
+    };
+    form.addEventListener('change', refresh);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      const scored = refresh();
+      if (!Object.keys(scored.answers).length) { errorEl.hidden = false; errorEl.textContent = 'أجب عن بند واحد على الأقل.'; return; }
+      result.hidden = false;
+      root.querySelector<HTMLElement>('[data-check-count]')!.textContent = String(scored.completed);
+      root.querySelector<HTMLElement>('[data-check-applicable]')!.textContent = String(scored.applicable);
+      root.querySelector<HTMLElement>('[data-check-coverage]')!.textContent = `${Math.round(scored.coverage * 100)}%`;
+      root.querySelector<HTMLElement>('[data-check-note]')!.textContent = scored.note;
+      const critical = root.querySelector<HTMLElement>('[data-check-critical]')!;
+      critical.innerHTML = '';
+      if (!scored.openCritical.length) critical.innerHTML = '<p class="tool-success">لا توجد بنود حرجة مفتوحة ضمن الإجابات الحالية.</p>';
+      for (const item of scored.openCritical) {
+        const card = document.createElement('div'); card.className = 'tool-card';
+        card.innerHTML = `<h3>${item.id} — ${item.title}</h3><p>${item.why}</p><p class="tool-note">${item.action}</p>`;
+        critical.appendChild(card);
+      }
+      const actions = root.querySelector<HTMLElement>('[data-check-actions]')!;
+      actions.innerHTML = '';
+      for (const item of scored.actions) { const li = document.createElement('li'); li.textContent = `${item.id}: ${item.action}`; actions.appendChild(li); }
+      const areas = root.querySelector<HTMLElement>('[data-check-areas]')!;
+      areas.innerHTML = '';
+      for (const area of scored.areaCoverage) {
+        const row = document.createElement('div'); row.className = 'axis-row';
+        row.innerHTML = `<span>${area.title}</span><span class="axis-bar" aria-hidden="true"><span style="--v:${area.total ? Math.round((area.done / area.total) * 100) : 0}"></span></span><output>${area.done}/${area.total}</output>`;
+        areas.appendChild(row);
+      }
+      statusEl.textContent = 'حُدّثت النتيجة من إجاباتك داخل متصفحك.';
+      live.textContent = `النتيجة: ${scored.completed} بند مطبق من ${scored.applicable}، والتغطية ${Math.round(scored.coverage * 100)}%.`;
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    root.querySelector('[data-check-print]')?.addEventListener('click', () => window.print());
+    root.querySelector('[data-check-reset]')?.addEventListener('click', () => {
+      if (!window.confirm('مسح جميع الإجابات؟')) return;
+      form.reset(); result.hidden = true; refresh(); statusEl.textContent = 'أُعيد ضبط الفحص.'; live.textContent = 'أُعيد ضبط الفحص.';
+    });
+    root.querySelector('[data-check-csv]')?.addEventListener('click', () => {
+      const scored = refresh();
+      const header = ['ID', 'المحور', 'البند', 'الأولوية', 'الإجابة'];
+      const rows = CHECK_ITEMS.map(item => [item.id, CHECK_AREAS.find(a => a.id === item.area)?.title ?? '', item.title, item.priority, scored.answers[item.id] ? CHECK_STATUS_LABELS[scored.answers[item.id]] : 'بلا إجابة']);
+      const csv = [header, ...rows].map(row => row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadText(csv, 'ai-security-checklist.csv', 'text/csv;charset=utf-8');
+      statusEl.textContent = 'نُزّل ملف CSV.'; announce('نُزّل ملف CSV.');
+    });
+    root.querySelector('[data-check-pdf]')?.addEventListener('click', async () => {
+      errorEl.hidden = true; statusEl.textContent = 'جارٍ إنشاء PDF…';
+      try {
+        const scored = refresh();
+        const pdf = await buildPdf({
+          title: 'قائمة فحص أمن الذكاء الاصطناعي — النتيجة',
+          subtitle: `${scored.completed} بندًا مطبقًا من ${scored.applicable} منطبق · التغطية ${Math.round(scored.coverage * 100)}%`,
+          footer: 'BRIGHTAI — brightai.live/resources/ai-security-checklist/ — قائمة فحص استرشادية',
+          blocks: [
+            { kind: 'heading', level: 1, text: 'البنود الحرجة المفتوحة' },
+            ...(scored.openCritical.length ? scored.openCritical.map(item => ({ kind: 'bullet' as const, text: `${item.id} — ${item.title}: ${item.action}` })) : [{ kind: 'paragraph' as const, text: 'لا توجد بنود حرجة مفتوحة.' }]),
+            { kind: 'heading', level: 1, text: 'قائمة الإجراءات' },
+            ...scored.actions.slice(0, 30).map(item => ({ kind: 'bullet' as const, text: `${item.id}: ${item.action}` })),
+            { kind: 'heading', level: 1, text: 'حالة البنود' },
+            ...CHECK_ITEMS.map(item => ({ kind: 'tableRow' as const, cells: [item.id, item.title, scored.answers[item.id] ? CHECK_STATUS_LABELS[scored.answers[item.id]] : 'بلا إجابة'] })),
+            { kind: 'paragraph', text: scored.note },
+            { kind: 'paragraph', text: '© 2026 BRIGHTAI — CC BY 4.0' },
+          ],
+        });
+        downloadBytes(pdf, 'ai-security-checklist-report.pdf', 'application/pdf');
+        statusEl.textContent = 'نُزّل ملف PDF.'; announce('نُزّل ملف PDF.');
+      } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء PDF: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); statusEl.textContent = ''; }
+    });
+    refresh();
+  }
+</script>
+</PageShell>

@@ -1,0 +1,295 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/ai-risk-calculator/';
+const title = 'حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة';
+const description = 'حاسبة عربية تقيّم مخاطر حالات استخدام الذكاء الاصطناعي بمصفوفة 5×5 للاحتمالية والأثر، مع إشارات خطر إضافية، ومخاطر متبقية، وتوصيات معالجة، وتقرير قابل للطباعة.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork', name: 'حاسبة تقييم مخاطر الذكاء الاصطناعي', description, url,
+  applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'ar-SA', isAccessibleForFree: true,
+  publisher: { '@id': 'https://brightai.live/#organization' },
+};
+const faq = [
+  { q: 'كيف تُحسب درجة الخطر؟', a: 'الدرجة الأولى = الاحتمالية (1–5) × الأثر (1–5)، فتصبح بين 1 و25. ثم تُطبّق تصنيفات: 1–4 منخفض، 5–9 متوسط، 10–16 مرتفع، 17–25 حرج. إشارات الخطر الإضافية (حساسية البيانات، الاستقلالية، المراجعة، الضوابط، المراقبة، الاكتشاف، الأثر على الأفراد) تُستخدم للتصعيد والتوصيات ولا تخفض الدرجة الأولى تلقائيًا.' },
+  { q: 'لماذا لا تُخفّض الدرجة عند وجود ضابط؟', a: 'لأن وجود الضابط لا يعني فعاليته. تُقيَّم المخاطر المتبقية مستقلةً بعد الضوابط عبر تقدير جديد للاحتمالية والأثر، وهو أخفض تكلفة من افتراض الفعالية.' },
+  { q: 'هل هذا تقييم إحصائي أو حكم تنظيمي؟', a: 'لا. المصفوفة استرشادية داخلية لتوحيد التقييم والتوثيق، وليست نموذجًا إحصائيًا ولا حكمًا بالامتثال لأي جهة تنظيمية.' },
+  { q: 'هل بياناتي تُرسل إلى خادم؟', a: 'لا. الحساب كله في متصفحك، ولا تُرسل أي إجابات أو نصوص إلى أي خادم أو أداة تحليل.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'حاسبة المخاطر' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / أداة تفاعلية / نسخة 1.0 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>حاسبة تقييم مخاطر الذكاء الاصطناعي</h1>
+<p class="resource-lead">قيّم خطورة حالة استخدام واحدة للذكاء الاصطناعي في دقيقة: اختر الاحتمالية والأثر، ثم أضف إشارات السياق (حساسية البيانات، الاستقلالية، المراجعة البشرية، الضوابط، المراقبة، الاكتشاف، الأثر على الأفراد) لتحصل على التصنيف والأسباب والتوصيات وقرار التصعيد الاسترشادي.</p>
+<p class="resource-note">الأداة استرشادية للتقييم الذاتي؛ المصفوفة والتصنيفات نموذج داخلي لـ BRIGHTAI وليست حكمًا تنظيميًا ولا تقديرًا إحصائيًا. لا تُدخل بيانات سرية.</p>
+
+<nav class="resource-downloads">
+  <a class="resource-action" href="#tool">ابدأ الحاسبة</a>
+  <a href="/resources/ai-risk-register/">سجل مخاطر الذكاء الاصطناعي (Excel)</a>
+  <a href="#methodology">المنهجية</a>
+  <a href="#faq">الأسئلة الشائعة</a>
+</nav>
+
+<section id="tool" aria-labelledby="calc-heading">
+<h2 id="calc-heading">إدخال حالة الاستخدام</h2>
+<form class="resource-tool" data-risk-form novalidate>
+  <fieldset class="tool-fieldset-plain">
+    <legend>وصف حالة الاستخدام <span class="tool-note">(نص اختياري يبقى في متصفحك)</span></legend>
+    <label for="risk-usecase">اسم أو وصف موجز</label>
+    <input id="risk-usecase" name="useCase" type="text" maxlength="160" placeholder="مثال: تلخيص طلبات العملاء" />
+  </fieldset>
+  <div class="tool-grid">
+    <div><label for="risk-likelihood">الاحتمالية (1–5)</label>
+      <select id="risk-likelihood" name="likelihood"><option value="1">1 — نادر</option><option value="2">2 — محتمل</option><option value="3" selected>3 — ممكن</option><option value="4">4 — مرجح</option><option value="5">5 — شبه مؤكد</option></select></div>
+    <div><label for="risk-impact">الأثر (1–5)</label>
+      <select id="risk-impact" name="impact"><option value="1">1 — محدود</option><option value="2">2 — ملحوظ</option><option value="3" selected>3 — متوسط</option><option value="4">4 — جسيم</option><option value="5">5 — حرج</option></select></div>
+    <div><label for="risk-sensitivity">حساسية البيانات</label>
+      <select id="risk-sensitivity" name="dataSensitivity"><option value="public">بيانات عامة</option><option value="internal" selected>بيانات داخلية</option><option value="confidential">بيانات سرية</option><option value="personal">بيانات شخصية</option><option value="sensitive">بيانات حساسة</option></select></div>
+    <div><label for="risk-autonomy">مستوى الاستقلالية</label>
+      <select id="risk-autonomy" name="autonomy"><option value="suggestion">اقتراح فقط</option><option value="assisted" selected>مساعدة</option><option value="automated">تنفيذ تلقائي</option><option value="autonomous">استقلالي</option></select></div>
+    <div><label for="risk-review">المراجعة البشرية</label>
+      <select id="risk-review" name="humanReview"><option value="always">مراجعة دائمة</option><option value="conditional" selected>مراجعة مشروطة</option><option value="exception">استثناء فقط</option><option value="none">بلا مراجعة</option></select></div>
+    <div><label for="risk-controls">وجود الضوابط الوقائية</label>
+      <select id="risk-controls" name="controls"><option value="strong">ضوابط قوية</option><option value="partial" selected>ضوابط جزئية</option><option value="weak">ضوابط ضعيفة</option><option value="none">بلا ضوابط</option></select></div>
+    <div><label for="risk-monitoring">المراقبة</label>
+      <select id="risk-monitoring" name="monitoring"><option value="continuous">مراقبة مستمرة</option><option value="periodic" selected>مراقبة دورية</option><option value="reactive">استجابة فقط</option><option value="none">بلا مراقبة</option></select></div>
+    <div><label for="risk-detect">إمكانية اكتشاف الخطأ</label>
+      <select id="risk-detect" name="detectability"><option value="immediate">فوري</option><option value="days" selected>خلال أيام</option><option value="weeks">خلال أسابيع</option><option value="difficult">صعب</option></select></div>
+    <div><label for="risk-individuals">التأثير على الأفراد</label>
+      <select id="risk-individuals" name="individualsImpact"><option value="none">لا يوجد</option><option value="low" selected>منخفض</option><option value="moderate">متوسط</option><option value="high">مرتفع</option><option value="severe">شديد</option></select></div>
+    <div><label for="risk-owner">مالك الخطر <span class="tool-note">(اختياري)</span></label>
+      <input id="risk-owner" name="owner" type="text" maxlength="80" placeholder="دور أو لقب" /></div>
+  </div>
+  <div class="tool-actions">
+    <button type="submit">احسب الخطر</button>
+    <button type="button" class="secondary" data-risk-print>طباعة</button>
+    <button type="button" class="secondary" data-risk-report-pdf>تنزيل تقرير PDF</button>
+    <button type="button" class="secondary" data-risk-export-csv>تصدير سجل المخاطر CSV</button>
+    <button type="button" class="secondary" data-risk-reset>إعادة الضبط</button>
+  </div>
+  <p class="tool-error" data-risk-error hidden role="alert"></p>
+  <p class="tool-status" data-risk-status></p>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+</form>
+<div data-risk-result hidden aria-live="polite">
+  <h3>النتيجة</h3>
+  <div class="resource-tool">
+    <p><strong data-risk-title>حالة استخدام</strong></p>
+    <p><span class="risk-band" data-risk-band>—</span> <strong data-risk-score>—</strong> / 25</p>
+    <p data-risk-description></p>
+    <h4>شرح التصنيف</h4>
+    <ul data-risk-narrative></ul>
+    <h4>عوامل الخطر والإشارات</h4>
+    <ul data-risk-signals></ul>
+    <h4>المصفوفة 5×5</h4>
+    <table class="risk-matrix" data-risk-matrix aria-label="مصفوفة 5×5 للاحتمالية والأثر">
+      <caption>الصف: الاحتمالية 1–5 · العمود: الأثر 1–5</caption>
+      <thead><tr><th scope="col">الاحتمالية \ الأثر</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+      <tbody data-risk-matrix-body></tbody>
+    </table>
+    <p class="tool-note" data-risk-matrix-text></p>
+    <h4>الضوابط المقترحة وأولويات المعالجة</h4>
+    <ol data-risk-mitigations></ol>
+    <h4>قرار التصعيد الاسترشادي</h4>
+    <p data-risk-escalation></p>
+    <div class="tool-fieldset-plain">
+      <h4>المخاطر المتبقية بعد الضوابط <span class="tool-note">(تقدير مستقل)</span></h4>
+      <p class="tool-note">قدّر الاحتمالية والأثر بعد تنفيذ الضوابط بفعالية مثبتة. لا يُخفّض الخطر تلقائيًا بمجرد اختيار «ضوابط».</p>
+      <div class="tool-inline">
+        <div><label for="res-likelihood">الاحتمالية بعد الضوابط</label><select id="res-likelihood" name="residualLikelihood"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div><label for="res-impact">الأثر بعد الضوابط</label><select id="res-impact" name="residualImpact"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <button type="button" class="secondary" data-risk-residual>احسب المخاطر المتبقية</button>
+      </div>
+      <p data-risk-residual-result class="tool-status"></p>
+    </div>
+    <p class="tool-note">النتيجة استرشادية؛ وثّق من أجرى التقييم وتاريخه. لا تُرسل أي بيانات إلى خادم.</p>
+  </div>
+</div>
+</section>
+
+<section id="methodology">
+<h2>المنهجية</h2>
+<ol>
+  <li>الدرجة الأولى = الاحتمالية × الأثر على مصفوفة 5×5، بين 1 و25.</li>
+  <li>التصنيف: 1–4 منخفض، 5–9 متوسط، 10–16 مرتفع، 17–25 حرج.</li>
+  <li>تُضاف إشارات السياق (حساسية البيانات، الاستقلالية، المراجعة البشرية، الضوابط، المراقبة، الاكتشاف، الأثر على الأفراد) كنقاط خطر لا تخفض الدرجة الأولى تلقائيًا.</li>
+  <li>تُجمع الإشارات لاقتراح التصعيد: ≤5 لا تصعيد، 6–11 المالك وحده، 12–17 لجنة الحوكمة، ≥18 إيقاف ومراجعة إدارة عليا.</li>
+  <li>تُقيَّم المخاطر المتبقية مستقلة بعد الضوابط بتقدير جديد للاحتمالية والأثر.</li>
+</ol>
+</section>
+
+<section>
+<h2>حدود الاستخدام</h2>
+<ul>
+  <li>ليست حكمًا بالامتثال التنظيمي ولا تقييمًا إحصائيًا؛ المعايير استرشادية داخلية.</li>
+  <li>لا تُغني عن مراجعة المختص ومعرفة القطاع والبيانات الفعلية.</li>
+  <li>تُستعمل كنقطة بداية للسجل والتوثيق، مع دليل اختبار لكل ضابط.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.0، بتاريخ 2026-12-28. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «حاسبة تقييم مخاطر الذكاء الاصطناعي»، الإصدار 1.0، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section id="related">
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/resources/ai-risk-register/">سجل مخاطر الذكاء الاصطناعي — Excel</a></li>
+  <li><a href="/resources/ai-governance-readiness/">تقييم جاهزية حوكمة الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/ai-risk-assessment/">دليل تقييم مخاطر الذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/ai-impact-assessment/">تقييم أثر الذكاء الاصطناعي</a></li>
+  <li><a href="/products/risk-engine/">إدارة مخاطر الذكاء الاصطناعي — Risk Engine</a></li>
+</ul>
+</section>
+</article>
+<script>
+  import { scoreRisk, matrixGrid, bandFor, type RiskInputs } from '../../data/resources/risk-calculator';
+  import { buildPdf, type PdfBlock } from '../../lib/resources/pdf';
+  import { downloadBytes, downloadText, announce } from '../../lib/resources/download';
+
+  const form = document.querySelector<HTMLFormElement>('[data-risk-form]');
+  const result = document.querySelector<HTMLElement>('[data-risk-result]');
+  const errorEl = document.querySelector<HTMLElement>('[data-risk-error]')!;
+  const statusEl = document.querySelector<HTMLElement>('[data-risk-status]')!;
+  const live = document.querySelector<HTMLElement>('[data-live-region]')!;
+  const num = (value: string) => Number(value) as 1 | 2 | 3 | 4 | 5;
+  let lastResult: ReturnType<typeof scoreRisk> | null = null;
+  let lastInputs: RiskInputs | null = null;
+  const readInputs = (): RiskInputs => {
+    const data = new FormData(form!);
+    const get = (key: string) => String(data.get(key) ?? '');
+    return {
+      useCase: get('useCase'), likelihood: num(get('likelihood')), impact: num(get('impact')),
+      dataSensitivity: get('dataSensitivity') as RiskInputs['dataSensitivity'],
+      autonomy: get('autonomy') as RiskInputs['autonomy'],
+      humanReview: get('humanReview') as RiskInputs['humanReview'],
+      controls: get('controls') as RiskInputs['controls'],
+      monitoring: get('monitoring') as RiskInputs['monitoring'],
+      detectability: get('detectability') as RiskInputs['detectability'],
+      individualsImpact: get('individualsImpact') as RiskInputs['individualsImpact'],
+    };
+  };
+  const renderMatrix = (likelihood: number, impact: number) => {
+    const body = document.querySelector<HTMLElement>('[data-risk-matrix-body]')!;
+    body.innerHTML = '';
+    const grid = matrixGrid();
+    for (let row = 5; row >= 1; row--) {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th');
+      th.scope = 'row'; th.textContent = String(row); tr.appendChild(th);
+      for (let col = 1; col <= 5; col++) {
+        const td = document.createElement('td');
+        const value = grid[row - 1][col - 1];
+        td.textContent = `${value}`;
+        const band = bandFor(value);
+        if (band) td.dataset.band = band;
+        if (row === likelihood && col === impact) { td.classList.add('is-current'); td.textContent = `${value} ✓`; td.setAttribute('aria-current', 'true'); }
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+    const gridText = matrixGrid().map((row, i) => `احتمالية ${i + 1}: ${row.join('، ')}`).join(' · ');
+    document.querySelector<HTMLElement>('[data-risk-matrix-text]')!.textContent = `قراءة المصفوفة كنص: ${gridText}. الخلية المحددة: احتمالية ${likelihood} × أثر ${impact} = ${likelihood * impact}.`;
+  };
+  const render = () => {
+    if (!form || !result) return;
+    errorEl.hidden = true;
+    let inputs: RiskInputs;
+    try { inputs = readInputs(); }
+    catch (error) { errorEl.hidden = false; errorEl.textContent = error instanceof Error ? error.message : 'مدخلات غير صالحة.'; return; }
+    let risk: ReturnType<typeof scoreRisk>;
+    try { risk = scoreRisk(inputs); } catch (error) { errorEl.hidden = false; errorEl.textContent = error instanceof Error ? error.message : 'تعذر الحساب.'; return; }
+    lastResult = risk; lastInputs = inputs;
+    result.hidden = false;
+    document.querySelector<HTMLElement>('[data-risk-title]')!.textContent = inputs.useCase.trim() || 'حالة استخدام';
+    const bandEl = document.querySelector<HTMLElement>('[data-risk-band]')!;
+    bandEl.dataset.band = risk.band; bandEl.textContent = risk.bandTitle;
+    document.querySelector<HTMLElement>('[data-risk-score]')!.textContent = String(risk.inherent);
+    document.querySelector<HTMLElement>('[data-risk-description]')!.textContent = risk.bandDescription;
+    const narrative = document.querySelector<HTMLElement>('[data-risk-narrative]')!;
+    narrative.innerHTML = '';
+    for (const line of risk.narrative) { const li = document.createElement('li'); li.textContent = line; narrative.appendChild(li); }
+    const signals = document.querySelector<HTMLElement>('[data-risk-signals]')!;
+    signals.innerHTML = '';
+    if (!risk.signals.length) signals.innerHTML = '<li>لا توجد إشارات خطر إضافية.</li>';
+    for (const signal of risk.signals) { const li = document.createElement('li'); li.textContent = `${signal.title}: ${signal.detail} (${signal.points} نقطة)`; signals.appendChild(li); }
+    renderMatrix(inputs.likelihood, inputs.impact);
+    const mitigations = document.querySelector<HTMLElement>('[data-risk-mitigations]')!;
+    mitigations.innerHTML = '';
+    for (const item of risk.mitigations) { const li = document.createElement('li'); li.textContent = item; mitigations.appendChild(li); }
+    document.querySelector<HTMLElement>('[data-risk-escalation]')!.textContent = risk.escalationText;
+    const residualEl = document.querySelector<HTMLElement>('[data-risk-residual-result]')!;
+    residualEl.textContent = '';
+    statusEl.textContent = `الدرجة الأولى ${risk.inherent} من 25 — ${risk.bandTitle}.`;
+    live.textContent = `نتيجة الخطر ${risk.inherent} من 25، التصنيف ${risk.bandTitle}.`;
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  form?.addEventListener('submit', event => { event.preventDefault(); render(); });
+  document.querySelector('[data-risk-print]')?.addEventListener('click', () => { if (result?.hidden) render(); window.print(); });
+  document.querySelector('[data-risk-residual]')?.addEventListener('click', () => {
+    if (!lastInputs) { render(); return; }
+    const data = new FormData(form!);
+    const residual = { residualLikelihood: num(String(data.get('residualLikelihood'))), residualImpact: num(String(data.get('residualImpact'))) };
+    const risk = scoreRisk(lastInputs, residual);
+    const box = document.querySelector<HTMLElement>('[data-risk-residual-result]')!;
+    if (!risk.residual) { box.textContent = 'لم يُحسب بعد.'; return; }
+    box.textContent = `المخاطر المتبقية: ${risk.residual.score} من 25 — ${risk.residual.bandTitle}. الفرق عن الأولى: ${risk.residual.delta > 0 ? '+' : ''}${risk.residual.delta}. ${risk.residual.note}`;
+    live.textContent = `المخاطر المتبقية ${risk.residual.score} من 25.`;
+  });
+  document.querySelector('[data-risk-reset]')?.addEventListener('click', () => {
+    form?.reset(); if (result) result.hidden = true; lastResult = null; lastInputs = null;
+    statusEl.textContent = 'أُعيد ضبط الحاسبة.'; live.textContent = 'أُعيد ضبط الحاسبة.';
+  });
+  document.querySelector('[data-risk-export-csv]')?.addEventListener('click', () => {
+    const r = render();
+    if (!lastInputs || !lastResult) return;
+    const headers = ['معرف الخطر','حالة الاستخدام','حساسية البيانات','الاستقلالية','المراجعة البشرية','الضوابط','المراقبة','الاكتشاف','الأثر على الأفراد','الاحتمالية','الأثر','الدرجة الأولى','التصنيف','إشارات الخطر','التصعيد','المخاطر المتبقية','الضوابط المقترحة'];
+    const row = ['R-001', lastInputs.useCase || '[وصف حالة الاستخدام]', lastInputs.dataSensitivity, lastInputs.autonomy, lastInputs.humanReview, lastInputs.controls, lastInputs.monitoring, lastInputs.detectability, lastInputs.individualsImpact, lastInputs.likelihood, lastInputs.impact, lastResult.inherent, lastResult.bandTitle, String(lastResult.hazardPoints), lastResult.escalationText, '', lastResult.mitigations.join(' | ')];
+    const csv = `${headers.join(',')}\n${row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')}\n`;
+    downloadText(csv, 'ai-risk-register-row.csv', 'text/csv;charset=utf-8');
+    statusEl.textContent = 'نُزّل ملف CSV لصف واحد يمكن إضافته إلى سجل المخاطر.';
+    announce('نُزّل ملف CSV.');
+  });
+  document.querySelector('[data-risk-report-pdf]')?.addEventListener('click', async () => {
+    if (!lastResult || !lastInputs) render();
+    if (!lastResult || !lastInputs) return;
+    errorEl.hidden = true; statusEl.textContent = 'جارٍ إنشاء التقرير…';
+    try {
+      const risk = lastResult;
+      const blocks: PdfBlock[] = [
+          { kind: 'heading', level: 1, text: 'شرح التصنيف' },
+          ...risk.narrative.map((text): PdfBlock => ({ kind: 'paragraph', text })),
+          { kind: 'heading', level: 1, text: 'المدخلات' },
+          ...['حساسية البيانات: ' + lastInputs.dataSensitivity, 'الاستقلالية: ' + lastInputs.autonomy, 'المراجعة البشرية: ' + lastInputs.humanReview, 'الضوابط: ' + lastInputs.controls, 'المراقبة: ' + lastInputs.monitoring, 'الاكتشاف: ' + lastInputs.detectability, 'الأثر على الأفراد: ' + lastInputs.individualsImpact].map((text): PdfBlock => ({ kind: 'paragraph', text })),
+          { kind: 'heading', level: 1, text: 'إشارات الخطر' },
+          ...(risk.signals.length ? risk.signals.map((s): PdfBlock => ({ kind: 'bullet', text: `${s.title}: ${s.detail} (${s.points})` })) : [{ kind: 'paragraph' as const, text: 'لا توجد إشارات إضافية.' }]),
+          { kind: 'heading', level: 1, text: 'الضوابط المقترحة' },
+          ...risk.mitigations.map((text): PdfBlock => ({ kind: 'bullet', text })),
+          { kind: 'heading', level: 1, text: 'التصعيد' },
+          { kind: 'paragraph', text: risk.escalationText },
+          { kind: 'paragraph', text: 'حدود الاستخدام: تقييم استرشادي داخلي؛ ليس حكمًا تنظيميًا ولا تقديرًا إحصائيًا.' },
+          { kind: 'paragraph', text: '© 2026 BRIGHTAI — CC BY 4.0' },
+      ];
+      const pdf = await buildPdf({
+        title: 'تقرير تقييم مخاطر الذكاء الاصطناعي',
+        subtitle: `حالة الاستخدام: ${lastInputs.useCase.trim() || '[غير مسمى]'} — ${risk.inherent} من 25 (${risk.bandTitle})`,
+        footer: 'BRIGHTAI — brightai.live/resources/ai-risk-calculator/ — تقييم استرشادي',
+        blocks,
+      });
+      downloadBytes(pdf, 'ai-risk-assessment-report.pdf', 'application/pdf');
+      statusEl.textContent = 'نُزّل تقرير PDF.';
+      announce('نُزّل تقرير PDF.');
+    } catch (error) { errorEl.hidden = false; errorEl.textContent = 'تعذر إنشاء PDF: ' + (error instanceof Error ? error.message : 'خطأ غير معروف'); statusEl.textContent = ''; }
+  });
+</script>
+</PageShell>

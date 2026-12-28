@@ -301,11 +301,11 @@
       "destination": "/solutions/enterprise/"
     },
     {
-      "source": "/blog/category/data-security/",
+      "source": "/blog/category/ذكاء اصطناعي/",
       "destination": "/docs/topics/ai-data-security/"
     },
     {
-      "source": "/blog/category/ذكاء اصطناعي/",
+      "source": "/blog/category/data-security/",
       "destination": "/docs/topics/ai-data-security/"
     },
     {
@@ -789,6 +789,10 @@
       "destination": "/docs/"
     },
     {
+      "source": "/docs/حوكمة الذكاء الاصطناعي في السعودية",
+      "destination": "/knowledge/ai-governance-saudi/"
+    },
+    {
       "source": "/docs/ai-audit-readiness/",
       "destination": "/knowledge/ai-audit-trail/"
     },
@@ -1015,10 +1019,6 @@
     {
       "source": "/docs/topics/ai-risk/index.html",
       "destination": "/docs/topics/ai-risk/"
-    },
-    {
-      "source": "/docs/حوكمة الذكاء الاصطناعي في السعودية",
-      "destination": "/knowledge/ai-governance-saudi/"
     },
     {
       "source": "/en/",
@@ -1801,12 +1801,52 @@
       "destination": "/resources/"
     },
     {
+      "source": "/resources/ai-governance-readiness.html",
+      "destination": "/resources/ai-governance-readiness/"
+    },
+    {
+      "source": "/resources/ai-governance-readiness/index.html",
+      "destination": "/resources/ai-governance-readiness/"
+    },
+    {
+      "source": "/resources/ai-governance-solutions-comparison.html",
+      "destination": "/resources/ai-governance-solutions-comparison/"
+    },
+    {
+      "source": "/resources/ai-governance-solutions-comparison/index.html",
+      "destination": "/resources/ai-governance-solutions-comparison/"
+    },
+    {
+      "source": "/resources/ai-risk-calculator.html",
+      "destination": "/resources/ai-risk-calculator/"
+    },
+    {
+      "source": "/resources/ai-risk-calculator/index.html",
+      "destination": "/resources/ai-risk-calculator/"
+    },
+    {
       "source": "/resources/ai-risk-register.html",
       "destination": "/resources/ai-risk-register/"
     },
     {
       "source": "/resources/ai-risk-register/index.html",
       "destination": "/resources/ai-risk-register/"
+    },
+    {
+      "source": "/resources/ai-security-checklist.html",
+      "destination": "/resources/ai-security-checklist/"
+    },
+    {
+      "source": "/resources/ai-security-checklist/index.html",
+      "destination": "/resources/ai-security-checklist/"
+    },
+    {
+      "source": "/resources/ai-use-policy-generator.html",
+      "destination": "/resources/ai-use-policy-generator/"
+    },
+    {
+      "source": "/resources/ai-use-policy-generator/index.html",
+      "destination": "/resources/ai-use-policy-generator/"
     },
     {
       "source": "/resources/ai-use-policy.html",
@@ -1827,6 +1867,14 @@
     {
       "source": "/resources/responsibility-evidence-matrix/index.html",
       "destination": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "source": "/resources/saudi-ai-regulatory-tracker.html",
+      "destination": "/resources/saudi-ai-regulatory-tracker/"
+    },
+    {
+      "source": "/resources/saudi-ai-regulatory-tracker/index.html",
+      "destination": "/resources/saudi-ai-regulatory-tracker/"
     },
     {
       "source": "/resources/secure-chat-evaluation.html",

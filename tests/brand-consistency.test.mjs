@@ -24,7 +24,7 @@ test('built site passes the brand consistency gate with zero blockers', { skip: 
   const result = evaluateBrandConsistency();
   assert.equal(result.status, 'PASS', JSON.stringify(result.blockers, null, 2));
   assert.equal(result.products, 5);
-  assert.equal(result.pages, 84);
+  assert.equal(result.pages, 90);
   assert.equal(result.blockers.length, 0);
 });
 

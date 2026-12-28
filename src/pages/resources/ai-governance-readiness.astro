@@ -1,0 +1,320 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { READINESS_MODEL, AXES, QUESTIONS } from '../../data/resources/readiness-questions';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/ai-governance-readiness/';
+const title = 'تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية';
+const description = 'أداة مجانية من 36 سؤالًا تقيس جاهزية مؤسستك لحوكمة الذكاء الاصطناعي على ستة محاور: الحوكمة، البيانات، الأمن، المخاطر، الرقابة البشرية، والمراقبة. بلا تسجيل وبلا إرسال بيانات.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork',
+  name: 'تقييم جاهزية حوكمة الذكاء الاصطناعي',
+  description,
+  url,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'ar-SA',
+  isAccessibleForFree: true,
+  publisher: { '@id': 'https://brightai.live/#organization' },
+  about: ['حوكمة الذكاء الاصطناعي', 'تقييم الجاهزية', 'إدارة مخاطر الذكاء الاصطناعي'],
+};
+const faq = [
+  { q: 'هل الأداة مجانية ونحتاج إلى حساب؟', a: 'الأداة مجانية بالكامل ولا تحتاج إلى حساب أو بريد إلكتروني أو إدخال بيانات المؤسسة الحساسة. جميع الحسابات تجري داخل متصفحك ولا تُرسل الإجابات إلى أي خادم.' },
+  { q: 'كيف تُحسب الدرجة؟', a: 'لكل سؤال إجابة من 0 إلى 4. تُحسب درجة كل محور من متوسط إجابات أسئلته المنطبقة، ثم تُجمع درجات المحاور بأوزان معلنة: الحوكمة 20%، البيانات 20%، الأمن 20%، المخاطر 15%، الرقابة 15%، المراقبة 10%. إجابات «لا أعرف» لا تُحسب إجابة ناجحة، و«غير منطبق» يُستبعد من المقام.' },
+  { q: 'هل هذه الأوزان أو المستويات معتمدة من جهة تنظيمية؟', a: 'لا. الأوزان والمستويات نموذج عمل داخلي خاص بـ BRIGHTAI وأداة للتقييم الاسترشادي، وليست تقييمًا من ISO أو NIST أو SDAIA ولا شهادة امتثال.' },
+  { q: 'ماذا يحدث إذا لم أجب عن كل الأسئلة؟', a: 'تعرض الأداة تغطية التقييم، وتمنع نتيجة إجمالية مضللة إذا كانت التغطية غير كافية (أقل من 18 سؤالًا أو أقل من أربعة محاور مقيّمة).' },
+  { q: 'هل تُحفظ إجاباتي؟', a: 'لا تُحفظ تلقائيًا. يمكنك اختياريًا حفظ التقدم على جهازك، ويمكنك حذفه في أي وقت، ويُحذف عند مسح الإجابات.' },
+  { q: 'ما الذي أحصل عليه بعد الإكتمال؟', a: 'نتيجة عامة من 100، ونتيجة لكل محور، والتغطية، ونقاط القوة، والفجوات، وأهم خمس توصيات، وخطة تحسين 30/60/90 يومًا، وإمكانية تصدير PDF عربي أو طباعة الصفحة.' },
+];
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'تقييم الجاهزية' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / أداة تفاعلية / نسخة 1.0 / <time datetime="2026-12-28">2026-12-28</time></p>
+<h1>تقييم جاهزية حوكمة الذكاء الاصطناعي</h1>
+<p class="resource-lead">أجب عن 36 سؤالًا عمليًا عبر ستة محاور لتحصل على صورة واضحة عن جاهزية مؤسستك لحوكمة الذكاء الاصطناعي، مع فجوات مرتبة بالأولوية وخطة تحسين 30/60/90 يومًا. التقييم مجاني، بلا حساب، وكل الحسابات تجري في متصفحك.</p>
+<p class="resource-note">أداة تقييم ذاتي استرشادية. الدرجات والأوزان نموذج داخلي لـ BRIGHTAI، ليست تقييمًا معتمدًا من ISO أو NIST أو SDAIA ولا شهادة امتثال. لا تُدخل بيانات مؤسسة سرية.</p>
+
+<nav class="resource-downloads" aria-label="الإجراءات">
+  <a class="resource-action" href="#tool">ابدأ التقييم الآن</a>
+  <a href="#methodology">المنهجية</a>
+  <a href="#limits">حدود الاستخدام</a>
+  <a href="#faq">الأسئلة الشائعة</a>
+</nav>
+
+<section id="tool" aria-labelledby="tool-heading">
+<h2 id="tool-heading">بدء التقييم</h2>
+<p>لكل سؤال خمس درجات: 0 غير مطبق، 1 مخطط له، 2 مطبق جزئيًا، 3 مطبق، 4 مطبق وتتم مراجعته. استخدم «لا أعرف» عندما لا تتوفر لديك معلومة — لا تُعد نجاحًا — و«غير منطبق» عندما لا ينطبق السؤال على مؤسستك.</p>
+<div class="resource-tool" data-tool="readiness">
+  <div class="tool-progress" role="progressbar" aria-label="اكتمال الإجابات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><span></span></div>
+  <p class="tool-status" data-progress-text>التقدم: 0 من 36 سؤالًا.</p>
+  <p class="sr-only" data-live-region aria-live="polite"></p>
+  <form data-readiness-form novalidate>
+    {AXES.map((axis, index) => (
+      <fieldset data-axis={axis.id}>
+        <legend>{index + 1}. {axis.title} <span class="tool-note">(الوزن {axis.weight}%)</span></legend>
+        <p class="tool-note">{axis.description}</p>
+        {QUESTIONS.filter(q => q.axis === axis.id).map(q => (
+          <div class="tool-question" data-question-id={q.id}>
+            <fieldset>
+              <legend>{q.question}</legend>
+              <p class="q-help">{q.why}</p>
+              <details><summary>لماذا يهم؟ ومثال الدليل</summary>
+                <p>{q.help}</p>
+                <ul>{q.evidence.map(e => <li>{e}</li>)}</ul>
+                <p class="tool-note">عند وجود فجوة: {q.recommendation}</p>
+              </details>
+              <div class="tool-options" role="radiogroup" aria-label={q.question}>
+                {(['0','1','2','3','4','unknown','na'] as const).map(value => (
+                  <label><input type="radio" name={q.id} value={value} /><span>{value === 'unknown' ? 'لا أعرف' : value === 'na' ? 'غير منطبق' : ({'0':'غير مطبق','1':'مخطط له','2':'مطبق جزئيًا','3':'مطبق','4':'مطبق وتتم مراجعته'}[value])}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        ))}
+      </fieldset>
+    ))}
+    <div class="tool-actions">
+      <button type="submit">اعرض النتيجة</button>
+      <button type="button" class="secondary" data-readiness-save-local>حفظ التقدم على هذا الجهاز (اختياري)</button>
+      <button type="button" class="secondary" data-readiness-print>طباعة</button>
+      <button type="button" class="secondary" data-readiness-pdf>تنزيل تقرير PDF</button>
+      <button type="button" class="secondary" data-readiness-reset>إعادة التقييم / مسح الإجابات</button>
+    </div>
+    <p class="tool-error" data-readiness-error hidden role="alert"></p>
+    <p class="tool-status" data-readiness-status></p>
+  </form>
+  <div data-readiness-result hidden aria-live="polite">
+    <h3>النتيجة</h3>
+    <div class="tool-score">
+      <div class="score-ring" data-score-ring><span><strong data-score-value>—</strong><small>من 100</small></span></div>
+      <div>
+        <p><strong data-score-level>—</strong></p>
+        <p data-score-coverage></p>
+        <div data-score-warnings></div>
+      </div>
+    </div>
+    <h3>درجة المحاور</h3>
+    <div data-axis-scores></div>
+    <h3>نقاط القوة</h3>
+    <ul data-strengths></ul>
+    <h3>الفجوات ذات الأولوية</h3>
+    <div data-gaps></div>
+    <h3>المخاطر الحرجة</h3>
+    <div data-critical-risks></div>
+    <h3>أهم خمس توصيات</h3>
+    <ol data-recommendations></ol>
+    <h3>خطة تحسين 30 يومًا</h3>
+    <ul data-plan30></ul>
+    <h3>خطة تحسين 60 يومًا</h3>
+    <ul data-plan60></ul>
+    <h3>خطة تحسين 90 يومًا</h3>
+    <ul data-plan90></ul>
+    <h3>الخطوة التالية والموارد المرتبطة</h3>
+    <ul>
+      <li><a href="/resources/ai-use-policy/">مولد سياسة استخدام الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/ai-risk-register/">سجل مخاطر الذكاء الاصطناعي (Excel)</a></li>
+      <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/ai-security-checklist/">قائمة فحص أمن الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة (RACI)</a></li>
+      <li><a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a></li>
+    </ul>
+    <p class="tool-note">النتيجة استرشادية؛ لا تُعد شهادة ولا مراجعة مستقلة. وثّق من أكمل التقييم وتاريخه قبل استخدامه في قرار.</p>
+  </div>
+</div>
+<script type="application/json" id="readiness-model" set:html={JSON.stringify(READINESS_MODEL)} />
+<script>
+  import { scoreReadiness, AXES as MODEL_AXES, QUESTIONS as MODEL_QUESTIONS, type AnswerMap } from '../../data/resources/readiness-questions';
+  const root = document.querySelector<HTMLElement>('[data-tool="readiness"]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-readiness-form]')!;
+    const resultBlock = root.querySelector<HTMLElement>('[data-readiness-result]')!;
+    const errorEl = root.querySelector<HTMLElement>('[data-readiness-error]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-readiness-status]')!;
+    const progress = root.querySelector<HTMLElement>('[data-progress]')!;
+    const progressText = root.querySelector<HTMLElement>('[data-progress-text]')!;
+    const live = root.querySelector<HTMLElement>('[data-live-region]')!;
+    const STORAGE_KEY = 'readiness-progress-v1';
+    const answer = (): AnswerMap => {
+      const map: AnswerMap = {};
+      for (const q of MODEL_QUESTIONS) {
+        const checked = form.querySelector<HTMLInputElement>(`input[name="${q.id}"]:checked`);
+        if (!checked) continue;
+        const value = checked.value;
+        map[q.id] = value === 'unknown' ? 'unknown' : value === 'na' ? 'na' : (Number(value) as 0 | 1 | 2 | 3 | 4);
+      }
+      return map;
+    };
+    const refreshProgress = () => {
+      const map = answer();
+      const answered = Object.values(map).filter(v => v !== 'unknown' && v !== 'na').length;
+      const pct = Math.round((answered / MODEL_QUESTIONS.length) * 100);
+      progress.style.setProperty('--p', String(pct));
+      progress.setAttribute('aria-valuenow', String(pct));
+      progressText.textContent = `التقدم: ${answered} من ${MODEL_QUESTIONS.length} سؤالًا (${pct}%).`;
+      return map;
+    };
+    const el = <T extends HTMLElement>(selector: string): T => root.querySelector<T>(selector)!;
+    form.addEventListener('change', () => { refreshProgress(); });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      const map = answer();
+      const answered = Object.keys(map).length;
+      if (answered < 9) {
+        errorEl.hidden = false;
+        errorEl.textContent = 'أجب عن تسعة أسئلة على الأقل (يُفضّل 18) لتكوين صورة ذات معنى.';
+        statusEl.textContent = '';
+        resultBlock.hidden = true;
+        return;
+      }
+      const score = scoreReadiness(map);
+      render(score, map);
+      statusEl.textContent = score.incomplete ? 'التغطية غير كافية لنتيجة إجمالية مضللة؛ عدّل الإجابات لتحسين التقييم.' : 'أُعيد حساب النتيجة بناءً على إجاباتك.';
+      live.textContent = `انتهى التقييم. النتيجة الاسترشادية ${score.overall ?? 'غير متاحة'} من 100.`;
+      resultBlock.hidden = false;
+      resultBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    const render = (score: ReturnType<typeof scoreReadiness>, map: AnswerMap) => {
+      el<HTMLElement>('[data-score-value]').textContent = score.overall === null ? '—' : String(Math.round(score.overall));
+      const ring = el<HTMLElement>('[data-score-ring]');
+      ring.style.setProperty('--v', String(Math.round(score.overall ?? 0)));
+      el<HTMLElement>('[data-score-level]').textContent = score.level ? `${score.level.title} (${score.level.range})` : 'نتيجة غير مكتملة';
+      el<HTMLElement>('[data-score-coverage]').textContent = `تغطية الأسئلة: ${Math.round(score.coverage * 100)}% — أسئلة منطبقة مجيبة: ${Math.round(score.applicableCoverage * 100)}%`;
+      const warnings = el<HTMLElement>('[data-score-warnings]');
+      warnings.innerHTML = '';
+      for (const warning of score.warnings) {
+        const p = document.createElement('p');
+        p.className = 'tool-warning';
+        p.textContent = warning;
+        warnings.appendChild(p);
+      }
+      const axisBox = el<HTMLElement>('[data-axis-scores]');
+      axisBox.innerHTML = '';
+      for (const axis of score.axes) {
+        const row = document.createElement('div');
+        row.className = 'axis-row';
+        row.innerHTML = `<span>${axis.title} <small>(${axis.weight}%)</small></span><span class="axis-bar" aria-hidden="true"><span style="--v:${axis.score ?? 0}"></span></span><output>${axis.score === null ? (axis.status === 'insufficient' ? 'غير مكتمل' : 'غير منطبق') : `${axis.score} / 100`} · ${axis.answered}/${axis.applicable}</output>`;
+        axisBox.appendChild(row);
+      }
+      const strengths = el<HTMLElement>('[data-strengths]');
+      strengths.innerHTML = '';
+      if (!score.strengths.length) strengths.innerHTML = '<li>لم يظهر بعد محور بدرجة 70 أو أعلى؛ راجع الفجوات.</li>';
+      else for (const s of score.strengths) { const li = document.createElement('li'); li.textContent = s; strengths.appendChild(li); }
+      const gaps = el<HTMLElement>('[data-gaps]');
+      gaps.innerHTML = '';
+      if (!score.gaps.length) gaps.innerHTML = '<li>لا توجد فجوات مسجّلة بدرجة 0 أو 1 ضمن الإجابات الحالية.</li>';
+      else for (const gap of score.gaps.slice(0, 12)) {
+        const card = document.createElement('div');
+        card.className = 'tool-card';
+        card.innerHTML = `<h3>${gap.id} <span class="tool-chip" data-sev="${gap.priority}">${gap.priority === 'critical' ? 'حرج' : gap.priority === 'high' ? 'مرتفع' : 'متوسط'}</span></h3><p>${gap.question}</p><p class="tool-note">${gap.recommendation}</p>`;
+        gaps.appendChild(card);
+      }
+      const risks = el<HTMLElement>('[data-critical-risks]');
+      risks.innerHTML = '';
+      if (!score.criticalRisks.length) risks.innerHTML = '<li>لا توجد أسئلة حرجة بدرجة 0 أو 1 ظاهرة.</li>';
+      else for (const risk of score.criticalRisks) {
+        const p = document.createElement('div');
+        p.className = 'tool-card';
+        p.innerHTML = `<h3>${risk.id}</h3><p>${risk.question}</p><p class="tool-note">${risk.recommendation}</p>`;
+        risks.appendChild(p);
+      }
+      const rec = el<HTMLElement>('[data-recommendations]');
+      rec.innerHTML = '';
+      for (const r of score.recommendations.slice(0, 5)) { const li = document.createElement('li'); li.textContent = r; rec.appendChild(li); }
+      for (const [selector, list] of [['[data-plan30]', score.plan30], ['[data-plan60]', score.plan60], ['[data-plan90]', score.plan90]] as const) {
+        const box = el<HTMLElement>(selector);
+        box.innerHTML = '';
+        for (const item of list) { const li = document.createElement('li'); li.textContent = item; box.appendChild(li); }
+      }
+    };
+    el<HTMLButtonElement>('[data-readiness-print]').addEventListener('click', () => window.print());
+    el<HTMLButtonElement>('[data-readiness-reset]').addEventListener('click', () => {
+      if (!window.confirm('هل تريد مسح جميع الإجابات وبدء تقييم جديد؟ لا يمكن التراجع.')) return;
+      form.reset();
+      resultBlock.hidden = true;
+      statusEl.textContent = 'أُعيد ضبط الإجابات.';
+      live.textContent = 'أُعيد ضبط الإجابات.';
+      try { localStorage.removeItem('brightai.resource.' + STORAGE_KEY); } catch { /* ignore */ }
+      refreshProgress();
+    });
+    el<HTMLButtonElement>('[data-readiness-save-local]').addEventListener('click', () => {
+      try {
+        localStorage.setItem('brightai.resource.' + STORAGE_KEY, JSON.stringify({ savedAt: new Date().toISOString(), answers: answer() }));
+        statusEl.textContent = 'حُفظ التقدم على هذا الجهاز فقط. يمكنك حذفه بزر مسح الإجابات.';
+        live.textContent = 'حُفظ التقدم محليًا.';
+      } catch { statusEl.textContent = 'التخزين المحلي غير متاح في هذا المتصفح.'; }
+    });
+    try {
+      const raw = localStorage.getItem('brightai.resource.' + STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as { answers?: AnswerMap };
+        if (saved.answers) for (const [id, value] of Object.entries(saved.answers)) {
+          const input = form.querySelector<HTMLInputElement>(`input[name="${id}"][value="${value}"]`);
+          if (input) input.checked = true;
+        }
+      }
+    } catch { /* ignore */ }
+    refreshProgress();
+  }
+</script>
+</section>
+
+<section id="methodology">
+<h2>المنهجية</h2>
+<ol>
+  <li>يغطي التقييم ستة محاور بأوزان معلنة: الحوكمة 20%، حماية البيانات 20%، الأمن 20%، إدارة المخاطر 15%، الرقابة البشرية 15%، التوثيق والمراقبة 10%.</li>
+  <li>لكل محور ستة أسئلة. تُحسب درجة المحور من متوسط إجابات أسئلته المنطبقة (0–4) مضروبًا في 25، ولا تُحسب درجة للمحور إذا كانت الإجابات المجيبة أقل من ثلاثة أسئلة أو أقل من نصف الأسئلة المنطبقة.</li>
+  <li>تُستبعد إجابات «غير منطبق» من المقام، ولا تُحسب إجابات «لا أعرف» إجابةً ناجحة، ولا يُعتدّ بالسؤال غير المجاب كصفر.</li>
+  <li>تُجمع درجات المحاور المقيّمة بأوزانها بعد إعادة تطبيع الأوزان على المحاور المقيّمة فقط، حتى لا يُخفض التصنيف لمحور لم يجب عنه المستخدم.</li>
+  <li>إذا كانت التغطية أقل من 18 سؤالًا مجابًا أو أقل من أربعة محاور مقيّمة، تُعرض النتيجة مع تحذير أفصح من رقم إجمالي.</li>
+  <li>المستويات الداخلية: 0–24 جاهزية أولية، 25–49 قيد التأسيس، 50–69 جاهزية متوسطة، 70–84 جاهزية متقدمة، 85–100 جاهزية مرتفعة.</li>
+  <li>لا تُخفى المخاطر الحرجة خلف نتيجة عامة مرتفعة: تعرض الأداة الأسئلة الحرجة ذات الدرجة 0 أو 1 بصورة منفصلة.</li>
+</ol>
+</section>
+
+<section id="limits">
+<h2>حدود الاستخدام</h2>
+<ul>
+  <li>أداة تقييم ذاتي استرشادية؛ لا تمثل مراجعة مستقلة ولا تدقيقًا ولا شهادة امتثال.</li>
+  <li>الأوزان والمستويات نموذج داخلي لـ BRIGHTAI، وليست مستمدة من ISO/IEC 42001 أو NIST AI RMF أو SDAIA.</li>
+  <li>الأداة عامة ولا تراعي متطلبات قطاعية إلزامية بعينها (الصحة، المالية، الحكومة)؛ استخدمها كنقطة بداية ثم راجع الجهة المختصة.</li>
+  <li>لا تُدخل بيانات مؤسستك السرية؛ لا تحتاج الأداة إليها.</li>
+  <li>الأداة لا تتصل بأي نموذج ذكاء اصطناعي ولا تُرسل إجاباتك إلى أي خادم.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.0، بتاريخ 2026-12-28. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<blockquote>BRIGHTAI، «تقييم جاهزية حوكمة الذكاء الاصطناعي»، الإصدار 1.0، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section id="related">
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/resources/ai-use-policy/">مولد سياسة استخدام الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/ai-security-checklist/">قائمة فحص أمن الذكاء الاصطناعي</a></li>
+  <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة (RACI)</a></li>
+  <li><a href="/knowledge/ai-governance-saudi/">دليل حوكمة الذكاء الاصطناعي في السعودية</a></li>
+  <li><a href="/knowledge/sdaia-ai-ethics-self-assessment/">التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا</a></li>
+  <li><a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a></li>
+</ul>
+</section>
+
+<section>
+<h2>الخطوة التالية</h2>
+<p>بعد ظهور النتيجة، ابدأ بأعلى فجوتين حرجتين. إذا كانت الفجوة في حماية المدخلات والبيانات، يساعدك <a href="/products/firewall/">AI Firewall</a>؛ وإذا كانت في تقييم المخاطر، فـ<a href="/products/risk-engine/">Risk Engine</a>؛ وإذا كانت في الموافقات البشرية، فـ<a href="/products/human-gate/">Human Gate</a>؛ وإذا كانت في توثيق الأحداث والأدلة، فـ<a href="/products/ledger/">Ledger</a>؛ ولمحادثات الذكاء الاصطناعي المؤسسية، فـ<a href="/products/secure-chat/">Secure Chat</a>.</p>
+</section>
+</article>
+</PageShell>

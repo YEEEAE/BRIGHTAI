@@ -1,0 +1,147 @@
+---
+import PageShell from '../../components/PageShell.astro';
+import { REGULATORY_REFS, AUTHORITIES, BINDING_LABELS } from '../../data/resources/regulatory-tracker';
+import '../../styles/resources.css';
+export const prerender = true;
+const path = '/resources/saudi-ai-regulatory-tracker/';
+const title = 'مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية';
+const description = 'مرجع عربي مصنف لتنظيمات وإرشادات الذكاء الاصطناعي في السعودية والمعايير الدولية: PDPL، إرشادات سدايا، ضوابط NCA وNDMO، ISO 42001 وNIST AI RMF — مع فصل الملزم عن الإرشادي وروابط المصادر الرسمية.';
+const url = `https://brightai.live${path}`;
+const structuredData = {
+  '@type': 'CreativeWork', name: title, description, url, inLanguage: 'ar-SA',
+  publisher: { '@id': 'https://brightai.live/#organization' },
+  about: ['أنظمة الذكاء الاصطناعي في السعودية', 'حوكمة الذكاء الاصطناعي', 'سدايا', 'PDPL'],
+};
+const faq = [
+  { q: 'هل كل ما في المرصد ملزم على المنشآت السعودية؟', a: 'لا. يفرّق المرصد بين نظام ملزم (مثل PDPL)، وضوابط على جهات مشمولة (مثل ECC)، وإرشاد رسمي غير ملزم بذاته (مثل مبادئ سدايا)، ومعايير دولية طوعية (مثل ISO 42001).' },
+  { q: 'هل ISO 42001 نظام سعودي؟', a: 'لا. هو معيار دولي طوعي لنظام إدارة الذكاء الاصطناعي، ولا يُعد نظامًا سعوديًا ولا التزامًا على المنشآت إلا إذا اختارته بنفسها أو نص عليه التزام آخر.' },
+  { q: 'كيف تتحقق من أحدث نسخة؟', a: 'افتح رابط المصدر الرسمي لكل مرجع. يعرض المرصد تاريخ آخر مراجعة فعلية أجريناها، ولا يدّعي أنه يراقب التغييرات تلقائيًا.' },
+  { q: 'هل هذا بديل عن الاستشارة القانونية؟', a: 'لا. المرصد مرجع تنظيمي عام للتنقل بين المصادر، وليس استشارة قانونية ولا حكمًا بالامتثال.' },
+];
+const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
+---
+<PageShell title={`${title} | BRIGHTAI`} description={description} crumbs={[{ name: 'الأصول العملية', href: '/resources/' }, { name: 'المرصد التنظيمي' }]} structuredData={[structuredData, faqSchema]}>
+<article class="resource-library" dir="rtl">
+<p class="resource-kicker">BRIGHTAI / مرصد تنظيمي / آخر مراجعة 2026-12-28</p>
+<h1>مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية</h1>
+<p class="resource-lead">مرجع واحد يفرّق بين ما هو ملزم وما هو إرشادي وما هو معيار دولي طوعي، مع روابط المصادر الرسمية ونطاق الانطباق وتاريخ آخر مراجعة فعلية. استخدمه للتنقل بين المصادر، لا كبديل عن النص الرسمي.</p>
+<p class="resource-note">لا تُعد كل الإرشادات إلزامية، ولا المعايير الدولية نظامًا سعوديًا. انطباق متطلب جهة معينة يتوقف على نطاق الجهة المشمولة، وليس على جميع المؤسسات تلقائيًا. ليست استشارة قانونية.</p>
+
+<nav class="resource-downloads">
+  <a class="resource-action" href="#tracker">استعرض المراجع</a>
+  <a href="#changelog">سجل التحديثات</a>
+  <a href="#methodology">آلية التحديث</a>
+</nav>
+
+<section id="tracker" aria-labelledby="tracker-heading">
+<h2 id="tracker-heading">المراجع</h2>
+<div class="resource-tool" data-tracker>
+  <div class="tool-filters no-print">
+    <label>بحث<input type="search" data-trk-search placeholder="اسم أو جهة أو نطاق" /></label>
+    <label>الجهة<select data-trk-authority><option value="">الكل</option>{AUTHORITIES.map(a=><option value={a}>{a}</option>)}</select></label>
+    <label>النوع<select data-trk-binding><option value="">الكل</option>{Object.entries(BINDING_LABELS).filter(([k])=>REGULATORY_REFS.some(r=>r.binding_status===k)).map(([k,v])=><option value={k}>{v}</option>)}</select></label>
+    <label>النطاق<select data-trk-jurisdiction><option value="">الكل</option><option value="SA">السعودية</option><option value="INTERNATIONAL">دولي</option></select></label>
+  </div>
+  <p class="tool-status" data-trk-count>{REGULATORY_REFS.length} مرجعًا</p>
+</div>
+<div data-trk-list>
+{REGULATORY_REFS.map(ref=>(
+  <article class="resource-tool resource-list-item" data-trk-card data-search={`${ref.official_title} ${ref.issuing_authority} ${ref.applicability} ${ref.summary}`} data-authority={ref.issuing_authority} data-binding={ref.binding_status} data-jurisdiction={ref.jurisdiction}>
+    <h3>{ref.official_title}</h3>
+    <p><span class="tool-chip" data-sev={ref.binding_status==='LAW'||ref.binding_status==='MANDATORY_CONTROL'?'high':'medium'}>{BINDING_LABELS[ref.binding_status]}</span><span class="tool-chip">{ref.jurisdiction==='SA'?'السعودية':'دولي'}</span></p>
+    <p><strong>الجهة المصدرة:</strong> {ref.issuing_authority}</p>
+    <p><strong>الملخص:</strong> {ref.summary}</p>
+    <p><strong>نطاق الانطباق:</strong> {ref.applicability}</p>
+    <p><strong>الجهات المتأثرة:</strong> {ref.affected_entities}</p>
+    <dl class="tool-grid">
+      <div><dt>تاريخ النشر</dt><dd>{ref.publication_date}</dd></div>
+      <div><dt>تاريخ النفاذ</dt><dd>{ref.effective_date}</dd></div>
+      <div><dt>الإصدار</dt><dd>{ref.version}</dd></div>
+      <div><dt>آخر مراجعة فعلية</dt><dd>{ref.last_verified_at}</dd></div>
+    </dl>
+    <p><a href={ref.source_url} rel="noopener noreferrer" target="_blank">المصدر الرسمي ↗</a></p>
+    <details><summary>سجل التغييرات الموثق</summary>
+      <ul>{ref.change_history.map(h=><li><time datetime={h.date}>{h.date}</time> — {h.note}</li>)}</ul>
+    </details>
+  </article>
+))}
+</div>
+<p data-trk-empty hidden class="tool-warning">لا توجد مراجع تطابق الفلاتر.</p>
+</section>
+
+<section id="methodology">
+<h2>آلية التحديث</h2>
+<ol>
+  <li>تُضاف المراجع من مصادرها الرسمية الأولية فقط (مواقع الجهات والمنظمات).</li>
+  <li>لكل مرجع تاريخ آخر مراجعة فعلية ورابط مصدر وسجل تغييرات موثق، دون اختلاق تواريخ.</li>
+  <li>التصنيف يفرّق بين: نظام، تنظيم، ضابط إلزامي، إرشاد رسمي، معيار طوعي، إطار دولي، قطاعي، وغير متحقق منه.</li>
+  <li>لا تُعاد صياغة نصوص محمية بالمعايير، وتُستخدم الملخصات الأصلية وروابط المصدر.</li>
+  <li>عند تعذر إثبات تاريخ أو حالة إلزام يُستخدم «غير متحقق منه» ولا يُخمَّن.</li>
+</ol>
+</section>
+
+<section id="changelog">
+<h2>سجل التحديثات</h2>
+<ul>
+  <li>2026-12-28 — الإصدار الأول من المرصد: سبعة مراجع مع تصنيف الإلزام وروابط المصادر الرسمية.</li>
+</ul>
+</section>
+
+<section>
+<h2>حدود الاستخدام</h2>
+<ul>
+  <li>مرجع تنظيمي عام؛ ليس استشارة قانونية ولا حكمًا بالامتثال.</li>
+  <li>التحقق من النسخة السارية يكون من المصدر الرسمي لكل مرجع.</li>
+  <li>انطباق الضوابط على منشأة بعينها يحتاج تحديد نطاق الجهة المشمولة.</li>
+  <li>لا تُعتبر الإرشادات والمعايير الدولية أنظمة سعودية ملزمة.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>الأسئلة الشائعة</h2>
+{faq.map(item => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
+</section>
+
+<section>
+<h2>الاستشهاد والترخيص</h2>
+<p>الإصدار 1.0، بتاريخ 2026-12-28. © 2026 BRIGHTAI — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. تُنسب المراجع لجهاتها الرسمية.</p>
+<blockquote>BRIGHTAI، «مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية»، الإصدار 1.0، 2026-12-28. <a href={url}><bdi>{url}</bdi></a></blockquote>
+</section>
+
+<section>
+<h2>الموارد المرتبطة</h2>
+<ul>
+  <li><a href="/knowledge/saudi-ai-law-binding-vs-guidance/">قانون الذكاء الاصطناعي في السعودية: الملزم والإرشادي</a></li>
+  <li><a href="/knowledge/sdaia-generative-ai-guidelines/">مبادئ الذكاء الاصطناعي التوليدي من سدايا</a></li>
+  <li><a href="/knowledge/pdpl-and-ai/">نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/saudi-ai-regulators-map/">الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي</a></li>
+  <li><a href="/knowledge/iso-42001-saudi/">ISO/IEC 42001 للمنشآت السعودية</a></li>
+  <li><a href="/resources/ai-governance-readiness/">تقييم جاهزية الحوكمة</a></li>
+</ul>
+</section>
+</article>
+<script>
+const root=document.querySelector<HTMLElement>('[data-tracker]');
+if(root){
+ const search=root.querySelector<HTMLInputElement>('[data-trk-search]')!;
+ const authority=root.querySelector<HTMLSelectElement>('[data-trk-authority]')!;
+ const binding=root.querySelector<HTMLSelectElement>('[data-trk-binding]')!;
+ const jurisdiction=root.querySelector<HTMLSelectElement>('[data-trk-jurisdiction]')!;
+ const cards=[...document.querySelectorAll<HTMLElement>('[data-trk-card]')];
+ const count=document.querySelector<HTMLElement>('[data-trk-count]')!;
+ const empty=document.querySelector<HTMLElement>('[data-trk-empty]')!;
+ const norm=(s: unknown)=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim();
+ function filter(){
+  let visible=0;
+  for(const c of cards){
+   const ok=(!search.value||norm(c.dataset.search).includes(norm(search.value)))&&(!authority.value||c.dataset.authority===authority.value)&&(!binding.value||c.dataset.binding===binding.value)&&(!jurisdiction.value||c.dataset.jurisdiction===jurisdiction.value);
+   c.hidden=!ok; if(ok)visible++;
+  }
+  count.textContent=`${visible} مرجعًا من ${cards.length}`;
+  empty.hidden=visible>0;
+ }
+ for(const el of [search,authority,binding,jurisdiction])el.addEventListener('input',filter);
+ filter();
+}
+</script>
+</PageShell>
