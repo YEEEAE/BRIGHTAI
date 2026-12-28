@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED_NOT_CONFIGURED",
+  "doctor": {
+    "oauthClient": "NotConfigured",
+    "token": "no token file",
+    "config": "valid",
+    "store": "schema 3",
+    "browser": "Chrome Default",
+    "extension": "not installed"
+  },
+  "setup": "gsc_setup(open_browser=false): bundled OAuth client endpoint HTTP 404",
+  "ownerAction": "Set GSC_MCP_CLIENT_ID and GSC_MCP_CLIENT_SECRET locally in the MCP server environment, then complete setup/consent. Never send credentials in chat."
+}

@@ -1,0 +1,13 @@
+{
+  "asOf": "2026-12-28",
+  "evidence": [
+    "BASELINE-FREEZE.json",
+    "GSC-RECONCILIATION.json",
+    "GOOGLE-INDEXATION-STATUS.csv",
+    "GSC-INDEXER-STATUS.json",
+    "MCP-CAPABILITY-MATRIX.json",
+    "MASTER-PUBLIC-URL-INVENTORY.csv",
+    "SAUDI-SERP-OBSERVATIONS.csv"
+  ],
+  "fabricatedMetrics": false
+}

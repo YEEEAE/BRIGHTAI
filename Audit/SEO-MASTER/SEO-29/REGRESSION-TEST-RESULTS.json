@@ -1,0 +1,79 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "checkedAt": "2026-12-28",
+  "results": {
+    "typecheck": {
+      "status": "PASS",
+      "command": "npm run typecheck",
+      "errors": 0,
+      "warnings": 0,
+      "hints": 28
+    },
+    "build": {
+      "status": "PASS",
+      "command": "npm run build (via test:seo and seo:verify)",
+      "publicSitemapPages": 90
+    },
+    "testSeo": {
+      "status": "PASS",
+      "command": "npm run test:seo",
+      "passed": 74,
+      "failed": 0
+    },
+    "testLinks": {
+      "status": "PASS",
+      "command": "npm run test:links",
+      "passed": 20,
+      "failed": 0
+    },
+    "testResources": {
+      "status": "PASS",
+      "command": "npm run test:resources",
+      "passed": 9,
+      "failed": 0
+    },
+    "indexnow": {
+      "status": "PASS",
+      "command": "node --test tests/indexnow-discovery.test.mjs",
+      "passed": 19,
+      "failed": 0
+    },
+    "seoVerify": {
+      "status": "PASS",
+      "command": "npm run seo:verify",
+      "routes": 90,
+      "served200": 90,
+      "sitemap": 90,
+      "robots": 12,
+      "links": 1297,
+      "redirects": 524,
+      "gone": 7,
+      "blocking": 0
+    },
+    "performance": {
+      "status": "PASS",
+      "command": "npm run seo:performance:verify",
+      "pages": 90,
+      "failures": 0
+    },
+    "securitySmoke": {
+      "status": "PASS",
+      "command": "npm run test:security:smoke",
+      "builtDocuments": 94
+    },
+    "accessibilitySmoke": {
+      "status": "PASS",
+      "command": "npm run test:accessibility:smoke",
+      "pages": 10,
+      "failures": 0
+    }
+  },
+  "limitations": [
+    "typecheck emitted 28 hints",
+    "accessibility was a 10-page smoke, not full WCAG conformance",
+    "synthetic performance checks are not field Core Web Vitals",
+    "no test specifically validates all SEO-29 artifact semantics or dashboard interactions",
+    "no website source was changed; checks verify current repository state"
+  ],
+  "evidence": "tool shell output from final verification run"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL",
+  "filesFound": [
+    "ACCEPTANCE-SPEC.json",
+    "EXECUTION-SPEC.md",
+    "GOOGLE-19-URL-RECOVERY.csv",
+    "SEO-28-EXECUTIVE-SUMMARY.md",
+    "SPEC-INTEGRITY.json"
+  ],
+  "missing": [
+    "SEO-28-ACCEPTANCE.json",
+    "SEO-29-EXECUTION-HANDOFF.md",
+    "DUAL-ENGINE-INDEXATION-SCORECARD.json",
+    "GSC-INDEXER-CONNECTION-STATUS.json",
+    "OWNER-ACTION-REQUEST.md",
+    "LOG-AVAILABILITY-REGISTER.json",
+    "interactive report",
+    "historical errors diagnosis",
+    "crawl observability",
+    "remaining regression tests"
+  ],
+  "noFabrication": true
+}

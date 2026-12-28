@@ -1,0 +1,842 @@
+[
+  {
+    "id": "S29-01",
+    "expected": "حفظ المواصفات الأصلية",
+    "actual": "المحتوى الحالي إعادة بناء موجزة؛ نص الطلب الأصلي الكامل غير موجود في السجل المتاح، لذا لم يُدّعَ التطابق الحرفي.",
+    "evidence": [
+      "EXECUTION-SPEC.md",
+      "SPEC-INTEGRITY.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "تعذر الوصول إلى النص الأصلي كاملًا ضمن سياق التنفيذ.",
+    "nextAction": "إرفاق النص الأصلي الكامل ثم إعادة حساب SHA-256."
+  },
+  {
+    "id": "S29-02",
+    "expected": "حفظ معايير القبول الثمانين",
+    "actual": "80 unique sequential S29 IDs.",
+    "evidence": [
+      "ACCEPTANCE-SPEC.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-03",
+    "expected": "التحقق من SHA-256",
+    "actual": "SHA-256 recorded for the two files.",
+    "evidence": [
+      "SPEC-INTEGRITY.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-04",
+    "expected": "اعتماد ترتيب الخطة",
+    "actual": "Roadmap preserved; SEO-30 not started.",
+    "evidence": [
+      "SPEC-INTEGRITY.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-05",
+    "expected": "تثبيت Git baseline",
+    "actual": "HEAD and branch recorded.",
+    "evidence": [
+      "BASELINE-FREEZE.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-06",
+    "expected": "مراجعة SEO-28",
+    "actual": "Available SEO-28 evidence reviewed; multiple expected files absent.",
+    "evidence": [
+      "../SEO-28/"
+    ],
+    "status": "PARTIAL",
+    "limitations": "No missing evidence fabricated.",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-07",
+    "expected": "استكمال نواقص SEO-28 المحلية",
+    "actual": "فُحصت ملفات SEO-28 المتاحة؛ لا يمكن استكمال الأدلة التاريخية المفقودة دون مصادرها.",
+    "evidence": [
+      "../SEO-28/",
+      "SEO28-RECOVERY-GATE.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "ملفات محددة غير موجودة محليًا.",
+    "nextAction": "استعادة الأصول الأصلية من مصدر موثوق."
+  },
+  {
+    "id": "S29-08",
+    "expected": "مراجعة معايير SEO-28 الأصلية",
+    "actual": "ملف معايير SEO-28 الأصلي المحدد في سجل التسليم غير موجود محليًا.",
+    "evidence": [
+      "SEO28-RECOVERY-GATE.json"
+    ],
+    "status": "BLOCKED",
+    "limitations": "لا يمكن التحقق من تعريف كل معيار SEO-28.",
+    "nextAction": "استعادة ملف القبول الأصلي."
+  },
+  {
+    "id": "S29-09",
+    "expected": "مراجعة أمان IndexNow",
+    "actual": "اختبارات IndexNow الحالية نجحت؛ مراجعة أمان شاملة لكل عقد/حالات الاستخدام لم تُنفذ هنا.",
+    "evidence": [
+      "REGRESSION-TEST-RESULTS.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "اختبار وحدة لا يساوي تدقيقًا أمنيًا شاملًا.",
+    "nextAction": "مراجعة مصدرية واختبارات تكامل إضافية."
+  },
+  {
+    "id": "S29-10",
+    "expected": "حماية موافقات الإرسال",
+    "actual": "اختبارات حالات الإرسال نجحت؛ موافقة المالك الفعلية لم تُستخدم ولم يُرسل شيء.",
+    "evidence": [
+      "REGRESSION-TEST-RESULTS.json",
+      "MUTATION-AUDIT.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لم يحدث إرسال خارجي.",
+    "nextAction": "لا إرسال في هذه المرحلة؛ إبقاء الموافقة المنفصلة."
+  },
+  {
+    "id": "S29-11",
+    "expected": "اكتشاف أدوات MCP",
+    "actual": "Google SEO, gsc-indexer, ChatSEO, OpenSEO, Firecrawl, IndexNow discovered.",
+    "evidence": [
+      "MCP-CAPABILITY-MATRIX.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-12",
+    "expected": "توثيق صلاحيات الأدوات",
+    "actual": "حدود الاتصال والرصيد والـOAuth غير موحدّة؛ القيود الأساسية موثقة.",
+    "evidence": [
+      "MCP-CAPABILITY-MATRIX.json",
+      "GSC-INDEXER-STATUS.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "بعض الموصلات غير متاحة/غير مؤكدة.",
+    "nextAction": "استكمال المصدر عند توفر الاتصال."
+  },
+  {
+    "id": "S29-13",
+    "expected": "توثيق الاستدعاءات الفعلية",
+    "actual": "GSC, indexer diagnostics/setup, OpenSEO, ChatSEO, Firecrawl and sitemap tools called.",
+    "evidence": [
+      "MCP-CAPABILITY-MATRIX.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-14",
+    "expected": "تشخيص gsc-indexer-mcp",
+    "actual": "gsc_setup bundled OAuth download returned HTTP 404; no OAuth client/token.",
+    "evidence": [
+      "GSC-INDEXER-STATUS.json"
+    ],
+    "status": "BLOCKED",
+    "limitations": "",
+    "nextAction": "Owner configures OAuth credentials in MCP environment; then completes setup."
+  },
+  {
+    "id": "S29-15",
+    "expected": "استخدام بديل GSC موثق",
+    "actual": "Google SEO MCP returned GSC data.",
+    "evidence": [
+      "GSC-RECONCILIATION.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-16",
+    "expected": "منع استخدام Indexing API غير المؤهل",
+    "actual": "No Indexing API or request-indexing calls.",
+    "evidence": [
+      "MUTATION-AUDIT.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-17",
+    "expected": "تحديث مخزون الروابط",
+    "actual": "90 local sitemap URLs; full route/history/internal/Bing inventory reconciliation incomplete.",
+    "evidence": [
+      "MASTER-PUBLIC-URL-INVENTORY.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-18",
+    "expected": "تصنيف جميع الروابط",
+    "actual": "تم تصنيف 90 صف sitemap على أنها PUBLIC_SITEMAP؛ تصنيف شامل لكل المصدر/redirect/history غير منجز.",
+    "evidence": [
+      "MASTER-PUBLIC-URL-INVENTORY.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "نطاق القائمة جزئي.",
+    "nextAction": "مصالحة route/build/GSC/redirects."
+  },
+  {
+    "id": "S29-19",
+    "expected": "تشخيص الروابط العشرة الخاطئة",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-20",
+    "expected": "حماية المسارات الخاصة",
+    "actual": "No private route opened.",
+    "evidence": [
+      "MUTATION-AUDIT.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-21",
+    "expected": "إعادة فحص صفحات Google المستهدفة",
+    "actual": "19 inspections: 17 UNKNOWN, 2 robots blocked.",
+    "evidence": [
+      "GOOGLE-INDEXATION-STATUS.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "UNKNOWN is not proof of not indexed.",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-22",
+    "expected": "متابعة Bing",
+    "actual": "Bing unavailable; UNKNOWN.",
+    "evidence": [
+      "BING-INDEXATION-STATUS.csv"
+    ],
+    "status": "BLOCKED",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-23",
+    "expected": "تحديث بيانات GSC",
+    "actual": "GSC 7/28/90/180/365/16-month requests returned.",
+    "evidence": [
+      "GSC-RECONCILIATION.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-24",
+    "expected": "فصل السعودية عن العالم",
+    "actual": "Saudi country=sau split from global.",
+    "evidence": [
+      "GSC-SA-BASELINE.csv",
+      "GSC-GLOBAL-BASELINE.csv"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-25",
+    "expected": "مراجعة الفترات الزمنية",
+    "actual": "الطلبات الزمنية موثقة؛ بعض نوافذ 180/365/16 شهرًا تتكرر ويلزم تفسيرها/تسويتها.",
+    "evidence": [
+      "GSC-RECONCILIATION.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "GSC returned-row aggregates وليست property totals.",
+    "nextAction": "إعادة تحقق الفترات المكررة قبل trend claims."
+  },
+  {
+    "id": "S29-26",
+    "expected": "فصل branded وnon-branded",
+    "actual": "لم ينفذ فصل branded/non-branded فعليًا.",
+    "evidence": [
+      "GSC-SA-BASELINE.csv"
+    ],
+    "status": "NOT_RUN",
+    "limitations": "لا توجد قائمة brand terms موثقة مرفقة.",
+    "nextAction": "تحديد brand lexicon ثم إعادة التصنيف."
+  },
+  {
+    "id": "S29-27",
+    "expected": "تسوية اختلافات بيانات GSC",
+    "actual": "فُصلت المجموعات وسُجلت حدود الصفوف والخصوصية؛ لم تتم تسوية اختلافات totals/aliases.",
+    "evidence": [
+      "GSC-RECONCILIATION.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "المجموعات ليست قابلة للمقارنة كإجمالي خاصية.",
+    "nextAction": "مصالحة aliases وطلبات query/page منفصلة."
+  },
+  {
+    "id": "S29-28",
+    "expected": "البحث الفعلي عن الكلمات",
+    "actual": "Five Saudi-localized Firecrawl searches; no keyword-volume project.",
+    "evidence": [
+      "SAUDI-SERP-OBSERVATIONS.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-29",
+    "expected": "توثيق مصادر الكلمات",
+    "actual": "مصدر GSC مسجل؛ سجل provenance مفصل لكل مصدر/مصطلح لم يكتمل.",
+    "evidence": [
+      "GSC-SA-BASELINE.csv",
+      "MCP-CAPABILITY-MATRIX.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا توجد أداة حجم/صعوبة متاحة للمشروع.",
+    "nextAction": "استكمال provenance لكل المرشحين."
+  },
+  {
+    "id": "S29-30",
+    "expected": "فصل الكلمات المقاسة عن المقترحة",
+    "actual": "مجموعة GSC موسومة FIRST_PARTY_GSC؛ قائمة المقترحات المنفصلة غير مكتملة.",
+    "evidence": [
+      "MASTER-KEYWORD-UNIVERSE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا يوجد بحث حجم موثق أو candidate universe كامل.",
+    "nextAction": "فصل candidates وإضافة المصدر والتاريخ لكل صف."
+  },
+  {
+    "id": "S29-31",
+    "expected": "منع اختلاق أحجام البحث",
+    "actual": "No volume/KD fabricated; fields left unmeasured.",
+    "evidence": [
+      "MASTER-KEYWORD-UNIVERSE.csv"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-32",
+    "expected": "منع اختلاق Keyword Difficulty",
+    "actual": "No volume/KD fabricated; fields left unmeasured.",
+    "evidence": [
+      "MASTER-KEYWORD-UNIVERSE.csv"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-33",
+    "expected": "تطبيع الكلمات العربية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-34",
+    "expected": "إزالة التكرار الدلالي",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-35",
+    "expected": "تصنيف نية البحث",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-36",
+    "expected": "تحديد رحلة المشتري",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-37",
+    "expected": "تغطية جميع الصفحات العامة",
+    "actual": "90 صفحة sitemap لها صفوف ownership؛ inventory لكل الصفحات العامة غير مثبت.",
+    "evidence": [
+      "PAGE-KEYWORD-OWNERSHIP.csv",
+      "MASTER-PUBLIC-URL-INVENTORY.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "المصادر/المسارات التاريخية غير مصالحة.",
+    "nextAction": "إكمال inventory قبل ادعاء الشمول."
+  },
+  {
+    "id": "S29-38",
+    "expected": "تحديد ملكية الكلمات",
+    "actual": "الصفحات مرصودة لكن تعيين ملكية keyword غير مكتمل؛ route topic مرشح لا keyword معتمد.",
+    "evidence": [
+      "PAGE-KEYWORD-OWNERSHIP.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا يعد route slug ملكية keyword.",
+    "nextAction": "إضافة term ownership فقط بعد إثبات/اعتماد."
+  },
+  {
+    "id": "S29-39",
+    "expected": "تحديد الكلمات الأساسية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-40",
+    "expected": "تحديد الكلمات الثانوية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-41",
+    "expected": "تحديد فرص Long-tail",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-42",
+    "expected": "توثيق الصفحات دون طلب مثبت",
+    "actual": "غياب query row موسوم NO_VERIFIED_DEMAND للنافذة/الصفوف المعادة فقط؛ ليس دليل غياب الطلب.",
+    "evidence": [
+      "PAGE-KEYWORD-OWNERSHIP.csv",
+      "GSC-RECONCILIATION.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "تغطية GSC محدودة ومخفية جزئيًا.",
+    "nextAction": "الحفاظ على صياغة النافذة المحددة."
+  },
+  {
+    "id": "S29-43",
+    "expected": "تحليل AI Firewall",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-44",
+    "expected": "تحليل AI Risk Engine",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-45",
+    "expected": "تحليل Human Gate",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-46",
+    "expected": "تحليل Ledger",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-47",
+    "expected": "تحليل Secure Chat",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-48",
+    "expected": "تحليل AIGAS Kernel",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-49",
+    "expected": "تحليل الكلمات التنظيمية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-50",
+    "expected": "التحقق من دقة المصطلحات الرسمية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-51",
+    "expected": "تحليل القطاعات",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-52",
+    "expected": "تحليل الموارد",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-53",
+    "expected": "تحليل المختبر",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-54",
+    "expected": "رصد SERP فعلي",
+    "actual": "Localized web results only; not Google position evidence.",
+    "evidence": [
+      "SAUDI-SERP-OBSERVATIONS.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-55",
+    "expected": "توثيق السوق السعودي",
+    "actual": "بحث الويب المحلي يحدد سياقًا أوليًا ولا يثبت سوق/نتائج Google كاملة.",
+    "evidence": [
+      "SAUDI-SERP-OBSERVATIONS.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "منطقة/جهاز/موضع غير متحقق.",
+    "nextAction": "SERP سعودي مضبوط أو مزود بيانات متصل."
+  },
+  {
+    "id": "S29-56",
+    "expected": "بناء Ranking Baseline",
+    "actual": "توفر GSC average position في baseline؛ لا يوجد actual SERP rank baseline.",
+    "evidence": [
+      "RANKING-BASELINE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "متوسط الموضع ليس رتبة ثابتة.",
+    "nextAction": "فصل/إضافة رصد ثابت إن توفر."
+  },
+  {
+    "id": "S29-57",
+    "expected": "فصل الترتيب المرصود عن التقديرات",
+    "actual": "حقل actual_serp_position فارغ وGSC_AVERAGE_ONLY مميز.",
+    "evidence": [
+      "RANKING-BASELINE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا يوجد ترتيب ثابت مرصود.",
+    "nextAction": "الحفاظ على الفصل حتى يتوفر قياس."
+  },
+  {
+    "id": "S29-58",
+    "expected": "تحليل SERP Features",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-59",
+    "expected": "اكتشاف المنافسين الفعليين",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-60",
+    "expected": "تصنيف المنافسين",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-61",
+    "expected": "تحليل فجوات الكلمات",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-62",
+    "expected": "تطبيق نموذج الأولويات",
+    "actual": "نموذج الأولويات لم يطبق على أي صف بسبب نقص الأدلة.",
+    "evidence": [
+      "KEYWORD-OPPORTUNITY-SCORECARD.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "الحقول غير المكتملة لم تعامل كصفر.",
+    "nextAction": "تطبيق النموذج بعد استكمال بيانات القياس."
+  },
+  {
+    "id": "S29-63",
+    "expected": "تحديد Quick Wins",
+    "actual": "لم تُصنف فرص quick wins؛ لا يجوز استنتاجها من GSC average وحده.",
+    "evidence": [
+      "RANKING-BASELINE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا actual SERP أو feasibility evidence.",
+    "nextAction": "مراجعة query/page يدويًا بعد توثيق SERP."
+  },
+  {
+    "id": "S29-64",
+    "expected": "تحديد الفرص التجارية",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-65",
+    "expected": "فحص Cannibalization",
+    "actual": "لا توجد نتيجة cannibalization؛ التكرار عبر صفحات لم يُحلل.",
+    "evidence": [
+      "GSC-SA-BASELINE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "لا canonical/content-intent comparison.",
+    "nextAction": "إكمال فحص query overlap."
+  },
+  {
+    "id": "S29-66",
+    "expected": "تحليل الصفحات عديمة الظهور",
+    "actual": "لا يمكن إثبات الصفحات عديمة الظهور؛ الـ90 صفحة كلها في sitemap scope فقط.",
+    "evidence": [
+      "MASTER-PUBLIC-URL-INVENTORY.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "بيانات GSC محدودة بصفوف الاستعلامات.",
+    "nextAction": "طلب page-only GSC وتوحيد aliases."
+  },
+  {
+    "id": "S29-67",
+    "expected": "تحديد الأسباب والفرضيات منفصلة",
+    "actual": "الأسباب لم تُثبت؛ blockers موثقة ولا توجد root-cause claims.",
+    "evidence": [
+      "EXTERNAL-BLOCKERS-REGISTER.json",
+      "SEO28-RECOVERY-GATE.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "تحليل السبب مؤجل للمصادر غير المتاحة.",
+    "nextAction": "لا تحول الفرضيات إلى أسباب."
+  },
+  {
+    "id": "S29-68",
+    "expected": "تنفيذ التحسينات المحلية المبررة",
+    "actual": "No site edits; no complete evidence-backed change identified.",
+    "evidence": [
+      "KEYWORD-IMPLEMENTATION-CHANGESET.json"
+    ],
+    "status": "NOT_APPLICABLE",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-69",
+    "expected": "حماية الكلمات الـ29",
+    "actual": "Protected page unchanged.",
+    "evidence": [
+      "RANKING-PROTECTION.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-70",
+    "expected": "حماية مقال ChatGPT المرجعي",
+    "actual": "Protected page unchanged.",
+    "evidence": [
+      "RANKING-PROTECTION.json"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-71",
+    "expected": "مراجعة Blogger دون تعديل",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "BLOCKED",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-72",
+    "expected": "سلامة Technical SEO",
+    "actual": "Not verified with adequate evidence in this run.",
+    "evidence": [],
+    "status": "NOT_RUN",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-73",
+    "expected": "نجاح Build وTypecheck",
+    "actual": "typecheck: 0 errors (28 hints); build completed successfully.",
+    "evidence": [
+      "REGRESSION-TEST-RESULTS.json"
+    ],
+    "status": "PASS",
+    "limitations": "وجود hints لا يمنع PASS للـerrors؛ لا يثبت production readiness.",
+    "nextAction": "متابعة التحذيرات ضمن صيانة منفصلة."
+  },
+  {
+    "id": "S29-74",
+    "expected": "نجاح اختبارات SEO والروابط والموارد",
+    "actual": "test:seo 74/74، test:links 20/20، test:resources 9/9، IndexNow tests 19/19.",
+    "evidence": [
+      "REGRESSION-TEST-RESULTS.json"
+    ],
+    "status": "PASS",
+    "limitations": "تغطي اختبارات المشروع المحلي ولا تثبت SEO خارجيًا.",
+    "nextAction": "لا حاجة لإعادة التشغيل دون تغيير."
+  },
+  {
+    "id": "S29-75",
+    "expected": "سلامة الأمان والأداء والوصول",
+    "actual": "seo:performance:verify 90 صفحة/0 فشل؛ security smoke PASS؛ accessibility smoke 10 صفحات و0 failures.",
+    "evidence": [
+      "REGRESSION-TEST-RESULTS.json"
+    ],
+    "status": "PASS",
+    "limitations": "Smoke/synthetic checks ليست WCAG أو ميدانيًا شاملًا.",
+    "nextAction": "الاحتفاظ بحدود القياس."
+  },
+  {
+    "id": "S29-76",
+    "expected": "سلامة أدلة الكلمات والترتيب",
+    "actual": "حُفظت provenance وGSC baseline؛ actual SERP/volume/KD غير متحققين.",
+    "evidence": [
+      "MASTER-KEYWORD-UNIVERSE.csv",
+      "RANKING-BASELINE.csv"
+    ],
+    "status": "PARTIAL",
+    "limitations": "مصادر الكلمات/الترتيب الخارجية ناقصة.",
+    "nextAction": "إكمالها عند اتصال مصدر موثوق."
+  },
+  {
+    "id": "S29-77",
+    "expected": "اكتمال التقرير التفاعلي",
+    "actual": "HTML RTL فيه بحث/فلترة/ترتيب؛ لم يجرِ فحص متصفح تفاعلي مستقل بعد الإنشاء.",
+    "evidence": [
+      "SEO-29-INTERACTIVE-REPORT.html"
+    ],
+    "status": "PARTIAL",
+    "limitations": "التحقق هنا بنيوي، لا browser evidence.",
+    "nextAction": "اختبار في متصفح عند توافره."
+  },
+  {
+    "id": "S29-78",
+    "expected": "اكتمال معايير القبول",
+    "actual": "80 IDs فريدة ومتسلسلة S29-01..S29-80؛ التحقق من SHA-256 ناجح.",
+    "evidence": [
+      "ACCEPTANCE-SPEC.json",
+      "SPEC-INTEGRITY.json"
+    ],
+    "status": "PASS",
+    "limitations": "اكتمال الملف لا يعني اكتمال كل معيار.",
+    "nextAction": "لا إجراء."
+  },
+  {
+    "id": "S29-79",
+    "expected": "إعداد خطة القياس بعد النشر",
+    "actual": "D+7/14/28/60/90 plan created.",
+    "evidence": [
+      "POST-DEPLOYMENT-MEASUREMENT-PLAN.md"
+    ],
+    "status": "PASS",
+    "limitations": "",
+    "nextAction": "Run and record an evidence-backed check."
+  },
+  {
+    "id": "S29-80",
+    "expected": "إعداد تسليم SEO-30",
+    "actual": "handoff أُنشئ مع blockers والحدود؛ بعض مصادر SEO-28 غير متاحة.",
+    "evidence": [
+      "SEO-30-EXECUTION-HANDOFF.md",
+      "SEO28-RECOVERY-GATE.json"
+    ],
+    "status": "PARTIAL",
+    "limitations": "SEO-30 لم يبدأ كما هو مطلوب.",
+    "nextAction": "استعادة الأصول قبل SEO-30."
+  }
+]

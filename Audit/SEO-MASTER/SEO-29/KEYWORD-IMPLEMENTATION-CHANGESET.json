@@ -1,0 +1,5 @@
+{
+  "status": "NOT_APPLIED",
+  "changes": [],
+  "reason": "No local content change justified before full reconciliation."
+}

@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "EXECUTION-SPEC.md": "45aa26eeb4f750465771a33478528a0005aa411ddd8ea3c345e0cb414882f0c1",
+    "ACCEPTANCE-SPEC.json": "51a62fd84a2ec56a2c92b882148ad4b63a17223c5fd89b8d1e8ba4c297896b7c"
+  },
+  "criteria": {
+    "count": 80,
+    "unique": 80,
+    "continuous": true
+  },
+  "verbatimSource": "NOT_VERIFIED; reconstructed brief disclaims exact copy",
+  "roadmap": "SEO-01 → SEO-23 → SEO-26 → SEO-27 → SEO-28 → SEO-29 → SEO-30 → SEO-31 → SEO-32 → SEO-33 → SEO-34 → SEO-24 → SEO-25 → SEO-35",
+  "SEO30Started": false
+}

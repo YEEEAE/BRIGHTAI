@@ -1,0 +1,91 @@
+page,intent,cluster,primary_keyword,demand_evidence,saudi_impressions_28d,canonical_owner,status
+https://brightai.live/,GSC observed,FIRST_PARTY_GSC,bright ai,GSC row,2,https://brightai.live/,OBSERVED_QUERY_ONLY
+https://brightai.live/about/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/about/,NO_VERIFIED_DEMAND
+https://brightai.live/authors/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/authors/,NO_VERIFIED_DEMAND
+https://brightai.live/authors/brightai-team/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/authors/brightai-team/,NO_VERIFIED_DEMAND
+https://brightai.live/authors/yazeed-alshareef/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/authors/yazeed-alshareef/,NO_VERIFIED_DEMAND
+https://brightai.live/compliance/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي,GSC row,2,https://brightai.live/compliance/,OBSERVED_QUERY_ONLY
+https://brightai.live/contact/,GSC observed,FIRST_PARTY_GSC,bright ai,GSC row,1,https://brightai.live/contact/,OBSERVED_QUERY_ONLY
+https://brightai.live/data-handling/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/data-handling/,NO_VERIFIED_DEMAND
+https://brightai.live/docs/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي,GSC row,1,https://brightai.live/docs/,OBSERVED_QUERY_ONLY
+https://brightai.live/docs/topics/ai-data-security/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/docs/topics/ai-data-security/,NO_VERIFIED_DEMAND
+https://brightai.live/docs/topics/ai-governance/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي,GSC row,2,https://brightai.live/docs/topics/ai-governance/,OBSERVED_QUERY_ONLY
+https://brightai.live/docs/topics/ai-risk/,GSC observed,FIRST_PARTY_GSC,تقييم المخاطر بالذكاء الاصطناعي,GSC row,1,https://brightai.live/docs/topics/ai-risk/,OBSERVED_QUERY_ONLY
+https://brightai.live/governance-lab/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/approval-information/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/approval-information/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/approval-review/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/approval-review/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/chat-request-review/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/chat-request-review/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/chat-response-review/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/chat-response-review/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/evidence-export/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/evidence-export/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/evidence-verification/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/evidence-verification/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/input-policy/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/input-policy/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/output-review/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/output-review/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/policy-versioning/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/policy-versioning/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/risk-matrix/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/risk-matrix/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/risk-treatment/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/risk-treatment/,NO_VERIFIED_DEMAND
+https://brightai.live/governance-lab/workspace-access/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/governance-lab/workspace-access/,NO_VERIFIED_DEMAND
+https://brightai.live/kernel/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/kernel/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-audit-trail/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-audit-trail/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-bias-fairness/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-bias-fairness/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-contract-clauses/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-contract-clauses/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-cybersecurity-nca/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-cybersecurity-nca/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-data-residency-saudi/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-data-residency-saudi/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-employee-training/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-employee-training/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-governance-committee-raci/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-governance-committee-raci/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-governance-financial-sector/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي,GSC row,12,https://brightai.live/knowledge/ai-governance-financial-sector/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/ai-governance-healthcare/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي للرعاية الصحية,GSC row,8,https://brightai.live/knowledge/ai-governance-healthcare/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/ai-governance-saudi/,GSC observed,FIRST_PARTY_GSC,حوكمة الذكاء الاصطناعي,GSC row,2,https://brightai.live/knowledge/ai-governance-saudi/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/ai-hallucinations-controls/,GSC observed,FIRST_PARTY_GSC,الظهور في إجابات الذكاء الاصطناعي,GSC row,1,https://brightai.live/knowledge/ai-hallucinations-controls/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/ai-impact-assessment/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-impact-assessment/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-inventory-register/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-inventory-register/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-risk-assessment/,GSC observed,FIRST_PARTY_GSC,تقييم المخاطر بالذكاء الاصطناعي,GSC row,2,https://brightai.live/knowledge/ai-risk-assessment/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/ai-use-policy-employees/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-use-policy-employees/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/ai-vendor-assessment/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/ai-vendor-assessment/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/choose-ai-governance-platform/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/choose-ai-governance-platform/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/data-breach-72-hours-ai/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/data-breach-72-hours-ai/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/data-classification-for-ai/,GSC observed,FIRST_PARTY_GSC,تصنيف بيانات الذكاء الاصطناعي,GSC row,5,https://brightai.live/knowledge/data-classification-for-ai/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/data-governance-vs-ai-governance/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/data-governance-vs-ai-governance/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/deepfake-policy-organizations/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/deepfake-policy-organizations/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/iso-42001-saudi/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/iso-42001-saudi/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/nist-ai-rmf-saudi/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/nist-ai-rmf-saudi/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/pdpl-and-ai/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/pdpl-and-ai/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/prompt-injection/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/prompt-injection/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/protect-company-data-chatgpt/,GSC observed,FIRST_PARTY_GSC,عمل,GSC row,2,https://brightai.live/knowledge/protect-company-data-chatgpt/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/saudi-ai-ethics-principles/,GSC observed,FIRST_PARTY_GSC,اخلاقيات الذكاء الاصطناعي سدايا,GSC row,1,https://brightai.live/knowledge/saudi-ai-ethics-principles/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/saudi-ai-regulators-map/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/saudi-ai-regulators-map/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/sdaia-ai-adoption-framework/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,GSC observed,FIRST_PARTY_GSC,اخلاقيات الذكاء الاصطناعي سدايا,GSC row,1,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,OBSERVED_QUERY_ONLY
+https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,NO_VERIFIED_DEMAND
+https://brightai.live/knowledge/shadow-ai-detection/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/knowledge/shadow-ai-detection/,NO_VERIFIED_DEMAND
+https://brightai.live/pillars/privacy/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/pillars/privacy/,NO_VERIFIED_DEMAND
+https://brightai.live/pillars/safety/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/pillars/safety/,NO_VERIFIED_DEMAND
+https://brightai.live/pillars/transparency/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/pillars/transparency/,NO_VERIFIED_DEMAND
+https://brightai.live/pricing/,GSC observed,FIRST_PARTY_GSC,bright ai,GSC row,1,https://brightai.live/pricing/,OBSERVED_QUERY_ONLY
+https://brightai.live/privacy/,GSC observed,FIRST_PARTY_GSC,brightai.site,GSC row,1,https://brightai.live/privacy/,OBSERVED_QUERY_ONLY
+https://brightai.live/products/,GSC observed,FIRST_PARTY_GSC,bright ai,GSC row,1,https://brightai.live/products/,OBSERVED_QUERY_ONLY
+https://brightai.live/products/firewall/,GSC observed,FIRST_PARTY_GSC,bright firewall,GSC row,1,https://brightai.live/products/firewall/,OBSERVED_QUERY_ONLY
+https://brightai.live/products/human-gate/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/products/human-gate/,NO_VERIFIED_DEMAND
+https://brightai.live/products/ledger/,GSC observed,FIRST_PARTY_GSC,سجل الذكاء الاصطناعي,GSC row,4,https://brightai.live/products/ledger/,OBSERVED_QUERY_ONLY
+https://brightai.live/products/risk-engine/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/products/risk-engine/,NO_VERIFIED_DEMAND
+https://brightai.live/products/secure-chat/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/products/secure-chat/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-governance-readiness/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-governance-readiness/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-governance-solutions-comparison/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-governance-solutions-comparison/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-risk-calculator/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-risk-calculator/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-risk-register/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-risk-register/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-security-checklist/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-security-checklist/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-use-policy-generator/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-use-policy-generator/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/ai-use-policy/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/ai-use-policy/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/responsibility-evidence-matrix/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/responsibility-evidence-matrix/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/saudi-ai-regulatory-tracker/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/saudi-ai-regulatory-tracker/,NO_VERIFIED_DEMAND
+https://brightai.live/resources/secure-chat-evaluation/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/resources/secure-chat-evaluation/,NO_VERIFIED_DEMAND
+https://brightai.live/services/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/services/,NO_VERIFIED_DEMAND
+https://brightai.live/solutions/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/solutions/,NO_VERIFIED_DEMAND
+https://brightai.live/solutions/enterprise/,GSC observed,FIRST_PARTY_GSC,حلول ai للشركات,GSC row,39,https://brightai.live/solutions/enterprise/,OBSERVED_QUERY_ONLY
+https://brightai.live/solutions/finance/,GSC observed,FIRST_PARTY_GSC,حوكمة البيانات في المصارف,GSC row,44,https://brightai.live/solutions/finance/,OBSERVED_QUERY_ONLY
+https://brightai.live/solutions/government/,GSC observed,FIRST_PARTY_GSC,استشارات حوكمة الذكاء الاصطناعي,GSC row,58,https://brightai.live/solutions/government/,OBSERVED_QUERY_ONLY
+https://brightai.live/solutions/healthcare/,GSC observed,FIRST_PARTY_GSC,الذكاء الاصطناعي السريري السعودية,GSC row,51,https://brightai.live/solutions/healthcare/,OBSERVED_QUERY_ONLY
+https://brightai.live/solutions/manufacturing/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/solutions/manufacturing/,NO_VERIFIED_DEMAND
+https://brightai.live/terms/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/terms/,NO_VERIFIED_DEMAND
+https://brightai.live/trust/,UNKNOWN,NO_VERIFIED_DEMAND,,no returned row is not proof of no demand,0,https://brightai.live/trust/,NO_VERIFIED_DEMAND

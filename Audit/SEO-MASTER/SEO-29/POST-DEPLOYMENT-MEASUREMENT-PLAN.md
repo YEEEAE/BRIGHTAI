@@ -1,0 +1,1 @@
+# No deployment occurred. After authorized deployment: measure D+7/14/28/60/90 with same GSC property, country=sau, search type and query/page set; keep data lag consistent; separate indexation, impressions, clicks, CTR, GSC average position and observed SERP; do not claim causality.

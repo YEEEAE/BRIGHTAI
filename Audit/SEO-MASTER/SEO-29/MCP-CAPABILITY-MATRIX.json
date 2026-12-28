@@ -1,0 +1,20 @@
+{
+  "asOf": "2026-12-28",
+  "calls": [
+    "google-seo.gsc_list_sites",
+    "google-seo.gsc_search_analytics x12",
+    "google-seo.gsc_index_coverage 19 urls",
+    "gsc-indexer doctor/list_sites/quota/setup",
+    "openseo list_projects",
+    "chatseo list_sites",
+    "firecrawl credit_usage/search x5",
+    "indexnow sitemap inspect"
+  ],
+  "limitations": [
+    "no OpenSEO project for site; no volume/KD",
+    "Bing/VibeSEO/HYPD/Ahrefs/Semrush/Trends/Planner/Blogger unavailable or unconfirmed",
+    "Firecrawl search is not deterministic Google SERP",
+    "gsc-indexer OAuth blocked HTTP 404"
+  ],
+  "externalWrites": 0
+}
