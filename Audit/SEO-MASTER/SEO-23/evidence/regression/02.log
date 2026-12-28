@@ -1,0 +1,129 @@
+
+> brightai-monorepo@2.0.0 typecheck
+> astro check
+
+16:17:21 [@astrojs/node] Enabling sessions with filesystem storage
+16:17:21 [types] Generated 42ms
+16:17:21 [check] Getting diagnostics for Astro files in /Users/yzydalshmry/Desktop/BRIGHTAI...
+[96msrc/middleware.ts[0m:[93m7[0m:[93m10[0m - [93mwarning[0m[90m ts(6133): [0m'env' is declared but its value is never read.
+
+[7m7[0m import { env, isPortalEnabled } from './server/kernel/env.mjs';
+[7m [0m [93m         ~~~[0m
+
+[96msrc/data/entity-identity.ts[0m:[93m40[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'REPO' is declared but its value is never read.
+
+[7m40[0m const REPO = 'Repository source-of-truth checked at HEAD 2b6c5aadbf0c5497569f4b8cf21ac385de2bd19c';
+[7m  [0m [93m      ~~~~[0m
+
+[96msrc/data/organization.ts[0m:[93m1[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'brand' is declared but its value is never read.
+
+[7m1[0m import { brand } from './brand';
+[7m [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/features/governance-lab/firewall/controller.ts[0m:[93m32[0m:[93m6[0m - [93mwarning[0m[90m ts(6196): [0m'RequestError' is declared but never used.
+
+[7m32[0m type RequestError = { code: string; message: string };
+[7m  [0m [93m     ~~~~~~~~~~~~[0m
+
+[96msrc/features/governance-lab/human-gate/presentation.ts[0m:[93m996[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'AUDIT_TOKEN' is declared but its value is never read.
+
+[7m996[0m const AUDIT_TOKEN = /^[\x21-\x7E]{1,160}$/;
+[7m   [0m [93m      ~~~~~~~~~~~[0m
+
+[96msrc/features/governance-lab/secure-chat/controller.ts[0m:[93m19[0m:[93m89[0m - [93mwarning[0m[90m ts(6196): [0m'Conversation' is declared but never used.
+
+[7m19[0m   CapabilitySummary, ChatContext, ChatPhase, ChatResult, ChatScenarioCatalog, Citation, Conversation, Turn,
+[7m  [0m [93m                                                                                        ~~~~~~~~~~~~[0m
+
+[96msrc/lib/resources/risk-register.ts[0m:[93m50[0m:[93m20[0m - [93mwarning[0m[90m ts(6133): [0m'col' is declared but its value is never read.
+
+[7m50[0m   const formula = (col: string, expr: string) => ({ formula: expr });
+[7m  [0m [93m                   ~~~[0m
+
+[96msrc/pages/app/api/trial.ts[0m:[93m6[0m:[93m63[0m - [93mwarning[0m[90m ts(6133): [0m'request' is declared but its value is never read.
+
+[7m6[0m export const POST=kernelHandler(async(identity,workspace,body,request)=>{
+[7m [0m [93m                                                              ~~~~~~~[0m
+
+[96msrc/pages/app/api/account/deletion.ts[0m:[93m5[0m:[93m46[0m - [93mwarning[0m[90m ts(6133): [0m'workspace' is declared but its value is never read.
+
+[7m5[0m export const POST = kernelHandler((identity, workspace, body) => mutateDeletion(identity, body), true);
+[7m [0m [93m                                             ~~~~~~~~~[0m
+
+[96msrc/scripts/developer-workbench.ts[0m:[93m16[0m:[93m23[0m - [93mwarning[0m[90m ts(6387): [0mThe signature '(commandId: string, showUI?: boolean | undefined, value?: string | undefined): boolean' of 'document.execCommand' is deprecated.
+
+[7m16[0m   const ok = document.execCommand('copy');
+[7m  [0m [93m                      ~~~~~~~~~~~[0m
+
+[96msrc/components/ai-response/RichResponse.astro[0m:[93m4[0m:[93m15[0m - [93mwarning[0m[90m ts(6196): [0m'RichBlock' is declared but never used.
+
+[7m4[0m import type { RichBlock, RichOutput } from '../../scripts/ai-response-renderer';
+[7m [0m [93m              ~~~~~~~~~[0m
+
+[96msrc/features/governance-lab/workspace/KernelWorkspace.astro[0m:[93m15[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'KernelMap' is declared but its value is never read.
+
+[7m15[0m import KernelMap from './KernelMap.astro';
+[7m  [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/pages/request-access.astro[0m:[93m23[0m:[93m28[0m - [93mwarning[0m[90m ts(6133): [0m'slug' is declared but its value is never read.
+
+[7m23[0m           {journeys.map(({ slug, name, stages }) => (
+[7m  [0m [93m                           ~~~~[0m
+
+[96msrc/pages/docs/design-system/index.astro[0m:[93m14[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'LoadingState' is declared but its value is never read.
+
+[7m14[0m import LoadingState from '../../../components/design-system/LoadingState.astro';
+[7m  [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/pages/docs/design-system/index.astro[0m:[93m11[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'ErrorState' is declared but its value is never read.
+
+[7m11[0m import ErrorState from '../../../components/design-system/ErrorState.astro';
+[7m  [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/pages/docs/design-system/index.astro[0m:[93m10[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'EmptyState' is declared but its value is never read.
+
+[7m10[0m import EmptyState from '../../../components/design-system/EmptyState.astro';
+[7m  [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/pages/docs/design-system/index.astro[0m:[93m3[0m:[93m1[0m - [93mwarning[0m[90m ts(6133): [0m'Alert' is declared but its value is never read.
+
+[7m3[0m import Alert from '../../../components/design-system/Alert.astro';
+[7m [0m [93m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/pages/knowledge/pdpl-and-ai.astro[0m:[93m9[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m9[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/knowledge/saudi-ai-ethics-principles.astro[0m:[93m8[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m8[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro[0m:[93m9[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m9[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/knowledge/sdaia-ai-adoption-framework.astro[0m:[93m8[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m8[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/knowledge/sdaia-ai-ethics-self-assessment.astro[0m:[93m6[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m6[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/knowledge/sdaia-generative-ai-guidelines.astro[0m:[93m6[0m:[93m7[0m - [93mwarning[0m[90m ts(6133): [0m'path' is declared but its value is never read.
+
+[7m6[0m const path = Astro.url.pathname;
+[7m [0m [93m      ~~~~[0m
+
+[96msrc/pages/resources/ai-risk-calculator.astro[0m:[93m255[0m:[93m11[0m - [93mwarning[0m[90m ts(6133): [0m'r' is declared but its value is never read.
+
+[7m255[0m     const r = render();
+[7m   [0m [93m          ~[0m
+
+[96msrc/pages/resources/ai-use-policy-generator.astro[0m:[93m55[0m:[93m232[0m - [93mwarning[0m[90m ts(6133): [0m'i' is declared but its value is never read.
+
+[7m55[0m     {['أدوات محادثة عامة (ChatGPT، Gemini، Claude)','أدوات ملخصات وكتابة مؤسسية','أدوات تحليل بيانات وتقارير','أدوات برمجة مساعدة (Copilot ونحوه)','أدوات خدمة عملاء ومحادثات آلية','أدوات داخلية مبنية على واجهات نماذج'].map((label, i) => (
+[7m  [0m [93m                                                                                                                                                                                                                                       ~[0m
+

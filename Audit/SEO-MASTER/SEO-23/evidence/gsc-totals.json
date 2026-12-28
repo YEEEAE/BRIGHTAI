@@ -1,0 +1,580 @@
+[
+  {
+    "period": "7d",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 2,
+          "impressions": 278,
+          "ctr": 0.007194244604316547,
+          "position": 14.29496402877698
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "7d",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-12-19",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 2,
+          "impressions": 158,
+          "ctr": 0.012658227848101266,
+          "position": 17.025316455696203
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "28d",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 18,
+          "impressions": 1124,
+          "ctr": 0.01601423487544484,
+          "position": 14.28914590747331
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "28d",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-11-28",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 4,
+          "impressions": 638,
+          "ctr": 0.006269592476489028,
+          "position": 15.948275862068966
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "90d",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-09-27",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 42,
+          "impressions": 3115,
+          "ctr": 0.01348314606741573,
+          "position": 15.094060995184591
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-27",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "90d",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-09-27",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 15,
+          "impressions": 1849,
+          "ctr": 0.008112493239588967,
+          "position": 17.38236884802596
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-09-27",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "180d",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-06-29",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 42,
+          "impressions": 3226,
+          "ctr": 0.013019218846869188,
+          "position": 15.041537507749535
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-06-29",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "180d",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2026-06-29",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 15,
+          "impressions": 1877,
+          "ctr": 0.007991475759190196,
+          "position": 17.663292488012786
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2026-06-29",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "365d",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2025-12-26",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 42,
+          "impressions": 3226,
+          "ctr": 0.013019218846869188,
+          "position": 15.041537507749535
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-12-26",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "365d",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2025-12-26",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 15,
+          "impressions": 1877,
+          "ctr": 0.007991475759190196,
+          "position": 17.663292488012786
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-12-26",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "max",
+    "scope": "global",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2025-09-01",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 42,
+          "impressions": 3226,
+          "ctr": 0.013019218846869188,
+          "position": 15.041537507749535
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-09-01",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "period": "max",
+    "scope": "sa",
+    "args": {
+      "site_url": "sc-domain:brightai.live",
+      "start_date": "2025-09-01",
+      "end_date": "2026-12-25",
+      "data_state": "final",
+      "search_type": "web",
+      "row_limit": 25000,
+      "countries": [
+        "sau"
+      ]
+    },
+    "result": {
+      "rows": [
+        {
+          "clicks": 15,
+          "impressions": 1877,
+          "ctr": 0.007991475759190196,
+          "position": 17.663292488012786
+        }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "query": {
+        "start_date": "2025-09-01",
+        "end_date": "2026-12-25",
+        "search_type": "web",
+        "data_state": "final",
+        "dimensions": [],
+        "row_limit": 25000,
+        "start_row": 0,
+        "countries": [
+          "sau"
+        ],
+        "estimated_data_finalized_through": "2026-12-25"
+      }
+    },
+    "error": false
+  },
+  {
+    "extras": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"sitemaps\":[{\"path\":\"https://brightai.live/sitemap-index.xml\",\"lastSubmitted\":\"2026-12-16T14:16:28.550Z\",\"isPending\":false,\"isSitemapsIndex\":true,\"lastDownloaded\":\"2026-12-23T12:36:12.855Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]},{\"path\":\"https://brightai.live/sitemap-0.xml\",\"lastSubmitted\":\"2026-11-30T04:47:08.934Z\",\"isPending\":false,\"isSitemapsIndex\":false,\"type\":\"sitemap\",\"lastDownloaded\":\"2026-12-23T14:25:16.070Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]},{\"path\":\"https://brightai.live/sitemap.xml\",\"lastSubmitted\":\"2026-11-08T16:21:15.860Z\",\"isPending\":false,\"isSitemapsIndex\":true,\"lastDownloaded\":\"2026-12-27T21:22:18.764Z\",\"warnings\":\"0\",\"errors\":\"0\",\"contents\":[{\"type\":\"web\",\"submitted\":\"83\",\"indexed\":\"0\"}]}]}"
+            }
+          ],
+          "structuredContent": {
+            "sitemaps": [
+              {
+                "path": "https://brightai.live/sitemap-index.xml",
+                "lastSubmitted": "2026-12-16T14:16:28.550Z",
+                "isPending": false,
+                "isSitemapsIndex": true,
+                "lastDownloaded": "2026-12-23T12:36:12.855Z",
+                "warnings": "0",
+                "errors": "0",
+                "contents": [
+                  {
+                    "type": "web",
+                    "submitted": "83",
+                    "indexed": "0"
+                  }
+                ]
+              },
+              {
+                "path": "https://brightai.live/sitemap-0.xml",
+                "lastSubmitted": "2026-11-30T04:47:08.934Z",
+                "isPending": false,
+                "isSitemapsIndex": false,
+                "type": "sitemap",
+                "lastDownloaded": "2026-12-23T14:25:16.070Z",
+                "warnings": "0",
+                "errors": "0",
+                "contents": [
+                  {
+                    "type": "web",
+                    "submitted": "83",
+                    "indexed": "0"
+                  }
+                ]
+              },
+              {
+                "path": "https://brightai.live/sitemap.xml",
+                "lastSubmitted": "2026-11-08T16:21:15.860Z",
+                "isPending": false,
+                "isSitemapsIndex": true,
+                "lastDownloaded": "2026-12-27T21:22:18.764Z",
+                "warnings": "0",
+                "errors": "0",
+                "contents": [
+                  {
+                    "type": "web",
+                    "submitted": "83",
+                    "indexed": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"inspection_result\":{\"inspectionResultLink\":\"https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=gKqave9dFw8pbXIMOUzb7w&utm_medium=link&utm_source=api\",\"indexStatusResult\":{\"verdict\":\"PASS\",\"coverageState\":\"Submitted and indexed\",\"robotsTxtState\":\"ALLOWED\",\"indexingState\":\"INDEXING_ALLOWED\",\"lastCrawlTime\":\"2026-12-27T00:41:41Z\",\"pageFetchState\":\"SUCCESSFUL\",\"googleCanonical\":\"https://brightai.live/knowledge/protect-company-data-chatgpt/\",\"userCanonical\":\"https://brightai.live/knowledge/protect-company-data-chatgpt/\",\"sitemap\":[\"https://brightai.live/sitemap-0.xml\",\"https://brightai.live/sitemap-index.xml\",\"https://brightai.live/sitemap.xml\"],\"referringUrls\":[\"https://brightai.live/docs/topics/ai-data-security/\",\"https://brightai.live/pillars/privacy/\"],\"crawledAs\":\"MOBILE\"},\"mobileUsabilityResult\":{\"verdict\":\"VERDICT_UNSPECIFIED\"},\"richResultsResult\":{\"verdict\":\"PASS\",\"detectedItems\":[{\"richResultType\":\"Breadcrumbs\",\"items\":[{\"name\":\"Unnamed item\"}]}]}}}"
+            }
+          ],
+          "structuredContent": {
+            "inspection_result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=gKqave9dFw8pbXIMOUzb7w&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "PASS",
+                "coverageState": "Submitted and indexed",
+                "robotsTxtState": "ALLOWED",
+                "indexingState": "INDEXING_ALLOWED",
+                "lastCrawlTime": "2026-12-27T00:41:41Z",
+                "pageFetchState": "SUCCESSFUL",
+                "googleCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+                "userCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+                "sitemap": [
+                  "https://brightai.live/sitemap-0.xml",
+                  "https://brightai.live/sitemap-index.xml",
+                  "https://brightai.live/sitemap.xml"
+                ],
+                "referringUrls": [
+                  "https://brightai.live/docs/topics/ai-data-security/",
+                  "https://brightai.live/pillars/privacy/"
+                ],
+                "crawledAs": "MOBILE"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              },
+              "richResultsResult": {
+                "verdict": "PASS",
+                "detectedItems": [
+                  {
+                    "richResultType": "Breadcrumbs",
+                    "items": [
+                      {
+                        "name": "Unnamed item"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "isError": false
+        }
+      }
+    ]
+  }
+]

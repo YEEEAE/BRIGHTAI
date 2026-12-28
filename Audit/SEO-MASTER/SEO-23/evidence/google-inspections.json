@@ -1,0 +1,3305 @@
+[
+  {
+    "url": "https://brightai.live/authors/brightai-team/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=f_Zl2mfdZ4EHZZsqJerpQQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-16T05:49:35Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/authors/brightai-team/",
+          "userCanonical": "https://brightai.live/authors/brightai-team/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/docs/pdpl-ai-complete-guide/",
+            "https://brightai.live/demo/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Ko10faYLncgKVQdliAehQg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-26T15:59:13Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/",
+          "userCanonical": "https://brightai.live/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+            "https://brightai.live/index.html",
+            "https://brightai.live/docs/kernel-changelog-template/",
+            "https://creator.bid/agents/6788e72b5f540c4bc8d2c82d"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/authors/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Nx9Bjm3PFS2SNQFjdaHFCA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-26T08:08:24Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/authors/",
+          "userCanonical": "https://brightai.live/authors/",
+          "referringUrls": [
+            "https://brightai.live/authors/brightai-team/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/about/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=SwYHRUsESdNch4axxFfjSQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T04:33:53Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/about/",
+          "userCanonical": "https://brightai.live/about/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F",
+            "https://brightai.live/en/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/compliance/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=KIR0QkABD2LSusJ7hdpNJg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-20T22:54:31Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/compliance/",
+          "userCanonical": "https://brightai.live/compliance/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/shadow-ai-detection/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+            "https://brightai.live/kernel/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/authors/yazeed-alshareef/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=rdd9MEmSpaETaytZfMgXFg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-17T04:06:34Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/authors/yazeed-alshareef/",
+          "userCanonical": "https://brightai.live/authors/yazeed-alshareef/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/docs/pdpl-ai-complete-guide/",
+            "https://brightai.live/docs/kernel-changelog-template/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/docs/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=jkUk7njtYCEgouOPN_immg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-21T17:05:44Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/docs/",
+          "userCanonical": "https://brightai.live/docs/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-bias-fairness/?from=%2Fdocs%2F",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/data-handling/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=g-2D5Ggnpa7yuTD4esCCrA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-11T19:31:02Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/data-handling/",
+          "userCanonical": "https://brightai.live/data-handling/",
+          "referringUrls": [
+            "https://brightai.live/sitemap-0.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/docs/topics/ai-governance/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=d5OVgfnCbFTDq0Yz3DQEZQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-25T00:15:23Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/docs/topics/ai-governance/",
+          "userCanonical": "https://brightai.live/docs/topics/ai-governance/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-use-policy-employees/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/contact/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=2K7mYUNzwPTfoqSJilqbLw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-19T18:57:13Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/contact/",
+          "userCanonical": "https://brightai.live/contact/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-contract-clauses/",
+            "https://brightai.live/docs/kernel-datasets/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/docs/topics/ai-risk/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=xHJkIat3y1RuVprgb-MAHQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-21T20:50:55Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/docs/topics/ai-risk/",
+          "userCanonical": "https://brightai.live/docs/topics/ai-risk/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/ai-impact-assessment/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/docs/topics/ai-data-security/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=l7H5uJZSI3EHophovwLaHQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-18T01:44:13Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/docs/topics/ai-data-security/",
+          "userCanonical": "https://brightai.live/docs/topics/ai-data-security/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/pdpl-and-ai/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/evidence-export/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=lPIgY2DdjueSerDRZ-HlGQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-24T20:26:26Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/governance-lab/evidence-export/",
+          "userCanonical": "https://brightai.live/governance-lab/evidence-export/",
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/approval-review/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=bRIlguT80OcJ3G1gFz0QcA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/approval-information/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=r7XtzD_mFS2nks8Mx5fQbg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم الحظر باستخدام robots.txt",
+          "robotsTxtState": "DISALLOWED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "lastCrawlTime": "2026-12-25T18:52:18Z",
+          "pageFetchState": "BLOCKED_ROBOTS_TXT",
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/chat-request-review/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=TDYGYBWIp7oZsDd8wB6ZZg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/chat-response-review/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Bh6AXQE2Kul6Ql8LVjstxg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=UYgz9HtSLmSXtKs-3ltvNg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/evidence-verification/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=lJdYh95b1TaWhdEbnuuW5w&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم الحظر باستخدام robots.txt",
+          "robotsTxtState": "DISALLOWED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "lastCrawlTime": "2026-12-25T19:51:46Z",
+          "pageFetchState": "BLOCKED_ROBOTS_TXT",
+          "referringUrls": [
+            "https://brightai.live/knowledge/saudi-ai-ethics-principles/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/risk-treatment/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=TsVgNETtwhkocCG5oawG0Q&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/output-review/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=05a7G5lHxe9QNrKd63duQw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم اكتشاف الصفحة - لم تتم فهرستها حتى الآن",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/input-policy/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=zv4XRoyEbsyxW5xYHBghMg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم اكتشاف الصفحة - لم تتم فهرستها حتى الآن",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/risk-matrix/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=1ndJk9m6dZu3M12qYfV0Tg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/policy-versioning/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=q8FpV1ACitHk8lcBNMs5yQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم اكتشاف الصفحة - لم تتم فهرستها حتى الآن",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=-HJ_j3noVyfIc-DxsIEaYQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T11:54:58Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+          "userCanonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-contract-clauses/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/kernel/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=UkJfRL6k9KH3mTCmq5YeYw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T01:45:05Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/kernel/",
+          "userCanonical": "https://brightai.live/kernel/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/kernel-changelog-template/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=wMm_73yJ1X-onJ7d2HtMpQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-25T02:45:23Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+          "userCanonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-cybersecurity-nca/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Wx0H_G7rV5unu7H_gJF3dw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T01:11:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+          "userCanonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-bias-fairness/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/governance-lab/workspace-access/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=V5-b1Lmic9m-JZostIl5bw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-audit-trail/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=jteTaseDLHhIaYKRvlxqyg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-26T18:00:40Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-audit-trail/",
+          "userCanonical": "https://brightai.live/knowledge/ai-audit-trail/",
+          "referringUrls": [
+            "https://brightai.live/resources/ai-use-policy/",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=rJLBBbMJkVm5gY9_iFT8RA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T03:18:52Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+          "userCanonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-employee-training/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=-e89TKOqDymsk4TARpY8lg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-28T05:04:36Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-employee-training/",
+          "userCanonical": "https://brightai.live/knowledge/ai-employee-training/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-employee-training/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=N8xm093qgrEwr4JMd5s49Q&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-28T01:44:49Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+          "userCanonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-governance-committee-raci/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=d81o9ItkOLR9L1WAPRJW9A&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-29T18:52:05Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+          "userCanonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-data-residency-saudi/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/pdpl-and-ai/",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=8Vzb1gs0JdLML6C39jk4UQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-25T17:23:22Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+          "userCanonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-bias-fairness/",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=v_8BInaqtp624_x2SO8MVA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-27T13:40:14Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+          "userCanonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-governance-healthcare/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=XagBKkq-oUbSkIAogVLzaw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-28T05:18:32Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+          "userCanonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-hallucinations-controls/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=mqfR8BPh2T0QoEcKg5LL7w&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-25T17:24:13Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+          "userCanonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=IiNgytv6yrfMhH3u1owjwQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-18T09:48:27Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+          "userCanonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-inventory-register/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=xSZtR9NmaHvvl4_ffs3Mgw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-30T07:37:46Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-inventory-register/",
+          "userCanonical": "https://brightai.live/knowledge/ai-inventory-register/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-inventory-register/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=usKCJjHnZoIO3ugqgeU-nA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-17T05:04:48Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+          "userCanonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/shadow-ai-detection/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=W79gjdr4qbXsznq4zA_q3g&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-07T09:05:59Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+          "userCanonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-vendor-assessment/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=pbv84V8E9O3M4I_Amwe3qg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-29T13:39:36Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+          "userCanonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=tN_I6mZMdY5joPA6iSx1sw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-25T22:51:15Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+          "userCanonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/choose-ai-governance-platform/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=cLLN48DNrSdPrYGfDIhbfA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-29T18:33:20Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+          "userCanonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/deepfake-policy-organizations/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=8qzzWX15h6aWZb8gahtAeQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-24T21:45:22Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+          "userCanonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/data-breach-72-hours-ai/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=s-QTsnxbxbgwHN9BQLdogw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-29T17:55:50Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+          "userCanonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=xB27g7uBp4akn4N9-egpmQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-26T14:06:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+          "userCanonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/prompt-injection/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=L1h6ojjT8EuQpPC3GUpo4Q&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-18T01:04:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/prompt-injection/",
+          "userCanonical": "https://brightai.live/knowledge/prompt-injection/",
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-data-security/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=H4X36x1LLjwabh3tVFnxCA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "تم اكتشاف الصفحة - لم تتم فهرستها حتى الآن",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "CRAWLING_USER_AGENT_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=QsrrQ4SRWJVEg162cB0mhg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T07:03:53Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+          "userCanonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+          "referringUrls": [
+            "https://brightai.live/resources/ai-risk-register/",
+            "https://brightai.live/knowledge/data-classification-for-ai/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=BVCiF_tMMjK0YFqhTZu_Dg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-22T14:21:45Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+          "userCanonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=rz4XL9OFx2wTeZm9mZVQpg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T00:41:41Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+          "userCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-data-security/",
+            "https://brightai.live/pillars/privacy/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=1oANUIy4mFdze9C3aR9wgQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-18T01:32:52Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+          "userCanonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Jo4eu0oltEedd2BZL_qqBg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T23:58:52Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+          "userCanonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=YJNN34SrUex8MYDWXmPOWg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T02:24:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+          "userCanonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/saudi-ai-regulators-map/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=Cy-0e0AFWAEI5irs6hWJAQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-22T09:49:28Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+          "userCanonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=djAnYqtvjt2rKIRyqsR0DA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-22T18:36:53Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+          "userCanonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+          "referringUrls": [
+            "https://brightai.live/docs/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/pillars/privacy/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=gwcPt6jdalwYOVGjJ50GoA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-15T19:01:52Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/pillars/privacy/",
+          "userCanonical": "https://brightai.live/pillars/privacy/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/data-classification-for-ai/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=fvhh_M8i8XjcJNTJCuqRSw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-24T15:09:07Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+          "userCanonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/privacy/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=ed3eXuuhtZEmgFsTFlCtVA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-19T08:58:09Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/privacy/",
+          "userCanonical": "https://brightai.live/privacy/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+            "https://brightai.live/kernel/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/pillars/safety/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=R40Cq-0aMdr51T70BmK-Mg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-20T23:44:31Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/pillars/safety/",
+          "userCanonical": "https://brightai.live/pillars/safety/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/shadow-ai-detection/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/ai-governance-financial-sector/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/pillars/transparency/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=CrQYM9hHpxqq5ZBK35rjUg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-17T21:35:45Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/pillars/transparency/",
+          "userCanonical": "https://brightai.live/pillars/transparency/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-governance/",
+            "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/pricing/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=bhfHtAKRI5WIaLSov5CTvw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-21T14:35:44Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/pricing/",
+          "userCanonical": "https://brightai.live/pricing/",
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-risk/",
+            "https://brightai.live/docs/kernel-changelog-template/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/firewall/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=3gBY2uH2gy4PsDnDShzBSA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T20:47:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/firewall/",
+          "userCanonical": "https://brightai.live/products/firewall/",
+          "referringUrls": [
+            "https://brightai.live/products/firewall/?from=%2Fdocs%2F",
+            "https://brightai.live/products/firewall/?from=%2Fdocs%2F&scenario=demo-v1-summary-redact",
+            "https://brightai.live/products/firewall/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=CfElHcxkkGoWSkGbvR-bdQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-22T07:19:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/",
+          "userCanonical": "https://brightai.live/products/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-contract-clauses/",
+            "https://brightai.live/knowledge/data-classification-for-ai/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=C3asjX5jE9qWeJO_g0Zk5Q&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-29T05:00:48Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/resources/",
+          "userCanonical": "https://brightai.live/resources/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/resources/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/risk-engine/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=_t6W65jb2OrkoFQNW9l9TA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-21T23:20:43Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/risk-engine/",
+          "userCanonical": "https://brightai.live/products/risk-engine/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/products/risk-engine/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F",
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-governance-readiness/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=4U7WoUdJazKCbhMMdxj-ew&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/ledger/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=9MHupxnU6LHB-ResH2WbsA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T03:51:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/ledger/",
+          "userCanonical": "https://brightai.live/products/ledger/",
+          "referringUrls": [
+            "https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/human-gate/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=g6TnzTWETaHaAya3UJKJhg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T19:07:31Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/human-gate/",
+          "userCanonical": "https://brightai.live/products/human-gate/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/products/risk-engine/",
+            "https://brightai.live/index.html"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/products/secure-chat/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=ztVF33bA64FvnewVuRNBgw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T22:55:38Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/products/secure-chat/",
+          "userCanonical": "https://brightai.live/products/secure-chat/",
+          "referringUrls": [
+            "https://brightai.live/solutions/enterprise/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-risk-calculator/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=JpK1kjqVbbNRA7flIu__xg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-security-checklist/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=HJU2aOTcYt9iuk4ypZ-dkQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-use-policy/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=gVwUQM1TG4y4-g3CGpefIQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T01:07:35Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/resources/ai-use-policy/",
+          "userCanonical": "https://brightai.live/resources/ai-use-policy/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/knowledge/prompt-injection/",
+            "https://brightai.live/knowledge/data-classification-for-ai/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-risk-register/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=yyQEGjFl4Ewx7qt6vcg6fg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-26T21:36:41Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/resources/ai-risk-register/",
+          "userCanonical": "https://brightai.live/resources/ai-risk-register/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/ai-governance-financial-sector/",
+            "https://brightai.live/resources/responsibility-evidence-matrix/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-use-policy-generator/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=uvTs1S6a4h15Jb-Z2WLIYA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=8p2l7XUDTmS3Vv16Qsdxyg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=sw5JCwa8pXUk4VZ-NiCagw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-19T07:05:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/",
+          "userCanonical": "https://brightai.live/solutions/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/solutions/enterprise/",
+            "https://brightai.live/docs/kernel-changelog-template/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/services/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=IsWXWQ2o9UTcFWMuQyr4Lw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-19T17:46:06Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/services/",
+          "userCanonical": "https://brightai.live/services/",
+          "referringUrls": [
+            "https://brightai.live/docs/topics/ai-risk/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=ApWbhY3LTOdJHoDNZd4woQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "لم يتعرّف محرّك بحث Google على عنوان URL.",
+          "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "indexingState": "INDEXING_STATE_UNSPECIFIED",
+          "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=mxwalOQoXaK__xgFNB9b9A&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-11T03:39:21Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+          "userCanonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-contract-clauses/",
+            "https://brightai.live/knowledge/data-governance-vs-ai-governance/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/resources/secure-chat-evaluation/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=A1V6ldCEXiSOfJr2Dr5AdQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-28T01:09:37Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "userCanonical": "https://brightai.live/resources/secure-chat-evaluation/",
+          "referringUrls": [
+            "https://brightai.live/products/secure-chat/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/enterprise/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=cgv3vvYu53NdbRr9oOGQEQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T06:21:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/enterprise/",
+          "userCanonical": "https://brightai.live/solutions/enterprise/",
+          "sitemap": [
+            "https://brightai.live/sitemap-0.xml",
+            "https://brightai.live/sitemap-index.xml",
+            "https://brightai.live/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+            "https://brightai.live/knowledge/shadow-ai-detection/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/manufacturing/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=pjGuV3ZWEk8HVyaIZwE32Q&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-21T20:44:11Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/manufacturing/",
+          "userCanonical": "https://brightai.live/solutions/manufacturing/",
+          "referringUrls": [
+            "https://brightai.live/solutions/manufacturing-ai-governance/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/government/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=PDXUD4od19wBvpattYtgOw&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-16T21:20:04Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/government/",
+          "userCanonical": "https://brightai.live/solutions/government/",
+          "referringUrls": [
+            "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/trust/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=bOuv7XQmjoQ2P3xepDNTJA&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-17T13:04:51Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/trust/",
+          "userCanonical": "https://brightai.live/trust/",
+          "referringUrls": [
+            "https://brightai.live/docs/ai-evidence-file/",
+            "https://brightai.live/docs/kernel-changelog-template/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/finance/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=VpFcFpbbFcI_9_zIOKxbYg&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-26T15:21:42Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/finance/",
+          "userCanonical": "https://brightai.live/solutions/finance/",
+          "referringUrls": [
+            "https://brightai.live/resources/responsibility-evidence-matrix/",
+            "https://brightai.live/resources/ai-use-policy/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/terms/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=m0pJdeoJeCVEZNZ4ffLf1A&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-18T00:01:16Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/terms/",
+          "userCanonical": "https://brightai.live/terms/",
+          "referringUrls": [
+            "https://brightai.live/knowledge/ai-impact-assessment/",
+            "https://brightai.live/demo/"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "url": "https://brightai.live/solutions/healthcare/",
+    "result": {
+      "inspection_result": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:brightai.live&id=cS12PIky7EzD6dst5w_5MQ&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "تم إرسال الصفحة وتمت فهرستها",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-12-27T23:33:53Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://brightai.live/solutions/healthcare/",
+          "userCanonical": "https://brightai.live/solutions/healthcare/",
+          "referringUrls": [
+            "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "مسارات التنقل",
+              "items": [
+                {
+                  "name": "عنصر بدون اسم"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "error": false
+  }
+]

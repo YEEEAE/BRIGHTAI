@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "indexnow",
+  "version": "0.1.0",
+  "description": "Validate and notify IndexNow about changes on an owned website.",
+  "author": {"name": "BRIGHT AI"},
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "IndexNow",
+        "shortDescription": "IndexNow URL notifications",
+        "longDescription": "Validate owned URLs and notify IndexNow of content changes using a locally configured ownership key.",
+        "developerName": "BRIGHT AI",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": "Validate my changed URLs for IndexNow."
+      }
+    }
+  }
+}
