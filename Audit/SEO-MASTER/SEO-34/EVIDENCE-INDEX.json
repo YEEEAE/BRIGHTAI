@@ -1,0 +1,267 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "git_head": "f19a5ffa32560ddf72ee578f6f6dcec98a0950b8",
+  "hash_algorithm": "SHA-256",
+  "method": "Hashes computed over saved bytes of every non-empty delivered file; EVIDENCE-INDEX.json self-hash omitted by design.",
+  "delivered_file_count": 35,
+  "files": [
+    {
+      "file": "ACCEPTANCE-SPEC.json",
+      "bytes": 17862,
+      "sha256": "0019db5c2be1cb46b5a31a40dd29ebe8e728eb4152a08c9ea606ba260968805c"
+    },
+    {
+      "file": "AEO-GEO-OBSERVATION-REGISTER.csv",
+      "bytes": 22207,
+      "sha256": "b8736db3ad6b44427a4604ce4095f70dd44b5ac4d288a36914f261d8e2a0ed0b"
+    },
+    {
+      "file": "AI-RISK-BENCHMARK-METHODOLOGY.md",
+      "bytes": 7088,
+      "sha256": "ef752016a7c4f277d351cb501f84882391fe6257f9221b4222ffa50999167aba"
+    },
+    {
+      "file": "BASELINE-FREEZE.json",
+      "bytes": 713,
+      "sha256": "a73a62ae4573a8702598ce7a098ebe8baa59d3a597018a8047257e2c244b49e4"
+    },
+    {
+      "file": "CITATION-OPPORTUNITY-REGISTER.csv",
+      "bytes": 3354,
+      "sha256": "1324548ef6d414392b9969cf9ad3fa2fcd0f5069cfe4f90c6b6aadd4e5eaea59"
+    },
+    {
+      "file": "CITATION-READY-ASSETS-PLAN.json",
+      "bytes": 10480,
+      "sha256": "c5193ab106876f711575f25036a9f06b4ce594346851e05624352a14186788ce"
+    },
+    {
+      "file": "DATA-QUALITY-ASSESSMENT.json",
+      "bytes": 2059,
+      "sha256": "3fbe9721c02ac1941dadea828c6a5fd0a74d908e1eac6aa5aaba45091f4c9ec4"
+    },
+    {
+      "file": "DATASET-REGISTER.csv",
+      "bytes": 4652,
+      "sha256": "6d2ab6983db7c76fa42ffd123d456c13e259d28a2e2b14ecb13cac4daa0ccd4d"
+    },
+    {
+      "file": "DIGITAL-PR-DISTRIBUTION-PLAN.json",
+      "bytes": 4085,
+      "sha256": "c8c03c92868f969bc6483d5bcdfae18823dd930ebcd49cf74515a68a5c47b781"
+    },
+    {
+      "file": "EXECUTION-SPEC.md",
+      "bytes": 10801,
+      "sha256": "0c96e2447e53d4939c9459c711ef1a2a0653fce0d105066ae26d15269da497dc"
+    },
+    {
+      "file": "EXECUTION-STATE.json",
+      "bytes": 1626,
+      "sha256": "a7da20b0ec704ad549b551f975cf3361b03bd9915d429b85fc2088bad8298822"
+    },
+    {
+      "file": "EXTERNAL-BLOCKERS-REGISTER.json",
+      "bytes": 1703,
+      "sha256": "d0b1c79e60244974dc6cf1c75b98f891ac019e420301e754da7978b386266130"
+    },
+    {
+      "file": "LOCAL-BLOCKERS-REGISTER.json",
+      "bytes": 1813,
+      "sha256": "5e86dbbf4a62be8f4e57173a1be1a38991ff0be3da2842082ce11d7682613419"
+    },
+    {
+      "file": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv",
+      "bytes": 12962,
+      "sha256": "2bd60c42741e5b7fe2f150e0bdd26cd1d2ac06a095d18b8ec3acf8bf577e8b54"
+    },
+    {
+      "file": "ORIGINAL-RESEARCH-PROPOSALS.json",
+      "bytes": 17159,
+      "sha256": "48dcb7d7ecfc6acfd5e1322e2e06938ecb01724e673be58d395930537f4ae75a"
+    },
+    {
+      "file": "OWNER-ACTION-REQUEST.md",
+      "bytes": 1907,
+      "sha256": "72e314371a679b68e2a0b8bd6c3e01632f351c779b5af645b28be1b02cf047c5"
+    },
+    {
+      "file": "PEER-REVIEW-CHECKLIST.json",
+      "bytes": 3305,
+      "sha256": "855048504ea5b726d141210350032bfc164d56c36b55936973ddd1746a15a55f"
+    },
+    {
+      "file": "PRODUCT-RESEARCH-MATRIX.json",
+      "bytes": 12646,
+      "sha256": "8c4ea1f816bbe4ad5dd45818bb11cd604efb5356d47e5932af75f0fc7cb04086"
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "bytes": 2646,
+      "sha256": "a5c23d65f01053dadea71fbb2be9a8414387c92af0d21441e2527ef49af40d67"
+    },
+    {
+      "file": "RESEARCH-CLAIM-VERIFICATION.csv",
+      "bytes": 2892,
+      "sha256": "935d6cadbd8cb307349aca831f1bcb7c3ae779afc688b2b0e0a7e7f94a8c087d"
+    },
+    {
+      "file": "RESEARCH-OPPORTUNITY-REGISTER.csv",
+      "bytes": 11100,
+      "sha256": "5eee00cbf9c46dc5d08ecf7014c42c2dc63c03e59284e94f0ddb70c1ce44a42c"
+    },
+    {
+      "file": "RESEARCH-PARTNER-OPPORTUNITIES.csv",
+      "bytes": 1837,
+      "sha256": "7b303fba276e37c059b39133eb26dc3fddea9720ae9202a2c6236ae68b257c21"
+    },
+    {
+      "file": "RESEARCH-SOURCE-REGISTER.csv",
+      "bytes": 5712,
+      "sha256": "19a73d92aa0b0398c8cee6bcc482989a8f8f9363ec975955d1643c99e3d95847"
+    },
+    {
+      "file": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md",
+      "bytes": 7165,
+      "sha256": "22b3b968ddd3046e640d24e14d14b66f8c958de64ec5dc00aacef1c5b0c7669d"
+    },
+    {
+      "file": "SAUDI-AI-GOVERNANCE-REPORT-PROPOSAL.md",
+      "bytes": 4560,
+      "sha256": "8889add8236b8035c68fbf745795418f641b94b4c0476db2f675263124da165d"
+    },
+    {
+      "file": "SEO-34-ACCEPTANCE.json",
+      "bytes": 50218,
+      "sha256": "61009eb3c1c40ee86f3e62ad51808e172a0699ee6e1217a34d9e8eb4db7a903e"
+    },
+    {
+      "file": "SEO-34-EXECUTIVE-SUMMARY.md",
+      "bytes": 5619,
+      "sha256": "b72c9e48a74e46c8b707433852a502a65b8f2955173d289745702a95dab843d3"
+    },
+    {
+      "file": "SEO-34-INTERACTIVE-REPORT.html",
+      "bytes": 69794,
+      "sha256": "a8858aa8f41d34df146e36d6437beb7c5341cf8e8782f3ab0ef4fdb50c2c7fbf"
+    },
+    {
+      "file": "SEO-34-MASTER-REPORT.md",
+      "bytes": 6424,
+      "sha256": "2d577989cfce50982249bf3629b05d297c0ce7713813d7b4c772233df398188a"
+    },
+    {
+      "file": "SEO-35-EXECUTION-HANDOFF.md",
+      "bytes": 2400,
+      "sha256": "61ea043d0cd0208d6c3dd6bacf722bcbd2013d44676cadf7b1b7ac6f2fb3faf3"
+    },
+    {
+      "file": "SEO33-CARRYOVER-REGISTER.json",
+      "bytes": 3512,
+      "sha256": "665109edf62a3d630a74345963de932999b0c12a3a921d9cbc278489e43d97a3"
+    },
+    {
+      "file": "SEO34-INDEXATION-READINESS.json",
+      "bytes": 2185,
+      "sha256": "61303015af5e0b0cc878e6a8ffa804ca5af27591b4991f7093000e92dfccd27a"
+    },
+    {
+      "file": "SEO34-TECHNICAL-IMPLEMENTATION-PLAN.json",
+      "bytes": 3867,
+      "sha256": "3236821271d194cca502b74138e9c1ea610866f40b716ad730ba1a84cee4271f"
+    },
+    {
+      "file": "SPEC-INTEGRITY.json",
+      "bytes": 944,
+      "sha256": "e26869f38f66adcd45459cd9535fd59df2c3f259595cc5c305c9aeed9b3b4f3d"
+    }
+  ],
+  "regression_logs": [
+    {
+      "file": "REGRESSION-LOGS/seo_performance_verify.log",
+      "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7"
+    },
+    {
+      "file": "REGRESSION-LOGS/seo_verify.log",
+      "sha256": "8139c64a42076798868dd5c90af07dc7131f2e9d4044f2c8f46979f3ee6884f1"
+    },
+    {
+      "file": "REGRESSION-LOGS/test_links.log",
+      "sha256": "672eddcf1a22ce40784b48058deebca95175ed81b52d7c388300acb24fa8c22d"
+    },
+    {
+      "file": "REGRESSION-LOGS/test_resources.log",
+      "sha256": "ff793bd60ecd02d5771aab2de0b9448824fee70e3559fa7a780bd0a5b09aa2f2"
+    },
+    {
+      "file": "REGRESSION-LOGS/test_security_smoke.log",
+      "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88"
+    },
+    {
+      "file": "REGRESSION-LOGS/test_seo.log",
+      "sha256": "ff2741919e59d15ec664f8d4c0a5cfd503dc37427c4c70c3cac7073ecf6abc6e"
+    },
+    {
+      "file": "REGRESSION-LOGS/typecheck.log",
+      "sha256": "ef5badfaf44d9e460bcdfdf2bdcc21127144c60a3d30c2510f0f1711368ac5c2"
+    }
+  ],
+  "html_audit_note": "google-indexing-seo-guardian helper run on SEO-34-INTERACTIVE-REPORT.html: GA ID G-8LLESL207Q verified, DOCTYPE/lang=ar/dir=rtl/title/description/H1/OG+Twitter mirrored present; canonical, OG image/URL and structured data intentionally omitted because this is a local offline audit artifact with no public URL; the reported \"broken internal link\" is a static false positive from an inline JS string (href=\"'+r[k]+'\"); Playwright local HTTP check verified 6 tabs, 90 acceptance rows, 20 official rows, search (4 matches for BLOCKED) and filter (5 matches for HTTP_200_VERIFIED).",
+  "external_evidence": [
+    {
+      "id": "EV-GSC-01",
+      "type": "First-party API",
+      "tool": "google-seo.gsc_search_analytics",
+      "detail": "sc-domain:brightai.live, 2026-09-30..2026-12-26, dimension=query, 94 rows, 7 clicks, 1515 impressions"
+    },
+    {
+      "id": "EV-GSC-02",
+      "type": "First-party API",
+      "tool": "google-seo.gsc_list_sites",
+      "detail": "sc-domain:brightai.live, https://brightai.live/, https://brightai-live.blogspot.com/ (siteOwner)"
+    },
+    {
+      "id": "EV-FC-01",
+      "type": "Web search + scrape",
+      "tool": "Firecrawl",
+      "detail": "17 instant searches and 11 official/publisher scrapes; conversationId 3616569c-b259-4ca9-8ef5-ae8c755edbea; HTTP 200 verified pages listed in OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "EV-CURL-01",
+      "type": "Direct HTTP",
+      "tool": "curl -I",
+      "detail": "HTTP 200 application/pdf for NIST AI 100-1, NIST AI 600-1, NCA ECC 2-2024; SDAIA PDF direct fetch timed out"
+    },
+    {
+      "id": "EV-OSEO-01",
+      "type": "Account read",
+      "tool": "openseo.whoami + list_projects",
+      "detail": "7 credits remaining; single Default project; 0 credits spent"
+    },
+    {
+      "id": "EV-CHATSEO-01",
+      "type": "Account read",
+      "tool": "chatseo.list_sites",
+      "detail": "brightai.live siteId 58b004ac-471b-4ffb-a69e-70e56db4f9d8, gscLinked=true, FRESH; no agent runs"
+    },
+    {
+      "id": "EV-PW-01",
+      "type": "Browser probe",
+      "tool": "playwright.browser_navigate + snapshot",
+      "detail": "Perplexity 403, Google 429, ChatGPT 403, Copilot sign-in, Gemini app shell, Bing unrelated results; no citation observed"
+    }
+  ],
+  "mutation_audit": {
+    "git_commit": false,
+    "git_push": false,
+    "deployment": false,
+    "production_changes": false,
+    "cloudflare_render_neon_dns": false,
+    "blogger_write": false,
+    "outreach": false,
+    "indexnow_submission": false,
+    "source_file_changes": [],
+    "external_writes": []
+  }
+}

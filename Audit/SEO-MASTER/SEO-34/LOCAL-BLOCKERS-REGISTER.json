@@ -1,0 +1,55 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "status": "PARTIAL",
+  "blockers": [
+    {
+      "id": "LB-S34-01",
+      "area": "Saudi primary PDF full text",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "Local curl to sdaia.gov.sa PDFs times out; Firecrawl PDF proxy returns ERR_TUNNEL_CONNECTION_FAILED; official landing HTML HTTP 200 and indexed PDF text available",
+      "impact": "Clause-level regulatory claims withheld"
+    },
+    {
+      "id": "LB-S34-02",
+      "area": "Empirical Saudi enterprise data",
+      "severity": "HIGH",
+      "state": "OPEN",
+      "evidence": "0 field responses, 0 representative sample, 0 national survey",
+      "impact": "No numeric national index, prevalence rate or annual report findings"
+    },
+    {
+      "id": "LB-S34-03",
+      "area": "Dataset license verification",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "8 of 10 datasets have UNVERIFIED license",
+      "impact": "No dataset download or commercial reuse permitted"
+    },
+    {
+      "id": "LB-S34-04",
+      "area": "Legal sensitivity review",
+      "severity": "HIGH",
+      "state": "BLOCKED",
+      "evidence": "No qualified Saudi legal reviewer assigned",
+      "impact": "Regulatory interpretations cannot be published"
+    },
+    {
+      "id": "LB-S34-05",
+      "area": "AEO/GEO direct observation",
+      "severity": "MEDIUM",
+      "state": "BLOCKED",
+      "evidence": "403/429/login walls on target engines",
+      "impact": "No verified mention or citation observations"
+    },
+    {
+      "id": "LB-S34-06",
+      "area": "SEO-33 local carryover",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "300 unassigned keywords, 20 multi-owner, Blogger legacy links",
+      "impact": "Not closed in this phase"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "product_count": 5,
+  "rule": "Capabilities described strictly from current public product pages; no features, certifications or performance claims invented.",
+  "products": [
+    {
+      "product": "AI Firewall",
+      "page": "/products/firewall/",
+      "positioning_from_source": "Policy-gated request handling and interactive policy/request inspector (AIGAS Firewall · جدار حماية الذكاء الاصطناعي).",
+      "research_questions": [
+        "How do Saudi enterprises classify sensitive inputs before LLM inference?",
+        "Which prompt-injection and data-exposure controls are documented in policy text?",
+        "What evidence do security teams require to accept an input/output policy decision?"
+      ],
+      "source_register": [
+        "REG-SA-08 Data Classification Policy",
+        "REG-SA-10 GenAI Guidelines for Government",
+        "REG-INT-04 OWASP LLM01:2025",
+        "RS-11 EchoLeak",
+        "DS-05 Task-Tampering Prompt Injection"
+      ],
+      "evidence_map": [
+        {
+          "claim_area": "Prompt injection defense",
+          "source": "REG-INT-04 + RS-11 + RS-12",
+          "status": "SOURCE_BACKED",
+          "note": "Taxonomy and attack-surface backed; no product efficacy claim."
+        },
+        {
+          "claim_area": "Sensitive data protection and classification",
+          "source": "REG-SA-08 + REG-SA-10 + REG-SA-01",
+          "status": "TITLE_LEVEL_BACKED",
+          "note": "Full policy text required before clause-level guidance."
+        },
+        {
+          "claim_area": "Policy enforcement",
+          "source": "Product page /products/firewall/ + OWASP mitigation categories",
+          "status": "PRODUCT_SOURCE_PLUS_RESEARCH",
+          "note": "Describe only documented product behavior."
+        }
+      ],
+      "knowledge_gaps": [
+        "No Saudi field measurement of injection incidence",
+        "No validated classifier accuracy for Arabic prompt injection",
+        "No primary text of Data Classification Policy locally cached"
+      ],
+      "citation_opportunities": [
+        "Arabic technical explainer on input classification and prompt injection evidence",
+        "Reproducible taxonomy crosswalk: OWASP LLM01 × SDAIA GenAI data-classification language"
+      ],
+      "supporting_data": [
+        "GSC first-party: \"جدار حماية الذكاء الاصطناعي\" 2 impressions; \"ai firewall\" 1 impression; \"هل البيانات آمنة مع chatgpt\" 16 impressions / 4 clicks",
+        "Benchmarks DS-05, DS-06, DS-07 (screening only)"
+      ],
+      "product_relevance": "Direct: input/output policy and threat-detection research questions map to firewall policy design.",
+      "public_research_asset_proposals": [
+        "AI Input/Output Threat Taxonomy (Arabic + English terms)",
+        "Prompt-Injection Evidence Checklist"
+      ]
+    },
+    {
+      "product": "AI Risk Engine",
+      "page": "/products/risk-engine/",
+      "positioning_from_source": "Probability/impact matrix, residual risk tracking and linkage to policy/approval/evidence (AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي).",
+      "research_questions": [
+        "How do Saudi organizations define likelihood and impact scales for AI use cases?",
+        "Which risk categories are missing from current self-assessment templates?",
+        "How is residual risk recomputed after control implementation?"
+      ],
+      "source_register": [
+        "REG-INT-01 NIST AI 100-1",
+        "REG-INT-02 NIST AI 600-1",
+        "REG-INT-03 ISO/IEC 42001:2023",
+        "REG-SA-09 AI Ethics Principles",
+        "REG-SA-12 AI Adoption Framework",
+        "REG-SEC-01 secondary only"
+      ],
+      "evidence_map": [
+        {
+          "claim_area": "Risk classification and control mapping",
+          "source": "REG-INT-01 GOVERN/MAP/MEASURE/MANAGE",
+          "status": "SOURCE_BACKED"
+        },
+        {
+          "claim_area": "Residual risk methodology",
+          "source": "Product page + ISO/IEC 42001 public scope",
+          "status": "PRODUCT_SOURCE_PLUS_FRAMEWORK"
+        },
+        {
+          "claim_area": "Saudi national risk categories",
+          "source": "REG-SEC-01",
+          "status": "SECONDARY_UNCONFIRMED",
+          "note": "Do not assert 7 categories as official until SDAIA primary source located."
+        }
+      ],
+      "knowledge_gaps": [
+        "No empirically calibrated Saudi likelihood baselines",
+        "No sector-specific validated weighting",
+        "Primary SDAIA National AI Risk Management Framework document not located"
+      ],
+      "citation_opportunities": [
+        "AI Risk Classification Taxonomy for Saudi Enterprises (methodology paper)",
+        "NIST AI RMF × SDAIA GenAI Guidelines control crosswalk"
+      ],
+      "supporting_data": [
+        "GSC first-party: \"تصنيف مخاطر الذكاء الاصطناعي\" 4 impressions / 2 clicks; \"تقييم المخاطر بالذكاء الاصطناعي\" 13 impressions; \"سجل مخاطر الذكاء الاصطناعي\" 1 impression"
+      ],
+      "product_relevance": "Direct: benchmark and taxonomy are consumable methodology inputs for risk assessment workflows.",
+      "public_research_asset_proposals": [
+        "AI Risk Benchmark Methodology",
+        "Control Crosswalk Matrix (downloadable CSV)"
+      ]
+    },
+    {
+      "product": "AI Human Gate",
+      "page": "/products/human-gate/",
+      "positioning_from_source": "Model recommendation vs authorized human decision, stop conditions and review workspace; Kernel supplies reviewer identity and permissions (AIGAS Human Gate · الرقابة البشرية).",
+      "research_questions": [
+        "Which AI decisions require mandatory human review in Saudi public and private contexts?",
+        "What reviewer authority and escalation evidence is auditable?",
+        "How do organizations prevent rubber-stamp approvals?"
+      ],
+      "source_register": [
+        "REG-SA-10 GenAI Guidelines for Government (human review in critical decisions)",
+        "REG-SA-11 GenAI Guidelines for Public (non-automated alternative channel)",
+        "REG-INT-01 NIST AI RMF",
+        "REG-SA-09 AI Ethics Principles"
+      ],
+      "evidence_map": [
+        {
+          "claim_area": "Human oversight in critical decisions",
+          "source": "REG-SA-10 indexed excerpt",
+          "status": "SOURCE_BACKED",
+          "note": "Government scope; do not generalize."
+        },
+        {
+          "claim_area": "Accountability and reviewer identity",
+          "source": "Product page /products/human-gate/ + Kernel context",
+          "status": "PRODUCT_SOURCE"
+        },
+        {
+          "claim_area": "Approval workflow effectiveness metrics",
+          "source": "NONE",
+          "status": "EVIDENCE_GAP"
+        }
+      ],
+      "knowledge_gaps": [
+        "No Saudi field study of override rates or review latency",
+        "No validated threshold for \"critical decision\" across sectors"
+      ],
+      "citation_opportunities": [
+        "Human Oversight Decision Threshold Framework",
+        "Approval/Escalation Evidence Template"
+      ],
+      "supporting_data": [
+        "GSC first-party: \"الإشراف البشري\" implied via oversight queries; \"كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟\" 33 impressions; \"الموافقة\" themed queries in 90d set"
+      ],
+      "product_relevance": "Direct: oversight thresholds and approval evidence design.",
+      "public_research_asset_proposals": [
+        "Human-in-the-Loop Decision Threshold Rubric",
+        "Escalation & Review Evidence Checklist"
+      ]
+    },
+    {
+      "product": "AI Ledger",
+      "page": "/products/ledger/",
+      "positioning_from_source": "Event-to-export audit evidence lifecycle, evidence explorer and explicit capability boundaries; receives events from connected product paths (AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي).",
+      "research_questions": [
+        "What minimum event fields make an AI audit trail investigable?",
+        "How long should AI decision evidence be retained under Saudi and sector rules?",
+        "Which traceability gaps break post-incident reconstruction?"
+      ],
+      "source_register": [
+        "REG-SA-01 PDPL Art.31 records",
+        "REG-SA-05 Processing Activities Records Guideline",
+        "REG-SA-15 NCA ECC logging/monitoring excerpts",
+        "REG-INT-01 NIST AI RMF",
+        "REG-INT-03 ISO/IEC 42001:2023"
+      ],
+      "evidence_map": [
+        {
+          "claim_area": "Accountability records and processing records",
+          "source": "REG-SA-01 Art.31 + REG-SA-05",
+          "status": "SOURCE_BACKED"
+        },
+        {
+          "claim_area": "Event logs and monitoring",
+          "source": "REG-SA-15 indexed excerpts (ECC 1:2018 2-12-3 includes 12-month minimum; 2024 edition requires full-text verification)",
+          "status": "PARTIAL_VERSION_CONTROL",
+          "note": "Do not apply 2018 clause value to 2024 without confirming."
+        },
+        {
+          "claim_area": "Ledger evidence boundaries",
+          "source": "Product page /products/ledger/#capability-boundaries-title",
+          "status": "PRODUCT_SOURCE"
+        }
+      ],
+      "knowledge_gaps": [
+        "No Saudi cross-sector retention matrix verified from primary texts",
+        "No standardized AI event schema published for Saudi enterprises"
+      ],
+      "citation_opportunities": [
+        "AI Audit Trail Minimum Evidence Schema",
+        "Accountability Record Retention Crosswalk (with legal-review flag)"
+      ],
+      "supporting_data": [
+        "GSC first-party: \"سجل ai\" 40 impressions (position 6.3); \"سجل الذكاء الاصطناعي\" 6 impressions; \"تحليل سجلات الذكاء الاصطناعي\" 8 impressions"
+      ],
+      "product_relevance": "Direct: evidence schema and traceability taxonomy.",
+      "public_research_asset_proposals": [
+        "AI Audit Evidence Field Dictionary",
+        "Traceability Gap Assessment Worksheet"
+      ]
+    },
+    {
+      "product": "AI Secure Chat",
+      "page": "/products/secure-chat/",
+      "positioning_from_source": "Governed enterprise AI chat bounded by organization controls; Kernel provides identity, permissions and shared context (AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية).",
+      "research_questions": [
+        "What data-classification barriers prevent sensitive data entry into enterprise AI chat?",
+        "Which access controls and retrieval boundaries matter most for governed RAG?",
+        "How do employees understand what is retained or sent to model providers?"
+      ],
+      "source_register": [
+        "REG-SA-01 PDPL",
+        "REG-SA-03 Cross-border Transfer Regulation",
+        "REG-SA-04 Transfer Risk Assessment Guideline",
+        "REG-SA-10 GenAI Government Guidelines (public-only data; no restricted or higher)",
+        "REG-SA-15 NCA ECC",
+        "REG-INT-04 OWASP LLM01:2025"
+      ],
+      "evidence_map": [
+        {
+          "claim_area": "Sensitive data protection",
+          "source": "REG-SA-10 + REG-SA-01 + REG-SA-03",
+          "status": "SOURCE_BACKED_TITLE_AND_EXCERPT"
+        },
+        {
+          "claim_area": "Governed access and identity context",
+          "source": "Product page /products/secure-chat/ + Kernel",
+          "status": "PRODUCT_SOURCE"
+        },
+        {
+          "claim_area": "Information-protection effectiveness",
+          "source": "NONE",
+          "status": "EVIDENCE_GAP"
+        }
+      ],
+      "knowledge_gaps": [
+        "No empirical Saudi employee data-entry behavior study",
+        "Cross-border transfer legal determinations require counsel"
+      ],
+      "citation_opportunities": [
+        "Enterprise AI Chat Data Exposure Control Checklist",
+        "Arabic employee guidance grounded in SDAIA public-data rule"
+      ],
+      "supporting_data": [
+        "GSC first-party: \"هل البيانات آمنة مع chatgpt\" 16 impressions / 4 clicks (highest CTR in returned rows); \"كيف تحمي بيانات الشركات في أدوات AI\" is a target AEO question"
+      ],
+      "product_relevance": "Direct: highest observed first-party demand signal among product-adjacent questions.",
+      "public_research_asset_proposals": [
+        "Enterprise AI Chat Data Classification Checklist",
+        "Question Bank: Employee AI Data Safety (Arabic)"
+      ]
+    }
+  ]
+}

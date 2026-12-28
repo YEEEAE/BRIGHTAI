@@ -1,0 +1,103 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "outreach_executed": false,
+  "approval_gate": "No message sent, no submission made, no relationship or quote invented. Drafts require separate explicit owner approval per target.",
+  "channels": [
+    {
+      "channel": "Saudi technology & business publications",
+      "verified_examples": [
+        "https://www.arabnews.com/tag/eye-on-ai",
+        "https://www.arabnews.com/business/saudi-arabia-strengthens-ai-governance-with-unified-risk-framework-3003753"
+      ],
+      "target_assets": [
+        "CRA-01",
+        "CRA-02",
+        "CRA-05"
+      ],
+      "draft_angle": "Source-tiered regulatory matrix and enterprise risk methodology — no national score claims",
+      "status": "DRAFT_PREPARED_APPROVAL_PENDING"
+    },
+    {
+      "channel": "Academic and research repositories",
+      "verified_examples": [
+        "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx",
+        "https://www.semanticscholar.org/"
+      ],
+      "target_assets": [
+        "CRA-02",
+        "CRA-03",
+        "CRA-08"
+      ],
+      "draft_angle": "Open methodology and synthetic benchmark protocol for peer review",
+      "status": "DRAFT_PREPARED_APPROVAL_PENDING"
+    },
+    {
+      "channel": "Cybersecurity & AI professional communities",
+      "verified_examples": [
+        "https://coeia.edu.sa/en/research/",
+        "https://www.hpc.kaust.edu.sa/content/saudi-hpcai-conference-2026"
+      ],
+      "target_assets": [
+        "CRA-04",
+        "CRA-10"
+      ],
+      "draft_angle": "Arabic prompt-injection evidence taxonomy and limitations",
+      "status": "DRAFT_PREPARED_APPROVAL_PENDING"
+    },
+    {
+      "channel": "Resource directories & industry associations",
+      "verified_examples": [
+        "https://sdaia.gov.sa/en/Investment/Pages/PartnershipswithCivilSocietyOrganizations.aspx"
+      ],
+      "target_assets": [
+        "CRA-07",
+        "CRA-09"
+      ],
+      "draft_angle": "Free reference glossary and audit evidence worksheet",
+      "status": "RESEARCH_PENDING"
+    },
+    {
+      "channel": "Newsletters and podcasts",
+      "verified_examples": [],
+      "target_assets": [],
+      "draft_angle": "No verified outlet list in this batch; do not invent contacts",
+      "status": "DATA_REQUIRED"
+    }
+  ],
+  "message_drafts": [
+    {
+      "id": "PR-DRAFT-01",
+      "target": "Arab News Eye on AI desk (public editorial channel)",
+      "asset": "CRA-02 + CRA-05",
+      "subject": "Source-verified Saudi AI governance regulatory matrix and enterprise risk methodology",
+      "body": "We have prepared a methodology-first reference separating binding Saudi instruments from voluntary international frameworks, with source URLs, versions and last-verified dates. It contains no national prevalence estimates and is offered as a neutral reader resource. No partnership, endorsement or quote is assumed.",
+      "approval_required": true,
+      "sent": false
+    },
+    {
+      "id": "PR-DRAFT-02",
+      "target": "CoEIA research team (public research contact)",
+      "asset": "CRA-04 + ORP-04",
+      "subject": "Proposal for Arabic prompt-injection evidence benchmark validation",
+      "body": "We are designing a synthetic, license-checked Arabic prompt-injection case protocol and invite methodological review. No customer data is involved and no joint publication is claimed without agreement.",
+      "approval_required": true,
+      "sent": false
+    },
+    {
+      "id": "PR-DRAFT-03",
+      "target": "Saudi HPC/AI Conference program channels",
+      "asset": "CRA-02",
+      "subject": "Ten-risk AI benchmark methodology abstract for reviewer consideration",
+      "body": "Methodology paper covering definitions, attack surfaces, evidence requirements and limitations; synthetic cases only, no fabricated incidence rates.",
+      "approval_required": true,
+      "sent": false
+    }
+  ],
+  "prohibitions": [
+    "No link purchase",
+    "No fake quotes or relationships",
+    "No unsolicited mass outreach",
+    "No submission of unverified statistics"
+  ]
+}

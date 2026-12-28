@@ -1,0 +1,14 @@
+=== typecheck :: npm run typecheck ===
+EXIT=0 DURATION=12s
+=== test_seo :: npm run test:seo ===
+EXIT=0 DURATION=5s
+=== test_links :: npm run test:links ===
+EXIT=0 DURATION=1s
+=== test_resources :: npm run test:resources ===
+EXIT=0 DURATION=1s
+=== test_security_smoke :: npm run test:security:smoke ===
+EXIT=0 DURATION=10s
+=== seo_verify :: npm run seo:verify ===
+EXIT=0 DURATION=14s
+=== seo_performance_verify :: npm run seo:performance:verify ===
+EXIT=0 DURATION=1s

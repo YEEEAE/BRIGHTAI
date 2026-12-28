@@ -1,0 +1,51 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "current_publication_state": "No SEO-34 research pages created or published; indexation applies to future assets.",
+  "robots_review": {
+    "file": "public/robots.txt",
+    "observed": "Search/retrieval/citation crawlers (ChatGPT-User, OAI-SearchBot, PerplexityBot) allowed on public paths; training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider) disallowed; private /app/, /auth/, /api/ disallowed.",
+    "status": "PARTIAL",
+    "note": "No robots.txt change executed. Review disclosure policy for ClaudeBot/Google-Extended if answer-engine citation is a strategic goal; owner decision required."
+  },
+  "canonical_and_sitemap": {
+    "status": "PASS_LOCAL",
+    "evidence": "seo:verify — 90 routes served 200, 90 in sitemap, 0 blocking issues (REGRESSION-LOGS/seo_verify.log)",
+    "note": "Applies to current 90 public routes only; proposed /research/ URLs are not yet in sitemap."
+  },
+  "gsc_first_party": {
+    "property": "sc-domain:brightai.live",
+    "permission": "siteOwner",
+    "query_rows": 94,
+    "clicks": 7,
+    "impressions": 1515,
+    "window": "2026-09-30..2026-12-26",
+    "status": "CONNECTED_READ_ONLY"
+  },
+  "bing_webmaster": {
+    "status": "BLOCKED",
+    "reason": "No established Bing Webmaster connection in available tools"
+  },
+  "live_http_destination_check": {
+    "status": "PARTIAL",
+    "evidence": "Local seo:verify 90/90 HTTP 200 on built output; direct public https://brightai.live fetch timed out in prior SEO-33 batch and was not re-attempted in SEO-34."
+  },
+  "indexnow": {
+    "status": "NOT_PERFORMED",
+    "reason": "No submission authorized; no new public URLs published"
+  },
+  "google_indexing_api": {
+    "status": "NOT_APPLICABLE",
+    "reason": "Not for ordinary content pages"
+  },
+  "checklist_for_future_research_assets": [
+    "public HTTP 200",
+    "stable absolute canonical",
+    "present in sitemap.xml",
+    "internal discovery from >=2 existing pages",
+    "indexable (no noindex)",
+    "GSC URL Inspection after publication",
+    "Indexed? status tracked without attributing ranking to a single link",
+    "Bing Webmaster when owner connects"
+  ]
+}

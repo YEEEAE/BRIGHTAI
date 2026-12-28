@@ -1,0 +1,221 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "asset_count": 10,
+  "publication_gate": "Proposed URLs only. No new public pages created, no existing public routes changed, no empty pages published.",
+  "assets": [
+    {
+      "id": "CRA-01",
+      "asset_type": "Research report",
+      "title": "State of AI Governance in Saudi Arabia (Annual Research Report)",
+      "url_proposal": "/research/state-of-ai-governance-saudi-arabia/",
+      "search_intent": "Informational / annual state-of-market",
+      "primary_keyword": "State of AI Governance in Saudi Arabia",
+      "supporting_keywords": [
+        "حوكمة الذكاء الاصطناعي في السعودية",
+        "SDAIA AI governance",
+        "Saudi AI regulation"
+      ],
+      "target_audience": "Executives, researchers, publishers",
+      "research_evidence": "Official primary sources + claim ledger",
+      "citation_references": "REG-SA-01..15, REG-INT-01..04",
+      "methodology": "Documentary research with evidence tiers",
+      "author_attribution": "BRIGHT AI Research (named author to be assigned)",
+      "update_policy": "Annual with dated revision log",
+      "canonical_strategy": "Single canonical on /research/, no Blogger duplicate compendium",
+      "structured_data": "Article + Organization publisher + BreadcrumbList",
+      "status": "PLANNED_DATA_REQUIRED"
+    },
+    {
+      "id": "CRA-02",
+      "asset_type": "Original benchmark methodology",
+      "title": "AI Risk Benchmark Methodology (10-Risk Taxonomy)",
+      "url_proposal": "/research/ai-risk-benchmark-methodology/",
+      "search_intent": "Informational / methodology",
+      "primary_keyword": "AI risk benchmark methodology",
+      "supporting_keywords": [
+        "AI Risk Classification Taxonomy",
+        "تصنيف مخاطر الذكاء الاصطناعي",
+        "prompt injection risk"
+      ],
+      "target_audience": "AI security and risk teams",
+      "research_evidence": "OWASP LLM01:2025, NIST AI 100-1/600-1, academic case studies",
+      "citation_references": "RS-10, RS-11, RS-12",
+      "methodology": "Taxonomy construction + expert validation",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Quarterly review on taxonomy changes",
+      "canonical_strategy": "Canonical methodology page; worksheet as child asset",
+      "structured_data": "Article + Dataset (only if a dataset is actually published)",
+      "status": "PLANNED_READY_FOR_REVIEW"
+    },
+    {
+      "id": "CRA-03",
+      "asset_type": "Governance assessment framework",
+      "title": "Saudi AI Governance Readiness Index — Methodology & Pilot Instrument",
+      "url_proposal": "/research/saudi-ai-governance-index/",
+      "search_intent": "Informational / framework",
+      "primary_keyword": "Saudi AI Governance Readiness Index",
+      "supporting_keywords": [
+        "نموذج نضج حوكمة الذكاء الاصطناعي",
+        "AI governance assessment Saudi Arabia"
+      ],
+      "target_audience": "Boards, risk officers, researchers",
+      "research_evidence": "10 domains mapped to official sources",
+      "citation_references": "REG-SA-09,10,12 + REG-INT-01,03",
+      "methodology": "Instrument design, CVI, pilot validation",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Versioned instrument with changelog",
+      "canonical_strategy": "Canonical methodology; calculator as distinct tool asset",
+      "structured_data": "Article + SoftwareApplication (only if interactive calculator shipped)",
+      "status": "PLANNED_METHODLOGY_ONLY"
+    },
+    {
+      "id": "CRA-04",
+      "asset_type": "Risk classification taxonomy",
+      "title": "AI Risk Classification Taxonomy (Arabic/English terms)",
+      "url_proposal": "/research/ai-risk-taxonomy/",
+      "search_intent": "Informational / reference",
+      "primary_keyword": "تصنيف مخاطر الذكاء الاصطناعي",
+      "supporting_keywords": [
+        "AI risk taxonomy",
+        "prompt injection",
+        "excessive agency"
+      ],
+      "target_audience": "Risk committees and engineers",
+      "research_evidence": "ORP-02",
+      "citation_references": "RS-10..12",
+      "methodology": "Structured taxonomy with definitions and evidence requirements",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Quarterly",
+      "canonical_strategy": "Standalone reference page with deep links from product pages",
+      "structured_data": "DefinedTermSet + Article",
+      "status": "PLANNED_READY_FOR_REVIEW"
+    },
+    {
+      "id": "CRA-05",
+      "asset_type": "Regulatory reference matrix",
+      "title": "Saudi & International AI Regulatory Reference Matrix",
+      "url_proposal": "/research/regulatory-reference-matrix/",
+      "search_intent": "Informational / compliance navigation",
+      "primary_keyword": "Saudi AI regulatory matrix",
+      "supporting_keywords": [
+        "PDPL AI",
+        "SDAIA guidelines",
+        "NIST AI RMF Saudi"
+      ],
+      "target_audience": "Legal, compliance, procurement",
+      "research_evidence": "Official source register",
+      "citation_references": "REG-SA-01..15, REG-INT-01..04",
+      "methodology": "Legal-category coded crosswalk with last-verified dates",
+      "author_attribution": "BRIGHT AI Research (legal sensitivity review required)",
+      "update_policy": "Monthly verification of official URLs",
+      "canonical_strategy": "Canonical matrix; avoid duplicate tracker content",
+      "structured_data": "Article + BreadcrumbList",
+      "status": "PLANNED_LEGAL_REVIEW_REQUIRED"
+    },
+    {
+      "id": "CRA-06",
+      "asset_type": "Interactive calculators",
+      "title": "AI Governance Readiness Self-Assessment Calculator",
+      "url_proposal": "/resources/ai-governance-readiness/",
+      "search_intent": "Tool / assessment",
+      "primary_keyword": "AI governance readiness assessment",
+      "supporting_keywords": [
+        "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+      ],
+      "target_audience": "Enterprise teams",
+      "research_evidence": "CRA-03 instrument; clearly labeled non-official self-assessment",
+      "citation_references": "REG-SA-09,10,12 + REG-INT-01",
+      "methodology": "Transparent scoring weights displayed in UI",
+      "author_attribution": "BRIGHT AI",
+      "update_policy": "On instrument version change",
+      "canonical_strategy": "Existing public resource route — do not duplicate",
+      "structured_data": "SoftwareApplication (verify existing schema)",
+      "status": "EXISTING_ROUTE_VERIFY_BEFORE_LINKING"
+    },
+    {
+      "id": "CRA-07",
+      "asset_type": "Downloadable templates",
+      "title": "AI Audit Evidence Field Dictionary & Worksheet",
+      "url_proposal": "/resources/ai-audit-evidence-dictionary/",
+      "search_intent": "Tool / template",
+      "primary_keyword": "AI audit evidence template",
+      "supporting_keywords": [
+        "سجل تدقيق الذكاء الاصطناعي",
+        "AI audit trail evidence"
+      ],
+      "target_audience": "Auditors and incident responders",
+      "research_evidence": "ORP-07",
+      "citation_references": "REG-SA-01 Art.31, REG-SA-05, REG-SA-15",
+      "methodology": "Field derivation from primary sources",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Semi-annual",
+      "canonical_strategy": "New route pending owner approval; no existing route change",
+      "structured_data": "Article + downloadable file metadata",
+      "status": "PLANNED_OWNER_APPROVAL"
+    },
+    {
+      "id": "CRA-08",
+      "asset_type": "Research datasets",
+      "title": "AI Risk Benchmark Synthetic Case Pack",
+      "url_proposal": "/research/ai-risk-benchmark-cases/",
+      "search_intent": "Research / dataset",
+      "primary_keyword": "AI risk benchmark dataset",
+      "supporting_keywords": [
+        "prompt injection benchmark Arabic"
+      ],
+      "target_audience": "Researchers",
+      "research_evidence": "ORP-02/04 synthetic protocol; license-checked only",
+      "citation_references": "DS-05, DS-07",
+      "methodology": "Documented synthetic generation and annotation protocol",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Versioned releases with DOI-ready metadata",
+      "canonical_strategy": "Dedicated dataset landing page",
+      "structured_data": "Dataset (only when actually published)",
+      "status": "PLANNED_DATA_REQUIRED"
+    },
+    {
+      "id": "CRA-09",
+      "asset_type": "Glossary",
+      "title": "AI Governance & Safety Glossary (Arabic / English)",
+      "url_proposal": "/research/ai-governance-glossary/",
+      "search_intent": "Informational / definition",
+      "primary_keyword": "AI governance glossary",
+      "supporting_keywords": [
+        "مصطلحات حوكمة الذكاء الاصطناعي",
+        "prompt injection definition"
+      ],
+      "target_audience": "General professional audience and answer engines",
+      "research_evidence": "Source-attributed definitions",
+      "citation_references": "REG-SA-09, REG-INT-01, REG-INT-04",
+      "methodology": "Term → definition → official source → last verified",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "Quarterly",
+      "canonical_strategy": "Single canonical glossary",
+      "structured_data": "DefinedTermSet",
+      "status": "PLANNED_READY_FOR_REVIEW"
+    },
+    {
+      "id": "CRA-10",
+      "asset_type": "Technical explainer",
+      "title": "Prompt Injection Defense: Evidence and Limits",
+      "url_proposal": "/research/prompt-injection-defense-evidence/",
+      "search_intent": "Informational / technical",
+      "primary_keyword": "prompt injection defense",
+      "supporting_keywords": [
+        "حقن الأوامر",
+        "indirect prompt injection",
+        "AI Firewall"
+      ],
+      "target_audience": "Security engineers",
+      "research_evidence": "OWASP LLM01, EchoLeak, benchmark screening",
+      "citation_references": "RS-10, RS-11, RS-12",
+      "methodology": "Attack-surface taxonomy + documented mitigation limits",
+      "author_attribution": "BRIGHT AI Research",
+      "update_policy": "On OWASP release changes",
+      "canonical_strategy": "Canonical explainer linked from /products/firewall/ and /knowledge/prompt-injection/",
+      "structured_data": "TechArticle + FAQPage (editorial benefit only)",
+      "status": "PLANNED_READY_FOR_REVIEW"
+    }
+  ]
+}

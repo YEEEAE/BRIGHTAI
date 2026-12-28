@@ -1,0 +1,101 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "source_changes_executed": [],
+  "existing_site_structure_review": {
+    "public_pages_in_sitemap": 90,
+    "products_routes": [
+      "/products/firewall/",
+      "/products/risk-engine/",
+      "/products/human-gate/",
+      "/products/ledger/",
+      "/products/secure-chat/"
+    ],
+    "existing_resource_routes": [
+      "/resources/ai-governance-readiness/",
+      "/resources/ai-risk-calculator/",
+      "/resources/ai-use-policy-generator/",
+      "/resources/ai-risk-register/",
+      "/resources/saudi-ai-regulatory-tracker/",
+      "/resources/ai-security-checklist/",
+      "/resources/responsibility-evidence-matrix/",
+      "/resources/ai-governance-solutions-comparison/",
+      "/resources/ai-use-policy/"
+    ],
+    "existing_knowledge_routes": [
+      "/knowledge/ai-governance-saudi/",
+      "/knowledge/ai-risk-assessment/",
+      "/knowledge/prompt-injection/",
+      "/knowledge/pdpl-and-ai/",
+      "/knowledge/iso-42001-saudi/",
+      "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "/knowledge/sdaia-generative-ai-guidelines/",
+      "/knowledge/sdaia-ai-adoption-framework/",
+      "/knowledge/protect-company-data-chatgpt/"
+    ],
+    "design_preservation": "No lab redesign, no product redesign, no existing public route modified."
+  },
+  "requirements_for_new_research_pages": [
+    "Publish only after methodology execution, claim verification and legal/editorial review.",
+    "Arabic RTL primary content with English technical terms in <bdi> or code styling.",
+    "Semantic HTML: single H1, accessible tables with caption/scope, defined language attributes.",
+    "Visible author attribution, publication date and update date; no anonymous claims.",
+    "Source citations with official URL and last-verified date inline.",
+    "Canonical absolute URL, BreadcrumbList, Article/TechArticle/DefinedTermSet/Dataset schema only where eligible.",
+    "Internal links from relevant product and knowledge pages; no orphan pages.",
+    "Mobile responsive layout, image alt text where applicable, Core Web Vitals budget compliance.",
+    "No PageRank claims, no gateway-only pages, no duplicate content against existing /knowledge/ or /resources/ routes."
+  ],
+  "proposed_new_routes": [
+    {
+      "id": "CRA-01",
+      "url": "/research/state-of-ai-governance-saudi-arabia/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-02",
+      "url": "/research/ai-risk-benchmark-methodology/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-03",
+      "url": "/research/saudi-ai-governance-index/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-04",
+      "url": "/research/ai-risk-taxonomy/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-05",
+      "url": "/research/regulatory-reference-matrix/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-08",
+      "url": "/research/ai-risk-benchmark-cases/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-09",
+      "url": "/research/ai-governance-glossary/",
+      "status": "PROPOSAL_ONLY"
+    },
+    {
+      "id": "CRA-10",
+      "url": "/research/prompt-injection-defense-evidence/",
+      "status": "PROPOSAL_ONLY"
+    }
+  ],
+  "canonical_conflict_check": "CRA-06 points to existing /resources/ai-governance-readiness/; all other proposals use distinct /research/ slugs and require overlap review against existing /knowledge/ articles before implementation.",
+  "implementation_sequence": [
+    "Complete peer review and legal sensitivity review",
+    "Verify first-party or licensed data",
+    "Draft research asset with claim ledger",
+    "Implement single canonical page in Astro following existing layout tokens",
+    "Add internal links and schema",
+    "Run regression suite and seo:verify",
+    "Await owner approval for public deployment"
+  ]
+}

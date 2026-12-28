@@ -1,0 +1,53 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "status": "PARTIAL",
+  "git_head": "f19a5ffa32560ddf72ee578f6f6dcec98a0950b8",
+  "git_status_short_at_freeze": "M .agents/mind/01-mind-latest.md\n?? Audit/SEO-MASTER/SEO-34/",
+  "source_changes_executed": [],
+  "external_mutations_executed": [],
+  "deliverables_expected": 35,
+  "acceptance": {
+    "total": 90,
+    "PASS": 73,
+    "PARTIAL": 15,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "NOT_RUN": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "evidence_highlights": {
+    "gsc_query_rows": 94,
+    "gsc_clicks": 7,
+    "gsc_impressions": 1515,
+    "official_register_rows": 20,
+    "http_200_verified_rows": 5,
+    "research_sources": 18,
+    "datasets": 10,
+    "products": 5,
+    "original_proposals": 12,
+    "citation_ready_assets": 10,
+    "citation_opportunities": 6,
+    "aeo_rows": 42,
+    "claims": 12,
+    "partners": 6,
+    "carryover_items": 10,
+    "regression_checks": 7,
+    "regression_all_exit_zero": false
+  },
+  "gates": {
+    "spec_integrity": "PASS_LOCAL",
+    "previous_phase_reconciliation": "PARTIAL",
+    "official_source_verification": "PARTIAL",
+    "national_index_numeric": "BLOCKED_NO_DATA",
+    "risk_benchmark_methodology": "PASS_PENDING_PEER_REVIEW",
+    "annual_report": "DATA_REQUIRED",
+    "peer_review": "PARTIAL",
+    "legal_sensitivity": "BLOCKED",
+    "answer_engine_observation": "BLOCKED_ACCESS",
+    "indexation": "PARTIAL_LOCAL",
+    "external_authority": "UNKNOWN_NO_PROVIDER",
+    "seo35_start": "NOT_AUTHORIZED"
+  },
+  "restart_safety": "All work confined to Audit/SEO-MASTER/SEO-34 and Project Mind; no production or remote state changed."
+}

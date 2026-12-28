@@ -1,0 +1,104 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "source_phase": "SEO-33",
+  "previous_phase_counts": {
+    "PASS": 12,
+    "PARTIAL": 36,
+    "BLOCKED": 10,
+    "NOT_RUN": 22
+  },
+  "note": "No SEO-33 gap is closed by SEO-34 build success. Parallelizable local research preparation is separated from external-data/approval dependencies.",
+  "items": [
+    {
+      "id": "CARRY-33-01",
+      "source": "SEO-33 EB-S33-01",
+      "item": "Current backlink inventory and authority metrics",
+      "status": "BLOCKED",
+      "parallelizable": false,
+      "evidence": "No Ahrefs/Semrush/Similarweb; OpenSEO 7 credits and no brightai.live project",
+      "owner_action": "Provide authorized backlink provider or source-level export"
+    },
+    {
+      "id": "CARRY-33-02",
+      "source": "SEO-33 EB-S33-02",
+      "item": "Competitor link intersection",
+      "status": "BLOCKED",
+      "parallelizable": false,
+      "evidence": "0 verified competitor backlinks",
+      "owner_action": "Same provider + comparable date window"
+    },
+    {
+      "id": "CARRY-33-03",
+      "source": "SEO-33 LB-S33-01",
+      "item": "300 unassigned keywords and 20 multi-owner cases",
+      "status": "PARTIAL",
+      "parallelizable": true,
+      "evidence": "Not adjudicated to final owner",
+      "owner_action": "Page-intent review with evidence logging"
+    },
+    {
+      "id": "CARRY-33-04",
+      "source": "SEO-33 LB-S33-02",
+      "item": "Public resource destination verification",
+      "status": "PARTIAL",
+      "parallelizable": true,
+      "evidence": "Local 90/90 PASS; direct public fetch timed out in SEO-33",
+      "owner_action": "Confirm live HTTP/canonical after deployment"
+    },
+    {
+      "id": "CARRY-33-05",
+      "source": "SEO-33 LB-S33-03",
+      "item": "Blogger legacy links (335 typo-domain, 3 /demo/ occurrences)",
+      "status": "PARTIAL",
+      "parallelizable": true,
+      "evidence": "Signals only; no persisted row-level mapping",
+      "owner_action": "Approve verified changeset before any Blogger edit"
+    },
+    {
+      "id": "CARRY-33-06",
+      "source": "SEO-33 LB-S33-04",
+      "item": "SEO-31 carryover (39 Quick Wins, 90 unknown competitive scores)",
+      "status": "PARTIAL",
+      "parallelizable": true,
+      "evidence": "Not revalidated",
+      "owner_action": "Authorize field revalidation"
+    },
+    {
+      "id": "CARRY-33-07",
+      "source": "SEO-33 EB-S33-03",
+      "item": "Public mentions and outreach channels",
+      "status": "PARTIAL",
+      "parallelizable": true,
+      "evidence": "No current mention crawl; 0 outreach executed",
+      "owner_action": "Approve outreach per specific opportunity"
+    },
+    {
+      "id": "CARRY-33-08",
+      "source": "SEO-33 EB-S33-04",
+      "item": "Bing Webmaster access",
+      "status": "BLOCKED",
+      "parallelizable": false,
+      "evidence": "Not established",
+      "owner_action": "Connect Bing Webmaster"
+    },
+    {
+      "id": "CARRY-33-09",
+      "source": "SEO-33 EB-S33-05",
+      "item": "IndexNow / Google indexing request",
+      "status": "NOT_PERFORMED",
+      "parallelizable": false,
+      "evidence": "No submission authorized",
+      "owner_action": "Separate explicit authorization"
+    },
+    {
+      "id": "CARRY-33-10",
+      "source": "SEO-33 EB-S33-06",
+      "item": "Acquired independent links",
+      "status": "NO_ACTION",
+      "parallelizable": false,
+      "evidence": "No outreach or submission performed",
+      "owner_action": "Approve specific opportunities"
+    }
+  ]
+}

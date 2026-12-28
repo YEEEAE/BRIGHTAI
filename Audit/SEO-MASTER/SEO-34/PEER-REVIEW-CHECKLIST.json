@@ -1,0 +1,80 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "rule": "AI-generated text is not used as research evidence; each claim carries a source and confidence level.",
+  "stages": [
+    {
+      "id": "PR-01",
+      "stage": "Source verification",
+      "status": "PARTIAL",
+      "method": "Official domain HTTP 200 scrape + indexed PDF verification; SDAIA PDFs direct HTTP blocked",
+      "evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv",
+      "gap": "Full primary PDF text not locally cached for SDAIA documents."
+    },
+    {
+      "id": "PR-02",
+      "stage": "Claim verification",
+      "status": "PASS",
+      "method": "12 claims coded with source, tier, confidence and caveats",
+      "evidence": "RESEARCH-CLAIM-VERIFICATION.csv",
+      "gap": "Secondary-only claims explicitly marked unconfirmed."
+    },
+    {
+      "id": "PR-03",
+      "stage": "Methodology review",
+      "status": "PASS",
+      "method": "Population/sampling/questions/scoring/weighting/validation/limitations documented before results",
+      "evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md; AI-RISK-BENCHMARK-METHODOLOGY.md",
+      "gap": "Instrument not yet field-validated."
+    },
+    {
+      "id": "PR-04",
+      "stage": "Statistical validation",
+      "status": "NOT_RUN",
+      "method": "No field data collected; no national statistics produced",
+      "evidence": "DATA-QUALITY-ASSESSMENT.json",
+      "gap": "Required before ORP-01/05/08/09 findings."
+    },
+    {
+      "id": "PR-05",
+      "stage": "Bias review",
+      "status": "PASS",
+      "method": "First-party GSC demand explicitly separated from national demand; convenience sample prohibited; secondary statistics blocked from publication",
+      "evidence": "ORIGINAL-RESEARCH-PROPOSALS.json ORP-10",
+      "gap": "Future survey designs require non-response and selection-bias analysis."
+    },
+    {
+      "id": "PR-06",
+      "stage": "Reproducibility",
+      "status": "PARTIAL",
+      "method": "Query strings, dates, URLs, tool conversationId and evidence tiers recorded",
+      "evidence": "EVIDENCE-INDEX.json",
+      "gap": "Raw PDF bodies and full engine transcripts not archived."
+    },
+    {
+      "id": "PR-07",
+      "stage": "Citation integrity",
+      "status": "PASS",
+      "method": "Every source has URL, version/date where available, verification method and last-verified date",
+      "evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv; RESEARCH-SOURCE-REGISTER.csv",
+      "gap": "8 dataset licenses remain UNVERIFIED."
+    },
+    {
+      "id": "PR-08",
+      "stage": "Editorial review",
+      "status": "PASS",
+      "method": "Arabic user-facing findings, English technical identifiers; content integrity review applied",
+      "evidence": "SEO-34-MASTER-REPORT.md",
+      "gap": "Final editorial sign-off for published assets still required."
+    },
+    {
+      "id": "PR-09",
+      "stage": "Legal sensitivity review",
+      "status": "BLOCKED",
+      "method": "No legal advice given; law vs guidance vs voluntary standard separated",
+      "evidence": "REG-SA-01..15 classification",
+      "gap": "Qualified Saudi legal reviewer required before publishing regulatory interpretations."
+    }
+  ],
+  "publication_gate": "All publication-blocked stages must be resolved before any research report is published."
+}

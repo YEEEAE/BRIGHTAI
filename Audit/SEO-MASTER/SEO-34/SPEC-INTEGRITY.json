@@ -1,0 +1,17 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "preservation_mode": "SEMANTIC_EQUIVALENCE",
+  "literal_copy_required": false,
+  "literal_original_verified": false,
+  "specification_hash_verified": true,
+  "acceptance_criteria_count": 90,
+  "semantic_equivalence_review": "EXECUTION-SPEC.md preserves all supplied SEO-34 mission, reconciliation, research, regulatory, product, AEO/GEO, quality, implementation, carryover, security, deliverables and acceptance requirements; exact prompt wording is not asserted.",
+  "hash_algorithm": "SHA-256",
+  "hashes": {
+    "EXECUTION-SPEC.md": "0c96e2447e53d4939c9459c711ef1a2a0653fce0d105066ae26d15269da497dc",
+    "ACCEPTANCE-SPEC.json": "0019db5c2be1cb46b5a31a40dd29ebe8e728eb4152a08c9ea606ba260968805c",
+    "BASELINE-FREEZE.json": "a73a62ae4573a8702598ce7a098ebe8baa59d3a597018a8047257e2c244b49e4"
+  },
+  "verification_method": "Computed SHA-256 from saved bytes after writing all three files."
+}

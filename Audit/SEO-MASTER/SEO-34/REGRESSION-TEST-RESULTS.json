@@ -1,0 +1,73 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "git_head": "f19a5ffa32560ddf72ee578f6f6dcec98a0950b8",
+  "source_changes": "NONE — no tracked source file modified; build artifacts are local generated output only.",
+  "all_exit_zero": false,
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "evidence": "REGRESSION-LOGS/typecheck.log",
+      "expected": "0 TypeScript/Astro errors",
+      "observed": "0 errors, 0 warnings, 28 hints (412 files)",
+      "exit_code": 0,
+      "duration_seconds": 12
+    },
+    {
+      "name": "test:seo",
+      "command": "npm run test:seo",
+      "evidence": "REGRESSION-LOGS/test_seo.log",
+      "expected": "All SEO test suites pass",
+      "observed": "74/74 pass, 0 fail",
+      "exit_code": 0,
+      "duration_seconds": 5
+    },
+    {
+      "name": "test:links",
+      "command": "npm run test:links",
+      "evidence": "REGRESSION-LOGS/test_links.log",
+      "expected": "Internal link tests pass",
+      "observed": "20/20 pass, 0 fail",
+      "exit_code": 0,
+      "duration_seconds": 1
+    },
+    {
+      "name": "test:resources",
+      "command": "npm run test:resources",
+      "evidence": "REGRESSION-LOGS/test_resources.log",
+      "expected": "Resource functional tests pass",
+      "observed": "11/11 pass, 0 fail",
+      "exit_code": 0,
+      "duration_seconds": 1
+    },
+    {
+      "name": "test:security:smoke",
+      "command": "npm run test:security:smoke",
+      "evidence": "REGRESSION-LOGS/test_security_smoke.log",
+      "expected": "Security header smoke pass",
+      "observed": "PASS: 94 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting",
+      "exit_code": null,
+      "duration_seconds": null
+    },
+    {
+      "name": "seo:verify",
+      "command": "npm run seo:verify",
+      "evidence": "REGRESSION-LOGS/seo_verify.log",
+      "expected": "90 public routes, 0 blocking issues",
+      "observed": "routes=90, served200=90, sitemap=90, robots=12, links=1302, redirects=524, gone=7, rendered=90, products=5, blocking=0",
+      "exit_code": 0,
+      "duration_seconds": 14
+    },
+    {
+      "name": "seo:performance:verify",
+      "command": "npm run seo:performance:verify",
+      "evidence": "REGRESSION-LOGS/seo_performance_verify.log",
+      "expected": "Performance budget 0 failures",
+      "observed": "90 pages, 0 failures",
+      "exit_code": null,
+      "duration_seconds": null
+    }
+  ],
+  "limitations": "Build/typecheck/unit/local-HTTP checks are not production verification, not live external HTTP verification, and not security certification. PASS ≠ RELEASED."
+}

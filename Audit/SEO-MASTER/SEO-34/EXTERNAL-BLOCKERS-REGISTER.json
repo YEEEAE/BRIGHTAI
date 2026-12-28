@@ -1,0 +1,49 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "status": "BLOCKED_EXTERNAL",
+  "blockers": [
+    {
+      "id": "EB-S34-01",
+      "area": "Backlink provider / source-level inventory",
+      "state": "BLOCKED",
+      "evidence": "No connected Ahrefs/Semrush/Similarweb; OpenSEO credits=7, no brightai.live project; 0 credits spent",
+      "required": "Owner-authorized provider or export"
+    },
+    {
+      "id": "EB-S34-02",
+      "area": "Bing Webmaster",
+      "state": "BLOCKED",
+      "evidence": "Access not established",
+      "required": "Owner connection"
+    },
+    {
+      "id": "EB-S34-03",
+      "area": "Official SDAIA primary PDF retrieval",
+      "state": "PARTIAL",
+      "evidence": "Official landing + indexed text only; direct PDF HTTP blocked",
+      "required": "Accessible primary PDFs or official archive copy"
+    },
+    {
+      "id": "EB-S34-04",
+      "area": "Answer-engine authorized access",
+      "state": "BLOCKED",
+      "evidence": "Perplexity 403, Google 429, ChatGPT 403, Copilot sign-in, Gemini app shell, Bing irrelevant results",
+      "required": "Authorized accounts/API and fixed-protocol observation"
+    },
+    {
+      "id": "EB-S34-05",
+      "area": "Outreach / partnership / IndexNow",
+      "state": "NOT_PERFORMED",
+      "evidence": "No message, submission or partnership claim",
+      "required": "Separate explicit owner approval per action"
+    },
+    {
+      "id": "EB-S34-06",
+      "area": "Public live destination verification",
+      "state": "PARTIAL",
+      "evidence": "Local built output 90/90 HTTP 200; direct public fetch unavailable in SEO-33 and not re-attempted",
+      "required": "Verified live fetch after deployment"
+    }
+  ]
+}

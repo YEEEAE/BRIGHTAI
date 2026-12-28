@@ -1,0 +1,468 @@
+{
+  "phase": "SEO-34",
+  "as_of": "2026-12-29",
+  "preservation_mode": "SEMANTIC_EQUIVALENCE",
+  "literal_copy_required": false,
+  "criterion_count": 90,
+  "statuses_allowed": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "BLOCKED",
+    "NOT_RUN",
+    "NOT_APPLICABLE"
+  ],
+  "rule": "PASS only with evidence in the named file or recorded tool result.",
+  "criteria": [
+    {
+      "id": "S34-01",
+      "expected": "حفظ مواصفة SEO-34 التنفيذية بمكافأة دلالية تحفظ كل الأهداف والقيود",
+      "primary_evidence": "EXECUTION-SPEC.md"
+    },
+    {
+      "id": "S34-02",
+      "expected": "حفظ 80 معيار قبول مستقلًا على الأقل",
+      "primary_evidence": "ACCEPTANCE-SPEC.json"
+    },
+    {
+      "id": "S34-03",
+      "expected": "تفرد المعرفات وصلاحية حالات القبول",
+      "primary_evidence": "ACCEPTANCE-SPEC.json"
+    },
+    {
+      "id": "S34-04",
+      "expected": "التحقق الفعلي من SHA-256 للمواصفة والمعايير والأساس",
+      "primary_evidence": "SPEC-INTEGRITY.json"
+    },
+    {
+      "id": "S34-05",
+      "expected": "تثبيت Git baseline مع HEAD وحالة working tree",
+      "primary_evidence": "BASELINE-FREEZE.json"
+    },
+    {
+      "id": "S34-06",
+      "expected": "حفظ سجل تنفيذ محدّث بحالة المرحلة والأدلة",
+      "primary_evidence": "EXECUTION-STATE.json"
+    },
+    {
+      "id": "S34-07",
+      "expected": "مراجعة حالة SEO-33 (12 PASS/36 PARTIAL/10 BLOCKED/22 NOT_RUN)",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-08",
+      "expected": "سجل carryover مستقل لا يعلن إغلاق نواقص SEO-33 دون دليل",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-09",
+      "expected": "عدم ادعاء توفر backlink provider أو source-level inventory",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-10",
+      "expected": "الحفاظ على 300 كلمة بلا مالك كناقص غير مغلق",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-11",
+      "expected": "الحفاظ على 20 حالة multi-owner كناقص غير مغلق",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-12",
+      "expected": "الحفاظ على فجوات مراجعة SEO-31",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-13",
+      "expected": "الحفاظ على روابط Blogger القديمة كناقص",
+      "primary_evidence": "SEO33-CARRYOVER-REGISTER.json"
+    },
+    {
+      "id": "S34-14",
+      "expected": "توثيق عدم توفر Bing Webmaster",
+      "primary_evidence": "SEO34-INDEXATION-READINESS.json"
+    },
+    {
+      "id": "S34-15",
+      "expected": "عدم ادعاء تحقق مباشر من الوجهات الحية أو نتائج outreach",
+      "primary_evidence": "SEO34-INDEXATION-READINESS.json"
+    },
+    {
+      "id": "S34-16",
+      "expected": "استخدام الأدوات المتاحة فعليًا فقط بدون اشتراكات مدفوعة",
+      "primary_evidence": "RESEARCH-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-17",
+      "expected": "رصد بيانات أولية من GSC مع النافذة وعدد الصفوف",
+      "primary_evidence": "RESEARCH-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-18",
+      "expected": "توثيق رصيد OpenSEO وغياب مشروع مطابق دون إنفاق رصيد",
+      "primary_evidence": "EXTERNAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "id": "S34-19",
+      "expected": "قراءة ChatSEO دون إنشاء مهام أو تعديل خطة إجراءات",
+      "primary_evidence": "EXTERNAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "id": "S34-20",
+      "expected": "توثيق استعلامات Firecrawl ومعرف المحادثة والتكلفة",
+      "primary_evidence": "EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S34-21",
+      "expected": "سجل مراجع رسمية لا يقل عن 15 مرجعًا",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-22",
+      "expected": "تصنيف مستوى التحقق لكل مرجع رسمي (HTTP/index/landing/secondary)",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-23",
+      "expected": "تغطية المحاور العشرة لمؤشر الجاهزية السعودي",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-24",
+      "expected": "ربط مؤشر الجاهزية بمراجع رسمية موثقة دون ادعاء اعتماد حكومي",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-25",
+      "expected": "توثيق Population وSampling وLimitations",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-26",
+      "expected": "توثيق Questions وScoring وWeighting بوضوح تجريبي",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-27",
+      "expected": "توثيق خطوات Validation قبل النشر",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-28",
+      "expected": "منع نشر مؤشر رقمي وطني دون عينة ممثلة",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-INDEX-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-29",
+      "expected": "تغطية عشرة مخاطر في معيار AI Risk Benchmark",
+      "primary_evidence": "AI-RISK-BENCHMARK-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-30",
+      "expected": "تغطية تسعة حقول لكل خطر (تعريف، سطح، أثر، احتمال، شدة، كشف، معالجة، متبقٍ، أدلة)",
+      "primary_evidence": "AI-RISK-BENCHMARK-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-31",
+      "expected": "منع اختلاق معدلات انتشار أو احتمالات ميدانية",
+      "primary_evidence": "AI-RISK-BENCHMARK-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-32",
+      "expected": "فصل الأمثلة الاصطناعية عن البيانات الميدانية",
+      "primary_evidence": "AI-RISK-BENCHMARK-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-33",
+      "expected": "تحديد متطلبات الأدلة لكل خطر",
+      "primary_evidence": "AI-RISK-BENCHMARK-METHODOLOGY.md"
+    },
+    {
+      "id": "S34-34",
+      "expected": "تغطية محاور التقرير السنوي المقترح الأحد عشر",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-REPORT-PROPOSAL.md"
+    },
+    {
+      "id": "S34-35",
+      "expected": "منع استنتاج نسب وطنية من عينات غير ممثلة",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-REPORT-PROPOSAL.md"
+    },
+    {
+      "id": "S34-36",
+      "expected": "منع نسب تصريحات أو أرقام إلى جهات رسمية دون مصدر مباشر",
+      "primary_evidence": "RESEARCH-CLAIM-VERIFICATION.csv"
+    },
+    {
+      "id": "S34-37",
+      "expected": "تصنيف التقرير السنوي كـDATA_REQUIRED دون نتائج منشورة",
+      "primary_evidence": "SAUDI-AI-GOVERNANCE-REPORT-PROPOSAL.md"
+    },
+    {
+      "id": "S34-38",
+      "expected": "اكتمال حقول المكتبة التنظيمية لكل مرجع",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-39",
+      "expected": "فصل القانون عن اللائحة والإرشاد والمعيار الطوعي",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-40",
+      "expected": "عدم تقديم استشارة قانونية أو خلط الالتزام بالتوافق الطوعي",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-41",
+      "expected": "توثيق تاريخ آخر تحقق لكل مرجع",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-42",
+      "expected": "تحقق HTTP 200 مباشر لمراجع NIST وISO وNCA وOWASP",
+      "primary_evidence": "OFFICIAL-REGULATORY-SOURCE-REGISTER.csv"
+    },
+    {
+      "id": "S34-43",
+      "expected": "ملف بحثي مستقل لـAI Firewall",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-44",
+      "expected": "ملف بحثي مستقل لـAI Risk Engine",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-45",
+      "expected": "ملف بحثي مستقل لـAI Human Gate",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-46",
+      "expected": "ملف بحثي مستقل لـAI Ledger",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-47",
+      "expected": "ملف بحثي مستقل لـAI Secure Chat",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-48",
+      "expected": "عدم اختراع خصائص للمنتجات والاستناد لصفحات المنتجات الفعلية",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-49",
+      "expected": "توفير أسئلة ومصادر وفجوات وفرص استشهاد وأصول مقترحة لكل منتج",
+      "primary_evidence": "PRODUCT-RESEARCH-MATRIX.json"
+    },
+    {
+      "id": "S34-50",
+      "expected": "لا يقل عدد مقترحات الأبحاث الأصلية عن 10",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-51",
+      "expected": "تصنيف المقترحات إلى الحالات الخمس المعتمدة",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-52",
+      "expected": "عدم تحويل المقترح إلى نتيجة منشورة دون تنفيذ المنهجية",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-53",
+      "expected": "اكتمال سؤال ومنهجية وحدود لكل مقترح",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-54",
+      "expected": "صلة المقترحات بالسوق السعودي",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-55",
+      "expected": "استبعاد المؤشر الوطني غير المدعوم بعينة ممثلة",
+      "primary_evidence": "ORIGINAL-RESEARCH-PROPOSALS.json"
+    },
+    {
+      "id": "S34-56",
+      "expected": "سجل Dataset يشمل المصدر والناشر والرابط والترخيص والcoverage والحدود",
+      "primary_evidence": "DATASET-REGISTER.csv"
+    },
+    {
+      "id": "S34-57",
+      "expected": "تقييم جودة البيانات واكتمال التراخيص",
+      "primary_evidence": "DATA-QUALITY-ASSESSMENT.json"
+    },
+    {
+      "id": "S34-58",
+      "expected": "عدم جمع بيانات خاصة أو شخصية بلا تفويض",
+      "primary_evidence": "DATA-QUALITY-ASSESSMENT.json"
+    },
+    {
+      "id": "S34-59",
+      "expected": "الالتزام بشروط الترخيص وعدم استخدام CC BY-NC تجاريًا",
+      "primary_evidence": "DATASET-REGISTER.csv"
+    },
+    {
+      "id": "S34-60",
+      "expected": "عدم تنفيذ تنزيل جماعي أو scraping للبيانات",
+      "primary_evidence": "DATA-QUALITY-ASSESSMENT.json"
+    },
+    {
+      "id": "S34-61",
+      "expected": "خطة لا تقل عن 10 أصول قابلة للاستشهاد",
+      "primary_evidence": "CITATION-READY-ASSETS-PLAN.json"
+    },
+    {
+      "id": "S34-62",
+      "expected": "تحديد URL ونية البحث والكلمات المفتاحية لكل أصل",
+      "primary_evidence": "CITATION-READY-ASSETS-PLAN.json"
+    },
+    {
+      "id": "S34-63",
+      "expected": "تحديد المؤلف وسياسة التحديث وCanonical وSchema لكل أصل",
+      "primary_evidence": "CITATION-READY-ASSETS-PLAN.json"
+    },
+    {
+      "id": "S34-64",
+      "expected": "منع الصفحات الفارغة أو المحتوى المكرر",
+      "primary_evidence": "CITATION-READY-ASSETS-PLAN.json"
+    },
+    {
+      "id": "S34-65",
+      "expected": "الحفاظ على المسارات العامة القائمة دون تعديل",
+      "primary_evidence": "SEO34-TECHNICAL-IMPLEMENTATION-PLAN.json"
+    },
+    {
+      "id": "S34-66",
+      "expected": "فرص استشهاد بمصادر وروابط فعلية",
+      "primary_evidence": "CITATION-OPPORTUNITY-REGISTER.csv"
+    },
+    {
+      "id": "S34-67",
+      "expected": "تحديد السياق التحريري والفجوة المعلوماتية والأصل المناسب",
+      "primary_evidence": "CITATION-OPPORTUNITY-REGISTER.csv"
+    },
+    {
+      "id": "S34-68",
+      "expected": "تحديد آلية التواصل ومستوى الثقة بالدليل",
+      "primary_evidence": "CITATION-OPPORTUNITY-REGISTER.csv"
+    },
+    {
+      "id": "S34-69",
+      "expected": "عدم افتراض استشهاد الناشر أو طلب استشهاد بلا قيمة",
+      "primary_evidence": "CITATION-OPPORTUNITY-REGISTER.csv"
+    },
+    {
+      "id": "S34-70",
+      "expected": "اختبار أسئلة عربية وإنجليزية حقيقية",
+      "primary_evidence": "AEO-GEO-OBSERVATION-REGISTER.csv"
+    },
+    {
+      "id": "S34-71",
+      "expected": "تغطية المحركات الستة المطلوبة برصد فعلي",
+      "primary_evidence": "AEO-GEO-OBSERVATION-REGISTER.csv"
+    },
+    {
+      "id": "S34-72",
+      "expected": "عدم ادعاء ظهور أو استشهاد BRIGHT AI دون ملاحظة موثقة",
+      "primary_evidence": "AEO-GEO-OBSERVATION-REGISTER.csv"
+    },
+    {
+      "id": "S34-73",
+      "expected": "فصل الطلب الأولي GSC عن ملاحظة إجابات المحركات",
+      "primary_evidence": "AEO-GEO-OBSERVATION-REGISTER.csv"
+    },
+    {
+      "id": "S34-74",
+      "expected": "سجل تحقق لكل ادعاء بحثي مع المصدر ومستوى الثقة",
+      "primary_evidence": "RESEARCH-CLAIM-VERIFICATION.csv"
+    },
+    {
+      "id": "S34-75",
+      "expected": "قائمة مراجعة داخلية تغطي المراحل التسع المطلوبة",
+      "primary_evidence": "PEER-REVIEW-CHECKLIST.json"
+    },
+    {
+      "id": "S34-76",
+      "expected": "عدم استخدام النص المولّد بالذكاء الاصطناعي كدليل بحثي",
+      "primary_evidence": "PEER-REVIEW-CHECKLIST.json"
+    },
+    {
+      "id": "S34-77",
+      "expected": "بوابة المراجعة القانونية/HSV",
+      "primary_evidence": "PEER-REVIEW-CHECKLIST.json"
+    },
+    {
+      "id": "S34-78",
+      "expected": "قابلية التكرار عبر توثيق الاستعلامات والتواريخ والمصادر",
+      "primary_evidence": "EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S34-79",
+      "expected": "اكتشاف جهات بحثية ومهنية سعودية/خليجية",
+      "primary_evidence": "RESEARCH-PARTNER-OPPORTUNITIES.csv"
+    },
+    {
+      "id": "S34-80",
+      "expected": "عدم ادعاء شراكة أو إرسال أي رسالة",
+      "primary_evidence": "RESEARCH-PARTNER-OPPORTUNITIES.csv"
+    },
+    {
+      "id": "S34-81",
+      "expected": "خطة تنفيذ تقني بلا تعديلات مصدرية أو إعادة تصميم",
+      "primary_evidence": "SEO34-TECHNICAL-IMPLEMENTATION-PLAN.json"
+    },
+    {
+      "id": "S34-82",
+      "expected": "متطلبات RTL وHTML دلالي وإتاحة وبيانات منظمة للصفحات المقترحة",
+      "primary_evidence": "SEO34-TECHNICAL-IMPLEMENTATION-PLAN.json"
+    },
+    {
+      "id": "S34-83",
+      "expected": "تشغيل فحوص انحدار فعلية على الحالة النهائية",
+      "primary_evidence": "REGRESSION-TEST-RESULTS.json"
+    },
+    {
+      "id": "S34-84",
+      "expected": "مراجعة robots/canonical/sitemap/HTTP/GSC",
+      "primary_evidence": "SEO34-INDEXATION-READINESS.json"
+    },
+    {
+      "id": "S34-85",
+      "expected": "عدم إرسال IndexNow أو استخدام Google Indexing API للصفحات العادية",
+      "primary_evidence": "SEO34-INDEXATION-READINESS.json"
+    },
+    {
+      "id": "S34-86",
+      "expected": "خطة توزيع Digital PR ومسودات مخصصة دون إرسال",
+      "primary_evidence": "DIGITAL-PR-DISTRIBUTION-PLAN.json"
+    },
+    {
+      "id": "S34-87",
+      "expected": "منع شراء الروابط وإنشاء علاقات أو اقتباسات وهمية",
+      "primary_evidence": "DIGITAL-PR-DISTRIBUTION-PLAN.json"
+    },
+    {
+      "id": "S34-88",
+      "expected": "سجلات نواقص محلية وخارجية وcarryover منفصلة",
+      "primary_evidence": "LOCAL-BLOCKERS-REGISTER.json"
+    },
+    {
+      "id": "S34-89",
+      "expected": "الالتزام بقيود الأمان والصلاحيات (لا commit/push/deploy/تعديلات إنتاجية)",
+      "primary_evidence": "EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "S34-90",
+      "expected": "تسليم قرار تنفيذي بالأدلة وتسليم SEO-35 دون بدئه",
+      "primary_evidence": "SEO-35-EXECUTION-HANDOFF.md"
+    }
+  ]
+}
