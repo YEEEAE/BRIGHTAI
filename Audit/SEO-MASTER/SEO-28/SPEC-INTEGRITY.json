@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source": "current session user message",
+  "criteria_count": 80,
+  "hash_algorithm": "SHA-256",
+  "hashes": {
+    "EXECUTION-SPEC.md": "4a193706f7a16dd9b964cffb1e4422b2e41894e0b7ec6519324e1d1bbb9c22be",
+    "ACCEPTANCE-SPEC.json": "4cee516924756f1b4cf7878f84e2676da091926ff60a86902e56855f8ca42094"
+  }
+}

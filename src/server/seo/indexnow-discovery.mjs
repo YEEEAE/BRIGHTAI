@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
+import { appendJournal, readJournal, withJournalLock } from '../../../scripts/lib/indexnow-journal.mjs';
 
 const origin = 'https://brightai.live';
 export const fingerprint = value => createHash('sha256').update(value).digest('hex');
+const planDigest = rows => fingerprint(JSON.stringify(rows.map(({ url, type, hash, idempotencyKey, reasons }) =>
+  [url, type, hash, idempotencyKey, reasons])));
 
 export function normalizePublicUrl(value) {
   try {
@@ -43,7 +46,7 @@ export function planNotifications({ previous = [], current = [], live = [], rece
     if (pending.has(idempotencyKey)) reasons.push('PREVIOUS_ATTEMPT_UNRESOLVED');
     rows.push({ url, type, hash, idempotencyKey, reasons });
   }
-  const digest = fingerprint(JSON.stringify(rows.map(({ url, type, hash, idempotencyKey }) => [url, type, hash, idempotencyKey])));
+  const digest = planDigest(rows);
   return { mode: 'DRY_RUN', externalSubmissionEnabled: false, digest, approval: approvedDigest === digest ? 'APPROVED' : 'AWAITING_OWNER_APPROVAL', rows };
 }
 
@@ -52,34 +55,54 @@ export function retryDecision({ status, attempt = 0, retryAfterSeconds = 0 }) {
   return { retry: true, delaySeconds: Math.max(1, retryAfterSeconds, Math.min(3600, 30 * 2 ** attempt)) };
 }
 
+export function responseState(status) {
+  return ({
+    200: 'HTTP_200_ACCEPTED', 202: 'HTTP_202_KEY_VALIDATION_PENDING',
+    400: 'HTTP_400_INVALID_REQUEST', 403: 'HTTP_403_KEY_VERIFICATION_FAILED',
+    422: 'HTTP_422_SCOPE_MISMATCH', 429: 'HTTP_429_RATE_LIMITED',
+  })[status] ?? (Number.isInteger(status) && status >= 500 && status <= 599
+    ? 'TEMPORARY_SERVER_ERROR' : 'UNKNOWN_TRANSPORT_RESULT');
+}
+
 // No transport is bundled. A caller must independently authorize external
 // submission and supply a transport. Dry runs never invoke it.
 export async function submitApproved(plan, { enabled = false, approvalDigest, transport, urlsPerBatch = 100,
-  record, minIntervalMs = 1000, wait = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
+  journalFile, minIntervalMs = 1000, wait = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
   if (!enabled) return { status: 'DRY_RUN', submitted: 0 };
-  if (!transport || !record || approvalDigest !== plan.digest || plan.approval !== 'APPROVED') throw new Error('APPROVAL_REQUIRED');
+  if (!transport || approvalDigest !== plan.digest || plan.approval !== 'APPROVED') throw new Error('APPROVAL_REQUIRED');
+  if (typeof journalFile !== 'string' || !journalFile) throw new Error('JOURNAL_REQUIRED');
+  const rowsSnapshot = structuredClone(plan.rows);
+  if (planDigest(rowsSnapshot) !== approvalDigest) throw new Error('PLAN_INTEGRITY');
   if (!Number.isInteger(urlsPerBatch) || urlsPerBatch < 1 || urlsPerBatch > 10000) throw new Error('INVALID_BATCH_SIZE');
   if (!Number.isFinite(minIntervalMs) || minIntervalMs < 1000) throw new Error('INVALID_RATE_LIMIT');
-  const rows = plan.rows.filter(r => r.reasons.length === 0);
-  const results = [];
-  for (let i = 0; i < rows.length; i += urlsPerBatch) {
-    if (i) await wait(minIntervalMs);
-    const batch = rows.slice(i, i + urlsPerBatch);
-    const keys = batch.map(r => r.idempotencyKey);
-    for (let attempt = 0; ; attempt++) {
-      // Persist before transport. An interrupted request must be reconciled
-      // before another run can safely send the same notification.
-      await record({ event: 'ATTEMPT_STARTED', keys, attempt, timestamp: new Date().toISOString() });
-      const response = await transport(batch.map(r => r.url));
-      const accepted = [200, 202].includes(response.status);
-      const retry = retryDecision({ status: response.status, attempt, retryAfterSeconds: response.retryAfterSeconds });
-      const result = { keys, response, accepted, retry, attempt };
-      await record({ event: 'ATTEMPT_RESULT', ...result, timestamp: new Date().toISOString() });
-      results.push(result);
-      if (accepted) break;
-      if (!retry.retry) return { status: 'RECORDED', results };
-      await wait(retry.delaySeconds * 1000);
+  return withJournalLock(journalFile, async () => {
+    const rows = rowsSnapshot.filter(r => r.reasons.length === 0);
+    const receipts = new Map(readJournal(journalFile).map(r => [r.idempotencyKey, r]));
+    if (rows.some(r => receipts.get(r.idempotencyKey)?.accepted || receipts.get(r.idempotencyKey)?.pending)) {
+      throw new Error('JOURNAL_RECONCILIATION_REQUIRED');
     }
-  }
-  return { status: 'RECORDED', results };
+    const results = [];
+    for (let i = 0; i < rows.length; i += urlsPerBatch) {
+      if (i) await wait(minIntervalMs);
+      const batch = rows.slice(i, i + urlsPerBatch);
+      const keys = batch.map(r => r.idempotencyKey);
+      for (let attempt = 0; ; attempt++) {
+        // Persist before transport. An interrupted request must be reconciled
+        // before another run can safely send the same notification.
+        appendJournal(journalFile, { event: 'ATTEMPT_STARTED', keys, attempt, timestamp: new Date().toISOString() });
+        const response = await transport(batch.map(r => r.url));
+        const state = responseState(response.status);
+        const accepted = state === 'HTTP_200_ACCEPTED';
+        const pending = state === 'HTTP_202_KEY_VALIDATION_PENDING' || state === 'UNKNOWN_TRANSPORT_RESULT';
+        const retry = retryDecision({ status: response.status, attempt, retryAfterSeconds: response.retryAfterSeconds });
+        const result = { keys, response, state, accepted, pending, retry, attempt };
+        appendJournal(journalFile, { event: 'ATTEMPT_RESULT', ...result, timestamp: new Date().toISOString() });
+        results.push(result);
+        if (accepted || pending) break;
+        if (!retry.retry) return { status: 'RECORDED', results };
+        await wait(retry.delaySeconds * 1000);
+      }
+    }
+    return { status: 'RECORDED', results };
+  });
 }

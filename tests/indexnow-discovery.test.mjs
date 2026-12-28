@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fingerprint, normalizePublicUrl, planNotifications, retryDecision, submitApproved } from '../src/server/seo/indexnow-discovery.mjs';
+import { fingerprint, normalizePublicUrl, planNotifications, responseState, retryDecision, submitApproved } from '../src/server/seo/indexnow-discovery.mjs';
 import { appendJournal, readJournal } from '../scripts/lib/indexnow-journal.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -69,24 +69,106 @@ test('dry run never invokes transport and approval is bound to digest', async ()
   assert.equal((await submitApproved(plan(), { transport })).submitted, 0);
   await assert.rejects(submitApproved(plan(), { enabled: true, transport }), /APPROVAL_REQUIRED/);
 });
+test('mutating an approved plan cannot change the URLs or unblock rows', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-mutation-'));
+  try {
+  for (const mutate of [
+    p => { p.rows[0].url = 'https://brightai.live/about/'; },
+    p => { p.rows[0].reasons.push('tampered'); },
+  ]) {
+    const initial = plan();
+    const approved = plan({ approvedDigest: initial.digest });
+    mutate(approved);
+    let called = false;
+    await assert.rejects(submitApproved(approved, {
+      enabled: true, approvalDigest: initial.digest, journalFile: join(dir, 'journal'),
+      transport: async () => { called = true; return { status: 200 }; },
+      record: async () => {},
+    }), /APPROVAL_REQUIRED|PLAN_INTEGRITY/);
+    assert.equal(called, false);
+  }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('HTTP 202 is pending key validation, not confirmed acceptance or retry', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-pending-'));
+  try {
+  const initial = plan();
+  const approved = plan({ approvedDigest: initial.digest });
+  const result = await submitApproved(approved, {
+    enabled: true, approvalDigest: initial.digest, journalFile: join(dir, 'journal'),
+    transport: async () => ({ status: 202 }),
+  });
+  assert.equal(result.results[0].state, 'HTTP_202_KEY_VALIDATION_PENDING');
+  assert.equal(result.results[0].accepted, false);
+  assert.equal(result.results[0].pending, true);
+  assert.equal(result.results.length, 1);
+  await assert.rejects(submitApproved(approved, {
+    enabled: true, approvalDigest: initial.digest, journalFile: join(dir, 'journal'),
+    transport: async () => { throw new Error('must not resend'); },
+  }), /JOURNAL_RECONCILIATION_REQUIRED/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('protocol response states distinguish failure classes', () => {
+  for (const [status, state] of [[200, 'HTTP_200_ACCEPTED'], [202, 'HTTP_202_KEY_VALIDATION_PENDING'],
+    [400, 'HTTP_400_INVALID_REQUEST'], [403, 'HTTP_403_KEY_VERIFICATION_FAILED'],
+    [422, 'HTTP_422_SCOPE_MISMATCH'], [429, 'HTTP_429_RATE_LIMITED'],
+    [503, 'TEMPORARY_SERVER_ERROR'], [0, 'UNKNOWN_TRANSPORT_RESULT']]) {
+    assert.equal(responseState(status), state);
+  }
+});
+test('concurrent approved submissions sharing a journal cannot send twice', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-race-'));
+  try {
+    const journalFile = join(dir, 'journal.jsonl');
+    const initial = plan();
+    const approved = plan({ approvedDigest: initial.digest });
+    let calls = 0;
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const options = { enabled: true, approvalDigest: initial.digest, journalFile,
+      record: async e => appendJournal(journalFile, e),
+      transport: async () => { calls++; await gate; return { status: 200 }; } };
+    const results = Promise.allSettled([submitApproved(approved, options), submitApproved(approved, options)]);
+    await new Promise(resolve => setImmediate(resolve));
+    release();
+    await results;
+    assert.equal(calls, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('interrupted transport leaves an unresolved attempt and blocks later sends', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-interrupted-'));
+  try {
+    const journalFile = join(dir, 'journal');
+    const initial = plan();
+    const approved = plan({ approvedDigest: initial.digest });
+    const options = { enabled: true, approvalDigest: initial.digest, journalFile };
+    await assert.rejects(submitApproved(approved, { ...options,
+      transport: async () => { throw new Error('connection lost'); } }), /connection lost/);
+    await assert.rejects(submitApproved(approved, { ...options,
+      transport: async () => { throw new Error('must not resend'); } }), /JOURNAL_RECONCILIATION_REQUIRED/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
 test('approved batches respect rate limit and stop on failure', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'indexnow-batches-'));
+  try {
   const urls = [url, 'https://brightai.live/about/'];
   const p = planNotifications({ current: urls.map(url => ({ ...entry, url })),
     live: urls.map(url => ({ ...live, url, canonical: url })), ownership, historyVerified: true });
   const approved = planNotifications({ current: urls.map(url => ({ ...entry, url })),
     live: urls.map(url => ({ ...live, url, canonical: url })), ownership, historyVerified: true, approvedDigest: p.digest });
   const waits = [];
-  const events = [];
+  const journalFile = join(dir, 'journal');
   let calls = 0;
   const result = await submitApproved(approved, { enabled: true, approvalDigest: p.digest, urlsPerBatch: 1,
-    wait: async ms => waits.push(ms), record: async e => events.push(e),
+    wait: async ms => waits.push(ms), journalFile,
     transport: async () => ({ status: ++calls === 2 ? 503 : 200 }) });
   assert.deepEqual(waits, [1000, 30000]);
   assert.equal(result.results[0].accepted, true);
   assert.equal(result.results[1].accepted, false);
   assert.equal(result.results[1].retry.delaySeconds, 30);
   assert.equal(result.results[2].accepted, true);
-  assert.equal(events.length, 6);
+  assert.equal(readJournal(journalFile).length, 2);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test('retry is bounded and permanent errors are not retried', () => {
   assert.deepEqual(retryDecision({ status: 403 }), { retry: false });
@@ -101,6 +183,8 @@ test('journal preserves unresolved attempts and accepted receipts across runs', 
     const file = join(dir, 'journal.jsonl');
     const key = plan().rows[0].idempotencyKey;
     appendJournal(file, { event: 'ATTEMPT_STARTED', keys: [key] });
+    assert.ok(plan({ receipts: readJournal(file) }).rows[0].reasons.includes('PREVIOUS_ATTEMPT_UNRESOLVED'));
+    appendJournal(file, { event: 'ATTEMPT_RESULT', keys: [key], accepted: false, pending: true });
     assert.ok(plan({ receipts: readJournal(file) }).rows[0].reasons.includes('PREVIOUS_ATTEMPT_UNRESOLVED'));
     appendJournal(file, { event: 'ATTEMPT_RESULT', keys: [key], accepted: true });
     assert.ok(plan({ receipts: readJournal(file) }).rows[0].reasons.includes('ALREADY_ACCEPTED'));
