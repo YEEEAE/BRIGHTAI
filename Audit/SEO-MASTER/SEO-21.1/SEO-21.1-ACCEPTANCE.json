@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-21.1",
+  "asOf": "2026-12-28",
+  "status": "PARTIAL",
+  "criteriaSource": {
+    "requested": "GEO-01 through GEO-60 (as described in the checkpoint)",
+    "verbatimDefinitionsAvailable": false,
+    "status": "BLOCKED",
+    "reason": "Exact original acceptance definitions were not present in the repository artifacts or checkpoint scope text; the existing GEO-001..GEO-180 identifiers are benchmark question IDs, not acceptance criteria.",
+    "decision": "Do not invent or relabel 60 criterion definitions."
+  },
+  "evidenceGates": [
+    {
+      "id": "LOCAL-BUILD-ROUTE",
+      "status": "PASS",
+      "evidence": "SEO-21.1-LOCAL-VERIFICATION.json"
+    },
+    {
+      "id": "GSC-REFRESH",
+      "status": "PASS_WITH_CAVEATS",
+      "evidence": "SEO-21.1-GSC-BASELINE.json"
+    },
+    {
+      "id": "153-LOCAL-ANSWER-RECORDS",
+      "status": "LOCAL_RECORDS_PRESENT_EXTERNAL_VALIDATION_NOT_RUN",
+      "evidence": "SEO-21.1-ANSWER-REVIEW.csv"
+    },
+    {
+      "id": "147-CANDIDATE-QUESTIONS",
+      "status": "OWNER_ROUTES_CHECKED_ANSWER_VALIDATION_NOT_RUN",
+      "evidence": "SEO-21.1-CANDIDATE-REVIEW.csv"
+    },
+    {
+      "id": "150-PRODUCT-GEO-BENCHMARK",
+      "status": "PREPARED_NOT_RUN",
+      "evidence": "SEO-21.1-GEO-BENCHMARK-150.csv"
+    },
+    {
+      "id": "INDEPENDENT-ENGINE-PROBES",
+      "status": "PARTIAL_BLOCKED",
+      "evidence": "SEO-21.1-ENGINE-PROBE-LOG.csv"
+    },
+    {
+      "id": "BLOGGER-READONLY",
+      "status": "PASS_READ_ONLY",
+      "evidence": "SEO-21.1-BLOGGER-READONLY-AUDIT.json"
+    },
+    {
+      "id": "PRODUCTION-IMPACT",
+      "status": "NOT_RUN",
+      "evidence": "No deploy/post-deploy crawl authorized or performed"
+    }
+  ],
+  "protectedChanges": [
+    "No code or public content edits",
+    "No commit/push/deploy",
+    "No Blogger write",
+    "No paid check or outreach",
+    "No production resource changes"
+  ],
+  "seo22Started": false
+}

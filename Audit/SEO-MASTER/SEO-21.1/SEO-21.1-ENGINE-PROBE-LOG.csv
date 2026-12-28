@@ -1,0 +1,8 @@
+﻿engine_or_surface,date,query_sample,observed_result,http_status,answer_captured,citation_captured,status,interpretation_limit
+Google Search (SERP accessibility check),2026-12-28,كيف تختار منصة حوكمة الذكاء الاصطناعي للمنشأة,Redirected to /sorry/ challenge page,challenge / not a normal results page,NO,NO,BLOCKED_ACCESS_CHALLENGE,Does not establish absence/presence of AI Overview or BRIGHTAI citation.
+Perplexity,2026-12-28,كيف تختار منصة حوكمة الذكاء الاصطناعي للمنشأة,Page title “لحظة…”,403,NO,NO,BLOCKED_HTTP_403,No answer or citations were accessible; not a zero-citation result.
+ChatGPT Search,2026-12-28,كيف تختار منصة حوكمة الذكاء الاصطناعي للمنشأة,Page title “لحظة…”,403,NO,NO,BLOCKED_HTTP_403,No answer or citations were accessible; not a zero-citation result.
+Google AI Overview / AI Mode,2026-12-28,,Not probed in this session,,NO,NO,NOT_RUN,No visibility conclusion.
+Gemini,2026-12-28,,Not probed in this session,,NO,NO,NOT_RUN,No visibility conclusion.
+Microsoft Copilot,2026-12-28,,Not probed in this session,,NO,NO,NOT_RUN,No visibility conclusion.
+Claude,2026-12-28,,Not probed in this session,,NO,NO,NOT_RUN,No visibility conclusion.

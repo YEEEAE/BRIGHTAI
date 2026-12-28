@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-21.1",
+  "date": "2026-12-28",
+  "head": "96eff657c5c70b36f1c0f0de5882e6b990ccc323",
+  "branch": "main",
+  "workingTreeBeforeExecution": "clean",
+  "command": "npm run seo:verify",
+  "status": "PASS",
+  "build": "PASS",
+  "summary": {
+    "routes": 90,
+    "served200": 90,
+    "sitemap": 90,
+    "robots": 12,
+    "links": 1297,
+    "redirects": 523,
+    "gone": 7,
+    "rendered": 90,
+    "products": 5,
+    "blocking": 0
+  },
+  "additionalChecks": {
+    "test:seo": {
+      "status": "PASS",
+      "tests": 70,
+      "passed": 70,
+      "failed": 0
+    },
+    "typecheck": {
+      "status": "PASS",
+      "errors": 0,
+      "note": "Astro check reported existing unused-variable warnings; command exited successfully."
+    },
+    "test:resources": {
+      "status": "PASS",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0
+    },
+    "test:links": {
+      "status": "PASS",
+      "tests": 20,
+      "passed": 20,
+      "failed": 0
+    },
+    "test:security:smoke": {
+      "status": "PASS",
+      "documents": 94,
+      "note": "Auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, and CSP reporting checks."
+    },
+    "test:accessibility:smoke": {
+      "status": "PASS_ON_RERUN",
+      "pages": 10,
+      "axeViolations": 0,
+      "mobileSignUpTargetSizeViolations": 0,
+      "dialogFocusTrap": "PASS",
+      "note": "An earlier combined run of this same command failed with signup color-contrast/target-size findings; a subsequent standalone run on the current built preview passed with no source edit between runs. Cause of the discrepancy is unconfirmed; both observations are retained."
+    }
+  },
+  "observations": [
+    "Current prerender output includes /index.html; no malformed // canonical/path defect reproduced.",
+    "No product, schema, or application source changes were made.",
+    "Production deployment and live crawl were not run."
+  ]
+}

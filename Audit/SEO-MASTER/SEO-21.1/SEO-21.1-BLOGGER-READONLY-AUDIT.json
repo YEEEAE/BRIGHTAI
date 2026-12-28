@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-21.1",
+  "collectedAt": "2026-12-28",
+  "connector": "blogger",
+  "operation": "list_posts + get_post",
+  "blogId": "2729694145689950763",
+  "mode": "READ_ONLY",
+  "postsListed": 60,
+  "postsFetched": 60,
+  "fetchFailures": 0,
+  "publicationCohorts": {
+    "published_2026_december": 13,
+    "published_2025_january": 47
+  },
+  "contentFindings": {
+    "olderPostsWithBrightAIiOrBrightaiiComReference": 47,
+    "olderPostsMissingLabels": 47,
+    "newerPostsLinkingLegacyDemoGovernancePath": 2,
+    "articlesWithArticleJsonLd": 11,
+    "articlesWithFaqPageJsonLd": 11,
+    "targetBlankLinksMissingNoopener": 245,
+    "targetBlankIssuePosts": 0,
+    "externalLinksAcrossPosts": 342,
+    "internalLinksAcrossPosts": 73,
+    "postsUnder1000ContentChars": 0
+  },
+  "methodNotes": [
+    "All 60 post bodies were read through Blogger get_post. Counts are literal source-content indicators, not a legal/factual adjudication.",
+    "The 47 old posts are from January 2025 and contain legacy brand/domain text; the 13 December 2026 posts are newer.",
+    "The current Blogger API result does not by itself establish whether brightaii.com is operational or whether any legal statement is inaccurate.",
+    "Two recent posts contain the historical /demo/governance/ path; the SEO-17 local map identified the destination as a private app route after redirect.",
+    "The 245 target=_blank anchors lacking rel=noopener were found across the 47 old posts; no edit was made.",
+    "No create/update/delete operation was called."
+  ],
+  "decision": "READ_ONLY_AUDIT_ONLY — any cleanup requires separate explicit Blogger write authorization."
+}

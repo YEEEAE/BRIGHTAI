@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-21.1",
+  "collectedAt": "2026-12-28",
+  "dataThrough": "2026-12-25",
+  "property": "sc-domain:brightai.live",
+  "searchType": "web",
+  "connector": "google-seo",
+  "tool": "gsc_search_analytics",
+  "parameters": {
+    "dimensions": [],
+    "aggregationType": "byProperty",
+    "dataState": "final",
+    "saudiCountryFilter": "sau"
+  },
+  "periods": {
+    "7d": {
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 2,
+        "impressions": 278,
+        "ctr": 0.0072,
+        "position": 14.29
+      },
+      "saudi": {
+        "clicks": 2,
+        "impressions": 158,
+        "ctr": 0.0127,
+        "position": 17.03
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": -27
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": -17
+        }
+      }
+    },
+    "28d": {
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 18,
+        "impressions": 1124,
+        "ctr": 0.016,
+        "position": 14.29
+      },
+      "saudi": {
+        "clicks": 4,
+        "impressions": 638,
+        "ctr": 0.0063,
+        "position": 15.95
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": -43
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": -15
+        }
+      }
+    },
+    "90d": {
+      "startDate": "2026-09-27",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 42,
+        "impressions": 3115,
+        "ctr": 0.0135,
+        "position": 15.09
+      },
+      "saudi": {
+        "clicks": 15,
+        "impressions": 1849,
+        "ctr": 0.0081,
+        "position": 17.38
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": -12
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": -1
+        }
+      }
+    },
+    "180d": {
+      "startDate": "2026-06-29",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "saudi": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    },
+    "365d": {
+      "startDate": "2025-12-26",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "saudi": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    },
+    "maximum-returned": {
+      "startDate": "2025-08-01",
+      "endDate": "2026-12-25",
+      "global": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "saudi": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "deltaVsSEO20Snapshot": {
+        "global": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "saudi": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    }
+  },
+  "comparisonSource": "Audit/SEO-MASTER/SEO-20/SEO-20-GSC-BASELINE.json",
+  "caveats": [
+    "Search Console data typically lags 2–3 days; end date is 2026-12-25.",
+    "Intervals overlap and must not be summed.",
+    "The values are traditional Google Search property metrics, not AI Overviews or answer-engine citations.",
+    "Query-level data can be privacy filtered; these are aggregate byProperty totals.",
+    "The maximum-returned window begins 2025-08-01; it is the returned range, not a claim about earlier availability.",
+    "The earlier SEO-20 totals differed for 7d/28d/90d; connector returned values are preserved as new observations, without assuming why the historical snapshot differs."
+  ]
+}
