@@ -1,0 +1,4 @@
+id,indicator,value,severity,action
+"RSK-01","Moz spam score","11","LOW","MONITOR — no disavow; do not act without per-link evidence"
+"RSK-02","nofollow pages","29 of 29 (Moz)","INFO","No disavow; nofollow does not imply spam"
+"RSK-03","Legacy brand links brightaii.com","341","INFO","Dead-domain links are not a penalty signal; clean up for UX"

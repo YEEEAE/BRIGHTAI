@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "confirmedCollisions": [
+    "aigas.org.uk (UK accounting standard AIGAS)",
+    "BrightAI physical AI (bright.ai)",
+    "Bright Dot AI (github BrightDotAi)",
+    "salla.sa/brightai (closed store)",
+    "مؤسسة المشرق العربي / مؤسسة المشرق (different)"
+  ],
+  "owned": "brightai.live, brightai-live.blogspot.com (owner-confirmed, legal NOT VERIFIED)",
+  "rule": "Never attribute collisions to BRIGHT AI."
+}

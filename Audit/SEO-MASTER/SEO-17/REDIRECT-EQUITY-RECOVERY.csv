@@ -1,0 +1,2 @@
+chain,hops,issue,recommendation,evidence
+"/demo/governance/ → /app/lab/ → /auth/sign-in","2","two-hop to login; not a public landing","redirect /demo/governance/ to /governance-lab/ (public 200) — requires owner approval for redirects.json change (not applied)","curl 2026-12-28"

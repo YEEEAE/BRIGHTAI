@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "provider": "firecrawl.firecrawl_search (lane=instant, sources=web)",
+  "queriesExecuted": [
+    "ar-ai-governance-saudi",
+    "ar-ai-security",
+    "ar-pdpl-ai",
+    "ar-guest-write",
+    "ar-tech-news",
+    "ar-ai-tools-dir",
+    "ar-cyber-pub",
+    "en-ai-governance-vendors",
+    "en-ai-security-vendors",
+    "en-saudi-compliance-vendors",
+    "en-saudi-publications",
+    "en-directories",
+    "en-saudi-directories",
+    "en-awesome-lists",
+    "brand-mentions"
+  ],
+  "queryCount": 15,
+  "totalResultsObserved": 87,
+  "queryTypes": [
+    "Arabic topical",
+    "English topical",
+    "guest-post guidelines",
+    "directories",
+    "publications",
+    "podcasts",
+    "events",
+    "universities",
+    "awesome lists",
+    "brand name variants"
+  ],
+  "coverage": "Saudi-first with GCC/MENA and international benchmarks",
+  "limitations": "SERP-level only; several pages opened through search snippets, not full DOM fetch. No tool reported result counts per query beyond returned rows."
+}

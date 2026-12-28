@@ -1,0 +1,4 @@
+id,source,mention,status,action
+"UM-01","https://www.threads.com/@sadadahie2016/post/DhSouTNkXqQ/","contains brightai.live link snippet","UNVERIFIED_LEAD (threads.com blocked by Firecrawl 403)","manual review"
+"UM-02","https://github.com/YEEEAE/BRIGHTAI (README)","naked https://brightai.live","OWNED_OR_AFFILIATED_UNVERIFIED","owner to confirm repo ownership and set homepage field"
+"UM-03","https://salla.sa/brightai","Bright AI store (closed)","UNRELATED_COLLISION — not ours","exclude (brand disambiguation)"

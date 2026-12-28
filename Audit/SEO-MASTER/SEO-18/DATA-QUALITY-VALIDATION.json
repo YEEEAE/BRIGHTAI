@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-18",
+  "asOf": "2026-12-28",
+  "checks": [
+    {
+      "check": "All JSON files parse",
+      "status": "PASS",
+      "detail": "17 json files"
+    },
+    {
+      "check": "No duplicate prospect ids",
+      "status": "PASS",
+      "detail": "102 rows / 102 unique"
+    },
+    {
+      "check": "Verified ids unique",
+      "status": "PASS",
+      "detail": "85 qualified"
+    },
+    {
+      "check": "Every qualified has a source URL",
+      "status": "PASS",
+      "detail": "source_url + opportunity_url present"
+    },
+    {
+      "check": "Every qualified has verification date",
+      "status": "PASS",
+      "detail": "date = 2026-12-28"
+    },
+    {
+      "check": "Score sums to 100 model",
+      "status": "PASS",
+      "detail": "components add to total"
+    },
+    {
+      "check": "Owned links not counted as independent",
+      "status": "PASS",
+      "detail": "40 owned rows marked NOT_INDEPENDENT"
+    },
+    {
+      "check": "Outreach not marked sent",
+      "status": "PASS",
+      "detail": "15 rows DRAFT, sent_at empty"
+    },
+    {
+      "check": "No earned links claimed",
+      "status": "PASS",
+      "detail": "register has 0 acquired rows"
+    },
+    {
+      "check": "Missing data not recorded as zero",
+      "status": "PASS",
+      "detail": "DATA_UNAVAILABLE used for total backlinks"
+    },
+    {
+      "check": "No secrets in artifacts",
+      "status": "PASS",
+      "detail": "re-validated by scripts/seo-evidence-index.mjs (secret scan)"
+    },
+    {
+      "check": "Count parity scoring/verified",
+      "status": "PASS",
+      "detail": "scoring = verified + rejected"
+    },
+    {
+      "check": "Summary matches acceptance",
+      "status": "PASS",
+      "detail": "executive summary counts read from same arrays"
+    }
+  ],
+  "summary": {
+    "PASS": 14,
+    "FAIL": 0
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "phase": "SEO-18",
+  "metrics": {
+    "total_backlinks": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "Moz summary returns backlinks=null; no per-link profile (credits 7 < 45). Blink inventory 40 is OWNED Blogger only and is NOT a total."
+    },
+    "referring_domains": {
+      "value": 23,
+      "source": "Mozilla via OpenSEO get_backlinks_overview; lastCrawled 2026-09-25",
+      "coverage": "brightai.live domain scope, pre-dates 13-Dec-2026 Blogger posts",
+      "status": "THIRD_PARTY_CACHED"
+    },
+    "referring_pages": {
+      "value": 29,
+      "source": "Moz via OpenSEO",
+      "lastCrawled": "2026-09-25",
+      "status": "THIRD_PARTY_CACHED"
+    },
+    "unique_referring_hosts": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "not disclosed by cached summary"
+    },
+    "editorial_links": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "no independent editorial link confirmed"
+    },
+    "owned_links": {
+      "value": 40,
+      "source": "SEO-17 BLOGGER-BACKUP + _link-analysis.json; live-verified 2026-12-28 via public fetch",
+      "coverage": "brightai-live.blogspot.com 13 posts, article body, rel=none, 0 rel attribute"
+    },
+    "independent_links": {
+      "value": "UNKNOWN",
+      "note": "no independent editorial link confirmed; cannot be inferred from Moz nofollow counts"
+    },
+    "follow_links": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "nofollow_links": {
+      "value": 29,
+      "source": "Moz cached nofollowPages, lastCrawled 2026-09-25",
+      "status": "THIRD_PARTY_CACHED"
+    },
+    "sponsored_links": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "ugc_links": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "lost_backlinks": {
+      "value": 50,
+      "source": "Moz cached lostPages",
+      "note": "with 9 lost referring domains"
+    },
+    "broken_backlinks": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "Moz brokenBacklinks=null"
+    },
+    "new_backlinks": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "Moz newBacklinks=null"
+    },
+    "branded_anchors": {
+      "value": 6,
+      "source": "SEO-17 ANCHOR-TEXT-ANALYSIS distribution.brand",
+      "scope": "Blogger 40 links only"
+    },
+    "non_branded_anchors": {
+      "value": 34,
+      "source": "SEO-17 ANCHOR-TEXT-ANALYSIS distribution topical16+product-name15+descriptive3",
+      "scope": "Blogger 40 links only"
+    },
+    "deep_links": {
+      "value": 37,
+      "source": "SEO-17 MASTER-BACKLINK-INVENTORY targets excluding /demo/governance/ (3)",
+      "scope": "Blogger 40 links only"
+    },
+    "homepage_links": {
+      "value": 2,
+      "source": "SEO-17 MASTER-BACKLINK-INVENTORY target https://brightai.live/",
+      "scope": "Blogger 40 links only"
+    },
+    "arabic_referring_domains": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "saudi_referring_domains": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "referral_traffic": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "no GA4/PostHog referral query executed"
+    },
+    "referral_conversions": {
+      "value": "DATA_UNAVAILABLE"
+    },
+    "unlinked_brand_mentions": {
+      "value": "DATA_UNAVAILABLE",
+      "note": "Firecrawl probes returned only entity collisions and unverified social leads; no confirmed independent unlinked mention"
+    }
+  },
+  "provider_scope": [
+    {
+      "provider": "Moz via OpenSEO",
+      "scope": "brightai.live domain",
+      "lastCrawled": "2026-09-25",
+      "note": "pre-dates Dec-2026 posts; do not read as current/zero"
+    },
+    {
+      "provider": "Blogger MCP backup",
+      "scope": "brightai-live.blogspot.com",
+      "verifiedAt": "2026-12-28",
+      "note": "owned media only"
+    }
+  ],
+  "source_coverage": {
+    "backlink_index": "PARTIAL (Moz cached summary only)",
+    "live_verification": "40/40 own-media links live 200 (SEO-17)",
+    "competitor_backlinks": "UNAVAILABLE",
+    "brand_mentions": "PARTIAL (search probes only)"
+  }
+}

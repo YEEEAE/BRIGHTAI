@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "counts": {
+    "links": 40,
+    "source_pages": 13,
+    "hosts": 1,
+    "registered_domains": 1,
+    "independent_editorial_entities": 0,
+    "note": "Blogspot is a shared hosting platform; brightai-live.blogspot.com counts as ONE host on blogspot.com (ONE registered domain), with ZERO independent editorial entities. 13 posts x 40 links != 13 domains."
+  },
+  "classes": {
+    "OWNED": {
+      "links": 40,
+      "hosts": 1,
+      "domains": 1,
+      "examples": [
+        "brightai-live.blogspot.com"
+      ]
+    },
+    "CONTROLLED": {
+      "links": 0
+    },
+    "AFFILIATED": {
+      "links": 0
+    },
+    "INDEPENDENT_EDITORIAL": {
+      "links": 0
+    },
+    "INDEPENDENT_DIRECTORY": {
+      "links": 0
+    },
+    "COMMUNITY": {
+      "links": 0
+    },
+    "USER_GENERATED": {
+      "links": 0
+    },
+    "SPONSORED": {
+      "links": 0
+    },
+    "UNKNOWN": {
+      "links": "UNKNOWN (third-party backlinks not enumerated)"
+    }
+  }
+}

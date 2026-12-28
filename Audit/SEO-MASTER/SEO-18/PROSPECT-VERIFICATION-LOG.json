@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "method": "firecrawl_search (title + description excerpts) per query; no full-page DOM fetch for every row",
+  "statuses": {
+    "SERP_OBSERVED": 102,
+    "DOM_VERIFIED": 0
+  },
+  "fieldsChecked": [
+    "title",
+    "url",
+    "final host classification",
+    "topic relevance",
+    "language",
+    "country guess",
+    "opportunity type (from title/description)"
+  ],
+  "fieldsNotChecked": [
+    "HTTP status per page",
+    "editorial recency",
+    "public business email",
+    "submission forms",
+    "link policy"
+  ],
+  "policy": "No email addresses guessed. Public contact page URLs are recorded where supplied by search results; others marked verify.",
+  "rows": [
+    {
+      "prospect_id": "S18-P016",
+      "domain": "academy.hsoub.com",
+      "query": "ar-guest-write",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P036",
+      "domain": "waqi.ai",
+      "query": "en-saudi-compliance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P017",
+      "domain": "ida2at.com",
+      "query": "ar-guest-write",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P012",
+      "domain": "nsaq.ai",
+      "query": "ar-pdpl-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P013",
+      "domain": "a-amaq.com",
+      "query": "ar-pdpl-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P018",
+      "domain": "eqraatech.com",
+      "query": "ar-guest-write",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P014",
+      "domain": "rad.is.sa",
+      "query": "ar-pdpl-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P015",
+      "domain": "tipyan.com",
+      "query": "ar-guest-write",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P033",
+      "domain": "arabnews.com",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P001",
+      "domain": "manhom.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P061",
+      "domain": "crunchbase.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P021",
+      "domain": "reyada.blog",
+      "query": "ar-tech-news",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P027",
+      "domain": "ciso.sa",
+      "query": "ar-cyber-pub",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P031",
+      "domain": "icaire.org",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P059",
+      "domain": "ecosystemsa.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P019",
+      "domain": "arabhardware.net",
+      "query": "ar-guest-write",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P020",
+      "domain": "arabic.arabianbusiness.com",
+      "query": "ar-tech-news",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P029",
+      "domain": "saudishopper.com.sa",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P032",
+      "domain": "techandjustice.bsg.ox.ac.uk",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P039",
+      "domain": "upguard.com",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P065",
+      "domain": "github.com",
+      "query": "en-awesome-lists",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P100",
+      "domain": "arabic.arabianbusiness.com",
+      "query": "ar-tech-news",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P002",
+      "domain": "hormuz.news",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P026",
+      "domain": "journals.nauss.edu.sa",
+      "query": "ar-cyber-pub",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P028",
+      "domain": "majalla.com",
+      "query": "ar-cyber-pub",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P107",
+      "domain": "manhom.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P022",
+      "domain": "altqniah.sa",
+      "query": "ar-tech-news",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P037",
+      "domain": "labarna.ai",
+      "query": "en-saudi-compliance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P040",
+      "domain": "pillar.security",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P048",
+      "domain": "zscaler.com",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P063",
+      "domain": "riyadhtechweek.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P077",
+      "domain": "icaire.org",
+      "query": "ar-responsible-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P083",
+      "domain": "mbrsg.ae",
+      "query": "ar-human-loop",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P003",
+      "domain": "al-madina.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P106",
+      "domain": "mbrsg.ae",
+      "query": "ar-human-loop",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P005",
+      "domain": "buzzinga.ai",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P030",
+      "domain": "gajrc.com",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P041",
+      "domain": "cranium.ai",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P042",
+      "domain": "zania.ai",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P050",
+      "domain": "aishield.security",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P058",
+      "domain": "f6s.com",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P062",
+      "domain": "wellfound.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P066",
+      "domain": "awesomemlsecops.com",
+      "query": "en-awesome-lists",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P092",
+      "domain": "ecosystemsa.com",
+      "query": "ar-entrepreneurship",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P095",
+      "domain": "globalaisummit.org",
+      "query": "ar-ai-edu",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P008",
+      "domain": "rmg-sa.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P024",
+      "domain": "menatech.net",
+      "query": "ar-ai-tools-dir",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P067",
+      "domain": "github.com",
+      "query": "en-awesome-lists",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P047",
+      "domain": "akamai.com",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P049",
+      "domain": "strac.io",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P060",
+      "domain": "jeddahstartups.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P070",
+      "domain": "block-gpt.io",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P103",
+      "domain": "menatech.net",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P010",
+      "domain": "controlvista.com",
+      "query": "ar-responsible-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P023",
+      "domain": "dora.sa",
+      "query": "ar-tech-news",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P043",
+      "domain": "teamazing.com",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P068",
+      "domain": "github.com",
+      "query": "en-awesome-lists",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P104",
+      "domain": "flexa.cloud",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P108",
+      "domain": "al-madina.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P025",
+      "domain": "rawaj.agency",
+      "query": "ar-ai-tools-dir",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P034",
+      "domain": "spa.gov.sa",
+      "query": "en-saudi-publications",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P035",
+      "domain": "zatechnologies.sa",
+      "query": "en-saudi-compliance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P044",
+      "domain": "enz.ai",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P045",
+      "domain": "cequence.ai",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P053",
+      "domain": "aitoolsdirectory.com",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P054",
+      "domain": "bestofai.io",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P076",
+      "domain": "aisysnext.com",
+      "query": "ar-responsible-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P079",
+      "domain": "truefoundry.com",
+      "query": "ar-ai-security",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P088",
+      "domain": "youtube.com",
+      "query": "ar-podcast",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P093",
+      "domain": "sian.monshaat.gov.sa",
+      "query": "ar-entrepreneurship",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P038",
+      "domain": "adam.ai",
+      "query": "en-ai-governance-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P046",
+      "domain": "securiti.ai",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P055",
+      "domain": "aibusinesstool.com",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P064",
+      "domain": "mentornity.com",
+      "query": "en-saudi-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P089",
+      "domain": "saudipedia.com",
+      "query": "ar-podcast",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P096",
+      "domain": "attaa.mcit.gov.sa",
+      "query": "ar-ai-edu",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P071",
+      "domain": "taqnia.me",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P006",
+      "domain": "saudiaigroup.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P007",
+      "domain": "synexaksa.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P056",
+      "domain": "epirus.vc",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P057",
+      "domain": "vantaige.io",
+      "query": "en-directories",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P080",
+      "domain": "thinkgpa.com",
+      "query": "ar-ai-security",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P090",
+      "domain": "youtube.com",
+      "query": "ar-podcast",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P105",
+      "domain": "empire.az",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P011",
+      "domain": "wamdgrc.com",
+      "query": "ar-responsible-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P009",
+      "domain": "tecnostack.com",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P069",
+      "domain": "goldensquare-systems.com",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P097",
+      "domain": "gcc.simpler.grants.gov",
+      "query": "en-accelerators",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P098",
+      "domain": "fi.co",
+      "query": "en-accelerators",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P102",
+      "domain": "jagc.sa",
+      "query": "ar-ai-governance-saudi",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P094",
+      "domain": "rad.is.sa",
+      "query": "ar-entrepreneurship",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P072",
+      "domain": "truepixel.net",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P051",
+      "domain": "paloaltonetworks.com",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P082",
+      "domain": "linkedin.com",
+      "query": "ar-human-loop",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P073",
+      "domain": "goldensquare-systems.com",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P085",
+      "domain": "metamynd.ai",
+      "query": "en-risk-engine",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P078",
+      "domain": "ibm.com",
+      "query": "ar-ai-security",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P081",
+      "domain": "linkedin.com",
+      "query": "ar-commercial-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P091",
+      "domain": "open.spotify.com",
+      "query": "en-podcast",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P086",
+      "domain": "caiq.creonox.com",
+      "query": "en-risk-engine",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P099",
+      "domain": "linkedin.com",
+      "query": "en-enterprise-ai",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "prospect_id": "S18-P052",
+      "domain": "shutterstock.com",
+      "query": "en-ai-security-vendors",
+      "verification": "SERP_OBSERVED",
+      "verified_at": "2026-12-28"
+    }
+  ]
+}

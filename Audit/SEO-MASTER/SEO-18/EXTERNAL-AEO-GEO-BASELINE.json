@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "LIVE_ENGINE_OBSERVATION": {
+    "status": "NOT_TESTED",
+    "note": "No ChatGPT Search / AI Overviews / Perplexity query executed in SEO-18. Do not read absence as nonappearance."
+  },
+  "THIRD_PARTY_PROVIDER_DATA": {
+    "status": "AVAILABLE — SERP only",
+    "note": "Firecrawl search returned comparison listicles and Arabic explainers; no engine answer sourcing."
+  },
+  "SEARCH_RESULT_OBSERVATION": {
+    "status": "AVAILABLE",
+    "note": "Queries observed brightai.live including /knowledge/ai-governance-saudi/ and /docs/ ranking for the exact topic query."
+  },
+  "INFERRED_OPPORTUNITY": {
+    "count": 7,
+    "file": "AI-CITATION-OPPORTUNITIES.csv"
+  },
+  "NOT_TESTED": [
+    "chatgpt_search",
+    "google_ai_overviews",
+    "google_ai_mode",
+    "gemini",
+    "perplexity",
+    "microsoft_copilot"
+  ]
+}

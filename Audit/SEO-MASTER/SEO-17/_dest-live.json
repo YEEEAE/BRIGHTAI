@@ -1,0 +1,350 @@
+[
+ {
+  "url": "https://brightai.live/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/"
+ },
+ {
+  "url": "https://brightai.live/products/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/"
+ },
+ {
+  "url": "https://brightai.live/products/firewall/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/firewall/"
+ },
+ {
+  "url": "https://brightai.live/products/risk-engine/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/risk-engine/"
+ },
+ {
+  "url": "https://brightai.live/products/human-gate/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/human-gate/"
+ },
+ {
+  "url": "https://brightai.live/products/ledger/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/ledger/"
+ },
+ {
+  "url": "https://brightai.live/products/secure-chat/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/products/secure-chat/"
+ },
+ {
+  "url": "https://brightai.live/kernel/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/kernel/"
+ },
+ {
+  "url": "https://brightai.live/docs/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/docs/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/ai-risk-assessment/"
+ },
+ {
+  "url": "https://brightai.live/resources/ai-risk-register/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/resources/ai-risk-register/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/ai-data-residency-saudi/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/data-classification-for-ai/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/prompt-injection/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/prompt-injection/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/saudi-ai-ethics-principles/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/pdpl-and-ai/"
+ },
+ {
+  "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/resources/responsibility-evidence-matrix/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/iso-42001-saudi/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/shadow-ai-detection/"
+ },
+ {
+  "url": "https://brightai.live/solutions/enterprise/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/solutions/enterprise/"
+ },
+ {
+  "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/knowledge/ai-governance-saudi/"
+ },
+ {
+  "url": "https://brightai.live/demo/governance/",
+  "status": 301,
+  "location": "/app/lab/",
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 301,
+    "location": "/app/lab/"
+   },
+   {
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+    "url": "https://brightai.live/app/lab/"
+   }
+  ],
+  "final": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+ },
+ {
+  "url": "https://brightai.live/governance-lab/",
+  "status": 200,
+  "location": null,
+  "xRobots": null,
+  "chain": [
+   {
+    "status": 200,
+    "location": null
+   }
+  ],
+  "final": "https://brightai.live/governance-lab/"
+ },
+ {
+  "url": "https://brightai.live/app/lab/",
+  "status": 302,
+  "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F",
+  "xRobots": "noindex, nofollow",
+  "chain": [
+   {
+    "status": 302,
+    "location": "/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+   },
+   {
+    "status": 200,
+    "location": null,
+    "url": "https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+   }
+  ],
+  "final": "https://brightai.live/auth/sign-in/?returnTo=%2Fapp%2Flab%2F"
+ }
+]

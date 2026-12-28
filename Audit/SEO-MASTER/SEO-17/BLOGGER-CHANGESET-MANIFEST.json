@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "AWAITING_OWNER_APPROVAL",
+  "changesets": [
+    {
+      "postId": "161959577124235854",
+      "url": "https://brightai-live.blogspot.com/2026/12/aigas.html",
+      "title": "تجربة أدوات حوكمة وأمن الذكاء الاصطناعي في السعودية قبل الشراء | مختبر AIGAS",
+      "originalContentSha256": "9227965af04d218b3f1e3f13f9a1a10c695152b0d971f37213cd1098560f539a",
+      "proposedContentSha256": "dafd2b141537f484dcddd08f3b0c73c24747d186f4547b5ff057b29fadb97d20",
+      "change": "replace https://brightai.live/demo/governance/ -> https://brightai.live/governance-lab/",
+      "addedLinks": 0,
+      "removedLinks": 0,
+      "updatedLinks": 2,
+      "risk": "LOW: destination classification only; anchor text unchanged; no title/labels change",
+      "reason": "current destination resolves to private /app/lab (302 sign-in, noindex); public /governance-lab/ is 200 and in sitemap",
+      "rollback": "replace /governance-lab/ with /demo/governance/ in the same anchors; original HTML saved BLOGGER-ARTICLE-PATCHES/161959577124235854.before.html",
+      "preview": "BLOGGER-PREVIEWS/161959577124235854.diff.txt"
+    },
+    {
+      "postId": "7006745035096446983",
+      "url": "https://brightai-live.blogspot.com/2026/12/blog-post.html",
+      "title": "حوكمة الذكاء الاصطناعي في السعودية: دليل المؤسسات للأمن والامتثال",
+      "originalContentSha256": "b710312b2806c40162e20c680a50607684c2fcf85fa6cd6030a1d98a4398f96f",
+      "proposedContentSha256": "b4a8ef06c71e14368fbc158139bb8d4ad10360ced85fbc3ac74be6f8f8e732e1",
+      "change": "replace https://brightai.live/demo/governance/ -> https://brightai.live/governance-lab/",
+      "addedLinks": 0,
+      "removedLinks": 0,
+      "updatedLinks": 1,
+      "risk": "LOW: destination classification only; anchor text unchanged; no title/labels change",
+      "reason": "current destination resolves to private /app/lab (302 sign-in, noindex); public /governance-lab/ is 200 and in sitemap",
+      "rollback": "replace /governance-lab/ with /demo/governance/ in the same anchors; original HTML saved BLOGGER-ARTICLE-PATCHES/7006745035096446983.before.html",
+      "preview": "BLOGGER-PREVIEWS/7006745035096446983.diff.txt"
+    }
+  ],
+  "counts": {
+    "postsNeedingChange": 2,
+    "linksUpdated": 3,
+    "otherPosts": 58
+  },
+  "approvalRequirement": "Owner must approve the ChangeSet explicitly (MODE C) before blogger.update_post is called.",
+  "methodPerPost": {
+    "tool": "blogger.update_post",
+    "params": "blogId=2729694145689950763, postId, content=<proposed html>; title/labels omitted"
+  }
+}

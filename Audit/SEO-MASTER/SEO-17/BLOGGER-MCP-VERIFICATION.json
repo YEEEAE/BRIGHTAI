@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "blog": {
+    "id": "2729694145689950763",
+    "name": "BRIGHT AI | حوكمة وأمن الذكاء الاصطناعي في السعودية",
+    "url": "https://brightai-live.blogspot.com/",
+    "published": "2025-01-17T18:42:03+03:00",
+    "updated": "2026-12-16T21:00:28+03:00",
+    "posts": {
+      "totalItems": 60
+    },
+    "pages": {
+      "totalItems": 1
+    }
+  },
+  "status": {
+    "ACCOUNT_ACCESS_VERIFIED": "YES (get_blog_info + list_posts + get_post succeeded)",
+    "BLOG_ADMIN_ACCESS_VERIFIED": "PARTIAL — tools expose write (create/update/delete) but no write was executed; ownership not proven by API alone",
+    "OWNER_AUTHORIZATION": "YES for READ_ONLY and LOCAL_IMPLEMENTATION (this session); NO explicit ChangeSet approval for BLOGGER_WRITE",
+    "LEGAL_OWNERSHIP_VERIFIED": "NOT VERIFIED — owner-provided trader name \"مؤسسة مُشرقة للخدمات التجارية\" pending documentary verification (SEO-16)"
+  },
+  "readScope": {
+    "postsListed": 60,
+    "postsFetchedFull": 60,
+    "draftsVisible": "none returned by default; status filter draft requires OAuth — not probed (write/read scope for drafts NOT VERIFIED)"
+  },
+  "capabilityBoundaries": {
+    "searchDescription": "NOT EXPOSED as a readable field in feed (summary absent on 60/60) and not settable through the exposed update_post signature (title/content/labels only). CAPABILITY_LIMITATION.",
+    "permalink": "not modifiable via exposed tools; URLs preserved.",
+    "publishState": "update_post has no published flag; publish/draft state change not supported by exposed schema. CAPABILITY_LIMITATION.",
+    "labels": "settable via update_post labels[].",
+    "templateSettingsStats": "no tools exposed."
+  },
+  "pagination": {
+    "requested": "maxResults=100",
+    "returned": 60,
+    "note": "single call returned all 60; no nextPageToken exposed. 60 unique IDs so coverage complete."
+  },
+  "discrepancies": [
+    "Historical 60 posts = 15 listing pages × ~4 = 60; current blogInfo.posts.totalItems=60 confirmed via MCP and public feed openSearch$totalResults=60.",
+    "47 posts dated 2025-01 and 13 dated 2026-12 confirmed via MCP (published field)."
+  ],
+  "evidence": [
+    "BLOGGER-BACKUP/_posts-listing.json",
+    "BLOGGER-BACKUP/BLOGGER-BACKUP-MANIFEST.json",
+    "BLOGGER-BACKUP/raw/*.html"
+  ]
+}

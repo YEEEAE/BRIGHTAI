@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "modifiedPages": [
+    "/about/",
+    "/trust/"
+  ],
+  "truth": "SEO-16 reported PARTIAL (no pixel-diff). SEO-17 now captured 6 widths light; full-page PNGs saved in VISUAL-ABOUT-TRUST/.",
+  "pages": [
+    {
+      "path": "/about/",
+      "status": 200,
+      "maxOverflow": 0,
+      "widths": 6,
+      "pageErrors": 0,
+      "rtl": true,
+      "h1": true
+    },
+    {
+      "path": "/trust/",
+      "status": 200,
+      "maxOverflow": 0,
+      "widths": 6,
+      "pageErrors": 0,
+      "rtl": true,
+      "h1": true
+    }
+  ],
+  "modeCoverage": "Light mode captured; dark mode not captured (theme is system-default); reduced motion not exercised"
+}

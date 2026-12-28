@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "method": "local dist/ build HTML inspection",
+  "counts": {
+    "targets": 34,
+    "existing": 34,
+    "missing": 0,
+    "recommended": 33
+  },
+  "avoid_targets": [
+    "/app/*",
+    "login/sign-in",
+    "account pages",
+    "private APIs",
+    "error pages",
+    "/demo/governance (private)"
+  ],
+  "note": "Remote HTTP 200 not re-measured in SEO-18; local built HTML is authoritative for page existence. Live status recorded in SEO-17 _dest-live.json for key URLs."
+}

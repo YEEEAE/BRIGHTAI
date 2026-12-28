@@ -1,0 +1,11 @@
+id,url,title,class,note
+"BM-01","https://www.bright.ai/","BrightAI | Physical AI for Essential Infrastructure","WRONG_ENTITY","Global physical AI company; unrelated to BRIGHT AI Saudi."
+"BM-02","https://www.fastprep.io/hiring-insights/brightai","BrightAI Online Assessment and Interview Insights","WRONG_ENTITY","Recruitment prep site for bright.ai."
+"BM-03","https://unite.ai/ar/alex-hawkinson-founder-ceo-of-bright-ai-interview-series/","Bright AI founder interview","WRONG_ENTITY","Different BrightAI."
+"BM-04","https://salla.sa/brightai","Bright AI store (closed)","WRONG_ENTITY","Unrelated Saudi store (SEO-17)."
+"BM-05","https://www.threads.com/@sadadahie2016/post/DhSouTNkXqQ/","threads post mentioning AI manager","NOT_VERIFIED","Firecrawl 403 previously; no evidence of BRIGHT AI."
+"BM-06","https://github.com/YEEEAE/BRIGHTAI","YEEEAE/BRIGHTAI repository","OWNED_OR_AFFILIATED_UNVERIFIED","Possible owner repo; homepage field/link not verified."
+"BM-07","https://twitter.com/yeaeeae/status/1904080721171378474","owner x.com post","OWNED_SOCIAL","Not an independent mention."
+"BM-08","https://x.com/yeaeeae/status/1899301562201080190","owner x.com post","OWNED_SOCIAL","Not an independent mention."
+"BM-09","https://brightai.live/","BRIGHT AI homepage","OWNED","Owned."
+"BM-10","https://brightai-live.blogspot.com/","BRIGHT AI blog","OWNED","Owned."

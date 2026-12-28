@@ -1,0 +1,2 @@
+id,metric,value,lost_referring_domains,last_crawled,evidence,recovery_feasibility,action,status
+"LB-01","Moz lostPages (last 12 months)","50","9","2026-09-25","Moz via OpenSEO cached","UNKNOWN — per-link detail requires 45 credits (7 left)","re-acquire per-link profile when credits/provider available","REPORTED_ONLY"

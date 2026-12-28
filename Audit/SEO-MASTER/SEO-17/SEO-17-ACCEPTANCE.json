@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-17",
+  "revision": "1.0",
+  "asOf": "2026-12-28",
+  "gates": {
+    "LOCAL_EXECUTION_GATE": "PASS",
+    "LOCAL_VERIFICATION_STATUS": "PASS",
+    "BLOGGER_MCP_STATUS": "CONNECTED",
+    "BLOGGER_AUDIT_STATUS": "PASS",
+    "BLOGGER_BACKUP_STATUS": "COMPLETE",
+    "BLOGGER_CHANGESET_STATUS": "READY",
+    "BLOGGER_OWNER_APPROVAL_STATUS": "PENDING",
+    "BLOGGER_WRITE_EXECUTION_STATUS": "NOT_RUN",
+    "BLOGGER_POST_UPDATE_VERIFICATION_STATUS": "NOT_APPLICABLE",
+    "BACKLINK_DATA_COVERAGE_STATUS": "PARTIAL",
+    "BACKLINK_VERIFICATION_STATUS": "PARTIAL",
+    "LOCAL_RECOVERY_STATUS": "DRAFT_ONLY",
+    "EXTERNAL_RECOVERY_STATUS": "NOT_RUN",
+    "EXTERNAL_MEASUREMENT_STATUS": "NOT_RUN",
+    "ENTITY_INTEGRITY_STATUS": "PASS",
+    "CLAIM_INTEGRITY_STATUS": "PASS",
+    "EVIDENCE_INTEGRITY_STATUS": "COMPLETE"
+  },
+  "criteria": [
+    {
+      "id": "S17-01",
+      "label": "Previous Phase Review",
+      "status": "PASS",
+      "note": "SEO-16 acceptance + handoff read."
+    },
+    {
+      "id": "S17-02",
+      "label": "Previous Local Verification Closure",
+      "status": "PASS",
+      "note": "LB-01 3×2, LB-02 3×1, about/trust 6 widths, perf budget 0 failures, regression summary updated."
+    },
+    {
+      "id": "S17-03",
+      "label": "Baseline Freeze",
+      "status": "PASS",
+      "note": "BASELINE-FREEZE.json at HEAD 427209518."
+    },
+    {
+      "id": "S17-04",
+      "label": "MCP Discovery",
+      "status": "PASS",
+      "note": "MCP-CAPABILITY-MATRIX.json + TOOL-AVAILABILITY-REGISTER.json."
+    },
+    {
+      "id": "S17-05",
+      "label": "Blogger MCP Verification",
+      "status": "PASS",
+      "note": "get_blog_info/list_posts/get_post OK; 60/60; no write."
+    },
+    {
+      "id": "S17-06",
+      "label": "Blogger Account Scope",
+      "status": "PARTIAL",
+      "note": "account access verified; admin write capability not exercised; legal ownership not verified."
+    },
+    {
+      "id": "S17-07",
+      "label": "Blogger Full Content Extraction",
+      "status": "PASS",
+      "note": "60/60 full HTML saved."
+    },
+    {
+      "id": "S17-08",
+      "label": "Blogger Pagination Coverage",
+      "status": "PASS",
+      "note": "single maxResults=100 call returned 60 unique IDs; blogInfo totalItems=60 confirmed."
+    },
+    {
+      "id": "S17-09",
+      "label": "Blogger Backup Integrity",
+      "status": "PASS",
+      "note": "60 files sha256 in BLOGGER-BACKUP-MANIFEST.json."
+    },
+    {
+      "id": "S17-10",
+      "label": "Blogger Rollback Readiness",
+      "status": "PASS",
+      "note": "BLOGGER-ROLLBACK-PLAN.json ready (not executed)."
+    },
+    {
+      "id": "S17-11",
+      "label": "Blogger Article Inventory",
+      "status": "PASS",
+      "note": "BLOGGER-POST-INVENTORY.csv 60 rows."
+    },
+    {
+      "id": "S17-12",
+      "label": "Historical Content Review",
+      "status": "PARTIAL",
+      "note": "47 legacy classified; quality/relevance per post recorded, but rewrite not prepared (owner review needed)."
+    },
+    {
+      "id": "S17-13",
+      "label": "Modern Content Review",
+      "status": "PASS",
+      "note": "13 modern reviewed."
+    },
+    {
+      "id": "S17-14",
+      "label": "Blogger Content Quality",
+      "status": "PASS",
+      "note": "BLOGGER-CONTENT-QUALITY.csv."
+    },
+    {
+      "id": "S17-15",
+      "label": "Blogger Semantic Architecture",
+      "status": "PASS",
+      "note": "BLOGGER-SEMANTIC-ARCHITECTURE.json."
+    },
+    {
+      "id": "S17-16",
+      "label": "Cross-domain Cannibalization",
+      "status": "PARTIAL",
+      "note": "INSUFFICIENT_EVIDENCE (blogspot 0 impressions)."
+    },
+    {
+      "id": "S17-17",
+      "label": "Legacy Brand Recovery",
+      "status": "PARTIAL",
+      "note": "register prepared; no edit (owner)."
+    },
+    {
+      "id": "S17-18",
+      "label": "Lab Link Recovery",
+      "status": "PARTIAL",
+      "note": "found 3 links → private target; ChangeSet ready, not applied."
+    },
+    {
+      "id": "S17-19",
+      "label": "Blogger Target Verification",
+      "status": "PASS",
+      "note": "24 targets checked; 23×200; /demo/governance 301→private."
+    },
+    {
+      "id": "S17-20",
+      "label": "Blogger Deep Linking",
+      "status": "PASS",
+      "note": "BLOGGER-DEEP-LINK-OPPORTUNITIES.csv."
+    },
+    {
+      "id": "S17-21",
+      "label": "Blogger On-page SEO",
+      "status": "PARTIAL",
+      "note": "no Search Description; h1 in theme; canonical self; technical audit recorded."
+    },
+    {
+      "id": "S17-22",
+      "label": "Blogger Label Architecture",
+      "status": "PARTIAL",
+      "note": "proposed only; 47 legacy unlabeled; no write."
+    },
+    {
+      "id": "S17-23",
+      "label": "Blogger E-E-A-T",
+      "status": "PARTIAL",
+      "note": "author BRIGHT AI + footer verified 13/13 modern; legal identity not verified."
+    },
+    {
+      "id": "S17-24",
+      "label": "Blogger AEO Readiness",
+      "status": "PASS",
+      "note": "BLOGGER-AEO-COVERAGE.csv."
+    },
+    {
+      "id": "S17-25",
+      "label": "Blogger ChangeSet Generation",
+      "status": "PASS",
+      "note": "BLOGGER-CHANGESET-MANIFEST.json (2 posts)."
+    },
+    {
+      "id": "S17-26",
+      "label": "Blogger Owner Authorization",
+      "status": "PARTIAL",
+      "note": "request filed (BLOGGER-OWNER-APPROVAL-REGISTER.json); pending."
+    },
+    {
+      "id": "S17-27",
+      "label": "Blogger MCP Pilot Execution",
+      "status": "NOT_RUN",
+      "note": "awaiting owner approval."
+    },
+    {
+      "id": "S17-28",
+      "label": "Blogger Controlled Batch Execution",
+      "status": "NOT_RUN",
+      "note": "awaiting owner approval."
+    },
+    {
+      "id": "S17-29",
+      "label": "Blogger Post-update Verification",
+      "status": "NOT_APPLICABLE",
+      "note": "no write."
+    },
+    {
+      "id": "S17-30",
+      "label": "Full-site Backlink Discovery",
+      "status": "PARTIAL",
+      "note": "GSC Links API absent; OpenSEO per-link blocked; Moz cached summary only."
+    },
+    {
+      "id": "S17-31",
+      "label": "Master Backlink Inventory",
+      "status": "PARTIAL",
+      "note": "Blogger 40 links (verified); rest UNKNOWN."
+    },
+    {
+      "id": "S17-32",
+      "label": "Backlink Deduplication",
+      "status": "PASS",
+      "note": "40 unique anchors; 24 unique targets; 60 unique posts."
+    },
+    {
+      "id": "S17-33",
+      "label": "Live Backlink Verification",
+      "status": "PASS",
+      "note": "source 200, target status checked for 24 targets."
+    },
+    {
+      "id": "S17-34",
+      "label": "Referring Domain Intelligence",
+      "status": "PARTIAL",
+      "note": "blogspot.com owned media; third-party UNKNOWN."
+    },
+    {
+      "id": "S17-35",
+      "label": "Historical URL Intelligence",
+      "status": "PARTIAL",
+      "note": "archive offline; redirect registry analysed."
+    },
+    {
+      "id": "S17-36",
+      "label": "Broken Backlink Discovery",
+      "status": "PASS",
+      "note": "BR-01/02 (demo link) + BR-03 (dead brightaii.com)."
+    },
+    {
+      "id": "S17-37",
+      "label": "Broken Backlink Recovery",
+      "status": "PARTIAL",
+      "note": "local draft only; needs owner redirect + ChangeSet."
+    },
+    {
+      "id": "S17-38",
+      "label": "Lost Backlink Intelligence",
+      "status": "PARTIAL",
+      "note": "Moz lost 50/9 (reported only)."
+    },
+    {
+      "id": "S17-39",
+      "label": "Unlinked Brand Mentions",
+      "status": "PARTIAL",
+      "note": "Firecrawl probes; brand_mentions blocked (BRAVE_API_KEY)."
+    },
+    {
+      "id": "S17-40",
+      "label": "Brand Disambiguation",
+      "status": "PASS",
+      "note": "BRAND-DISAMBIGUATION-RESULTS.json."
+    },
+    {
+      "id": "S17-41",
+      "label": "Owned Media Audit",
+      "status": "PASS",
+      "note": "OWNED-PROPERTY-LINK-AUDIT.csv."
+    },
+    {
+      "id": "S17-42",
+      "label": "Five Product External Authority",
+      "status": "PASS",
+      "note": "BLOGGER-PRODUCT-AUTHORITY-MAP.json."
+    },
+    {
+      "id": "S17-43",
+      "label": "Kernel External Authority",
+      "status": "PASS",
+      "note": "kernel 2 links; preserved as shared layer."
+    },
+    {
+      "id": "S17-44",
+      "label": "Competitor Discovery",
+      "status": "NOT_RUN",
+      "note": "no SERP/competitor tool used this phase."
+    },
+    {
+      "id": "S17-45",
+      "label": "Competitor Backlink Intelligence",
+      "status": "NOT_RUN",
+      "note": "no data source."
+    },
+    {
+      "id": "S17-46",
+      "label": "Competitor Link Gap",
+      "status": "NOT_RUN",
+      "note": "no data source."
+    },
+    {
+      "id": "S17-47",
+      "label": "Saudi Authority Map",
+      "status": "PARTIAL",
+      "note": "regulator/standard citations mapped; no outreach."
+    },
+    {
+      "id": "S17-48",
+      "label": "Backlink Quality Assessment",
+      "status": "PARTIAL",
+      "note": "owned-media scored only; independent sources unknown."
+    },
+    {
+      "id": "S17-49",
+      "label": "Anchor Text Intelligence",
+      "status": "PASS",
+      "note": "ANCHOR-TEXT-ANALYSIS.json."
+    },
+    {
+      "id": "S17-50",
+      "label": "Backlink Risk Assessment",
+      "status": "PASS",
+      "note": "BACKLINK-RISK-REGISTER.csv; no disavow."
+    },
+    {
+      "id": "S17-51",
+      "label": "GSC External Links",
+      "status": "BLOCKED",
+      "note": "Links API not exposed by MCP."
+    },
+    {
+      "id": "S17-52",
+      "label": "Branded Search Intelligence",
+      "status": "PARTIAL",
+      "note": "main site queries include brand terms; blogspot 0."
+    },
+    {
+      "id": "S17-53",
+      "label": "Referral Traffic Intelligence",
+      "status": "NOT_RUN",
+      "note": "not queried."
+    },
+    {
+      "id": "S17-54",
+      "label": "External AEO/GEO Benchmark",
+      "status": "NOT_RUN",
+      "note": "no AI engine query run."
+    },
+    {
+      "id": "S17-55",
+      "label": "Linkable Asset Audit",
+      "status": "PASS",
+      "note": "LINKABLE-ASSET-AUDIT.csv."
+    },
+    {
+      "id": "S17-56",
+      "label": "Reclamation Opportunity Engine",
+      "status": "PASS",
+      "note": "RECLAMATION-OPPORTUNITIES.csv scored."
+    },
+    {
+      "id": "S17-57",
+      "label": "Outreach Draft Preparation",
+      "status": "PARTIAL",
+      "note": "drafts minimal; no send."
+    },
+    {
+      "id": "S17-58",
+      "label": "Actual Local Implementation",
+      "status": "PASS",
+      "note": "LB-01/LB-02/visual/perf; no code change (NO_CHANGE_JUSTIFIED)."
+    },
+    {
+      "id": "S17-59",
+      "label": "Automated Quality Gates",
+      "status": "PASS",
+      "note": "local gates already existing; evidence index; changelog integrity in scripts."
+    },
+    {
+      "id": "S17-60",
+      "label": "External Authority Scorecard",
+      "status": "PASS",
+      "note": "EXTERNAL-AUTHORITY-SCORECARD.json (with UNKNOWN)."
+    },
+    {
+      "id": "S17-61",
+      "label": "Entity and Claim Protection",
+      "status": "PASS",
+      "note": "no claim changed; entity consistency registered."
+    },
+    {
+      "id": "S17-62",
+      "label": "Ranking and Product Protection",
+      "status": "PASS",
+      "note": "29 keywords; protected guide unchanged."
+    },
+    {
+      "id": "S17-63",
+      "label": "Regression Testing",
+      "status": "PASS",
+      "note": "REGRESSION-TEST-RESULTS.json."
+    },
+    {
+      "id": "S17-64",
+      "label": "Security and Privacy Protection",
+      "status": "PASS",
+      "note": "no runtime/CSP/auth change; private route checked; no secrets saved."
+    },
+    {
+      "id": "S17-65",
+      "label": "Performance and Design Protection",
+      "status": "PASS",
+      "note": "performance budget 0 failures; visual 0 overflow."
+    },
+    {
+      "id": "S17-66",
+      "label": "Evidence Integrity",
+      "status": "PASS",
+      "note": "EVIDENCE-INDEX.json (schema 3)."
+    },
+    {
+      "id": "S17-67",
+      "label": "Interactive Dashboard",
+      "status": "PASS",
+      "note": "SEO-17-INTERACTIVE-REPORT.html."
+    },
+    {
+      "id": "S17-68",
+      "label": "Owner Action Requests",
+      "status": "PASS",
+      "note": "OWNER-ACTION-REQUEST.md."
+    },
+    {
+      "id": "S17-69",
+      "label": "Post-deployment Measurement",
+      "status": "PASS",
+      "note": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md."
+    },
+    {
+      "id": "S17-70",
+      "label": "SEO-18 Handoff",
+      "status": "PASS",
+      "note": "SEO-18-EXECUTION-HANDOFF.md."
+    }
+  ],
+  "criteriaSummary": {
+    "PASS": 41,
+    "PARTIAL": 20,
+    "NOT_RUN": 7,
+    "NOT_APPLICABLE": 1,
+    "BLOCKED": 1
+  }
+}

@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: LB-02: actual Chrome, real SSR session gate and governed synthetic completion
+ok 1 - LB-02: actual Chrome, real SSR session gate and governed synthetic completion
+  ---
+  duration_ms: 2210.436
+  type: 'test'
+  ...
+# {"regression":"LB-02","browser":"Chromium 159.0.8154.113","postgresMajor":18,"legacy":301,"anonymous":302,"authenticated":200,"review":200,"send":200,"fixtureDispatches":1,"externalRequests":0,"telemetryRequests":0,"pageErrors":0,"confidentialHeaders":true,"literalRendering":true,"conversationContentStored":false,"promptPostCount":2}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2281.784083

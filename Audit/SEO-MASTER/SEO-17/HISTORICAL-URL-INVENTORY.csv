@@ -1,0 +1,4 @@
+url,status,source,note
+"https://brightai.live/demo/governance/","301 → /app/lab/","redirects.json + live curl","3 Blogger links and 10 homepage-wide occurrences"
+"https://brightai.live/app/lab/","302 → /auth/sign-in (noindex)","live curl","private workspace — must not be linked externally as a public lab"
+"https://brightai.live/governance-lab/","200","live curl","public lab guide index; in sitemap"

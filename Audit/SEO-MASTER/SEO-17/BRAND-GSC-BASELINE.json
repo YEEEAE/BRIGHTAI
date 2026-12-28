@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "blogspot28d": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": 0,
+    "clicksChangePct": null,
+    "impressionsChangePct": null,
+    "positionChange": null,
+    "previous": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": null,
+      "position": null
+    }
+  },
+  "blogspot180d": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": 0,
+    "clicksChangePct": null,
+    "impressionsChangePct": null,
+    "positionChange": null,
+    "previous": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": null,
+      "position": null
+    }
+  },
+  "source": "Google Search Console MCP (gsc_site_snapshot)"
+}

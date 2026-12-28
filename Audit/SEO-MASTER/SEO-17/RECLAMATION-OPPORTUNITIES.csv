@@ -1,0 +1,5 @@
+id,type,source,target,score,priority,confidence,action,status
+"OP-01","broken_target","Blogger 3 links /demo/governance/","/governance-lab/","85","P1","HIGH","owner-approved ChangeSet → blogger.update_post","READY"
+"OP-02","dead legacy domain","341 links to brightaii.com in 46 posts","remove/replace","55","P2","HIGH","owner review; bulk edit high risk","AWAITING_OWNER"
+"OP-03","unlinked brand mention (lead)","threads post","brightai.live","30","P3","LOW","verify manually","UNVERIFIED"
+"OP-04","indexation","blogspot property 0 index","blogspot sitemap","70","P1","HIGH","why blogspot 0 indexed: review GSC/manual actions; no setting change without owner","DIAGNOSTIC"

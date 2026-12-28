@@ -1,0 +1,12 @@
+id,step,status,note
+"SEO17-01","Previous phase verification","DONE","SEO-16 closure: LB-01/LB-02 3× pass, about/trust visual, perf budget, summary consistency"
+"SEO17-02","MCP discovery","DONE","Blogger MCP verified; GSC OK; OpenSEO partial; Firecrawl OK; archive offline"
+"SEO17-03","Blogger full extraction","DONE","60/60 posts (13 modern, 47 legacy)"
+"SEO17-04","Backup","DONE","60 raw HTML + manifest sha256"
+"SEO17-05","Blogger analysis","DONE","40 links, 24 dest, 341 legacy refs, 0 rel, 0 search desc, 0 legacy labels"
+"SEO17-06","Target verification","DONE","23/24 targets 200; /demo/governance 301→private"
+"SEO17-07","Changeset generation","DONE","2 posts, 3 links, awaiting owner"
+"SEO17-08","Blogger write","BLOCKED_OWNER","not authorized"
+"SEO17-09","Site-wide backlinks","PARTIAL","Moz cached only; per-link blocked"
+"SEO17-10","GSC analysis","PARTIAL","no Links API"
+"SEO17-11","Visual/perf regression","PASS","about/trust 6 widths, 84 pages 0 budget failures"

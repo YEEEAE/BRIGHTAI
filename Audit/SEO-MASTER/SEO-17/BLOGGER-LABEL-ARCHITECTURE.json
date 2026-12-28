@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "currentLabels": [
+    {
+      "label": "الذكاء الاصطناعي في السعودية",
+      "count": 9
+    },
+    {
+      "label": "حوكمة الذكاء الاصطناعي",
+      "count": 6
+    },
+    {
+      "label": "أمن الذكاء الاصطناعي",
+      "count": 5
+    },
+    {
+      "label": "سدايا",
+      "count": 5
+    },
+    {
+      "label": "حماية البيانات الشخصية",
+      "count": 4
+    },
+    {
+      "label": "Shadow AI",
+      "count": 2
+    },
+    {
+      "label": "وكلاء الذكاء الاصطناعي",
+      "count": 2
+    },
+    {
+      "label": "إدارة المخاطر",
+      "count": 1
+    },
+    {
+      "label": "الذكاء الاصطناعي المحلي",
+      "count": 1
+    },
+    {
+      "label": "سيادة البيانات",
+      "count": 1
+    },
+    {
+      "label": "الأمن السيبراني",
+      "count": 1
+    },
+    {
+      "label": "أخلاقيات الذكاء الاصطناعي",
+      "count": 1
+    },
+    {
+      "label": "PDPL",
+      "count": 1
+    },
+    {
+      "label": "الرقابة البشرية",
+      "count": 1
+    },
+    {
+      "label": "ISO 42001",
+      "count": 1
+    },
+    {
+      "label": "النماذج اللغوية",
+      "count": 1
+    },
+    {
+      "label": "OWASP",
+      "count": 1
+    },
+    {
+      "label": "السعودية",
+      "count": 1
+    },
+    {
+      "label": "تجربة حوكمة الذكاء الاصطناعي",
+      "count": 1
+    },
+    {
+      "label": "تجربة منتجات الذكاء الاصطناعي قبل الشرا",
+      "count": 1
+    },
+    {
+      "label": "مختبر حوكمة الذكاء الاصطناعي",
+      "count": 1
+    },
+    {
+      "label": "سلامة الذكاء الاصطناعي",
+      "count": 1
+    }
+  ],
+  "problems": [
+    "Labels exist only on 13 modern posts; 47 legacy posts have 0 labels.",
+    "22 distinct labels across 13 posts -> average 1.7 labels/post; several are one-off (count 1) and not navigable.",
+    "Labels are a toolbar signal only; Blogger label pages are auto-generated and indexable by default; no canonical control available via MCP."
+  ],
+  "proposedCoreLabels": [
+    "حوكمة الذكاء الاصطناعي",
+    "أمن الذكاء الاصطناعي",
+    "إدارة المخاطر",
+    "حماية البيانات",
+    "الامتثال السعودي",
+    "الرقابة البشرية",
+    "النماذج اللغوية",
+    "التدقيق والمساءلة",
+    "الذكاء الاصطناعي المؤسسي"
+  ],
+  "proposedMapping": {
+    "الذكاء الاصطناعي في السعودية": "merge → حوكمة الذكاء الاصطناعي",
+    "سدايا": "keep as topic label (regulator)",
+    "سدايا صراحة": "auto",
+    "تجربة حوكمة الذكاء الاصطناعي": "merge → الذكاء الاصطناعي المؤسسي",
+    "تجربة منتجات الذكاء الاصطناعي قبل الشراء": "merge → الذكاء الاصطناعي المؤسسي",
+    "مختبر حوكمة الذكاء الاصطناعي": "merge → الذكاء الاصطناعي المؤسسي",
+    "Shadow AI": "keep (English term) or merge → أمن الذكاء الاصطناعي",
+    "PDPL": "merge → حماية البيانات",
+    "ISO 42001": "merge → الامتثال السعودي",
+    "OWASP": "merge → أمن الذكاء الاصطناعي",
+    "الذكاء الاصطناعي المحلي": "merge → سيادة البيانات",
+    "سيادة البيانات": "keep"
+  },
+  "recommendation": "Apply only with Owner approval (blogger.update_post labels[]); no label page canonical control available via MCP (CAPABILITY_LIMITATION). Do not edit in SEO-17."
+}

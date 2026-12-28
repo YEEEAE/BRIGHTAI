@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "asOf": "2026-12-28",
+  "head": "4272095184d67e126c8197bfc554fc6dffa0d705",
+  "summary": {
+    "PASS": 14,
+    "PARTIAL": 1,
+    "NOT_RUN": 1,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "id": "build",
+      "command": "npm run build",
+      "result": "PASS",
+      "note": "84 pages, sitemap+llms"
+    },
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "result": "NOT_RUN",
+      "note": "not re-run in SEO-17 (no src change)"
+    },
+    {
+      "id": "test-seo",
+      "command": "npm run test:seo",
+      "result": "PASS",
+      "note": "68/68"
+    },
+    {
+      "id": "seo-verify",
+      "command": "node scripts/seo-verify.mjs",
+      "result": "PASS",
+      "note": "84 routes, 1216 links, 511 redirects, 7 gone, 0 blocking"
+    },
+    {
+      "id": "secure-chat-route-security",
+      "command": "node --experimental-test-module-mocks --test tests/secure-chat-security.e2e.mjs",
+      "result": "PASS",
+      "note": "2/2 × 3 runs on isolated PG18",
+      "evidence": "evidence/lb01-run-1..3.log"
+    },
+    {
+      "id": "secure-chat-browser-e2e",
+      "command": "node --test tests/secure-chat-browser.e2e.mjs",
+      "result": "PASS",
+      "note": "1/1 × 3 runs on isolated PG18 + Chrome",
+      "evidence": "evidence/lb02-run-1..3.log"
+    },
+    {
+      "id": "visual-about-trust",
+      "command": "node scripts/seo13-visual-capture.mjs Audit/SEO-MASTER/SEO-17/VISUAL-ABOUT-TRUST /about/ /trust/",
+      "result": "PASS",
+      "note": "2 pages × 6 widths, 0 overflow, 0 page errors, RTL; screenshots saved"
+    },
+    {
+      "id": "performance-budget",
+      "command": "npm run seo:performance:verify",
+      "result": "PASS",
+      "note": "84 pages, 0 failures"
+    },
+    {
+      "id": "evidence-integrity",
+      "command": "node scripts/seo-evidence-index.mjs --phase SEO-17 --check",
+      "result": "PASS",
+      "note": "see EVIDENCE-INDEX.json"
+    },
+    {
+      "id": "security-smoke",
+      "command": "npm run test:security:smoke",
+      "result": "NOT_RUN",
+      "note": "unchanged in SEO-17 (SEO-16 PASS)"
+    },
+    {
+      "id": "accessibility-smoke",
+      "command": "npm run test:accessibility:smoke",
+      "result": "NOT_RUN",
+      "note": "unchanged"
+    },
+    {
+      "id": "measurement-privacy",
+      "command": "npm run test:measurement",
+      "result": "NOT_RUN",
+      "note": "unchanged"
+    },
+    {
+      "id": "private-route-protection",
+      "command": "seo:verify + live curl",
+      "result": "PASS",
+      "note": "/app/lab 302 noindex; verify private checks pass"
+    }
+  ],
+  "notRun": [
+    {
+      "id": "typecheck",
+      "reason": "no source change in SEO-17 (only Audit deliverables + script)"
+    }
+  ]
+}

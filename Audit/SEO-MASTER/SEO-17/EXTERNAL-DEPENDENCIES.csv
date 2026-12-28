@@ -1,0 +1,7 @@
+id,dependency,status,impact
+"D-01","Owner Blogger ChangeSet approval (2 posts)","PENDING","3 links fix"
+"D-02","Owner redirects.json approval for /demo/governance/ → /governance-lab/","PENDING","clean 1-hop public target"
+"D-03","GSC Links report export from UI","PENDING","external links inventory"
+"D-04","Paid backlink provider (Ahrefs/Semrush) or OpenSEO credits","PENDING","per-link backlink profile"
+"D-05","Owner legal documents","PENDING","legal ownership verified"
+"D-06","Owner GitHub README PII cleanup + homepage field","PENDING","PII exposure + entity link"

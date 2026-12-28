@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "total": 40,
+  "distribution": {
+    "topical": 16,
+    "product-name": 15,
+    "descriptive": 3,
+    "brand": 6
+  },
+  "uniqueAnchors": 30,
+  "manipulative": 0,
+  "note": "No keyword-stuffed exact-match anchor patterns; anchors are descriptive Arabic."
+}

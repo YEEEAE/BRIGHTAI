@@ -1,0 +1,543 @@
+[
+  {
+    "id": "9188057279558940041",
+    "url": "https://brightai-live.blogspot.com/2026/12/protect-company-data-chatgpt-saudi.html",
+    "title": "حماية بيانات شركتك من ChatGPT وأدوات الذكاء الاصطناعي في السعودية",
+    "labels": [
+      "الذكاء الاصطناعي في السعودية",
+      "أمن الذكاء الاصطناعي",
+      "حماية البيانات الشخصية",
+      "Shadow AI"
+    ],
+    "words": 3451,
+    "htmlBytes": 33842
+  },
+  {
+    "id": "7840134616908526238",
+    "url": "https://brightai-live.blogspot.com/2026/12/ai-risk-register-saudi-companies.html",
+    "title": "إدارة مخاطر الذكاء الاصطناعي في الشركات السعودية: سجل مخاطر يشتغل فعلياً",
+    "labels": [
+      "إدارة المخاطر",
+      "الذكاء الاصطناعي في السعودية",
+      "أمن الذكاء الاصطناعي",
+      "حوكمة الذكاء الاصطناعي"
+    ],
+    "words": 2783,
+    "htmlBytes": 29872
+  },
+  {
+    "id": "3346089780538106774",
+    "url": "https://brightai-live.blogspot.com/2026/12/data-sovereignty-local-ai-saudi.html",
+    "title": "سيادة البيانات والذكاء الاصطناعي المحلي في السعودية: متى تحتاجه شركتك؟",
+    "labels": [
+      "الذكاء الاصطناعي المحلي",
+      "الذكاء الاصطناعي في السعودية",
+      "حماية البيانات الشخصية",
+      "سيادة البيانات"
+    ],
+    "words": 3086,
+    "htmlBytes": 32007
+  },
+  {
+    "id": "7457767496401940706",
+    "url": "https://brightai-live.blogspot.com/2026/12/ai-agents-security-saudi-companies.html",
+    "title": "أمن وكلاء الذكاء الاصطناعي AI Agents في الشركات السعودية: الصلاحيات أولاً",
+    "labels": [
+      "الأمن السيبراني",
+      "الذكاء الاصطناعي في السعودية",
+      "أمن الذكاء الاصطناعي",
+      "وكلاء الذكاء الاصطناعي"
+    ],
+    "words": 2763,
+    "htmlBytes": 29323
+  },
+  {
+    "id": "8207509877801101435",
+    "url": "https://brightai-live.blogspot.com/2026/12/sdaia-ai-ethics-principles-companies.html",
+    "title": "مبادئ سدايا لأخلاقيات الذكاء الاصطناعي: كيف تطبقها شركتك فعلياً؟",
+    "labels": [
+      "أخلاقيات الذكاء الاصطناعي",
+      "الذكاء الاصطناعي في السعودية",
+      "حوكمة الذكاء الاصطناعي",
+      "سدايا"
+    ],
+    "words": 2296,
+    "htmlBytes": 26708
+  },
+  {
+    "id": "8199743564075958506",
+    "url": "https://brightai-live.blogspot.com/2026/12/pdpl-ai-saudi-companies.html",
+    "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي في السعودية: وش يلزم شركتك؟",
+    "labels": [
+      "الذكاء الاصطناعي في السعودية",
+      "حماية البيانات الشخصية",
+      "سدايا",
+      "PDPL"
+    ],
+    "words": 2890,
+    "htmlBytes": 30408
+  },
+  {
+    "id": "4141875826193018549",
+    "url": "https://brightai-live.blogspot.com/2026/12/human-oversight-ai-saudi.html",
+    "title": "الرقابة البشرية على الذكاء الاصطناعي في السعودية: بوابة موافقات صح، مو زر تأكيد",
+    "labels": [
+      "الذكاء الاصطناعي في السعودية",
+      "الرقابة البشرية",
+      "حوكمة الذكاء الاصطناعي",
+      "وكلاء الذكاء الاصطناعي"
+    ],
+    "words": 2678,
+    "htmlBytes": 28778
+  },
+  {
+    "id": "7551697180244721682",
+    "url": "https://brightai-live.blogspot.com/2026/12/iso-42001-saudi-companies-guide.html",
+    "title": "ISO 42001 في السعودية: وش يطلب من شركتك فعلياً وكيف تبدأ؟",
+    "labels": [
+      "الذكاء الاصطناعي في السعودية",
+      "حوكمة الذكاء الاصطناعي",
+      "سدايا",
+      "ISO 42001"
+    ],
+    "words": 2937,
+    "htmlBytes": 30474
+  },
+  {
+    "id": "4641353263373743216",
+    "url": "https://brightai-live.blogspot.com/2026/12/shadow-ai-risks-saudi-companies.html",
+    "title": "Shadow AI في السعودية: وش مخاطره على الشركات وكيف تتعامل معه صح؟",
+    "labels": [
+      "الذكاء الاصطناعي في السعودية",
+      "حماية البيانات الشخصية",
+      "سدايا",
+      "Shadow AI"
+    ],
+    "words": 2947,
+    "htmlBytes": 31229
+  },
+  {
+    "id": "1563671220982608671",
+    "url": "https://brightai-live.blogspot.com/2026/12/prompt-injection-protection-enterprises.html",
+    "title": "حماية المؤسسات من Prompt Injection: لماذا لا تكفي فلاتر الكلمات المفتاحية؟",
+    "labels": [
+      "النماذج اللغوية",
+      "أمن الذكاء الاصطناعي",
+      "OWASP"
+    ],
+    "words": 2970,
+    "htmlBytes": 31509
+  },
+  {
+    "id": "3550496130447097635",
+    "url": "https://brightai-live.blogspot.com/2026/12/ai-governance-saudi-arabia.html",
+    "title": "حوكمة الذكاء الاصطناعي في السعودية: من المبادئ إلى ضوابط قابلة للتدقيق",
+    "labels": [
+      "السعودية",
+      "حوكمة الذكاء الاصطناعي",
+      "سدايا"
+    ],
+    "words": 2412,
+    "htmlBytes": 27828
+  },
+  {
+    "id": "161959577124235854",
+    "url": "https://brightai-live.blogspot.com/2026/12/aigas.html",
+    "title": "تجربة أدوات حوكمة وأمن الذكاء الاصطناعي في السعودية قبل الشراء | مختبر AIGAS",
+    "labels": [
+      "تجربة حوكمة الذكاء الاصطناعي",
+      "تجربة منتجات الذكاء الاصطناعي قبل الشرا",
+      "مختبر حوكمة الذكاء الاصطناعي"
+    ],
+    "words": 1056,
+    "htmlBytes": 12652
+  },
+  {
+    "id": "7006745035096446983",
+    "url": "https://brightai-live.blogspot.com/2026/12/blog-post.html",
+    "title": "حوكمة الذكاء الاصطناعي في السعودية: دليل المؤسسات للأمن والامتثال",
+    "labels": [
+      "أمن الذكاء الاصطناعي",
+      "حوكمة الذكاء الاصطناعي",
+      "سلامة الذكاء الاصطناعي"
+    ],
+    "words": 1510,
+    "htmlBytes": 18415
+  },
+  {
+    "id": "9059371787452073718",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_71.html",
+    "title": "نموذج مقترح لحوكمة تقنيات وتطبيقات الذكاء الاصطناعي في دول مجلس التعاون الخليجي",
+    "labels": [],
+    "words": 349,
+    "htmlBytes": 3839
+  },
+  {
+    "id": "521122537812826412",
+    "url": "https://brightai-live.blogspot.com/2025/01/2024_18.html",
+    "title": "الذكاء الاصطناعي في 2024: تقرير شامل ومفصل",
+    "labels": [],
+    "words": 590,
+    "htmlBytes": 5793
+  },
+  {
+    "id": "4792839999058547598",
+    "url": "https://brightai-live.blogspot.com/2025/01/2024.html",
+    "title": "الذكاء الاصطناعي التوليدي في دول مجلس التعاون الخليجي: تقرير عام 2024",
+    "labels": [],
+    "words": 655,
+    "htmlBytes": 6464
+  },
+  {
+    "id": "5291563590371575568",
+    "url": "https://brightai-live.blogspot.com/2025/01/6.html",
+    "title": "أبرز 6 دول عربية استثمارًا في الذكاء الاصطناعي والتكنولوجيا",
+    "labels": [],
+    "words": 609,
+    "htmlBytes": 6580
+  },
+  {
+    "id": "1976518922253130294",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_81.html",
+    "title": "توجهات خليجية نحو الذكاء الاصطناعي: استراتيجيات وتحديات",
+    "labels": [],
+    "words": 666,
+    "htmlBytes": 6282
+  },
+  {
+    "id": "1801243486421918491",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_26.html",
+    "title": "مستقبل الذكاء الاصطناعي: BrightAIi.com تقود الطريق",
+    "labels": [],
+    "words": 346,
+    "htmlBytes": 3888
+  },
+  {
+    "id": "4724403308005658185",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_26.html",
+    "title": "كيف تبدأ رحلتك في تعلم الذكاء الاصطناعي؟",
+    "labels": [],
+    "words": 455,
+    "htmlBytes": 5024
+  },
+  {
+    "id": "1445876240833417106",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_86.html",
+    "title": "تحديات تطبيق الذكاء الاصطناعي وكيفية التغلب عليها",
+    "labels": [],
+    "words": 467,
+    "htmlBytes": 5127
+  },
+  {
+    "id": "2782920058602324127",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_89.html",
+    "title": "كيف يساعد الذكاء الاصطناعي في تحسين تجربة العملاء؟",
+    "labels": [],
+    "words": 434,
+    "htmlBytes": 5011
+  },
+  {
+    "id": "7891951794903133053",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_25.html",
+    "title": "أحدث التقنيات في الذكاء الاصطناعي التي أبهرت العالم",
+    "labels": [],
+    "words": 509,
+    "htmlBytes": 5607
+  },
+  {
+    "id": "1857153333512875829",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_4.html",
+    "title": "BrightAIi.com: شريكك الموثوق للابتكار في الذكاء الاصطناعي",
+    "labels": [],
+    "words": 397,
+    "htmlBytes": 4492
+  },
+  {
+    "id": "3937163921763293214",
+    "url": "https://brightai-live.blogspot.com/2025/01/2025_18.html",
+    "title": "كيف يمكن للذكاء الاصطناعي تعزيز استراتيجيات التسويق في 2025؟",
+    "labels": [],
+    "words": 423,
+    "htmlBytes": 4955
+  },
+  {
+    "id": "6831366903274937131",
+    "url": "https://brightai-live.blogspot.com/2025/01/chatgpt-dall-e.html",
+    "title": "فهم النماذج التوليدية: كيف تعمل ChatGPT وDALL-E؟",
+    "labels": [],
+    "words": 526,
+    "htmlBytes": 5716
+  },
+  {
+    "id": "4441560118379090034",
+    "url": "https://brightai-live.blogspot.com/2025/01/2025.html",
+    "title": "كيف يُغيّر الذكاء الاصطناعي مستقبل الأعمال في 2025؟",
+    "labels": [],
+    "words": 561,
+    "htmlBytes": 6163
+  },
+  {
+    "id": "1370723017259990176",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_79.html",
+    "title": "الذكاء الاصطناعي في التمويل: تحولات جذرية وتحديات مستقبلية",
+    "labels": [],
+    "words": 417,
+    "htmlBytes": 4600
+  },
+  {
+    "id": "3853674413159719624",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_54.html",
+    "title": "الذكاء الاصطناعي في التمويل: مستقبل الخدمات المالية",
+    "labels": [],
+    "words": 390,
+    "htmlBytes": 4455
+  },
+  {
+    "id": "7243709011801124142",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_95.html",
+    "title": "الذكاء الاصطناعي في التمويل: تقنيات مبتكرة لتغيير قواعد اللعبة",
+    "labels": [],
+    "words": 419,
+    "htmlBytes": 4630
+  },
+  {
+    "id": "7184141993030509233",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_12.html",
+    "title": "دور الذكاء الاصطناعي في تحويل قطاع التمويل",
+    "labels": [],
+    "words": 679,
+    "htmlBytes": 6469
+  },
+  {
+    "id": "8626060059571633687",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_66.html",
+    "title": "الذكاء الاصطناعي في قطاع التمويل: كيف يعيد تشكيل الخدمات المالية؟",
+    "labels": [],
+    "words": 565,
+    "htmlBytes": 6479
+  },
+  {
+    "id": "1282179328898534721",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_76.html",
+    "title": "دور الذكاء الاصطناعي في قطاع الرعاية الصحية: كيف يعيد تشكيل مستقبل الطب؟ ",
+    "labels": [],
+    "words": 576,
+    "htmlBytes": 5907
+  },
+  {
+    "id": "8763901427624162253",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_27.html",
+    "title": "الذكاء الاصطناعي في قطاع التعليم: كيف يعيد تشكيل مستقبل التعلم؟",
+    "labels": [],
+    "words": 565,
+    "htmlBytes": 5879
+  },
+  {
+    "id": "4486967168153866284",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_82.html",
+    "title": "الذكاء الاصطناعي في قطاع الترفيه: كيف يعيد تشكيل صناعة الألعاب والسينما؟",
+    "labels": [],
+    "words": 557,
+    "htmlBytes": 5835
+  },
+  {
+    "id": "8493687669654830585",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_50.html",
+    "title": "دور الذكاء الاصطناعي في قطاع السياحة: كيف يعيد تشكيل تجربة السفر؟",
+    "labels": [],
+    "words": 565,
+    "htmlBytes": 5854
+  },
+  {
+    "id": "2856922146184959385",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_21.html",
+    "title": "الذكاء الاصطناعي في قطاع الزراعة: كيف يعيد تشكيل مستقبل الزراعة الذكية؟",
+    "labels": [],
+    "words": 578,
+    "htmlBytes": 5999
+  },
+  {
+    "id": "1285390595822192204",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_2.html",
+    "title": "\"الذكاء الاصطناعي في قطاع الطاقة: كيف يعيد تشكيل مستقبل الطاقة المستدامة؟",
+    "labels": [],
+    "words": 586,
+    "htmlBytes": 6005
+  },
+  {
+    "id": "6617696156114694273",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_6.html",
+    "title": "الذكاء الاصطناعي في قطاع التجزئة: كيف يعيد تشكيل تجربة التسوق؟",
+    "labels": [],
+    "words": 560,
+    "htmlBytes": 5820
+  },
+  {
+    "id": "5985810112333845026",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_53.html",
+    "title": "الذكاء الاصطناعي في قطاع النقل: كيف يعيد تشكيل مستقبل التنقل؟",
+    "labels": [],
+    "words": 547,
+    "htmlBytes": 5686
+  },
+  {
+    "id": "2754168977218495711",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_52.html",
+    "title": "الذكاء الاصطناعي في الصناعة: كيف يعيد تشكيل عمليات التصنيع؟",
+    "labels": [],
+    "words": 540,
+    "htmlBytes": 5751
+  },
+  {
+    "id": "9190397228190783819",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_44.html",
+    "title": "الذكاء الاصطناعي في التسويق الرقمي: كيف يعيد تشكيل استراتيجيات التسويق؟",
+    "labels": [],
+    "words": 556,
+    "htmlBytes": 5901
+  },
+  {
+    "id": "4005395838640065020",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_88.html",
+    "title": "الذكاء الاصطناعي في الرعاية الصحية: كيف يعيد تشكيل مستقبل الطب",
+    "labels": [],
+    "words": 568,
+    "htmlBytes": 5862
+  },
+  {
+    "id": "3707788870674711511",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_47.html",
+    "title": "الذكاء الاصطناعي في التعليم: كيف يعيد تشكيل مستقبل التعلم",
+    "labels": [],
+    "words": 554,
+    "htmlBytes": 5844
+  },
+  {
+    "id": "6072205537508256535",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_19.html",
+    "title": "الذكاء الاصطناعي في صناعة الترفيه: كيف يغير المشهد الإبداعي",
+    "labels": [],
+    "words": 531,
+    "htmlBytes": 5661
+  },
+  {
+    "id": "8542432641241370077",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_13.html",
+    "title": "الذكاء الاصطناعي في تحسين استدامة الأعمال والبيئة",
+    "labels": [],
+    "words": 580,
+    "htmlBytes": 6051
+  },
+  {
+    "id": "4279460273031907578",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post_18.html",
+    "title": "الذكاء الاصطناعي في تحسين تجربة المستخدم",
+    "labels": [],
+    "words": 659,
+    "htmlBytes": 6496
+  },
+  {
+    "id": "6322921291165232432",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_18.html",
+    "title": "ذكاء اصطناعي, BrightAIi.com, تقنية, تعلم الآلة, مستقبل الذكاء الاصطناعي",
+    "labels": [],
+    "words": 592,
+    "htmlBytes": 6051
+  },
+  {
+    "id": "8882339209507694803",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom.html",
+    "title": "أحدث تطورات الذكاء الاصطناعي وتأثيرها على المستقبل | BrightAIi.com",
+    "labels": [],
+    "words": 468,
+    "htmlBytes": 4914
+  },
+  {
+    "id": "1535063602638378619",
+    "url": "https://brightai-live.blogspot.com/2025/01/blog-post.html",
+    "title": "الذكاء الاصطناعي والتكنولوجيا – تحولات جذرية في عالمنا",
+    "labels": [],
+    "words": 292,
+    "htmlBytes": 4238
+  },
+  {
+    "id": "5424348810959780508",
+    "url": "https://brightai-live.blogspot.com/2025/01/ai-brightaiicom-nlp-nlp-siri-alexa.html",
+    "title": "## الذكاء الاصطناعي والتكنولوجيا",
+    "labels": [],
+    "words": 937,
+    "htmlBytes": 6672
+  },
+  {
+    "id": "5990951233501462589",
+    "url": "https://brightai-live.blogspot.com/2025/01/ai-deep-learning-generative-models-gans.html",
+    "title": "الذكاء الاصطناعي",
+    "labels": [],
+    "words": 1038,
+    "htmlBytes": 6952
+  },
+  {
+    "id": "3753527042336153680",
+    "url": "https://brightai-live.blogspot.com/2025/01/1-dall-e-2-midjourney-stable-diffusion.html",
+    "title": " الذكاء الاصطناعي والتكنولوجيا",
+    "labels": [],
+    "words": 944,
+    "htmlBytes": 6310
+  },
+  {
+    "id": "5275487939001999171",
+    "url": "https://brightai-live.blogspot.com/2025/01/deep-learning-generative-ai.html",
+    "title": "عصر النهضة الرقمي",
+    "labels": [],
+    "words": 846,
+    "htmlBytes": 5754
+  },
+  {
+    "id": "2407448792203136398",
+    "url": "https://brightai-live.blogspot.com/2025/01/ai-1-gpt-4-dall-e-2-midjourney-2-3.html",
+    "title": ": الذكاء الاصطناعي والتكنولوجيا: تحولات مستمرة في عالمنا الرقمي",
+    "labels": [],
+    "words": 1070,
+    "htmlBytes": 7271
+  },
+  {
+    "id": "5875462928927870643",
+    "url": "https://brightai-live.blogspot.com/2025/01/gpt-4-brightaiicom-brightaiicom.html",
+    "title": " الذكاء الاصطناعي والتكنولوجيا – تحولات متسارعة في عالم متغير",
+    "labels": [],
+    "words": 950,
+    "htmlBytes": 7626
+  },
+  {
+    "id": "6690616274307228940",
+    "url": "https://brightai-live.blogspot.com/2025/01/llms-generative-ai-brightaiicom.html",
+    "title": "## رحلة استكشافية في عالم الذكاء الاصطناعي والتكنولوجيا",
+    "labels": [],
+    "words": 880,
+    "htmlBytes": 5872
+  },
+  {
+    "id": "4935572721283206078",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom-nlp-siri-alexa-brightaiicom.html",
+    "title": "## صعود العقل الاصطناعي",
+    "labels": [],
+    "words": 946,
+    "htmlBytes": 6325
+  },
+  {
+    "id": "9154486482771547960",
+    "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom-llms-gpt-4-bard.html",
+    "title": "",
+    "labels": [],
+    "words": 1015,
+    "htmlBytes": 6989
+  },
+  {
+    "id": "4713584259791770599",
+    "url": "https://brightai-live.blogspot.com/2025/01/1-gpt-4-brightaiicom-2-brightaiicom-3.html",
+    "title": "آخر التطورات في مجال الذكاء الاصطناعي والتكنولوجي",
+    "labels": [],
+    "words": 876,
+    "htmlBytes": 5943
+  }
+]

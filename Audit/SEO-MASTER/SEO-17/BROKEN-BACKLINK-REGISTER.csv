@@ -1,0 +1,4 @@
+id,sourcePost,target,issue,status,action,evidence,source
+"BR-01","161959577124235854","https://brightai.live/demo/governance/","target resolves to private /app/lab (302 sign-in, noindex)","TARGET_BROKEN_FOR_PUBLIC","REPLACE_LEGACY_TARGET → /governance-lab/","BLOGGER-BACKLINK-INVENTORY.csv, _dest-live.json",""
+"BR-02","7006745035096446983","https://brightai.live/demo/governance/","same","TARGET_BROKEN_FOR_PUBLIC","REPLACE_LEGACY_TARGET → /governance-lab/","same",""
+"BR-03","","brightaii.com (341 references)","legacy domain DNS does not resolve","TARGET_DEAD","OWNER_REVIEW — remove dead-domain links / replace with current brand","BLOGGER-LEGACY-BRAND-REGISTER.csv","46 legacy posts"

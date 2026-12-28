@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "entity": "BRIGHT AI / مؤسسة مُشرقة",
+  "checks": [
+    {
+      "surface": "Blogger post author",
+      "value": "BRIGHT AI (60/60)",
+      "status": "CONSISTENT"
+    },
+    {
+      "surface": "Blogger blog title",
+      "value": "BRIGHT AI | حوكمة وأمن الذكاء الاصطناعي في السعودية",
+      "status": "CONSISTENT"
+    },
+    {
+      "surface": "Modern posts footer",
+      "value": "BRIGHT AI — مؤسسة مُشرقة",
+      "status": "CONSISTENT (13/13)"
+    },
+    {
+      "surface": "Legacy posts",
+      "value": "BrightAIi.com branding (46 posts)",
+      "status": "INCONSISTENT_LEGACY — owner decision"
+    },
+    {
+      "surface": "GitHub repo README",
+      "value": "BRIGHT AI title; personal emails present",
+      "status": "RISK_PII (finding; no change made)"
+    }
+  ]
+}

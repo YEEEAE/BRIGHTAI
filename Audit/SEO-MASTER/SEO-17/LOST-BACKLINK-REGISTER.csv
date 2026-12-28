@@ -1,0 +1,2 @@
+id,metric,value,lostReferringDomains,evidence,recoveryFeasibility,action
+"LB-01","Moz lostPages (last 12 months)","50","9","THIRD_PARTY_PROVIDER_REPORTED (Moz via OpenSEO, cached)","UNKNOWN — no per-link detail (blocked by credits)","NOT RUN — requires provider access"

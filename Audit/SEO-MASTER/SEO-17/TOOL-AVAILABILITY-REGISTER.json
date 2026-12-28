@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "note": "Every tool below was probed in this session; states reflect the live result only.",
+  "tools": [
+    {
+      "tool": "Blogger MCP",
+      "state": "VERIFIED",
+      "detail": "get_blog_info/list_posts/get_post succeeded; 60 posts read; no write performed",
+      "evidence": "BLOGGER-MCP-VERIFICATION.json"
+    },
+    {
+      "tool": "Google Search Console MCP",
+      "state": "VERIFIED",
+      "detail": "3 properties, search analytics + inspect_url + sitemaps + cross_site_links succeeded; brand_mentions blocked (BRAVE_API_KEY)",
+      "evidence": "_gsc-*.json"
+    },
+    {
+      "tool": "OpenSEO MCP",
+      "state": "PARTIAL",
+      "detail": "get_backlinks_overview returned cached Moz data; per-link profile and domain overview blocked by credits (13 of 45+ required)",
+      "evidence": "_openseo-backlinks-overview.json"
+    },
+    {
+      "tool": "Firecrawl MCP",
+      "state": "VERIFIED",
+      "detail": "search/scrape worked; web.archive.org offline; threads.com unsupported",
+      "evidence": "_brand-mention-probe.json"
+    },
+    {
+      "tool": "PostHog MCP",
+      "state": "PARTIAL",
+      "detail": "project-get verified project 720936; no analytics query run in SEO-17",
+      "evidence": "MCP-CAPABILITY-MATRIX.json"
+    },
+    {
+      "tool": "Playwright + installed Chrome",
+      "state": "VERIFIED",
+      "detail": "LB-01/LB-02 e2e and about/trust visual capture passed",
+      "evidence": "evidence/lb0*.log, VISUAL-ABOUT-TRUST/"
+    },
+    {
+      "tool": "PostgreSQL 18 isolated",
+      "state": "VERIFIED",
+      "detail": "local disposable PG 18.6 cluster on 127.0.0.1:5455; 4 fixture DBs created",
+      "evidence": "evidence/lb0*.log"
+    },
+    {
+      "tool": "Ahrefs",
+      "state": "NOT_RUN",
+      "detail": "not connected"
+    },
+    {
+      "tool": "Semrush",
+      "state": "NOT_RUN",
+      "detail": "not connected"
+    },
+    {
+      "tool": "HYPD AI GEO",
+      "state": "NOT_RUN",
+      "detail": "not connected"
+    },
+    {
+      "tool": "Bing Webmaster Tools",
+      "state": "NOT_RUN",
+      "detail": "not connected"
+    },
+    {
+      "tool": "ChatSEO",
+      "state": "NOT_RUN",
+      "detail": "not connected"
+    },
+    {
+      "tool": "Wayback Machine",
+      "state": "BLOCKED",
+      "detail": "Internet Archive returned Temporarily Offline"
+    },
+    {
+      "tool": "Common Crawl",
+      "state": "NOT_RUN",
+      "detail": "no access tool in environment"
+    }
+  ]
+}

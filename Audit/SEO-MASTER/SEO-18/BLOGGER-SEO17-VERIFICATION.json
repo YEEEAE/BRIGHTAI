@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "method": "re-read of SEO-17 backup/registers; no live Blogger call this session",
+  "blogId": "2729694145689950763",
+  "url": "https://brightai-live.blogspot.com/",
+  "postsTotal": 60,
+  "postsModern2026_12": 13,
+  "postsLegacy2025_01": 47,
+  "drafts": 0,
+  "articleBodyLinks": 40,
+  "sourcePostsWithLinks": 13,
+  "uniqueDestinations": 24,
+  "rel": "none on all 40",
+  "brokenTargetLinks": {
+    "count": 3,
+    "target": "/demo/governance/",
+    "issue": "private /app/lab sign-in"
+  },
+  "legacyDeadDomainRefs": {
+    "count": 341,
+    "domain": "brightaii.com",
+    "posts": 46
+  },
+  "gscBlogspot": "0 clicks / 0 impressions; sitemap 60 submitted / 0 indexed (SEO-17)",
+  "writeExecutedInSEO17": false,
+  "writeAuthorized": false,
+  "ownerApprovalStatus": "PENDING",
+  "changeset": "BLOGGER-ARTICLE-PATCHES (2 posts, 3 links)",
+  "independence": "OWNED MEDIA — not independent authority",
+  "contributionOfBlogger": [
+    "reach a new Arabic audience",
+    "referral traffic to brightai.live",
+    "standalone educational content",
+    "user journey support (docs/resources)",
+    "resource discovery"
+  ],
+  "limitations": "live Blogger API not called; counts come from the SEO-17 backup verified with SHA-256."
+}

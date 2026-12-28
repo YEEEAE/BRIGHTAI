@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "TARGETS_ONLY — nothing achieved",
+  "targets": {
+    "outreach_approved": 15,
+    "outreach_sent": 15,
+    "replies": 5,
+    "placements": 3,
+    "verified_earned_links": 3,
+    "independent_referring_domains": 3,
+    "directory_listings": 6,
+    "guest_articles_submitted": 3,
+    "unlinked_mentions_reclaimed": 1,
+    "owned_links_fixed": 3
+  },
+  "actuals": {
+    "outreach_approved": 0,
+    "outreach_sent": 0,
+    "replies": 0,
+    "placements": 0,
+    "verified_earned_links": 0,
+    "independent_referring_domains": 0,
+    "directory_listings": 0,
+    "guest_articles_submitted": 0,
+    "unlinked_mentions_reclaimed": 0,
+    "owned_links_fixed": 0
+  },
+  "note": "Targets are goals; actuals are zero because nothing was sent, submitted, published or earned in SEO-18."
+}

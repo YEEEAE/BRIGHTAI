@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 3,
+  "phase": "SEO-18",
+  "mode": "current",
+  "manifestSha256": "8abaf26cb960bf86481659bdd5057c45a9d2813126ec204418747ed4ca5be9fd",
+  "generatedAt": "2026-12-28T01:33:58.551Z",
+  "testedHead": "4272095184d67e126c8197bfc554fc6dffa0d705",
+  "sourceDigests": {
+    "scripts/seo18-deliverables.mjs": "24dcd049f2ade57e03ca73799382e0ec7fca556be871f851105d56f8a4bb0723",
+    "scripts/seo18-audit.mjs": "6dc57e73109813c268c6310594dcb45a5c830af827ea74a1f0f21d8c2c6943d9",
+    "scripts/seo18-acceptance.mjs": "8e6993a584b95e2b10dc31362342e7bcc773bfeb7d000f36a6dfb7b4977c350e",
+    "scripts/seo18-report.mjs": "a6f80209180bf0c580802a9ea5f11b304170aa55d1fae1dcb851f2781efd93d2",
+    "scripts/seo-evidence-index.mjs": "9f4cfc0980291aeaa5546800b703a05c8d1e563fd0b156e6187e881c108e2c98",
+    "Audit/SEO-MASTER/SEO-17/SEO-17-ACCEPTANCE.json": "ae99b3621ee64626378d95bbd3272eae39b1ca219fe56aa2c28e9f08640bec84",
+    "Audit/SEO-MASTER/SEO-17/MASTER-BACKLINK-INVENTORY.csv": "55a137a6410f643442423d8124567419ae048748334977c61ce1453f19f3930f",
+    "Audit/SEO-MASTER/SEO-17/EXTERNAL-AUTHORITY-BASELINE.json": "0a91fb2fdd8672e58fb27764ff704edc98d38be0030c6b0c92559273db69684b"
+  },
+  "counts": {
+    "deliverables": 78,
+    "evidenceFiles": 1
+  },
+  "testSummary": {
+    "phase": "SEO-18",
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "notExecuted": 3,
+    "note": "artifact-only phase; no app source/config changed"
+  },
+  "deliverables": [
+    {
+      "file": "90-DAY-AUTHORITY-ROADMAP.md",
+      "bytes": 1314,
+      "sha256": "ef2f96ea7e1a2eccd8c7040952acc1ea3f606ab206f5c5a70fa3009dd9af5665"
+    },
+    {
+      "file": "ACQUIRED-LINKS-REGISTER.csv",
+      "bytes": 200,
+      "sha256": "b322b4a10f6149807befc560f43b6c055e8c9c0bce6201472984fd52dc648c3c"
+    },
+    {
+      "file": "ACQUISITION-KPI-TARGETS.json",
+      "bytes": 841,
+      "sha256": "eebdb8d59de4ca4e890f60492d74489faeef46b689cd3747b576f4a76edb0dfe"
+    },
+    {
+      "file": "AI-CITATION-OPPORTUNITIES.csv",
+      "bytes": 1832,
+      "sha256": "440f09f420a14d96ee48ce83cd80678ae05c5dba550044e9215a8176f756f00a"
+    },
+    {
+      "file": "AI-SOURCE-GAP-ANALYSIS.md",
+      "bytes": 1336,
+      "sha256": "89bfa49f3e4f40c1e706b1760c06854f549da77b2ceebc434acccd19e342d1aa"
+    },
+    {
+      "file": "ANCHOR-TEXT-ANALYSIS.csv",
+      "bytes": 515,
+      "sha256": "9397904b9eef1de165086466edff1dbea491ac9f4e62d57fd96cc14303b7e913"
+    },
+    {
+      "file": "AUTHORITY-KPI-DASHBOARD.md",
+      "bytes": 1177,
+      "sha256": "f45eab156e5e495f0815fc6eb5f81316c0cce96f485759584231aee8fbf1264a"
+    },
+    {
+      "file": "AUTHORITY-OWNERSHIP-MATRIX.csv",
+      "bytes": 429,
+      "sha256": "13258d2fab712c30bfba02ab66b4297084c718add1559523c199c9ef6183672b"
+    },
+    {
+      "file": "AUTHORITY-OWNERSHIP-MATRIX.json",
+      "bytes": 995,
+      "sha256": "bebd131747117deb6bd06dc975032ed340fe3edc5d23110efceda661bb50788b"
+    },
+    {
+      "file": "BACKLINK-SOURCE-COVERAGE.md",
+      "bytes": 1471,
+      "sha256": "519143237880f92782892f65f6da22144da41b3f73912abaf1da2658fb9a3a18"
+    },
+    {
+      "file": "BACKLINK-VERIFICATION-PROTOCOL.md",
+      "bytes": 1010,
+      "sha256": "6833692fade8425f7992aa589189e53cb5a6e75a50a5f492d56e2559d45ad226"
+    },
+    {
+      "file": "BLOGGER-CONTENT-OPPORTUNITIES.md",
+      "bytes": 1267,
+      "sha256": "94996544356f58509b4490f20ff76d262b892aec56495fa4e2714ac62d53e532"
+    },
+    {
+      "file": "BLOGGER-SEO17-VERIFICATION.json",
+      "bytes": 1272,
+      "sha256": "3e7b52ceb2ee12d70027f62d2ced49b5f94cb468902684641627eb6bfc1dd2a4"
+    },
+    {
+      "file": "BLOGGER-SUPPORTING-STRATEGY.md",
+      "bytes": 1323,
+      "sha256": "1d576b25acc62269755054ec49b5ffb26e2438ca706fffe55a3f7d9d1787c3b5"
+    },
+    {
+      "file": "BRAND-MENTION-INVENTORY.csv",
+      "bytes": 1358,
+      "sha256": "279688c1e459e49b7d1f1860488597bd911d7d42720aee4b15eed6f07f78649c"
+    },
+    {
+      "file": "BROKEN-EXTERNAL-LINKS.csv",
+      "bytes": 657,
+      "sha256": "0f15f7fa8b9753f56778c9308a54fe2f4a59b55032d1934f749925f1178dbf7e"
+    },
+    {
+      "file": "CAMPAIGN-TRACKING-PLAN.md",
+      "bytes": 817,
+      "sha256": "44c3c77f144d8b3f9bf743dddb0b6cbfbc6dd15e021e29f6b25f92d8a29b5ef8"
+    },
+    {
+      "file": "COMMUNITY-CONTENT-DRAFTS.md",
+      "bytes": 1130,
+      "sha256": "77d69715d9657fab5f962ff8027133962e50f147497f3f7ff2b98852d62da41b"
+    },
+    {
+      "file": "COMMUNITY-OPPORTUNITIES.csv",
+      "bytes": 1494,
+      "sha256": "98ca1a921e6627ca8f239dc392c598f226a2a63c4dce508bb37cf22063429308"
+    },
+    {
+      "file": "COMPETITOR-BACKLINK-GAP.csv",
+      "bytes": 328,
+      "sha256": "e97945862191208080290feabfcf8bd453562a2adfd1b7eae4f6549794c53889"
+    },
+    {
+      "file": "COMPETITOR-CLASSIFICATION.md",
+      "bytes": 1360,
+      "sha256": "aa0ecd745150374387a815edcc3a49df4fc0e5e94a124e5567ca9d5d30a24a29"
+    },
+    {
+      "file": "COMPETITOR-DISCOVERY.csv",
+      "bytes": 7343,
+      "sha256": "a38b98d377baffc435de3e40a68f41830a613e345326cf7575636543b80aaa57"
+    },
+    {
+      "file": "COMPETITOR-LINK-STRATEGY.md",
+      "bytes": 2161,
+      "sha256": "f017ab59a3e5cbe5fac6c3383a9b0e638887c7aa7cc264dd531777bd6c0afacd"
+    },
+    {
+      "file": "DATA-QUALITY-VALIDATION.json",
+      "bytes": 1855,
+      "sha256": "1f5687e9f88dfddad831a8c79eec10e90b837e4cb96a1f9aad0af196afa88e00"
+    },
+    {
+      "file": "DEEP-LINK-TARGET-MATRIX.csv",
+      "bytes": 16529,
+      "sha256": "d04e414c97651c60c095dde18a02f3b9fbb4cf5ab4244bf79dc210555abfe86a"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-01.md",
+      "bytes": 3339,
+      "sha256": "0a58f30fd02a970cfc8b6b20ef8f52334ea767e85e2c14a4d200e6871f965ae1"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-02.md",
+      "bytes": 3501,
+      "sha256": "b45c9670849ba577eb67c9f58d4fc8c0540ebfbc1a7d107171c536ee8cebaea5"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-03.md",
+      "bytes": 3191,
+      "sha256": "624d22cf0f86c75866af91096f79cf7e2a5ff7adba0686eea164ed881cb65163"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-04.md",
+      "bytes": 3312,
+      "sha256": "0ffe75f00a2a236ef72c6883bf668ceee46a9f0b88c388e3685c3f00f3d6df11"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-05.md",
+      "bytes": 3366,
+      "sha256": "0110b9ec9ed110c9c93a1110a7f6855a2562b711f080ec10d0099ca476f7574b"
+    },
+    {
+      "file": "DIGITAL-PR/CAMPAIGN-MATRIX.csv",
+      "bytes": 3322,
+      "sha256": "380c7f76242e92a11445f823081820a41d145a3cab30b703a92e2551c661b910"
+    },
+    {
+      "file": "DIRECTORY-OPPORTUNITIES.csv",
+      "bytes": 5573,
+      "sha256": "29945382701b928bd231d01e06048a6a50cea427b940bd984b47b1673dc1e9b2"
+    },
+    {
+      "file": "DIRECTORY-SUBMISSION-PACK.md",
+      "bytes": 1045,
+      "sha256": "882d5c2900fdfb74efded165e18456ad13b14f88fab85edcecdea28e5b026d38"
+    },
+    {
+      "file": "EXISTING-LINKABLE-ASSETS.csv",
+      "bytes": 1886,
+      "sha256": "3173430efbe36e300eeb89aae405861b8b74b7d73c33166eb1d0ae83e0186bb6"
+    },
+    {
+      "file": "EXTERNAL-AEO-GEO-BASELINE.json",
+      "bytes": 868,
+      "sha256": "dcf30f2e77ec7832b32190a191dfc9786169866d4c4c1d39bda03d9beef4efe7"
+    },
+    {
+      "file": "EXTERNAL-AUTHORITY-BASELINE.json",
+      "bytes": 3958,
+      "sha256": "af2ffac19a3517e30f6a4c5661c81b390b391a5c19c0a40066eab33a7e14815f"
+    },
+    {
+      "file": "EXTERNAL-CLAIMS-REGISTER.csv",
+      "bytes": 1053,
+      "sha256": "e2404cdefb9ce9ffd4ff425e0c9cf56e40df1efa20b3ad3f2c5412f315d3ecbf"
+    },
+    {
+      "file": "EXTERNAL-LINK-DESTINATION-MAP.md",
+      "bytes": 1106,
+      "sha256": "23fb9e8714b56a935f19f24e6453989fdd3cdddbfa79fec66016e13f3ddc8cfb"
+    },
+    {
+      "file": "GUEST-ARTICLE-BRIEFS.md",
+      "bytes": 1987,
+      "sha256": "6f00ae8d2e3305bfe4f0a681d84c3fc2e2b6f2f6eca2a70a3fa2917696238274"
+    },
+    {
+      "file": "GUEST-CONTRIBUTION-PLAN.md",
+      "bytes": 1201,
+      "sha256": "aa8fa99253455da28a14964ec7298c3abb5f7ad11038b1f93a5ae4107470d1b4"
+    },
+    {
+      "file": "LINK-RETENTION-TRACKER.csv",
+      "bytes": 210,
+      "sha256": "e1d2abb4ce00f40895053a2f11f6eca1f4e1070eced6bdbc8f3ba4b660440bd8"
+    },
+    {
+      "file": "LINKABLE-ASSET-GAPS.md",
+      "bytes": 921,
+      "sha256": "ea3d53b9e1a73b837ea520d3e9f8666117b4c6796f84efdb4f3c6dd4f9af01df"
+    },
+    {
+      "file": "LOST-BACKLINKS.csv",
+      "bytes": 321,
+      "sha256": "89bb359024f35575a09b107f82789a0c1e8eecd905f5745656e537bda69ea116"
+    },
+    {
+      "file": "MASTER-BACKLINK-INVENTORY.csv",
+      "bytes": 20486,
+      "sha256": "7fc34a81162aa3d9f1c58e6af1f8b85e308218491fe6673b7da79a20d12aa761"
+    },
+    {
+      "file": "MCP-CAPABILITY-MATRIX.json",
+      "bytes": 4758,
+      "sha256": "4be67b7022a1840ae96934161f3958b7ee4c70a421a10ff7470d2f8b217d3ffc"
+    },
+    {
+      "file": "MENTION-RECLAMATION-DRAFTS.md",
+      "bytes": 1325,
+      "sha256": "5554a162c7c62c5f582e9fe40b874abe966a91057c48aa8b576302101053a785"
+    },
+    {
+      "file": "MUTATION-AUDIT.json",
+      "bytes": 763,
+      "sha256": "b3023aab9d23c38b2b748f12fdda81f369d7f51e789eddfb2b4e140b9149337c"
+    },
+    {
+      "file": "NATURAL-ANCHOR-GUIDELINES.md",
+      "bytes": 961,
+      "sha256": "c37d0c6e1ae991fde2506e3bf2b6effe383e7af9c6c11da407d55a2d39e496ae"
+    },
+    {
+      "file": "OUTREACH/FOLLOW-UP-DRAFTS.md",
+      "bytes": 6238,
+      "sha256": "5436a899ba62791a3b0aa0f628adf525654a5de68d419d1dd5105a3cbb991f1b"
+    },
+    {
+      "file": "OUTREACH/OUTREACH-REGISTER.csv",
+      "bytes": 6671,
+      "sha256": "5e1c1b0f466515a47429726dc45a3610219809ad63f2dd3f0d21a1311fca6ab9"
+    },
+    {
+      "file": "OUTREACH/OWNER-APPROVAL-QUEUE.md",
+      "bytes": 1340,
+      "sha256": "a9dd607ec3bb0c524ef61e3bd75d17d23656e57ecf93cf33211feb0c44059965"
+    },
+    {
+      "file": "OUTREACH/PERSONALIZED-AR.md",
+      "bytes": 16798,
+      "sha256": "a116e141aba1c827c6e2da84c41aee8c128906a367126a1e8ea6a07aac1286ca"
+    },
+    {
+      "file": "OUTREACH/PERSONALIZED-EN.md",
+      "bytes": 4870,
+      "sha256": "b44f0c7bf116649c7809bbce5dab4a729827c6448eafe9091ba3af03cf9eba35"
+    },
+    {
+      "file": "PROSPECT-REJECTION-REASONS.md",
+      "bytes": 919,
+      "sha256": "7ae208b93af7cd087879b2a436c617c422290a0d72cf58e440e26bec11f3bd25"
+    },
+    {
+      "file": "PROSPECT-SCORING.csv",
+      "bytes": 45320,
+      "sha256": "10c27ed9a2087a3df8673471ba901f2df3d6a77904049b18a7e0243ade279f4b"
+    },
+    {
+      "file": "PROSPECT-VERIFICATION-LOG.json",
+      "bytes": 19969,
+      "sha256": "9d8bfc1f4c8303e78121c3475136742cc0756a7c82f6b1d0cf0f7f783fd2a3d1"
+    },
+    {
+      "file": "RAW-PROSPECT-INVENTORY.csv",
+      "bytes": 15118,
+      "sha256": "788a67f5dc4e785d51987e7d706f52cda2a6573c12934e2836bd40c0315a7d88"
+    },
+    {
+      "file": "RECLAMATION-ACTION-PLAN.md",
+      "bytes": 931,
+      "sha256": "47bbfd8d0516718ec8b08c6c517cfc92810d8006ef0d3f15baadd82af0bd05a7"
+    },
+    {
+      "file": "REFERRAL-BASELINE.json",
+      "bytes": 1248,
+      "sha256": "ef34b8fdb81179cfe6d00fd0beef7471018a8dfd1a80725f5047df033c683ce8"
+    },
+    {
+      "file": "REGRESSION-TEST-RESULTS.json",
+      "bytes": 1456,
+      "sha256": "a6b69d8cf11ebeee8b796efdf9d05d8dc67d41a6935630f1ca40e4c0f84eb327"
+    },
+    {
+      "file": "REJECTED-PROSPECTS.csv",
+      "bytes": 4683,
+      "sha256": "602fe9008e2bdb23a7ba65ed8ddf33f3a1b85012f90a090a0818cb71e3a0807f"
+    },
+    {
+      "file": "SAUDI-ARABIC-PROSPECTS.csv",
+      "bytes": 13710,
+      "sha256": "7d5ec4113694fd04032d40be553ef8ec8b1a891e083067c1418bc8a37c618de1"
+    },
+    {
+      "file": "SEARCH-QUERY-LOG.json",
+      "bytes": 1046,
+      "sha256": "9bd2a6be6ca6a43a5f5a37eea6c2b598b932dade7ec916743449ad8ea771a83a"
+    },
+    {
+      "file": "SEO-17-CARRYOVER-REGISTER.csv",
+      "bytes": 3526,
+      "sha256": "54ae044e17c8db8f9c1a67e0e2ab8c85e18f4a52421f7ce90b29a585e46b219c"
+    },
+    {
+      "file": "SEO-17-INDEPENDENT-REVIEW.md",
+      "bytes": 2223,
+      "sha256": "aa7f2f14e1c12603ee138099387213803abe8d6c400fb8d9dd0445dff4de7571"
+    },
+    {
+      "file": "SEO-18-ACCEPTANCE.json",
+      "bytes": 22300,
+      "sha256": "cea26acf6fd5363afbc7101126e5ca9114b9dfcc5a21039cf2218704d8c9caf4"
+    },
+    {
+      "file": "SEO-18-EXECUTIVE-SUMMARY.md",
+      "bytes": 1448,
+      "sha256": "c9532c2639b3c3117a4d75e02336b630a5c41021bc4416835fef309cff66cbd2"
+    },
+    {
+      "file": "SEO-18-MASTER-REPORT.md",
+      "bytes": 4329,
+      "sha256": "0ced5c965b4bbe2bb2edcf33077c79766089aab22a87b74e80ba7146dc38ed2e"
+    },
+    {
+      "file": "SEO-18-OWNER-ACTION-REQUEST.md",
+      "bytes": 1808,
+      "sha256": "ef8a4e48aa1e76c7f96d03ccf20c1b4c7570a8314d657db4aa5ecb59dbb66e65"
+    },
+    {
+      "file": "SEO-18-RISK-REGISTER.csv",
+      "bytes": 1342,
+      "sha256": "7ce5f1e8f8057b9b8515621c480ea589a7b990441bcfe93cd40be039e0ef1602"
+    },
+    {
+      "file": "SEO-19-ASSET-PRIORITIES.json",
+      "bytes": 1214,
+      "sha256": "0ab4ba28005e5053723358fd462d2fb1a936a3776d0ba0a223485fa8aa3cf9fa"
+    },
+    {
+      "file": "SEO-19-EXECUTION-HANDOFF.md",
+      "bytes": 1562,
+      "sha256": "d60c465a11989597e80fc489aec7ffd379fb097e7e0f8217c4a1f66c45a06891"
+    },
+    {
+      "file": "SHARED-REFERRING-DOMAINS.csv",
+      "bytes": 218,
+      "sha256": "bd6ba93c97ff58079846090d83d22b3c0ce2395882f9ec3b4fd6e36024656327"
+    },
+    {
+      "file": "TARGET-PAGE-READINESS.json",
+      "bytes": 521,
+      "sha256": "ec4f33b922fcde94d44e37eb4cf98fafecbb2da48edcab8fa871585874372bce"
+    },
+    {
+      "file": "TOP-15-OUTREACH-OPPORTUNITIES.md",
+      "bytes": 6815,
+      "sha256": "45c5a862f6ab3fe8d13a2877453ed9219ca00795eb65cbfbc4887f64e660e8dd"
+    },
+    {
+      "file": "UNLINKED-MENTIONS.csv",
+      "bytes": 340,
+      "sha256": "1a5afddfb371e902f87020e4beda1bdad27cb42956a546a4644af0737cfb7161"
+    },
+    {
+      "file": "VERIFIED-PROSPECTS.csv",
+      "bytes": 48513,
+      "sha256": "845666cac85e96f461317b657bd5ac050005f4a5afe8729b6b40122bc85821dd"
+    },
+    {
+      "file": "WEEKLY-EXECUTION-TRACKER.csv",
+      "bytes": 2737,
+      "sha256": "cae96aa43f8ff6a27fada58697e6e998d6f102e8ee4c1cc2eb3e4d7911e24d42"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "evidence/raw/search-results.json",
+      "bytes": 14798,
+      "sha256": "1e53659adb6f300c9a5f3ac9ac2d0d8520c86b98eea15465b1e2fa26f26d5d33"
+    }
+  ]
+}

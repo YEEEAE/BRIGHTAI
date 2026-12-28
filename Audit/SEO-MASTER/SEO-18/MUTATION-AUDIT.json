@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "generatedArtifacts": 71,
+  "mutatedProtectedFiles": 0,
+  "protectedUntouched": [
+    "SEO-17 outputs (read-only)",
+    "SEO-16 and earlier phases",
+    "src/**",
+    "redirects.json",
+    "dist/**"
+  ],
+  "newFilesOutsideAudit": [
+    "scripts/seo18-deliverables.mjs",
+    "scripts/seo18-audit.mjs",
+    "scripts/seo18-acceptance.mjs",
+    "scripts/seo-evidence-manifests/SEO-18.json"
+  ],
+  "externalWrites": {
+    "blogger": "NONE",
+    "email": "NONE",
+    "forms": "NONE",
+    "social": "NONE",
+    "analytics": "NONE",
+    "cloudflare": "NONE",
+    "render": "NONE",
+    "neon": "NONE",
+    "dns": "NONE"
+  },
+  "conclusion": "NON_DESTRUCTIVE — only local artifacts created; nothing sent or published."
+}

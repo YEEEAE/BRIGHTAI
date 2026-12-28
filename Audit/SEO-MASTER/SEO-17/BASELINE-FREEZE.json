@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "head": "4272095184d67e126c8197bfc554fc6dffa0d705",
+  "publicUrlInventory": {
+    "routes": 84
+  },
+  "sitemap": {
+    "routes": 84
+  },
+  "canonicalRegistry": "seo:verify 84/84 PASS",
+  "redirectRegistry": {
+    "redirects": 511,
+    "gone": 7
+  },
+  "keywordOwnership": {
+    "protectedKeywords": 29
+  },
+  "protectedContent": [
+    "/knowledge/protect-company-data-chatgpt/"
+  ],
+  "productAuthority": [
+    "firewall",
+    "risk-engine",
+    "human-gate",
+    "ledger",
+    "secure-chat",
+    "kernel(shared)"
+  ],
+  "searchConsoleBaseline": {
+    "main28d": null,
+    "blogspot28d": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": 0,
+      "clicksChangePct": null,
+      "impressionsChangePct": null,
+      "positionChange": null,
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": null,
+        "position": null
+      }
+    }
+  },
+  "externalAuthorityBaseline": "moz cached (2026-09-25): RD 23 / pages 29 / DA 1 / PA 22 / nofollow 29 / lost 50",
+  "bloggerContentBaseline": {
+    "posts": 60,
+    "modern": 13,
+    "legacy": 47,
+    "uniqueDestinations": 24,
+    "articleBodyLinks": 40
+  },
+  "gitStatus": {
+    "workingTree": [
+      "opencode.json (pre-existing M)",
+      "Audit/SEO-MASTER/SEO-17/ (new)",
+      "scripts/seo17-deliverables.mjs (new)",
+      "scripts/seo-evidence-manifests/SEO-17.json (new)"
+    ]
+  }
+}

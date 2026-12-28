@@ -1,0 +1,11 @@
+asset_id,url,name,originality,practical_utility,citation_potential,editorial_value,accuracy,freshness,accessibility,commercial_relevance,outreach_readiness,note,verified_at
+"LA-01","https://brightai.live/knowledge/protect-company-data-chatgpt/","Guide: protect company data in ChatGPT","5","5","5","5","5","4","5","4","HIGH","protected keyword; 1 Blogger link","2026-12-28"
+"LA-02","https://brightai.live/resources/ai-risk-register/","AI risk register resource","5","5","5","4","5","4","5","4","HIGH","template/resource — high citation potential","2026-12-28"
+"LA-03","https://brightai.live/resources/responsibility-evidence-matrix/","Responsibility evidence matrix","5","5","5","4","4","4","5","4","HIGH","governance artifact","2026-12-28"
+"LA-04","https://brightai.live/governance-lab/","Governance Lab (interactive)","5","5","4","4","4","5","5","4","HIGH","evaluation lab — destination once /demo/governance fixed","2026-12-28"
+"LA-05","https://brightai.live/knowledge/prompt-injection/","Prompt injection guide","4","5","5","5","5","4","4","4","HIGH","security reference","2026-12-28"
+"LA-06","https://brightai.live/knowledge/ai-governance-saudi/","AI governance in Saudi (hub)","4","5","5","5","4","4","5","4","HIGH","topical hub","2026-12-28"
+"LA-07","https://brightai.live/knowledge/ai-risk-assessment/","AI risk assessment guide","4","5","4","4","4","4","4","4","HIGH","risk cluster","2026-12-28"
+"LA-08","https://brightai.live/knowledge/sdaia-generative-ai-guidelines/","SDAIA generative AI guidelines","4","4","4","5","4","4","4","4","HIGH","regulatory","2026-12-28"
+"LA-09","https://brightai.live/resources/secure-chat-evaluation/","Secure Chat evaluation resource","4","4","4","4","4","5","4","4","HIGH","product resource","2026-12-28"
+"LA-10","https://brightai.live/knowledge/pdpl-and-ai/","PDPL and AI","4","4","4","5","4","4","4","4","HIGH","regulatory","2026-12-28"

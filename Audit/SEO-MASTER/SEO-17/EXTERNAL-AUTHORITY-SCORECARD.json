@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "A_localRecoveryReadiness": {
+    "score": 90,
+    "basis": "LB-01/LB-02 3× pass, about/trust visual, perf budget 0 failures, seo:verify 0 blocking"
+  },
+  "B_bloggerEditorialReadiness": {
+    "score": 55,
+    "basis": "13 modern high quality; 47 legacy thin/dead-brand; 0 search description; 0 labels on legacy; 3 bad links; changeSet ready"
+  },
+  "C_externalEvidenceCoverage": {
+    "score": 35,
+    "basis": "Blogger MCP full; GSC partial (no links API); OpenSEO Moz cached only; no Ahrefs/Semrush; archive offline"
+  },
+  "D_measuredExternalAuthority": {
+    "verifiedReferringDomains": "UNKNOWN (Moz reported 23, but unverified per-link and stale)",
+    "independentEditorialDomains": "UNKNOWN",
+    "verifiedBacklinks": "40 owned blogger links (not independent)",
+    "DA": 1,
+    "DR": "UNKNOWN",
+    "referralTraffic": "NOT RUN",
+    "aiCitations": "NOT RUN"
+  },
+  "warnings": [
+    "Do not treat 90/100 local as external authority.",
+    "No 100/100 claim."
+  ]
+}

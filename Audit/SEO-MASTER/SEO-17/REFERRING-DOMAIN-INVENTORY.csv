@@ -1,0 +1,3 @@
+domain,host,classification,referringPages,linkOccurrences,source,note
+"blogspot.com","brightai-live.blogspot.com","OWNED_MEDIA","13","40","Blogger MCP","Google treats blogspot subdomains as separate hosts; the blog is not an independent editorial domain for brightai.live authority"
+"github.com","github.com/YEEEAE/BRIGHTAI","OWNED_MEDIA_UNVERIFIED_OWNER","1","1","raw README fetch","README contains one naked https://brightai.live mention; repo public; ownership not verified; README also exposes personal emails (finding)"

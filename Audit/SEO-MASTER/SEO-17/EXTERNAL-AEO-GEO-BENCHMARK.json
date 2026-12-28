@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "NOT_RUN",
+  "reason": "No external AI engine queries run this phase (no paid balance; free ChatGPT/Gemini/Perplexity not invoked).",
+  "note": "Do not claim citation results."
+}

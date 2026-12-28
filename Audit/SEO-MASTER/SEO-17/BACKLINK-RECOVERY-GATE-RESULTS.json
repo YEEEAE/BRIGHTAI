@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "PASS (local gates) / PARTIAL (external)",
+  "gates": {
+    "redirectIntegrity": "PASS (seo:verify)",
+    "targetValidation": "PASS (all 23 public targets 200; /demo/governance is 301 to private)",
+    "canonicalProtection": "PASS",
+    "privateRouteProtection": "PASS",
+    "changesetIntegrity": "PASS (draft)",
+    "backupIntegrity": "PASS (60/60 sha256)"
+  }
+}

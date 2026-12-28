@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "phase": "SEO-18",
+  "status": "DATA_UNAVAILABLE",
+  "reason": "No GA4 or PostHog referral query was executed in this session (no analytics MCP connected/authorized in this task). GSC provides search performance, not referral sessions.",
+  "periods": {
+    "last28d": "DATA_UNAVAILABLE",
+    "last90d": "DATA_UNAVAILABLE",
+    "previousEquivalent": "DATA_UNAVAILABLE"
+  },
+  "metrics": {
+    "referralSessions": "DATA_UNAVAILABLE",
+    "engagedSessions": "DATA_UNAVAILABLE",
+    "referralUsers": "DATA_UNAVAILABLE",
+    "landingPages": "DATA_UNAVAILABLE",
+    "referringSources": "DATA_UNAVAILABLE",
+    "keyEvents": "DATA_UNAVAILABLE",
+    "trialStarts": "DATA_UNAVAILABLE",
+    "contactSubmissions": "DATA_UNAVAILABLE",
+    "productInteractions": "DATA_UNAVAILABLE",
+    "brandedSearchClicks": "DATA_UNAVAILABLE",
+    "nonBrandedSearchClicks": "DATA_UNAVAILABLE",
+    "impressions": "DATA_UNAVAILABLE",
+    "ctr": "DATA_UNAVAILABLE",
+    "averagePosition": "DATA_UNAVAILABLE"
+  },
+  "lastKnown": "SEO-17 recorded GSC main 28d: 18 clicks / 1124 impressions (historical, not refreshed here)",
+  "action": "Owner to connect GA4/PostHog or provide an export; do not read DATA_UNAVAILABLE as zero."
+}

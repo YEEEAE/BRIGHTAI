@@ -1,0 +1,5 @@
+id,item,change,reason
+"LR-01","demo/governance redirect target","NOT APPLIED — owner approval required for redirects.json","redirect would affect live routing"
+"LR-02","Blogger /demo/governance/ link replacement","DRAFT ONLY (ChangeSets prepared)","MODE C not approved"
+"LR-03","Legacy brightaii.com links","NOT APPLIED","owner review"
+"LR-04","No local site code change","NO_CHANGE_JUSTIFIED","No broken canonical/redirect found in local seo:verify; local site healthy"

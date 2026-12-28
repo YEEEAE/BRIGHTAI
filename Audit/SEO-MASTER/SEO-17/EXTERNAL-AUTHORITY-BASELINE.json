@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "mozOverdue": {
+    "referringDomains": 23,
+    "referringPages": 29,
+    "rank": 1,
+    "targetSpamScore": 11,
+    "domainAuthority": 1,
+    "pageAuthority": 22,
+    "nofollowPages": 29,
+    "lostPages": 50,
+    "nofollowReferringDomains": 23,
+    "lostReferringDomains": 9,
+    "lastCrawled": "2026-09-25",
+    "httpCode": 200,
+    "title": "حوكمة الذكاء الاصطناعي في السعودية | BrightAI",
+    "backlinks": null,
+    "newBacklinks": null,
+    "lostBacklinks": null,
+    "newReferringDomains": null,
+    "brokenBacklinks": null,
+    "brokenPages": null,
+    "backlinksSpamScore": null
+  },
+  "mozLastCrawled": "2026-09-25",
+  "bloggerOwnedLinks": {
+    "sourcePages": 13,
+    "occurrences": 40,
+    "uniqueDestinations": 24
+  },
+  "independentEditorialDomains": "UNKNOWN (none confirmed; GSC Links API unavailable; OpenSEO per-link blocked)",
+  "unlinkedBrandMentions": "UNKNOWN/UNCONFIRMED (brand_mentions BLOCKED: BRAVE_API_KEY missing)",
+  "notes": [
+    "Moz summary from OpenSEO (cached, lastCrawled 2026-09-25): referringDomains 23, referringPages 29, DA 1, PA 22, all 29 nofollow, lostPages 50, lostReferringDomains 9, spamScore 11.",
+    "These Moz numbers pre-date the 13 Dec-2026 posts; they must not be read as zero or as current.",
+    "No paid provider (Ahrefs/Semrush) available; source attribution and confidence stated per row."
+  ]
+}

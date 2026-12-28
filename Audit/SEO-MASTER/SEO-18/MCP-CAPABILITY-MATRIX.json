@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "phase": "SEO-18",
+  "environment": "opencode",
+  "note": "Discovery was executed live in this session. Usage is the in-session observation; tool lists are those exposed by the connected MCP servers.",
+  "tools": [
+    {
+      "tool_name": "firecrawl",
+      "connection_status": "CONNECTED",
+      "available_operations": [
+        "firecrawl_search",
+        "firecrawl_scrape",
+        "firecrawl_map",
+        "firecrawl_crawl",
+        "firecrawl_batch_run",
+        "firecrawl_developer_search",
+        "firecrawl_credit_usage"
+      ],
+      "permission_level": "read-only used",
+      "data_coverage": "Public web search results and page fetch; developer search over public repos",
+      "limitations": "No backlink index. No Ahrefs/Semrush data. Search returns ranked excerpts, not domain metrics.",
+      "usage_status": "USED — prospect, competitor, brand-mention and SERP discovery; raw observations in evidence/raw/search-results.json",
+      "evidence_reference": "evidence/raw/search-results.json"
+    },
+    {
+      "tool_name": "google-seo (GSC + GA4)",
+      "connection_status": "NOT CONNECTED IN THIS SESSION",
+      "available_operations": [
+        "gsc_*",
+        "ga_*"
+      ],
+      "permission_level": "not exercised",
+      "data_coverage": "GSC links report NOT exposed by the server (per SEO-17 review of 74 tools); GA4 not queried this session",
+      "limitations": "No Links API; no referral query executed in SEO-18",
+      "usage_status": "NOT_USED",
+      "evidence_reference": "SEO-17/GSC-EXTERNAL-LINKS-STATUS.json"
+    },
+    {
+      "tool_name": "openseo",
+      "connection_status": "CONNECTED",
+      "available_operations": [
+        "get_backlinks_overview (cached)",
+        "get_backlinks_profile (needs ~45 credits)",
+        "get_domain_overview (needs ~16 credits)"
+      ],
+      "permission_level": "read-only used",
+      "data_coverage": "Moz cached summary for brightai.live: RD 23, pages 29, DA 1, PA 22, nofollow 29, lost 50 (lastCrawled 2026-09-25)",
+      "limitations": "Account balance after this session = 7 credits; per-link profile and domain overview refused. No competitor backlinks available.",
+      "usage_status": "USED (overview re-fetched and confirmed identical); per-link profile BLOCKED by credits",
+      "evidence_reference": "SEO-17/_openseo-backlinks-overview.json"
+    },
+    {
+      "tool_name": "blogger",
+      "connection_status": "CONNECTED (read verified in SEO-17)",
+      "available_operations": [
+        "get_blog_info",
+        "list_posts",
+        "get_post",
+        "create_post",
+        "update_post",
+        "delete_post"
+      ],
+      "permission_level": "read only used; write NOT authorized",
+      "data_coverage": "blog 2729694145689950763, 60 posts",
+      "limitations": "Write requires owner ChangeSet approval; no settings/template tools",
+      "usage_status": "NOT_USED this session (SEO-17 state used as verified reference)",
+      "evidence_reference": "SEO-17/BLOGGER-MCP-VERIFICATION.json"
+    },
+    {
+      "tool_name": "chrome-devtools / playwright",
+      "connection_status": "available in environment",
+      "available_operations": [
+        "page navigation and snapshot"
+      ],
+      "permission_level": "not used SEO-18",
+      "data_coverage": "n/a",
+      "limitations": "n/a",
+      "usage_status": "NOT_USED",
+      "evidence_reference": null
+    },
+    {
+      "tool_name": "researchlib (21st/mgd/stitch/linear/windsor)",
+      "connection_status": "CONNECTED but out of scope",
+      "available_operations": [
+        "UI/design/library tools"
+      ],
+      "permission_level": "n/a",
+      "data_coverage": "n/a",
+      "limitations": "No backlink/authority data",
+      "usage_status": "NOT_USED",
+      "evidence_reference": null
+    },
+    {
+      "tool_name": "ahrefs",
+      "connection_status": "NOT AVAILABLE",
+      "available_operations": [],
+      "permission_level": "n/a",
+      "data_coverage": "n/a",
+      "limitations": "Not connected in this environment",
+      "usage_status": "NOT_USED",
+      "evidence_reference": null
+    },
+    {
+      "tool_name": "semrush",
+      "connection_status": "NOT AVAILABLE",
+      "available_operations": [],
+      "permission_level": "n/a",
+      "data_coverage": "n/a",
+      "limitations": "Not connected in this environment",
+      "usage_status": "NOT_USED",
+      "evidence_reference": null
+    },
+    {
+      "tool_name": "chatseo",
+      "connection_status": "NOT AVAILABLE",
+      "available_operations": [],
+      "permission_level": "n/a",
+      "data_coverage": "n/a",
+      "limitations": "Not connected in this environment",
+      "usage_status": "NOT_USED",
+      "evidence_reference": null
+    }
+  ]
+}

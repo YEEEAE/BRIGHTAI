@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "BLOCKED",
+  "reason": "The connected google-seo MCP server exposes no Links/external links API tool (list of 74 tools reviewed). Search Analytics is NOT a substitute for the Links report.",
+  "alternative": "OpenSEO Moz overview (cached) — see EXTERNAL-AUTHORITY-BASELINE.json",
+  "action": "Owner can export Links report from Search Console UI (Links → Export) and add to Audit/SEO-MASTER/SEO-17/evidence/"
+}

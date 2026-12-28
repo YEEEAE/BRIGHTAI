@@ -1,0 +1,9 @@
+id,platform,community,content_idea,rules_to_respect,status,risk,note
+"CM-01","LinkedIn","Own profile / company page","announce new guides with a short insight","disclose BRIGHT AI affiliation","DRAFT","LOW","no auto-post"
+"CM-02","LinkedIn (AR tech groups)","groups where members share governance/security insights","answer one question with a link to a genuinely relevant guide","disclose affiliation","NEEDS_INVESTIGATION","MEDIUM","read group rules first"
+"CM-03","Reddit r/cybersecurity","technical discussion participation","share a prompt-injection write-up only answering a real question","flair self-promotion; disclose","NEEDS_INVESTIGATION","MEDIUM","no link drops"
+"CM-04","GitHub Discussions","issues on awesome lists / OSS AI security repos","suggest genuine resources","transparent maintainer request","DRAFT","LOW","follow contribution guide"
+"CM-05","Arabic tech communities (e.g. Hsoub community)","when a member asks about AI governance","answer with the Arabic guide","disclose","NEEDS_INVESTIGATION","MEDIUM","value-first"
+"CM-06","Saudi cybersecurity communities","local professional groups","share regulatory explainers","disclose","NEEDS_INVESTIGATION","LOW","no bulk posting"
+"CM-07","AI governance communities","LinkedIn/Reddit groups","discuss human-in-the-loop failures","disclose","NEEDS_INVESTIGATION","MEDIUM","no hidden promotion"
+"CM-08","Saudi startup communities","founder groups","startup ground rules for AI","disclose","NEEDS_INVESTIGATION","LOW","no spam"

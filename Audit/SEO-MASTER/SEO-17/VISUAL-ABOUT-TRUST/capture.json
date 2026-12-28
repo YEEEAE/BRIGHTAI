@@ -1,0 +1,222 @@
+{
+  "capturedAt": "2026-12-28T01:00:33.188Z",
+  "origin": "http://127.0.0.1:54457",
+  "viewports": [
+    320,
+    390,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "pages": [
+    {
+      "path": "/about/",
+      "slug": "about",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 7135,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 6425,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 5614,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 5364,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 5430,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 5435,
+          "direction": "rtl",
+          "h1": [
+            "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي"
+          ],
+          "sections": 8,
+          "mainWords": 534,
+          "canonical": "https://brightai.live/about/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/trust/",
+      "slug": "trust",
+      "status": 200,
+      "pageErrors": [],
+      "widths": [
+        {
+          "width": 320,
+          "viewport": 320,
+          "documentWidth": 320,
+          "overflow": 0,
+          "pageHeight": 16301,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 390,
+          "viewport": 390,
+          "documentWidth": 390,
+          "overflow": 0,
+          "pageHeight": 14291,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 768,
+          "viewport": 768,
+          "documentWidth": 768,
+          "overflow": 0,
+          "pageHeight": 10049,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1024,
+          "viewport": 1024,
+          "documentWidth": 1024,
+          "overflow": 0,
+          "pageHeight": 9449,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1440,
+          "viewport": 1440,
+          "documentWidth": 1440,
+          "overflow": 0,
+          "pageHeight": 9689,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        },
+        {
+          "width": 1920,
+          "viewport": 1920,
+          "documentWidth": 1920,
+          "overflow": 0,
+          "pageHeight": 9694,
+          "direction": "rtl",
+          "h1": [
+            "الثقة والشفافية في حوكمة الذكاء الاصطناعي تبدأ بحدود واضحة"
+          ],
+          "sections": 11,
+          "mainWords": 1230,
+          "canonical": "https://brightai.live/trust/",
+          "robots": "index, follow",
+          "jsonLdCount": 1
+        }
+      ]
+    }
+  ]
+}

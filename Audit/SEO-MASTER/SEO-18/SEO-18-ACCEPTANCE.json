@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-18",
+  "asOf": "2026-12-28",
+  "gates": {
+    "LOCAL_EXECUTION_GATE": "PASS",
+    "DATA_COVERAGE_GATE": "PARTIAL",
+    "PROSPECT_DISCOVERY_GATE": "PASS",
+    "PROSPECT_VERIFICATION_GATE": "PARTIAL",
+    "OUTREACH_PREPARATION_GATE": "PASS",
+    "BLOGGER_MCP_STATUS": "CONNECTED (read verified in SEO-17; write NOT authorized)",
+    "EXTERNAL_AUTHORITY_GATE": "PARTIAL",
+    "REFERRAL_MEASUREMENT_GATE": "BLOCKED",
+    "LIVE_ACQUISITION_GATE": "NOT_RUN",
+    "EVIDENCE_GATE": "PASS",
+    "FINAL_VERDICT": "READY — OWNER APPROVAL REQUIRED"
+  },
+  "criteria": [
+    {
+      "id": "S18-01",
+      "description": "Review SEO-17",
+      "status": "PASS",
+      "evidence": "SEO-17-INDEPENDENT-REVIEW.md",
+      "actual_result": "Recounted 61 criteria: 41 PASS / 20 PARTIAL / 7 NOT_RUN / 1 NA / 1 BLOCKED; verdict PARTIAL",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-02",
+      "description": "Review previous carry-overs",
+      "status": "PASS",
+      "evidence": "SEO-17-CARRYOVER-REGISTER.csv",
+      "actual_result": "20 non-PASS criteria carried with owner requirement",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-03",
+      "description": "MCP discovery",
+      "status": "PASS",
+      "evidence": "MCP-CAPABILITY-MATRIX.json",
+      "actual_result": "9 tools inventoried: firecrawl CONNECTED, openseo CONNECTED (cached only), blogger CONNECTED read; ahrefs/semrush/chatseo NOT AVAILABLE; google-seo not exercised this session",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-04",
+      "description": "Verify tool permissions",
+      "status": "PASS",
+      "evidence": "MCP-CAPABILITY-MATRIX.json",
+      "actual_result": "All tools read-only used; no write, no account change",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-05",
+      "description": "Identify data sources",
+      "status": "PASS",
+      "evidence": "BACKLINK-SOURCE-COVERAGE.md",
+      "actual_result": "Sources listed with date/scope; missing sources marked",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-06",
+      "description": "Create backlink baseline",
+      "status": "PARTIAL",
+      "evidence": "EXTERNAL-AUTHORITY-BASELINE.json",
+      "actual_result": "Moz cached summary + 40 owned links + DATA_UNAVAILABLE for total/independent",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "per-link profile blocked by credits",
+      "next_action": "Re-check when credits/provider available"
+    },
+    {
+      "id": "S18-07",
+      "description": "Document coverage",
+      "status": "PASS",
+      "evidence": "BACKLINK-SOURCE-COVERAGE.md",
+      "actual_result": "Each provider scope and limitation documented",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-08",
+      "description": "Separate owned sources",
+      "status": "PASS",
+      "evidence": "AUTHORITY-OWNERSHIP-MATRIX.csv",
+      "actual_result": "40 links all OWNED, 1 host, 1 domain, 0 independent entities",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-09",
+      "description": "Separate independent sources",
+      "status": "PARTIAL",
+      "evidence": "AUTHORITY-OWNERSHIP-MATRIX.csv",
+      "actual_result": "No independent link confirmed; third-party = UNKNOWN not zero",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "no Links API",
+      "next_action": "Obtain GSC Links export or provider"
+    },
+    {
+      "id": "S18-10",
+      "description": "Competitor discovery",
+      "status": "PASS",
+      "evidence": "COMPETITOR-DISCOVERY.csv",
+      "actual_result": "30 competitor rows across 10 topic queries",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-11",
+      "description": "Competitor classification",
+      "status": "PASS",
+      "evidence": "COMPETITOR-CLASSIFICATION.md",
+      "actual_result": "Classes A-F with counts and rationale",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-12",
+      "description": "Backlink gap analysis",
+      "status": "PARTIAL",
+      "evidence": "COMPETITOR-LINK-STRATEGY.md",
+      "actual_result": "Gap UNKNOWN_COVERAGE — no competitor backlink index",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "no Ahrefs/Semrush; OpenSEO credits 7",
+      "next_action": "Defer until provider"
+    },
+    {
+      "id": "S18-13",
+      "description": "Arabic prospect discovery",
+      "status": "PASS",
+      "evidence": "SAUDI-ARABIC-PROSPECTS.csv",
+      "actual_result": "Arabic and GCC prospects discovered via live queries",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-14",
+      "description": "Saudi prospect discovery",
+      "status": "PASS",
+      "evidence": "SAUDI-ARABIC-PROSPECTS.csv",
+      "actual_result": "61 SA/GCC rows scored",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-15",
+      "description": "International prospect discovery",
+      "status": "PASS",
+      "evidence": "PROSPECT-SCORING.csv",
+      "actual_result": "English comparison lists, awesome lists, directories",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-16",
+      "description": "Target 100 real opportunities",
+      "status": "PARTIAL",
+      "evidence": "RAW-PROSPECT-INVENTORY.csv",
+      "actual_result": "102 scored rows (101 distinct prospects, 85 qualified, 81 unique domains); 1 rejected; raw observations 147",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "SERP-level, not full DOM per row",
+      "next_action": "DOM-verify before outreach"
+    },
+    {
+      "id": "S18-17",
+      "description": "Verify prospect pages",
+      "status": "PARTIAL",
+      "evidence": "PROSPECT-VERIFICATION-LOG.json",
+      "actual_result": "SERP_OBSERVED: 102; DOM_VERIFIED: 0",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "title/description only",
+      "next_action": "Full-page check per approved prospect"
+    },
+    {
+      "id": "S18-18",
+      "description": "Document contact channels",
+      "status": "PARTIAL",
+      "evidence": "VERIFIED-PROSPECTS.csv",
+      "actual_result": "Public contact page URL recorded; no emails guessed",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "contact pages not opened per row",
+      "next_action": "Owner opens contact page before sending"
+    },
+    {
+      "id": "S18-19",
+      "description": "Apply scoring model",
+      "status": "PASS",
+      "evidence": "PROSPECT-SCORING.csv",
+      "actual_result": "9 components sum to 100; tiers computed",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-20",
+      "description": "Target 40 qualified opportunities",
+      "status": "PASS",
+      "evidence": "VERIFIED-PROSPECTS.csv",
+      "actual_result": "85 qualified (>=55 score)",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-21",
+      "description": "Top 15 opportunities",
+      "status": "PASS",
+      "evidence": "TOP-15-OUTREACH-OPPORTUNITIES.md",
+      "actual_result": "15 ranked with URLs",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-22",
+      "description": "Exclude spam opportunities",
+      "status": "PASS",
+      "evidence": "PROSPECT-REJECTION-REASONS.md",
+      "actual_result": "No PBN/paid/exchange/farm admitted; 1 low-value row rejected",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-23",
+      "description": "Brand signal analysis",
+      "status": "PASS",
+      "evidence": "BRAND-MENTION-INVENTORY.csv",
+      "actual_result": "10 mention rows; wrong-entity collisions separated",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-24",
+      "description": "Unlinked signal analysis",
+      "status": "PARTIAL",
+      "evidence": "UNLINKED-MENTIONS.csv",
+      "actual_result": "No confirmed unlinked mention; 2 leads (one 403/unverified, one owned-unverified)",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "BRAVE_API_KEY missing",
+      "next_action": "Manual review of leads"
+    },
+    {
+      "id": "S18-25",
+      "description": "Lost links analysis",
+      "status": "PARTIAL",
+      "evidence": "LOST-BACKLINKS.csv",
+      "actual_result": "Moz lostPages 50 / lost RD 9 reported; per-link UNKNOWN",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "credits",
+      "next_action": "Re-check"
+    },
+    {
+      "id": "S18-26",
+      "description": "Broken links analysis",
+      "status": "PASS",
+      "evidence": "BROKEN-EXTERNAL-LINKS.csv",
+      "actual_result": "BR-01 3 links to private target; BR-02 341 dead-domain refs",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-27",
+      "description": "Recovery plan",
+      "status": "PASS",
+      "evidence": "RECLAMATION-ACTION-PLAN.md",
+      "actual_result": "Actions with owner/approval/status",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-28",
+      "description": "Target page evaluation",
+      "status": "PASS",
+      "evidence": "TARGET-PAGE-READINESS.json",
+      "actual_result": "34 targets inspected in dist: 34 exist; 1 noindex (/request-access/); 0 canonical mismatch",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-29",
+      "description": "Deep link map",
+      "status": "PASS",
+      "evidence": "EXTERNAL-LINK-DESTINATION-MAP.md",
+      "actual_result": "Context → destination map",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-30",
+      "description": "Anchor text analysis",
+      "status": "PASS",
+      "evidence": "ANCHOR-TEXT-ANALYSIS.csv",
+      "actual_result": "Classes and examples; 0 exact-match; guidelines",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-31",
+      "description": "Prepare 5 Digital PR campaigns",
+      "status": "PASS",
+      "evidence": "DIGITAL-PR/CAMPAIGN-01..05 + MATRIX",
+      "actual_result": "5 campaigns with angle/publishers/metrics",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-32",
+      "description": "Verify campaign sources",
+      "status": "PASS",
+      "evidence": "DIGITAL-PR/CAMPAIGN-MATRIX.csv",
+      "actual_result": "Primary sources (SDAIA, NIST, OWASP) named; no invented stats",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-33",
+      "description": "Personalized outreach messages",
+      "status": "PASS",
+      "evidence": "OUTREACH/PERSONALIZED-AR.md + -EN.md",
+      "actual_result": "15 messages, each with reviewed URL, specific note, target, follow-up",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-34",
+      "description": "Follow-up messages",
+      "status": "PASS",
+      "evidence": "OUTREACH/FOLLOW-UP-DRAFTS.md",
+      "actual_result": "15 one-follow-up drafts",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-35",
+      "description": "Approval register",
+      "status": "PASS",
+      "evidence": "OUTREACH/OWNER-APPROVAL-QUEUE.md",
+      "actual_result": "Queue with statuses; all DRAFT",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-36",
+      "description": "Guest contribution analysis",
+      "status": "PASS",
+      "evidence": "GUEST-CONTRIBUTION-PLAN.md + BRIEFS",
+      "actual_result": "5 publishers with guidelines URLs and briefs",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "guidelines current status unverified",
+      "next_action": "Confirm page before submitting"
+    },
+    {
+      "id": "S18-37",
+      "description": "Specialist directory analysis",
+      "status": "PASS",
+      "evidence": "DIRECTORY-OPPORTUNITIES.csv + PACK",
+      "actual_result": "17 directory/awesome-list rows with terms and risk",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "eligibility/cost/link policy UNVERIFIED",
+      "next_action": "Verify on submission page"
+    },
+    {
+      "id": "S18-38",
+      "description": "Community analysis",
+      "status": "PASS",
+      "evidence": "COMMUNITY-OPPORTUNITIES.csv + DRAFTS",
+      "actual_result": "8 community rows; rules noted; no posting",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-39",
+      "description": "Blogger MCP verification",
+      "status": "PARTIAL",
+      "evidence": "BLOGGER-SEO17-VERIFICATION.json",
+      "actual_result": "SEO-17 Blogger state re-verified from backup; no live call this session",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "owner authorization pending",
+      "next_action": "Owner approval then ChangeSet"
+    },
+    {
+      "id": "S18-40",
+      "description": "Review prior Blogger results",
+      "status": "PASS",
+      "evidence": "BLOGGER-SEO17-VERIFICATION.json",
+      "actual_result": "60 posts, 40 links, 3 broken-target links, 341 dead-domain refs confirmed",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-41",
+      "description": "Blogger supporting strategy",
+      "status": "PASS",
+      "evidence": "BLOGGER-SUPPORTING-STRATEGY.md",
+      "actual_result": "3 original content ideas; no publish",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-42",
+      "description": "AEO analysis",
+      "status": "PARTIAL",
+      "evidence": "AI-CITATION-OPPORTUNITIES.csv",
+      "actual_result": "7 opportunities; LIVE_ENGINE_OBSERVATION NOT_TESTED",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "no live engine query",
+      "next_action": "Run live probes in roadmap"
+    },
+    {
+      "id": "S18-43",
+      "description": "GEO analysis",
+      "status": "PARTIAL",
+      "evidence": "EXTERNAL-AEO-GEO-BASELINE.json",
+      "actual_result": "Source gaps documented; not tested in engines",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "no engine query",
+      "next_action": ""
+    },
+    {
+      "id": "S18-44",
+      "description": "Reference source analysis",
+      "status": "PASS",
+      "evidence": "AI-SOURCE-GAP-ANALYSIS.md",
+      "actual_result": "Gaps and evidence classes separated",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-45",
+      "description": "Evaluate existing assets",
+      "status": "PASS",
+      "evidence": "EXISTING-LINKABLE-ASSETS.csv",
+      "actual_result": "10 assets scored on 9 dimensions",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-46",
+      "description": "Asset gaps",
+      "status": "PASS",
+      "evidence": "LINKABLE-ASSET-GAPS.md",
+      "actual_result": "6 gaps documented",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-47",
+      "description": "SEO-19 priorities",
+      "status": "PASS",
+      "evidence": "SEO-19-ASSET-PRIORITIES.json",
+      "actual_result": "5 priorities proposed; no SEO-19 work started",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-48",
+      "description": "Referral traffic analysis",
+      "status": "BLOCKED",
+      "evidence": "REFERRAL-BASELINE.json",
+      "actual_result": "DATA_UNAVAILABLE — no GA4/PostHog connection",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "analytics not authorized/connected",
+      "next_action": "Owner to connect or export"
+    },
+    {
+      "id": "S18-49",
+      "description": "Measurement indicators",
+      "status": "PASS",
+      "evidence": "AUTHORITY-KPI-DASHBOARD.md + CAMPAIGN-TRACKING-PLAN.md",
+      "actual_result": "Baseline/target separated; UTM plan",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-50",
+      "description": "90-day plan",
+      "status": "PASS",
+      "evidence": "90-DAY-AUTHORITY-ROADMAP.md + WEEKLY-EXECUTION-TRACKER.csv",
+      "actual_result": "12 weeks with tasks/deps/owner/metrics/status",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-51",
+      "description": "Link verification mechanism",
+      "status": "PASS",
+      "evidence": "BACKLINK-VERIFICATION-PROTOCOL.md",
+      "actual_result": "15 checks + re-check schedule",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-52",
+      "description": "Link retention register",
+      "status": "PASS",
+      "evidence": "LINK-RETENTION-TRACKER.csv + ACQUIRED-LINKS-REGISTER.csv",
+      "actual_result": "No acquired links claimed; register empty by design",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-53",
+      "description": "Brand and claims protection",
+      "status": "PASS",
+      "evidence": "EXTERNAL-CLAIMS-REGISTER.csv",
+      "actual_result": "Claims separated VERIFIED/OWNER_DECLARED/DOCUMENTED_CAPABILITY/PROPOSED/UNVERIFIED",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-54",
+      "description": "Protect previous phases",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json + MUTATION-AUDIT.json",
+      "actual_result": "No production files modified; SEO-17 outputs untouched",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-55",
+      "description": "Data integrity validation",
+      "status": "PASS",
+      "evidence": "DATA-QUALITY-VALIDATION.json",
+      "actual_result": "Checks executed on all artifacts",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-56",
+      "description": "No secret leakage",
+      "status": "PASS",
+      "evidence": "DATA-QUALITY-VALIDATION.json",
+      "actual_result": "Secret scan clean (evidence-index scanner run separately)",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-57",
+      "description": "No unauthorized sending",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "actual_result": "0 messages sent; all registers DRAFT",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-58",
+      "description": "No unauthorized publishing",
+      "status": "PASS",
+      "evidence": "REGRESSION-TEST-RESULTS.json",
+      "actual_result": "0 posts published; Blogger write not run",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-59",
+      "description": "Evidence index",
+      "status": "PASS",
+      "evidence": "EVIDENCE-INDEX.json + SEO-18-EVIDENCE-INDEX.json",
+      "actual_result": "Built by project evidence index (schema 3)",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    },
+    {
+      "id": "S18-60",
+      "description": "Handoff to SEO-19",
+      "status": "PASS",
+      "evidence": "SEO-19-EXECUTION-HANDOFF.md",
+      "actual_result": "Handoff written with state, gates and dependencies",
+      "expected_result": "PASS or documented PARTIAL/BLOCKED",
+      "limitations": "",
+      "next_action": ""
+    }
+  ],
+  "criteriaSummary": {
+    "PASS": 48,
+    "PARTIAL": 11,
+    "BLOCKED": 1
+  }
+}

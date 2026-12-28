@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "NOT_RUN",
+  "reason": "No GA4/PostHog referral query executed in SEO-17; PostHog project 720936 exists with ingested_event not verified. GSC blogspot has 0 impressions.",
+  "sources": [
+    "GSC site snapshot (no referrals field)"
+  ],
+  "action": "post-deployment measurement plan"
+}

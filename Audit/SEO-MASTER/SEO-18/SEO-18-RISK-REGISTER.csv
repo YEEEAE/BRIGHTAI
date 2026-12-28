@@ -1,0 +1,11 @@
+id,risk,impact,likelihood,mitigation,owner,status
+"R-01","Outreach sent without owner approval","HIGH","LOW","All drafts DRAFT; OWNER-APPROVAL-QUEUE","Owner","CONTROLLED"
+"R-02","Fabricated prospect or claim","HIGH","LOW","Every row carries SERP evidence; missing data marked DATA_UNAVAILABLE","SEO","CONTROLLED"
+"R-03","Treating owned Blogger links as independent authority","MEDIUM","LOW","AUTHORITY-OWNERSHIP-MATRIX separates OWNED","SEO","CONTROLLED"
+"R-04","Stale Moz numbers read as current","MEDIUM","MEDIUM","lastCrawled 2026-09-25 flagged in every file","SEO","MONITORED"
+"R-05","No backlink data from provider","MEDIUM","HIGH","Data gap documented; roadmap begins when provider exists","Owner","OPEN"
+"R-06","Sending too fast / spam perception","MEDIUM","MEDIUM","Cap 5 sends/week, personalized only, one follow-up","Owner","CONTROLLED"
+"R-07","Wrong-entity contact (bright.ai)","HIGH","LOW","WRONG_ENTITY rows excluded from outreach; do not contact","SEO","CONTROLLED"
+"R-08","Link removal / nofollow","LOW","MEDIUM","Retention tracker and 90-day re-check","SEO","MONITORED"
+"R-09","Directory submission paid unexpectedly","MEDIUM","MEDIUM","Verify cost on submission page before applying","Owner","OPEN"
+"R-10","ANALYTICS/GA4 data unavailable","MEDIUM","HIGH","Referral-baseline DATA_UNAVAILABLE; owner to connect","Owner","OPEN"

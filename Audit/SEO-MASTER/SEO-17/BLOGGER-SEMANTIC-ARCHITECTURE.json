@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "journalIdentity": "BRIGHT AI Knowledge Journal — Arabic editorial channel supporting brightai.live (not a duplicate commercial site)",
+  "contentPillars": [
+    {
+      "pillar": "حوكمة الذكاء الاصطناعي",
+      "role": "explainer + explainer-to-main link",
+      "mainOwner": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "pillar": "أمن الذكاء الاصطناعي",
+      "role": "risk explainer (prompt injection, shadow AI, agents)",
+      "mainOwner": "/products/firewall/ & /knowledge/prompt-injection/"
+    },
+    {
+      "pillar": "حماية البيانات والامتثال السعودي",
+      "role": "PDPL/SDAIA/ISO briefs",
+      "mainOwner": "/knowledge/pdpl-and-ai/, /knowledge/sdaia-ai-ethics-principles/, /knowledge/iso-42001-saudi/"
+    },
+    {
+      "pillar": "إدارة المخاطر والرقابة البشرية",
+      "role": "practical register",
+      "mainOwner": "/resources/ai-risk-register/, /products/risk-engine/, /products/human-gate/"
+    },
+    {
+      "pillar": "مختبر AIGAS",
+      "role": "trial explainer",
+      "mainOwner": "/governance-lab/"
+    }
+  ],
+  "legacyRecovery": "47 January 2025 posts are general-AI listicles (technical topics) with 341 dead brightaii.com links and 0 labels; treat as OWNER_REVIEW historical archive, not deindex/delete.",
+  "urlStructure": "Permalinks unchanged: /YYYY/MM/slug.html. No permalink change recommended."
+}

@@ -1,0 +1,4 @@
+ownership_class,indicator,links,hosts,registered_domains,editorial_entities,evidence
+"OWNED","brightai-live.blogspot.com","40","1","1","0","SEO-17 MASTER-BACKLINK-INVENTORY.csv + BLOGGER-BACKUP"
+"INDEPENDENT_EDITORIAL","none confirmed","0","0","0","0","DATA_UNAVAILABLE (no Links API, Moz per-link blocked)"
+"UNKNOWN","third-party backlinks","UNKNOWN","UNKNOWN","UNKNOWN","UNKNOWN","Moz cached summary only (RD 23, nofollow 29)"

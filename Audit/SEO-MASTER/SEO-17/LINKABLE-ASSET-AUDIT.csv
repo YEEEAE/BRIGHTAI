@@ -1,0 +1,6 @@
+asset,audience,citationValue,existingLinks,note
+"/knowledge/protect-company-data-chatgpt/","Saudi companies using ChatGPT","HIGH","protected; 1 Blogger link","protected keyword"
+"/resources/ai-risk-register/","risk managers","HIGH","1 Blogger link",""
+"/resources/responsibility-evidence-matrix/","governance teams","HIGH","1 Blogger link",""
+"/governance-lab/","evaluators","MEDIUM","0 (current /demo/governance links point to /app/lab)","after P1 fix, becomes destination"
+"/products/firewall/","security","MEDIUM","3 Blogger links",""

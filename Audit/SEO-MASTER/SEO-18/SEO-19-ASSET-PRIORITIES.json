@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "phase": "SEO-19 (not started)",
+  "priorities": [
+    {
+      "rank": 1,
+      "asset": "AI governance readiness self-assessment (interactive, Arabic/English)",
+      "why": "highest citation + link potential; ties to /governance-lab/",
+      "effort": "MEDIUM",
+      "evidence": "EXISTING-LINKABLE-ASSETS.csv LA-04"
+    },
+    {
+      "rank": 2,
+      "asset": "Downloadable AI use policy template",
+      "why": "downloaded/cited by HR and legal publishers",
+      "effort": "LOW",
+      "evidence": "gap 2"
+    },
+    {
+      "rank": 3,
+      "asset": "Saudi AI regulation tracker (dated changelog)",
+      "why": "topical authority and recurring citations",
+      "effort": "MEDIUM",
+      "evidence": "gap 6"
+    },
+    {
+      "rank": 4,
+      "asset": "English edition of AI governance in Saudi guide",
+      "why": "international citations",
+      "effort": "MEDIUM",
+      "evidence": "gap 5"
+    },
+    {
+      "rank": 5,
+      "asset": "Evidence-based BRIGHT AI vs AI gateway comparison",
+      "why": "commercial research intent",
+      "effort": "HIGH",
+      "evidence": "gap 3"
+    }
+  ],
+  "status": "PROPOSED_ONLY — no SEO-19 work executed"
+}

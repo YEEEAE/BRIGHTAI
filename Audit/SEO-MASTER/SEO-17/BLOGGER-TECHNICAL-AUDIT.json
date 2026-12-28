@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "gscSitemap": [
+    {
+      "path": "https://brightai-live.blogspot.com/sitemap.xml",
+      "lastSubmitted": "2026-12-16T13:58:03.105Z",
+      "isPending": false,
+      "isSitemapsIndex": false,
+      "type": "sitemap",
+      "lastDownloaded": "2026-12-24T07:35:56.039Z",
+      "warnings": "0",
+      "errors": "0",
+      "contents": [
+        {
+          "type": "web",
+          "submitted": "60",
+          "indexed": "0"
+        }
+      ]
+    }
+  ],
+  "gscSearchPerformance28d": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": 0,
+    "clicksChangePct": null,
+    "impressionsChangePct": null,
+    "positionChange": null,
+    "previous": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": null,
+      "position": null
+    }
+  },
+  "gscSearchPerformance180d": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": 0,
+    "clicksChangePct": null,
+    "impressionsChangePct": null,
+    "positionChange": null,
+    "previous": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": null,
+      "position": null
+    }
+  },
+  "note": "GSC blogspot property: sitemap submitted 60, indexed 0 (per sitemap report); 0 clicks / 0 impressions over 28 and 180 days; 0 ranking pages.",
+  "indexInspectionSample": {
+    "sampled": 20,
+    "indexed": 9,
+    "notIndexed": 2,
+    "unknown": 9,
+    "details": [
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/protect-company-data-chatgpt-saudi.html",
+        "postId": "9188057279558940041",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-18T14:40:24Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/ai-risk-register-saudi-companies.html",
+        "postId": "7840134616908526238",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:23:08Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/data-sovereignty-local-ai-saudi.html",
+        "postId": "3346089780538106774",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:23:05Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/ai-agents-security-saudi-companies.html",
+        "postId": "7457767496401940706",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:59Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/sdaia-ai-ethics-principles-companies.html",
+        "postId": "8207509877801101435",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:55Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/pdpl-ai-saudi-companies.html",
+        "postId": "8199743564075958506",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:50Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/human-oversight-ai-saudi.html",
+        "postId": "4141875826193018549",
+        "coverageState": "Crawled - currently not indexed",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:45Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/iso-42001-saudi-companies-guide.html",
+        "postId": "7551697180244721682",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:36Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/shadow-ai-risks-saudi-companies.html",
+        "postId": "4641353263373743216",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:22:08Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/prompt-injection-protection-enterprises.html",
+        "postId": "1563671220982608671",
+        "coverageState": "Submitted and indexed",
+        "verdict": "PASS",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-17T02:21:57Z",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/ai-governance-saudi-arabia.html",
+        "postId": "3550496130447097635",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/aigas.html",
+        "postId": "161959577124235854",
+        "coverageState": "Discovered - currently not indexed",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2026/12/blog-post.html",
+        "postId": "7006745035096446983",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/blog-post_71.html",
+        "postId": "9059371787452073718",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/2024_18.html",
+        "postId": "521122537812826412",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/2024.html",
+        "postId": "4792839999058547598",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/6.html",
+        "postId": "5291563590371575568",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/blog-post_81.html",
+        "postId": "1976518922253130294",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/brightaiicom_26.html",
+        "postId": "1801243486421918491",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      },
+      {
+        "url": "https://brightai-live.blogspot.com/2025/01/blog-post_26.html",
+        "postId": "4724403308005658185",
+        "coverageState": "URL is unknown to Google",
+        "verdict": "NEUTRAL",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "lastCrawlTime": "",
+        "canonicalMatch": true,
+        "source": "GSC URL Inspection API (blogspot property)"
+      }
+    ]
+  },
+  "publicHead": {
+    "canonical": "present (self)",
+    "metaRobots": "absent",
+    "metaDescription": "absent (no Search Description; og:description holds blog-level text)",
+    "hreflang": "absent",
+    "structuredData": "1 JSON-LD block on post (from embed in 11 modern posts; 2 modern posts lack JSON-LD)",
+    "h1InPost": "0 inside post content; Blogger theme supplies page/post h1",
+    "note": "Measured from curl HTML of 2026-12/blog-post.html and feed summary absence."
+  },
+  "findings": [
+    "Only 8 of the 13 modern (Dec 2026) posts inspected are \"Submitted and indexed\"; human-oversight-ai-saudi = Crawled - currently not indexed; ai-governance-saudi-arabia & blog-post = URL unknown to Google; aigas = Discovered - not indexed.",
+    "All 7 legacy Jan-2025 posts inspected = URL is unknown to Google.",
+    "Sitemap report says 60 submitted / 0 indexed — consistent with Google not having indexed the blog property as a whole.",
+    "No Search Description metadata on any post — Blogger has no meta description tag for them (og:description defaults to blog description).",
+    "3 modern posts link to /demo/governance/ which now 301s to private /app/lab/ (302 sign-in, noindex).",
+    "brightaii.com (legacy brand domain) is dead (DNS does not resolve) and is referenced 341 times across 46 posts."
+  ],
+  "strengths": [
+    "13 modern posts 1056–3451 words with answer-first sections, tables, FAQ JSON-LD in 11, real Source links (SDAIA, NCA, DGP, ISO, NIST, OWASP) in modern posts",
+    "All modern posts have BRIGHT AI + مؤسسة مُشرقة attribution and disclaimer footer on 13/13",
+    "No keyword stuffing detected; direct answers present (AEO-friendly structure)"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "note": "Counted from the 40 article-body brightai.live links only (not homepage-wide links).",
+  "products": [
+    {
+      "product": "firewall",
+      "url": "https://brightai.live/products/firewall/",
+      "articleBodyOccurrences": 3,
+      "sourcePosts": [
+        "9188057279558940041",
+        "8199743564075958506",
+        "1563671220982608671"
+      ],
+      "anchors": [
+        "جدار حماية الذكاء الاصطناعي AI Firewall"
+      ]
+    },
+    {
+      "product": "risk-engine",
+      "url": "https://brightai.live/products/risk-engine/",
+      "articleBodyOccurrences": 3,
+      "sourcePosts": [
+        "7840134616908526238",
+        "7457767496401940706",
+        "4141875826193018549"
+      ],
+      "anchors": [
+        "محرك تقييم المخاطر Risk Engine"
+      ]
+    },
+    {
+      "product": "human-gate",
+      "url": "https://brightai.live/products/human-gate/",
+      "articleBodyOccurrences": 2,
+      "sourcePosts": [
+        "7457767496401940706",
+        "4141875826193018549"
+      ],
+      "anchors": [
+        "بوابة الموافقات البشرية Human Gate"
+      ]
+    },
+    {
+      "product": "ledger",
+      "url": "https://brightai.live/products/ledger/",
+      "articleBodyOccurrences": 3,
+      "sourcePosts": [
+        "8207509877801101435",
+        "8199743564075958506",
+        "7551697180244721682"
+      ],
+      "anchors": [
+        "سجل الأدلة والتدقيق Ledger"
+      ]
+    },
+    {
+      "product": "secure-chat",
+      "url": "https://brightai.live/products/secure-chat/",
+      "articleBodyOccurrences": 2,
+      "sourcePosts": [
+        "9188057279558940041",
+        "4641353263373743216"
+      ],
+      "anchors": [
+        "المحادثات المؤسسية الآمنة Secure Chat"
+      ]
+    }
+  ],
+  "kernel": {
+    "url": "https://brightai.live/kernel/",
+    "occurrences": 2,
+    "note": "Kernel preserved as shared layer, not 6th product."
+  },
+  "knowledge": 12,
+  "resources": 2,
+  "docs": 4,
+  "demoGovernance": {
+    "occurrences": 3,
+    "finding": "301 to private /app/lab/ -> needs owner-approved replacement to /governance-lab/"
+  },
+  "homepage": 2,
+  "solutions": 1
+}

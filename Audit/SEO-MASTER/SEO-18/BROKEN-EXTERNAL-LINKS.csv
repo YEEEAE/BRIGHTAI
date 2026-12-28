@@ -1,0 +1,3 @@
+id,source_url,target,issue,current_destination,semantic_equivalence,action,status
+"BR-01","https://brightai-live.blogspot.com (3 posts)","https://brightai.live/demo/governance/","resolves to private /app/lab (302 sign-in, noindex)","sign-in gate, not public","MISMATCH — /governance-lab/ is the public equivalent","replace with /governance-lab/ after owner ChangeSet approval","OWNER_APPROVAL_PENDING"
+"BR-02","https://brightai-live.blogspot.com (46 legacy posts)","brightaii.com (341 references)","legacy domain DNS does not resolve","none","UNKNOWN — historical mapping required","owner review to replace/remove; do not bulk-redirect","REPORTED_ONLY"

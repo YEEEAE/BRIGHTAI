@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "sources": [
+    {
+      "source": "Blogger MCP (first-party)",
+      "scope": "60 posts, 40 article-body links + homepage-wide",
+      "confidence": "FIRST_PARTY_VERIFIED",
+      "collectedAt": "2026-12-28"
+    },
+    {
+      "source": "OpenSEO / Moz backlinks overview (cached)",
+      "scope": "brightai.live domain",
+      "metrics": {
+        "referringDomains": 23,
+        "referringPages": 29,
+        "rank": 1,
+        "targetSpamScore": 11,
+        "domainAuthority": 1,
+        "pageAuthority": 22,
+        "nofollowPages": 29,
+        "lostPages": 50,
+        "nofollowReferringDomains": 23,
+        "lostReferringDomains": 9,
+        "lastCrawled": "2026-09-25",
+        "httpCode": 200,
+        "title": "حوكمة الذكاء الاصطناعي في السعودية | BrightAI",
+        "backlinks": null,
+        "newBacklinks": null,
+        "lostBacklinks": null,
+        "newReferringDomains": null,
+        "brokenBacklinks": null,
+        "brokenPages": null,
+        "backlinksSpamScore": null
+      },
+      "confidence": "THIRD_PARTY_PROVIDER_REPORTED",
+      "collectedAt": "2026-12-28",
+      "caveat": "lastCrawled 2026-09-25; pre-dates Dec 2026 posts; per-link profile blocked (45 credits vs 13 available)"
+    },
+    {
+      "source": "Google Search Console",
+      "scope": "main site + blogspot property",
+      "confidence": "FIRST_PARTY_VERIFIED",
+      "caveat": "GSC Links API not exposed by the connected MCP; cannot read Top Linking Sites/Text"
+    },
+    {
+      "source": "Firecrawl probes",
+      "scope": "public web brand mentions",
+      "confidence": "DIRECT_WEB_VERIFIED (sample only)"
+    }
+  ],
+  "notAvailable": [
+    "GSC Links API (not exposed)",
+    "Ahrefs",
+    "Semrush",
+    "Bing Webmaster Tools",
+    "Wayback Machine (offline)",
+    "Common Crawl"
+  ],
+  "unknownPolicy": "Absence of data is UNKNOWN, not zero. No fabricated rows."
+}

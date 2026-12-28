@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "status": "PENDING",
+  "requestedApproval": {
+    "scope": "BLOGGER_WRITE for 2 posts (161959577124235854, 7006745035096446983) to replace /demo/governance/ with /governance-lab/",
+    "changesetRef": "BLOGGER-CHANGESET-MANIFEST.json",
+    "pilotPosts": [
+      "161959577124235854"
+    ],
+    "rollback": "BLOGGER-ROLLBACK-PLAN.json"
+  },
+  "notRequested": [
+    "title changes",
+    "label changes",
+    "publish/draft status changes",
+    "permalink changes",
+    "deleting or archiving posts",
+    "template/settings"
+  ]
+}

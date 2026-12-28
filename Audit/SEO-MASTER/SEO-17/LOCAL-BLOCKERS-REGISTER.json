@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "blockers": [
+    {
+      "id": "B-01",
+      "item": "GSC Links API",
+      "status": "BLOCKED",
+      "cause": "not exposed by connected google-seo MCP (74 tools reviewed)",
+      "impact": "external links report unavailable"
+    },
+    {
+      "id": "B-02",
+      "item": "OpenSEO per-link backlinks",
+      "status": "BLOCKED",
+      "cause": "13 credits < 45 needed",
+      "impact": "no per-link profile"
+    },
+    {
+      "id": "B-03",
+      "item": "Ahrefs / Semrush",
+      "status": "NOT_CONNECTED",
+      "cause": "not available",
+      "impact": "no third-party authority metrics"
+    },
+    {
+      "id": "B-04",
+      "item": "Wayback Machine",
+      "status": "BLOCKED",
+      "cause": "Internet Archive temporarily offline",
+      "impact": "historical archive not checked"
+    },
+    {
+      "id": "B-05",
+      "item": "Blogger write",
+      "status": "PENDING_OWNER",
+      "cause": "ChangeSet approval required",
+      "impact": "Blogger edits not applied"
+    },
+    {
+      "id": "B-06",
+      "item": "Blogger searchDescription / permalink",
+      "status": "CAPABILITY_LIMITATION",
+      "cause": "not exposed by MCP",
+      "impact": "summary meta cannot be set via MCP"
+    },
+    {
+      "id": "B-07",
+      "item": "brand_mentions",
+      "status": "BLOCKED",
+      "cause": "BRAVE_API_KEY missing",
+      "impact": "unlinked mentions search unavailable via MCP"
+    },
+    {
+      "id": "B-08",
+      "item": "Legal ownership",
+      "status": "NOT_VERIFIED",
+      "cause": "owner documents pending",
+      "impact": "legal entity claims withheld"
+    }
+  ]
+}

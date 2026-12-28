@@ -1,0 +1,13 @@
+week,phase,tasks,dependencies,owner,target,approval_required,evidence,success_metric,risk,status
+"1","Days 1-14","Apply approved Blogger ChangeSet (3 links → /governance-lab/); fix GitHub homepage; verify no regression","Owner approval","Owner + SEO","3 fixed links","YES","BR-01, ChangeSet","3/3 target fixed","ChangeSet rejects format","PLANNED_NOT_STARTED"
+"2","Days 1-14","Review Top-15 outreach drafts; approve send list; prepare first 5 P0 messages","Owner review","Owner","15 approved drafts","YES","OUTREACH/OWNER-APPROVAL-QUEUE.md","approved count","stalled approval","PLANNED_NOT_STARTED"
+"3","Days 15-30","Send approved first wave (max 5); log replies; one follow-up after 7d","Approval","Owner","5 sent","YES","OUTREACH-REGISTER.csv","replies","spam perception","PLANNED_NOT_STARTED"
+"4","Days 15-30","Send remaining approved outreach; submit guest briefs to hsoub/tipyan/ida2at","Approval","Owner","10 sent, 3 guest briefs","YES","GUEST-ARTICLE-BRIEFS.md","submissions","guideline change","PLANNED_NOT_STARTED"
+"5","Days 31-60","Launch campaigns 1-2 (governance ownership; protect company data)","Outreach data","SEO + PR","2 campaigns live","YES","DIGITAL-PR/CAMPAIGN-01,02","placements","low replies","PLANNED_NOT_STARTED"
+"6","Days 31-60","Submit directory listings D-01..D-03, D-06, D-07, D-12; verify eligibility first","Owner approval","Owner","6 listings","YES","DIRECTORY-OPPORTUNITIES.csv","listings live","paid requirement","PLANNED_NOT_STARTED"
+"7","Days 31-60","Launch campaigns 3-4; pitch 2 podcasts; awesome-list PRs","None","PR","2 campaigns, 2 podcasts, 3 PRs","YES","DIGITAL-PR/CAMPAIGN-03,04","placements","rejected PR","PLANNED_NOT_STARTED"
+"8","Days 31-60","Campaign 5; follow-up waves; harvest referral data from GA4 if available","Analytics access","SEO","1 campaign, measurement","NO (internal)","CAMPAIGN-TRACKING-PLAN.md","referral sessions","no GA4","PLANNED_NOT_STARTED"
+"9","Days 61-90","Verify acquired links (protocol); first re-check at 7d/30d","Placements","SEO","verified register","NO","BACKLINK-VERIFICATION-PROTOCOL.md","3 verified links","nofollow only","PLANNED_NOT_STARTED"
+"10","Days 61-90","Re-check retained links; re-evaluate source quality; drop low-value relationships","Verification","SEO","retention > 90%","NO","LINK-RETENTION-TRACKER.csv","retention","link removed","PLANNED_NOT_STARTED"
+"11","Days 61-90","Develop best-performing campaign; second wave of outreach","Results","SEO + PR","1 optimised campaign","YES","KPI dashboard","referral/traffic delta","diminishing returns","PLANNED_NOT_STARTED"
+"12","Days 61-90","Final report; update baseline; route asset gaps to SEO-19","All","SEO","closing report","NO","this folder","KPI report","data gap","PLANNED_NOT_STARTED"

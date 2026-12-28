@@ -1,0 +1,28 @@
+BEFORE: بين السياسات والمخاطر
+        والموافقات البشرية والقرارات من خلال
+        مختبر الحوكمة التفاعلي لمنظومة AIGAS.
+      </p>
+      <a href="https://brightai.live/demo/governance/">
+        استكشف مختبر الحوكمة
+      </a>
+    </div>
+
+  </section>
+
+  <section id="implementation">
+
+ 
+AFTER:  بين السياسات والمخاطر
+        والموافقات البشرية والقرارات من خلال
+        مختبر الحوكمة التفاعلي لمنظومة AIGAS.
+      </p>
+      <a href="https://brightai.live/governance-lab/">
+        استكشف مختبر الحوكمة
+      </a>
+    </div>
+
+  </section>
+
+  <section id="implementation">
+
+ 

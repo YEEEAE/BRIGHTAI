@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "eligiblePosts": [
+    {
+      "postId": "161959577124235854",
+      "url": "https://brightai-live.blogspot.com/2026/12/aigas.html",
+      "originalSha256": "9227965af04d218b3f1e3f13f9a1a10c695152b0d971f37213cd1098560f539a",
+      "backupFile": "BLOGGER-BACKUP/raw/161959577124235854.html",
+      "restoreMethod": "blogger.update_post with original content"
+    },
+    {
+      "postId": "7006745035096446983",
+      "url": "https://brightai-live.blogspot.com/2026/12/blog-post.html",
+      "originalSha256": "b710312b2806c40162e20c680a50607684c2fcf85fa6cd6030a1d98a4398f96f",
+      "backupFile": "BLOGGER-BACKUP/raw/7006745035096446983.html",
+      "restoreMethod": "blogger.update_post with original content"
+    }
+  ],
+  "integrityChecks": "compare contentSha256 from BLOGGER-BACKUP-MANIFEST before any write; abort if changed externally",
+  "status": "READY (not executed)"
+}

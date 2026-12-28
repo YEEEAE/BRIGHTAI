@@ -1,0 +1,9 @@
+claim,status,source,note
+"Saudi AI governance and safety platform (AIGAS) with 5 products","DOCUMENTED_CAPABILITY","brightai.live product pages","Product set is documented; no certification implied."
+"AI Firewall / Risk Engine / Human Gate / Ledger / Secure Chat","DOCUMENTED_CAPABILITY","/products/*","Describe capabilities only as documented."
+"PDPL / SDAIA / NCA alignment","PROPOSED","knowledge pages","Alignment framing is not a certification; cite primary regulator sources."
+"ISO/IEC 42001 / NIST AI RMF","PROPOSED","/knowledge/iso-42001-saudi/","Do not claim certification; framework mapping only where documented."
+"Legal company name / registration","OWNER_DECLARED_NOT_VERIFIED","entity-identity.ts (SEO-16)","Legal name and certificates withheld as NOT_VERIFIED in SEO-16."
+"Zero Retention","PROHIBITED","SEO-17/SEO-16","Must not be claimed without documented evidence."
+"Government approval / partnership","UNVERIFIED","n/a","No evidence; never claim."
+"User numbers, success rates, case studies","UNVERIFIED","n/a","No data; never claim."

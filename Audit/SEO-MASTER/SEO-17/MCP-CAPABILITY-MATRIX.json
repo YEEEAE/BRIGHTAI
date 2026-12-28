@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "environment": "opencode",
+  "servers": [
+    {
+      "server": "blogger",
+      "availableTools": [
+        "get_blog_info",
+        "list_posts",
+        "get_post",
+        "search_posts",
+        "create_post",
+        "update_post",
+        "delete_post"
+      ],
+      "authenticationStatus": "CONNECTED",
+      "accountScope": "Account with owner access to blog id 2729694145689950763 (https://brightai-live.blogspot.com/)",
+      "readCapabilities": [
+        "posts list with maxResults up to 100",
+        "single post full HTML",
+        "search",
+        "blog metadata"
+      ],
+      "writeCapabilitiesExposedByTool": [
+        "create_post(isDraft)",
+        "update_post(title,content,labels)",
+        "delete_post"
+      ],
+      "supportedOperations": [
+        "list 60/60 posts (no pagination cursor exposed; maxResults=100 returned all)",
+        "per-post full HTML (33-52KB)"
+      ],
+      "paginationSupport": "none exposed; maxResults=100 sufficient for 60 posts",
+      "quota": "no visible quota",
+      "limitations": [
+        "drafts require OAuth; not verified whether draft scope granted",
+        "no searchDescription/permalink/labels-only endpoint: labels via update_post only",
+        "no settings/template/stats tools",
+        "no pages tool (pages.totalItems=1 visible only via get_blog_info)"
+      ],
+      "verificationEvidence": "get_blog_info id=2729694145689950763; list_posts=60; get_post 60/60 saved in BLOGGER-BACKUP/raw"
+    },
+    {
+      "server": "google-seo",
+      "availableTools": [
+        "gsc_list_sites",
+        "gsc_site_snapshot",
+        "gsc_search_analytics",
+        "gsc_inspect_url",
+        "gsc_list_sitemaps",
+        "gsc_index_coverage",
+        "cross_site_links",
+        "brand_mentions (BLOCKED: BRAVE_API_KEY missing)",
+        "ga_* (GA4) [[not exercised: measurement privacy / no GA4 need in SEO-17]]"
+      ],
+      "authenticationStatus": "CONNECTED (Application Default Credentials, scopes webmasters + analytics)",
+      "accountScope": "sc-domain:brightai.live, https://brightai.live/, https://brightai-live.blogspot.com/ (all siteOwner)",
+      "readCapabilities": [
+        "search analytics by page/query/country/device",
+        "url inspection",
+        "sitemaps",
+        "snapshot",
+        "cross_site_links"
+      ],
+      "writeCapabilitiesExposedByTool": [
+        "gsc_submit_sitemap",
+        "gsc_add_site",
+        "gsc_delete_*",
+        "indexnow_submit"
+      ],
+      "supportedOperations": [
+        "read only used in SEO-17"
+      ],
+      "paginationSupport": "rowCount/limit on search_analytics",
+      "quota": "not shown",
+      "limitations": [
+        "NO GSC Links API tool (external links report not exposed by this MCP server)",
+        "brand_mentions requires BRAVE_API_KEY (not set)",
+        "gsc_index_coverage needs urls[] or sitemapUrl"
+      ],
+      "verificationEvidence": "_gsc-blogger.json, _gsc-blog-inspect-sample.json, _gsc-blog-inspect-legacy.json"
+    },
+    {
+      "server": "openseo",
+      "availableTools": [
+        "get_backlinks_overview",
+        "get_backlinks_profile",
+        "get_domain_overview",
+        "list_projects",
+        "get_credits? (not exposed)",
+        "whoami"
+      ],
+      "authenticationStatus": "CONNECTED",
+      "accountScope": "hosted account yazeaqssffy@gmail.com; project Default 42dc000d-5c6a-4016-8710-f9a88d5be3b4 (locationCode 2840 US, no domain set)",
+      "readCapabilities": [
+        "cached backlinks overview (Moz) for brightai.live"
+      ],
+      "writeCapabilitiesExposedByTool": [
+        "create_project/save_keywords etc. (not used)"
+      ],
+      "supportedOperations": [
+        "get_backlinks_overview(scope=domain, provider=moz) executed: RD 23 / pages 29 / DA 1 / PA 22 / nofollow 29 / lost 50 (lastCrawled 2026-09-25)"
+      ],
+      "paginationSupport": "cursor on get_backlinks_profile (blocked by credits)",
+      "quota": "creditsRemaining=13; get_backlinks_profile needs ~45; get_domain_overview needs ~16 -> BLOCKED",
+      "limitations": [
+        "per-link backlink profile and domain overview blocked by credits",
+        "no Ahrefs/Semrush connected in this environment"
+      ],
+      "verificationEvidence": "_openseo-backlinks-overview.json, JSON _openseo-moz-profile.json (error body), whoami"
+    },
+    {
+      "server": "firecrawl",
+      "availableTools": [
+        "firecrawl_search",
+        "firecrawl_scrape",
+        "firecrawl_map"
+      ],
+      "authenticationStatus": "CONNECTED",
+      "accountScope": "public web",
+      "readCapabilities": [
+        "search",
+        "scrape markdown/html"
+      ],
+      "writeCapabilitiesExposedByTool": [],
+      "supportedOperations": [
+        "brand mention probes",
+        "blog HTML fetch",
+        "sitemap/map"
+      ],
+      "paginationSupport": "search limit",
+      "quota": "not shown",
+      "limitations": [
+        "web.archive.org temporarily offline during run",
+        "threads.com unsupported_site (403)"
+      ],
+      "verificationEvidence": "_brand-mention-probe.json, /tmp/seo17-blogpost.html"
+    },
+    {
+      "server": "posthog",
+      "availableTools": [
+        "project-get"
+      ],
+      "authenticationStatus": "CONNECTED (project 720936 Default project, created 2026-11-08)",
+      "accountScope": "project 720936",
+      "readCapabilities": [
+        "analytics via hogql/trends (not queried in SEO-17 beyond project metadata)"
+      ],
+      "writeCapabilitiesExposedByTool": [
+        "many"
+      ],
+      "supportedOperations": [
+        "referral traffic analysis deferred (SEO-17 did not query analytics data; referral baseline from GSC/GA4 not available)"
+      ],
+      "paginationSupport": "n/a",
+      "quota": "n/a",
+      "limitations": [
+        "events ingested? not queried",
+        "no referral traffic evidence collected in SEO-17"
+      ],
+      "verificationEvidence": "project-get result"
+    },
+    {
+      "server": "chrome-devtools / playwright / browser",
+      "availableTools": [
+        "Playwright (installed Chrome) via node modules"
+      ],
+      "authenticationStatus": "available",
+      "accountScope": "local",
+      "readCapabilities": [
+        "browser visual regression"
+      ],
+      "writeCapabilitiesExposedByTool": [],
+      "supportedOperations": [
+        "VISUAL-ABOUT-TRUST capture (about/trust 6 widths)"
+      ],
+      "paginationSupport": "n/a",
+      "quota": "n/a",
+      "limitations": [
+        "no real-user metrics"
+      ],
+      "verificationEvidence": "VISUAL-ABOUT-TRUST/capture.json, evidence/lb01/lb02 logs"
+    }
+  ],
+  "notAvailable": [
+    {
+      "tool": "Ahrefs",
+      "status": "NOT CONNECTED in this environment (confirmed earlier SEO-04/16 Insufficient plan) "
+    },
+    {
+      "tool": "Semrush",
+      "status": "NOT CONNECTED"
+    },
+    {
+      "tool": "HYPD AI GEO",
+      "status": "not connected"
+    },
+    {
+      "tool": "Bing Webmaster Tools",
+      "status": "not connected"
+    },
+    {
+      "tool": "ChatSEO",
+      "status": "not connected"
+    },
+    {
+      "tool": "Wayback Machine",
+      "status": "temporarily offline (Firecrawl scrape returned offline page)"
+    },
+    {
+      "tool": "Common Crawl",
+      "status": "not retrieved (no tool)"
+    },
+    {
+      "tool": "GA4",
+      "status": "available through google-seo ga_* but not used for SEO-17 referral baseline"
+    }
+  ]
+}
