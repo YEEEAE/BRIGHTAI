@@ -1,0 +1,6 @@
+blocker_id,target,attempted_this_session,result,reason,what_owner_can_do
+EB-01,"AI search engines (ChatGPT, Perplexity, Gemini, Copilot, Claude)",NO — tool unavailable in session,BLOCKED_EXTERNAL,No connected browser/AI-search tool and no authorized free API in this session; direct HTTP was forbidden in SEO-22,Run the 30 prompts in MANUAL-AI-BENCHMARK-PACK.md in fresh sessions and return the capture sheet
+EB-02,Google Search Console,NO — connector unavailable in session,BLOCKED_EXTERNAL,GSC connector is not exposed to the SEO-22.1 toolset; 487 exported rows retained,Export the latest finalized 7/28/90/180/365d query-page-device data; the CTR handoff is ready to merge
+EB-03,Blogger MCP (read-only write approval),NO — connector unavailable in session,BLOCKED_OWNER,Read-only audit retained from SEO-22 (60 posts); no write is authorized,Approve or reject BLOGGER-PROPOSED-CHANGESET.json; apply changes manually
+EB-04,Enabled registration/auth accessibility states,NO,BLOCKED_OWNER,Needs isolated database fixture and runtime secrets,Provide an isolated test database/env or a staging allowlist for the auth sweep
+EB-05,Independent backlinks (Ahrefs/Semrush/Moz/GSC Links),NO,BLOCKED_EXTERNAL,No connected subscription in this session,Connect a backlink source or export links data

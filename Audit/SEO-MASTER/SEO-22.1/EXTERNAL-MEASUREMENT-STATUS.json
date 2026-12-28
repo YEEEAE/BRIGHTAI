@@ -1,0 +1,55 @@
+{
+ "status": "BLOCKED_EXTERNAL",
+ "external_recommendation_score": "UNKNOWN",
+ "engine_coverage": {
+  "observed_engines": [
+   "Perplexity",
+   "Gemini"
+  ],
+  "attempted_engines": 5,
+  "answered_questions": 2,
+  "target_unique_questions": 30,
+  "unique_questions_executed": 2
+ },
+ "retained_local_scorecard_reference": "EXTERNAL-VISIBILITY-SCORECARD.json (SEO-22)",
+ "retained_metrics": {
+  "brand_mention_rate": {
+   "numerator": 0,
+   "denominator": 2,
+   "value": 0
+  },
+  "product_mention_rate": {
+   "numerator": 0,
+   "denominator": 2,
+   "value": 0
+  },
+  "vendor_shortlist_inclusion_rate": {
+   "numerator": 0,
+   "denominator": 2,
+   "value": 0
+  },
+  "explicit_recommendation_rate": {
+   "numerator": 0,
+   "denominator": 2,
+   "value": 0
+  },
+  "direct_product_citation_rate": {
+   "numerator": 0,
+   "denominator": 2,
+   "value": 0
+  },
+  "independent_citation_rate": "UNKNOWN — Perplexity source panel is not equivalent to inline citation attribution; Gemini capture incomplete",
+  "question_coverage": {
+   "numerator": 2,
+   "denominator": 100,
+   "value": 0.02
+  },
+  "engine_coverage": {
+   "numerator": 2,
+   "denominator": 5,
+   "value": 0.4
+  }
+ },
+ "manual_benchmark_package": "Audit/SEO-MASTER/SEO-22/MANUAL-AI-BENCHMARK-PACK.md (30 priority prompts, unchanged; not counted as executed tests)",
+ "local_readiness_separate_from_external": true
+}

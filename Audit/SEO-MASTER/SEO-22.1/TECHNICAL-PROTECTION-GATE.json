@@ -1,0 +1,261 @@
+{
+ "generated_at": "2026-12-28",
+ "build": "dist/client at HEAD ab648f3cb (fresh build SEO-22.1)",
+ "public_indexable_routes": 90,
+ "public_route_count_matches_historical_90": true,
+ "canonical_missing": [],
+ "public_noindex_pages": [],
+ "robots_txt": {
+  "present": true,
+  "sitemap_line": [
+   "Sitemap: https://brightai.live/sitemap-index.xml"
+  ],
+  "disallow_lines": [
+   "Disallow: /",
+   "Disallow: /",
+   "Disallow: /",
+   "Disallow: /",
+   "Disallow: /",
+   "Disallow: /app/",
+   "Disallow: /auth/",
+   "Disallow: /api/",
+   "Disallow: /demo/workshop-preview/",
+   "Disallow: /app/",
+   "Disallow: /auth/",
+   "Disallow: /api/",
+   "Disallow: /demo/workshop-preview/",
+   "Disallow: /app/",
+   "Disallow: /auth/",
+   "Disallow: /api/",
+   "Disallow: /demo/workshop-preview/",
+   "Disallow: /app/",
+   "Disallow: /auth/",
+   "Disallow: /api/"
+  ],
+  "private_paths_disallowed": true,
+  "training_crawler_policy_present": true
+ },
+ "llms_txt": {
+  "present": true,
+  "listed_urls": 91
+ },
+ "structured_data": {
+  "pages_with_jsonld": 90,
+  "types": {
+   "ListItem": 303,
+   "Question": 202,
+   "Answer": 202,
+   "Organization": 156,
+   "Country": 156,
+   "Brand": 90,
+   "WebSite": 90,
+   "BreadcrumbList": 89,
+   "WebPage": 79,
+   "FAQPage": 63,
+   "Article": 33,
+   "ImageObject": 33,
+   "Thing": 24,
+   "SoftwareApplication": 10,
+   "CreativeWork": 10,
+   "CollectionPage": 9,
+   "ItemList": 4,
+   "AboutPage": 1,
+   "ContactPage": 1,
+   "Service": 1
+  }
+ },
+ "entity_ids_sample": [
+  "https://brightai.live/#aigas",
+  "https://brightai.live/#brand",
+  "https://brightai.live/#organization",
+  "https://brightai.live/#website",
+  "https://brightai.live/about/#breadcrumb",
+  "https://brightai.live/authors/#breadcrumb",
+  "https://brightai.live/authors/brightai-team/#breadcrumb",
+  "https://brightai.live/authors/yazeed-alshareef/#breadcrumb",
+  "https://brightai.live/compliance/#breadcrumb",
+  "https://brightai.live/contact/#breadcrumb",
+  "https://brightai.live/data-handling/#breadcrumb",
+  "https://brightai.live/docs/#breadcrumb",
+  "https://brightai.live/docs/topics/ai-data-security/#breadcrumb",
+  "https://brightai.live/docs/topics/ai-governance/#breadcrumb",
+  "https://brightai.live/docs/topics/ai-governance/#faq",
+  "https://brightai.live/docs/topics/ai-risk/#breadcrumb",
+  "https://brightai.live/governance-lab/#breadcrumb",
+  "https://brightai.live/governance-lab/approval-information/#breadcrumb",
+  "https://brightai.live/governance-lab/approval-information/#faq",
+  "https://brightai.live/governance-lab/approval-review/#breadcrumb",
+  "https://brightai.live/governance-lab/approval-review/#faq",
+  "https://brightai.live/governance-lab/chat-request-review/#breadcrumb",
+  "https://brightai.live/governance-lab/chat-request-review/#faq",
+  "https://brightai.live/governance-lab/chat-response-review/#breadcrumb",
+  "https://brightai.live/governance-lab/chat-response-review/#faq",
+  "https://brightai.live/governance-lab/evidence-export/#breadcrumb",
+  "https://brightai.live/governance-lab/evidence-export/#faq",
+  "https://brightai.live/governance-lab/evidence-verification/#breadcrumb",
+  "https://brightai.live/governance-lab/evidence-verification/#faq",
+  "https://brightai.live/governance-lab/input-policy/#breadcrumb",
+  "https://brightai.live/governance-lab/input-policy/#faq",
+  "https://brightai.live/governance-lab/output-review/#breadcrumb",
+  "https://brightai.live/governance-lab/output-review/#faq",
+  "https://brightai.live/governance-lab/policy-versioning/#breadcrumb",
+  "https://brightai.live/governance-lab/policy-versioning/#faq",
+  "https://brightai.live/governance-lab/risk-matrix/#breadcrumb",
+  "https://brightai.live/governance-lab/risk-matrix/#faq",
+  "https://brightai.live/governance-lab/risk-treatment/#breadcrumb",
+  "https://brightai.live/governance-lab/risk-treatment/#faq",
+  "https://brightai.live/governance-lab/workspace-access/#breadcrumb"
+ ],
+ "main_visible_word_counts": {
+  "/products/": 1151,
+  "/products/firewall/": 6763,
+  "/products/risk-engine/": 6583,
+  "/products/human-gate/": 6447,
+  "/products/ledger/": 9068,
+  "/products/secure-chat/": 10920,
+  "/kernel/": 522,
+  "/knowledge/protect-company-data-chatgpt/": 1417
+ },
+ "protected_ranking_queries": 29,
+ "protected_register_path": "Audit/SEO-MASTER/SEO-08/RANKING-PROTECTION-REGISTER.csv",
+ "protected_target_paths": [
+  "/about/",
+  "/docs/topics/ai-governance/",
+  "/hub/ai-governance/",
+  "/kernel/",
+  "/knowledge/ai-governance-financial-sector/",
+  "/knowledge/ai-governance-healthcare/",
+  "/knowledge/pdpl-and-ai/",
+  "/knowledge/protect-company-data-chatgpt/",
+  "/knowledge/sdaia-ai-adoption-framework/",
+  "/knowledge/sdaia-ai-ethics-self-assessment/",
+  "/products/",
+  "/products/firewall/",
+  "/products/human-gate/",
+  "/products/ledger/",
+  "/products/risk-engine/",
+  "/solutions/finance/",
+  "/solutions/government/",
+  "/solutions/healthcare/"
+ ],
+ "protected_target_metadata": {
+  "/about/": {
+   "status": "in_sitemap",
+   "title": "عن BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي",
+   "h1": "عن BRIGHTAI: حوكمة وأمان الذكاء الاصطناعي",
+   "canonical": "https://brightai.live/about/"
+  },
+  "/docs/topics/ai-governance/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي والرقابة البشرية",
+   "canonical": "https://brightai.live/docs/topics/ai-governance/"
+  },
+  "/hub/ai-governance/": {
+   "status": "HUB_ALIAS_REDIRECT_CHECK_REQUIRED",
+   "title": null,
+   "h1": null,
+   "canonical": null
+  },
+  "/kernel/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+   "h1": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+   "canonical": "https://brightai.live/kernel/"
+  },
+  "/knowledge/ai-governance-financial-sector/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+   "canonical": "https://brightai.live/knowledge/ai-governance-financial-sector/"
+  },
+  "/knowledge/ai-governance-healthcare/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+   "canonical": "https://brightai.live/knowledge/ai-governance-healthcare/"
+  },
+  "/knowledge/pdpl-and-ai/": {
+   "status": "in_sitemap",
+   "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI",
+   "h1": "نظام حماية البيانات الشخصية (PDPL) والذكاء الاصطناعي: متى يصبح إدخال البيانات في أداة معالجة خاضعة للنظام؟",
+   "canonical": "https://brightai.live/knowledge/pdpl-and-ai/"
+  },
+  "/knowledge/protect-company-data-chatgpt/": {
+   "status": "in_sitemap",
+   "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+   "h1": "حماية بيانات المنشأة عند استخدام ChatGPT",
+   "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+  },
+  "/knowledge/sdaia-ai-adoption-framework/": {
+   "status": "in_sitemap",
+   "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI",
+   "h1": "إطار تبني الذكاء الاصطناعي من سدايا: ماذا يعني لمنشأتك؟",
+   "canonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+  },
+  "/knowledge/sdaia-ai-ethics-self-assessment/": {
+   "status": "in_sitemap",
+   "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا | BRIGHTAI",
+   "h1": "أداة التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا: كيف تستعد قبل استخدامها؟",
+   "canonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/"
+  },
+  "/products/": {
+   "status": "in_sitemap",
+   "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+   "h1": "منصة حوكمة الذكاء الاصطناعي AIGAS : منتجات حوكمة وأمان الذكاء الاصطناعي",
+   "canonical": "https://brightai.live/products/"
+  },
+  "/products/firewall/": {
+   "status": "in_sitemap",
+   "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+   "h1": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي كل طلب يمر عبر سياسة واضحة",
+   "canonical": "https://brightai.live/products/firewall/"
+  },
+  "/products/human-gate/": {
+   "status": "in_sitemap",
+   "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+   "h1": "AIGAS Human Gate · الرقابة البشرية عندما يصبح القرار مهمًا، يتدخل الإنسان",
+   "canonical": "https://brightai.live/products/human-gate/"
+  },
+  "/products/ledger/": {
+   "status": "in_sitemap",
+   "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+   "h1": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه",
+   "canonical": "https://brightai.live/products/ledger/"
+  },
+  "/products/risk-engine/": {
+   "status": "in_sitemap",
+   "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+   "h1": "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي المخاطر ليست مجهولة عندما تستطيع قياسها",
+   "canonical": "https://brightai.live/products/risk-engine/"
+  },
+  "/solutions/finance/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي في المصارف: بيانات العملاء والقرار",
+   "canonical": "https://brightai.live/solutions/finance/"
+  },
+  "/solutions/government/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي للحكومات: الخدمة والقرار والمراجعة",
+   "canonical": "https://brightai.live/solutions/government/"
+  },
+  "/solutions/healthcare/": {
+   "status": "in_sitemap",
+   "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI",
+   "h1": "حوكمة الذكاء الاصطناعي للرعاية الصحية: البيانات والمراجعة المهنية",
+   "canonical": "https://brightai.live/solutions/healthcare/"
+  }
+ },
+ "protected_baseline_files": [
+  "phase",
+  "label",
+  "generatedAt",
+  "source",
+  "limitations",
+  "summary",
+  "pages",
+  "issues"
+ ]
+}

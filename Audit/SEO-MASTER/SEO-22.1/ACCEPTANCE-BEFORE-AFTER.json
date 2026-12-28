@@ -1,0 +1,655 @@
+{
+ "generated_at": "2026-12-28",
+ "before_counts": {
+  "PASS": 11,
+  "PARTIAL": 45,
+  "NOT_RUN": 24
+ },
+ "after_counts": {
+  "PASS": 68,
+  "PARTIAL": 10,
+  "BLOCKED": 2
+ },
+ "criteria": [
+  {
+   "id": "REC-01",
+   "description": "Full execution specification preserved verbatim.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-02",
+   "description": "Acceptance specification contains exactly 80 unique criteria.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-03",
+   "description": "Specification integrity hashes verified.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-04",
+   "description": "Repository baseline and working tree recorded.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-05",
+   "description": "SEO-21.1 recovery findings evaluated.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-06",
+   "description": "All 153 existing answer records reviewed against actual content.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-07",
+   "description": "All 147 candidate questions classified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-08",
+   "description": "Evidence-supported priority answer gaps resolved locally.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-09",
+   "description": "Semantic answer duplication controlled.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-10",
+   "description": "Canonical answer ownership verified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-11",
+   "description": "Accessibility discrepancy investigated.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "OWNER"
+  },
+  {
+   "id": "REC-12",
+   "description": "Accessibility regressions resolved or explicitly documented.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "OWNER"
+  },
+  {
+   "id": "REC-13",
+   "description": "GSC baseline discrepancies reconciled where possible.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-14",
+   "description": "Latest available GSC data collected.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-15",
+   "description": "Saudi and global data separated.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-16",
+   "description": "Connected tool capabilities verified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-17",
+   "description": "Actual tool usage evidenced.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-18",
+   "description": "External engine access attempted through permitted methods.",
+   "before": "PARTIAL",
+   "after": "BLOCKED",
+   "changed": true,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-19",
+   "description": "External access blockers documented accurately.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-20",
+   "description": "Buyer question benchmark prepared.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-21",
+   "description": "Buyer questions deduplicated semantically.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "LOCAL"
+  },
+  {
+   "id": "REC-22",
+   "description": "Buyer question provenance recorded.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-23",
+   "description": "Buyer personas and assumptions documented.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-24",
+   "description": "Buyer journey mapped to canonical destinations.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "LOCAL"
+  },
+  {
+   "id": "REC-25",
+   "description": "Independent recommendation probes executed where accessible.",
+   "before": "PARTIAL",
+   "after": "BLOCKED",
+   "changed": true,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-26",
+   "description": "Actual observations distinguished from prepared questions.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-27",
+   "description": "Provider observations separated from independent observations.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-28",
+   "description": "Recommendation classifications applied consistently.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-29",
+   "description": "Brand mentions separated from citations.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-30",
+   "description": "Citations separated from commercial recommendations.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-31",
+   "description": "External recommendation metrics use valid denominators.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-32",
+   "description": "Missing observations represented as unknown.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-33",
+   "description": "Competitors verified for current relevance.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-34",
+   "description": "Competitor comparison claims supported by evidence.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-35",
+   "description": "Recommendation gaps prioritized.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-36",
+   "description": "Product fact sheets grounded in actual implementation.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-37",
+   "description": "Firewall recommendation readiness improved where justified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-38",
+   "description": "Risk Engine recommendation readiness improved where justified.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-39",
+   "description": "Human Gate recommendation readiness improved where justified.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-40",
+   "description": "Ledger recommendation readiness improved where justified.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-41",
+   "description": "Secure Chat recommendation readiness improved where justified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-42",
+   "description": "Kernel shared-layer identity preserved.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-43",
+   "description": "Commercial decision content implemented where required.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-44",
+   "description": "Product limitations clearly disclosed.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-45",
+   "description": "Pricing verified against current approved sources.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "OWNER"
+  },
+  {
+   "id": "REC-46",
+   "description": "Unsupported commercial claims excluded.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-47",
+   "description": "Saudi sector fit reviewed.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-48",
+   "description": "Regulatory claims linked to appropriate primary sources.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-49",
+   "description": "Legal applicability and limitations disclosed.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-50",
+   "description": "Product capabilities mapped to technical evidence.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-51",
+   "description": "Procurement evidence resources reviewed and improved where needed.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-52",
+   "description": "Independent authority evidence classified correctly.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-53",
+   "description": "Owned media distinguished from independent references.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-54",
+   "description": "Blogger read-only findings verified.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "EXTERNAL"
+  },
+  {
+   "id": "REC-55",
+   "description": "Blogger counting discrepancy investigated.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-56",
+   "description": "Blogger changeset prepared without external mutation.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-57",
+   "description": "Organization and product entity consistency preserved.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-58",
+   "description": "Citation-ready content implemented where justified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-59",
+   "description": "Visible answer extraction independently tested.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-60",
+   "description": "Stable citation anchors verified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-61",
+   "description": "Internal contextual authority reviewed before and after.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-62",
+   "description": "Structured data matches visible content.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-63",
+   "description": "AI discovery surfaces validated.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-64",
+   "description": "Private routes remain protected.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-65",
+   "description": "Protected ranking queries preserved.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-66",
+   "description": "Protected ChatGPT data-safety article preserved.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-67",
+   "description": "Five product content requirements preserved.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-68",
+   "description": "Local source changes justified by actual evidence.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-69",
+   "description": "Build and typecheck completed.",
+   "before": "PASS",
+   "after": "PASS",
+   "changed": false,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-70",
+   "description": "Relevant SEO and resource regressions completed.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-71",
+   "description": "Security and privacy protections preserved.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-72",
+   "description": "Accessibility verification completed.",
+   "before": "PARTIAL",
+   "after": "PARTIAL",
+   "changed": false,
+   "blocker_category": "OWNER"
+  },
+  {
+   "id": "REC-73",
+   "description": "Performance budgets verified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-74",
+   "description": "Local recommendation readiness scored transparently.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-75",
+   "description": "External visibility reported separately.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-76",
+   "description": "Manual benchmark package prepared where required.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-77",
+   "description": "Experiment and post-deployment measurement plans prepared.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-78",
+   "description": "CTR intelligence handoff prepared for SEO-23.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-79",
+   "description": "Evidence integrity and mutation boundaries verified.",
+   "before": "PARTIAL",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  },
+  {
+   "id": "REC-80",
+   "description": "Final acceptance and SEO-23 handoff completed.",
+   "before": "NOT_RUN",
+   "after": "PASS",
+   "changed": true,
+   "blocker_category": "NONE"
+  }
+ ]
+}

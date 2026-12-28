@@ -1,0 +1,33 @@
+{
+  "phase": "SEO-22.1",
+  "status": "PROPOSED_ONLY_AWAITING_EXPLICIT_OWNER_APPROVAL",
+  "blogId": "2729694145689950763",
+  "blogger_mcp_in_this_session": "UNAVAILABLE — no Blogger connector is exposed in the SEO-22.1 toolset; no new read and no write was performed.",
+  "source_changeset": {
+    "path": "Audit/SEO-MASTER/SEO-22/BLOGGER-PROPOSED-CHANGESET.json",
+    "sha256": "353adfd0295c2dd5a6fe6497fe5cb6499cd0c6a3d31e4b64ffbc5c3def071e4a",
+    "readonly_evidence": "Audit/SEO-MASTER/SEO-22/BLOGGER-READONLY-VERIFICATION.json",
+    "collected_at_utc": "2026-12-28T11:20:32Z",
+    "counted_as_fresh_verification_in_seo_22_1": false
+  },
+  "validated_scope": {
+    "live_posts_read": 60,
+    "older_posts_without_labels": 47,
+    "posts_with_legacy_identity_text": 47,
+    "legacy_demo_link_posts": 2,
+    "legacy_demo_anchors": 3,
+    "blank_target_links_without_explicit_noopener": {"links": 245, "posts": 21, "classification": "defense-in-depth hardening, NOT a confirmed vulnerability (modern browsers treat target=_blank as noopener by default); relative links cannot be opened via window.opener"},
+    "counting_discrepancy": "SEO-22 summary field targetBlankIssuePosts=0 contradicted the 245/21 finding; resolved as a summary-field error in SEO-22; raw per-post evidence is authoritative."
+  },
+  "changeset_items": [
+    {"id": "BLOG-01", "type": "old_lab_url_replacement", "priority": "P1", "condition": "Legacy /demo/governance/ links (3 anchors in 2 posts) 301 to the authenticated /app/lab/; replace with /governance-lab/ public guide link", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-02", "type": "target_blank_defense_in_depth", "priority": "P2", "condition": "Add rel=\"noopener noreferrer\" to 245 target=_blank links across 21 posts", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-03", "type": "legacy_identity_correction", "priority": "P1", "condition": "Correct legacy brand/domain text in 47 older posts to BRIGHT AI / brightai.live", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-04", "type": "label_taxonomy", "priority": "P2", "condition": "Add labels to 47 older posts", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-05", "type": "contextual_product_and_resource_links", "priority": "P2", "condition": "Add relevant product and resource deep links to current pages", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-06", "type": "source_improvement_and_claim_review", "priority": "P1", "condition": "Review commercial and regulatory claims; remove any guarantee language; add primary source links", "owner_action": "APPROVE / REJECT"},
+    {"id": "BLOG-07", "type": "content_differentiation", "priority": "P2", "condition": "Differentiate overlapping posts to avoid duplicate content", "owner_action": "APPROVE / REJECT"}
+  ],
+  "external_mutation_performed": false,
+  "backup_note": "SEO-17 SHA-256 backups exist for the 60 posts; they are historical snapshots, not a fresh pre-write backup."
+}

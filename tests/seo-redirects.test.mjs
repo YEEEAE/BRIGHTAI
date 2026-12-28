@@ -35,6 +35,7 @@ test('legacy search and GSC sector URLs resolve to their current equivalents', (
   for (const [source, destination] of [
     ['/docs/ai-governance-saudi-arabia/', '/knowledge/ai-governance-saudi/'],
     ['/hub/ai-governance/', '/docs/topics/ai-governance/'],
+    ['/hub/agentic-ai-governance/', '/docs/topics/ai-governance/'],
     ['/docs/pdpl-ai-complete-guide/', '/knowledge/pdpl-and-ai/'],
     ['/solutions/government-ai-governance/', '/solutions/government/'],
     ['/solutions/healthcare-ai-governance/', '/solutions/healthcare/'],

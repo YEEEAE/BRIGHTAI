@@ -7,8 +7,8 @@ const headingId = `faq-${path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')
 ---
 {items.length > 0 && <section class="block faq-answers" aria-labelledby={headingId}>
   <h2 id={headingId}>{title}</h2>
-  {items.map((item, index) => <section class="faq-answer" aria-labelledby={`${headingId}-${index + 1}`}>
-    <h3 id={`${headingId}-${index + 1}`}>{item.question}</h3>
+  {items.map((item, index) => <section class="faq-answer" aria-labelledby={item.id ?? `${headingId}-${index + 1}`}>
+    <h3 id={item.id ?? `${headingId}-${index + 1}`}>{item.question}</h3>
     <p>{item.answer}</p>
     <p class="faq-source"><strong>المرجع:</strong> <a href={item.source} target="_blank" rel="noopener noreferrer">{item.sourceLabel}</a>. الصياغة التطبيقية من BRIGHTAI وليست اقتباسًا حرفيًا.</p>
   </section>)}

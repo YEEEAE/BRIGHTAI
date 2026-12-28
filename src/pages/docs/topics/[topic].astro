@@ -88,7 +88,7 @@ const faqSchema = faqs.length ? {
   {faqs.length > 0 && (
     <section class="block">
       <h2>أسئلة شائعة</h2>
-      {faqs.map(item => <section><h3>{item.question}</h3><p>{item.answer}</p></section>)}
+      {faqs.map((item, index) => <section id={`faq-${hub.slug}-${index + 1}`} aria-labelledby={`faq-${hub.slug}-${index + 1}-q`}><h3 id={`faq-${hub.slug}-${index + 1}-q`}>{item.question}</h3><p>{item.answer}</p></section>)}
     </section>
   )}
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />}

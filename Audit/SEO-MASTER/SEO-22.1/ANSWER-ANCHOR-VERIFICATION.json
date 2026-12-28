@@ -1,0 +1,189 @@
+{
+ "generated_at": "2026-12-28",
+ "records_total": 153,
+ "section_level_anchors": 153,
+ "page_level_only_remaining": 0,
+ "anchor_kind_counts": {
+  "HEADING_ID": 113,
+  "ANCESTOR_SECTION_ID": 40
+ },
+ "direct_navigation_id_exists_on_owner_page": true,
+ "shared_anchors_across_records": {
+  "#direct-answer-title": [
+   "AEO-050",
+   "AEO-053"
+  ]
+ },
+ "shared_anchor_note": "#direct-answer-title is reused on two different pages (/solutions/enterprise/ and /solutions/manufacturing/); ids are unique per page and the registered owner route disambiguates them.",
+ "previously_page_level_only": {
+  "count_reported_seo22": 47,
+  "reclassified": "All 47 (#main records) received section-level anchors; the 21 #faq records also received per-question anchors; the 85 question-specific ancestor ids (e.g. #what-is-prompt-injection, #bank-data) were already stable section-level anchors and were kept unchanged."
+ },
+ "new_anchors_scheme": {
+  "knowledge_guides": "faq-<slug>-<n> on section + faq-<slug>-<n>-q on h3 (src/pages/knowledge/[article].astro)",
+  "docs_topic_hubs": "faq-<hub-slug>-<n> + -q heading (src/pages/docs/topics/[topic].astro)",
+  "knowledge_page_faqs": "faq-<page-slug>-<n> per page FAQ block (ai-governance-saudi, pdpl-and-ai, saudi-ai-law-binding-vs-guidance, iso-42001-saudi, sdaia-ai-adoption-framework)"
+ },
+ "duplicate_headings_resolved": [
+  {
+   "route": "/solutions/enterprise/",
+   "before": "Direct-answer H2 and FAQ H3 repeated 'كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟'",
+   "action": "Removed the duplicate FAQ item from src/data/paa-faqs.ts; direct-answer section owns the question; the direct answer was added to the page FAQPage schema via faqSchema(extra).",
+   "kept_anchor": "#direct-answer-title",
+   "faq_page_schema_kept": true
+  },
+  {
+   "route": "/solutions/manufacturing/",
+   "before": "Direct-answer H2 and FAQ H3 repeated 'ما هي حوكمة الذكاء الاصطناعي في التصنيع؟'",
+   "action": "Same merge as enterprise; FAQ items kept their explicit legacy anchors faq-solutions-manufacturing-2/3.",
+   "kept_anchor": "#direct-answer-title",
+   "faq_page_schema_kept": true
+  }
+ ],
+ "preserved_existing_anchors": [
+  "all faq-<path>-<n> anchors from FaqAnswers (explicit id preserved for solutions enterprise 2/3 and manufacturing 2/3)",
+  "#direct-answer-title",
+  "knowledge section ids (#what-is-prompt-injection, #never-share, ...)"
+ ],
+ "remaining_duplicate_heading_report": {
+  "items": [
+   {
+    "route": "/products/",
+    "heading": "Firewall",
+    "count": 2,
+    "occurrences": [
+     [
+      "h2",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/",
+    "heading": "Risk Engine",
+    "count": 2,
+    "occurrences": [
+     [
+      "h2",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/",
+    "heading": "Human Gate",
+    "count": 2,
+    "occurrences": [
+     [
+      "h2",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/",
+    "heading": "Ledger",
+    "count": 2,
+    "occurrences": [
+     [
+      "h2",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/",
+    "heading": "Secure Chat",
+    "count": 2,
+    "occurrences": [
+     [
+      "h2",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/ledger/",
+    "heading": "هدف السيناريو",
+    "count": 2,
+    "occurrences": [
+     [
+      "h3",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/ledger/",
+    "heading": "كيف تفحص المثال؟",
+    "count": 2,
+    "occurrences": [
+     [
+      "h3",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/ledger/",
+    "heading": "قراءة الأدلة",
+    "count": 2,
+    "occurrences": [
+     [
+      "h3",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   },
+   {
+    "route": "/products/ledger/",
+    "heading": "اكتمل الدليل الإرشادي",
+    "count": 2,
+    "occurrences": [
+     [
+      "h3",
+      null
+     ],
+     [
+      "h3",
+      null
+     ]
+    ]
+   }
+  ],
+  "decision": "KEEP — remaining repeated headings are (a) product names as section H2 and card H3 on /products/ and (b) repeated scenario block labels in the /products/ledger/ lab example. They are parallel UI blocks, not duplicate questions or answers; no anchor collision and no content duplication."
+ },
+ "mobile_behavior": "Not browser-tested in SEO-22.1; anchors are plain fragment ids without JS dependency (same pattern as existing verified anchors). Browser verification is listed in OWNER-ACTION-REQUEST.md."
+}

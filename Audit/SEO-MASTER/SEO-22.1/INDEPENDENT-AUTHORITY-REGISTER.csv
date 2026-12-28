@@ -1,0 +1,9 @@
+class,source,count,evidence,classification_note
+INDEPENDENT_EDITORIAL_REFERENCES,none confirmed,0,Audit/SEO-MASTER/SEO-18/ACQUIRED-LINKS-REGISTER.csv (AL-NONE); AUTHORITY-OWNERSHIP-MATRIX.csv,No verified independent editorial citation exists for BRIGHTAI; no outreach performed
+INDEPENDENT_BRAND_MENTIONS,none verified in AI answers,0/2 observations,Audit/SEO-MASTER/SEO-22/RECOMMENDATION-OBSERVATIONS.json,Gemini and Perplexity answers did not mention BRIGHTAI; not a recommendation
+VERIFIED_REFERRING_DOMAINS,brightai-live.blogspot.com (OWNED),1 domain,SEO-18 AUTHORITY-OWNERSHIP-MATRIX.csv,"Owned property, never counted as independent"
+OWNED_MEDIA,Blogger (60 posts) + brightai.live (90 pages),60 posts / 90 pages,SEO-22 BLOGGER-READONLY-VERIFICATION.json; sitemap,Owned
+SOCIAL_PROFILES,none linked via sameAs,0,"src/data/entity-identity.ts E-011 (sameAs NOT_VERIFIED, withheld)",No profile is cited without verification
+UNVERIFIED_PROSPECTS,SEO-18 prospect lists,85 qualified rows in SEO-18 register,Audit/SEO-MASTER/SEO-18/ (prospect/campaign files),Prospects are not authority
+POTENTIAL_LINKABLE_RESOURCES,10 linkable assets,10,Audit/SEO-MASTER/SEO-18/EXISTING-LINKABLE-ASSETS.csv,Assets are owned; readiness for outreach only
+ACQUISITION_OPPORTUNITIES,SEO-18 roadmap,"prepared, not executed",Audit/SEO-MASTER/SEO-18/90-DAY-AUTHORITY-ROADMAP.md,"No messages sent, no posts published"

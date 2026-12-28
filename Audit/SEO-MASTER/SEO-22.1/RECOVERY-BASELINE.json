@@ -1,0 +1,59 @@
+{
+ "created_at": "2026-12-28",
+ "repository": "YEEEAE/BRIGHTAI",
+ "head": "ab648f3cb3ff91638071db2ad3131023a45a3e8e",
+ "previous_commit": "69c3ef9f75e64955ab562ca0a865732e4b1a3ed2",
+ "working_tree_at_start": [
+  "M Audit/SEO-MASTER/SEO-22/COMPETITOR-INVENTORY.csv",
+  "?? Audit/SEO-MASTER/SEO-22/RECOMMENDATION-GAP-REGISTER.csv"
+ ],
+ "existing_user_changes_preserved": true,
+ "before_measurements": {
+  "seo_tests": "74/74 (SEO-22)",
+  "links_tests": "20/20",
+  "resource_tests": "9/9",
+  "public_indexable_routes": 90,
+  "internal_links": 1297,
+  "redirects": 523,
+  "gone": 7,
+  "technical_blockers": 0,
+  "answer_records": 153,
+  "answer_routes": 43,
+  "page_level_only_anchors": 98,
+  "duplicate_question_headings_identified": 2,
+  "candidate_questions": 147,
+  "reviewed_candidates": 4,
+  "external_ai_observations": 2,
+  "gsc_partial_ctr_rows": 487
+ },
+ "after_measurements": {
+  "seo_tests": "74/74 (same test count; one additional assertion row inside tests/seo-redirects.test.mjs)",
+  "links_tests": "20/20",
+  "resource_tests": "9/9",
+  "public_indexable_routes": 90,
+  "internal_links": 1297,
+  "redirects": 524,
+  "gone": 7,
+  "technical_blockers": 0,
+  "answer_records": 153,
+  "answers_with_section_level_anchors": 153,
+  "duplicate_question_headings": 0,
+  "new_redirect": "/hub/agentic-ai-governance/ -> /docs/topics/ai-governance/"
+ },
+ "source_files_changed": [
+  "redirects.json",
+  "src/components/FaqAnswers.astro",
+  "src/data/paa-faqs.ts",
+  "src/pages/docs/topics/[topic].astro",
+  "src/pages/knowledge/[article].astro",
+  "src/pages/knowledge/ai-governance-saudi.astro",
+  "src/pages/knowledge/iso-42001-saudi.astro",
+  "src/pages/knowledge/pdpl-and-ai.astro",
+  "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro",
+  "src/pages/knowledge/sdaia-ai-adoption-framework.astro",
+  "src/pages/solutions/[sector].astro",
+  "tests/seo-redirects.test.mjs"
+ ],
+ "historical_evidence_modified": false,
+ "historical_note": "Audit/SEO-MASTER/SEO-22 was not modified in SEO-22.1. Pre-existing uncommitted changes in SEO-22/COMPETITOR-INVENTORY.csv and SEO-22/RECOMMENDATION-GAP-REGISTER.csv were left untouched."
+}

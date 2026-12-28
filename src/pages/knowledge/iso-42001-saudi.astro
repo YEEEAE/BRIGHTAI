@@ -131,7 +131,7 @@ import ProductContext from '../../components/ProductContext.astro';
           <p>في النهاية، معيار الإدارة يساعد يخلّي الحوكمة عملية قابلة للتعلم والتدقيق، لكن جودة النظام تعتمد على واقعية النطاق وقوة التطبيق وصدق الأدلة. ابدأ بما تستطيع قياسه، وحدد ما لم يتحقق، ولا تجعل الشهادة نهاية النقاش.</p>
         </section>
 
-        <section id="faq"><h2>الأسئلة الشائعة والمراجع</h2><div class="iso-faq">{faqItems.map((item) => <div><h3>{item.q}</h3><p>{item.a}</p></div>)}</div></section>
+        <section id="faq"><h2>الأسئلة الشائعة والمراجع</h2><div class="iso-faq">{faqItems.map((item, index) => <div id={`faq-iso-42001-saudi-${index + 1}`}><h3>{item.q}</h3><p>{item.a}</p></div>)}</div></section>
         <section class="iso-next"><h2>اقرأ بعد هذا</h2><div><a href="/knowledge/ai-risk-assessment/"><b>تقييم مخاطر الذكاء الاصطناعي</b><span>نظّم الخطر والضابط والمالك قبل تحديد المعالجة.</span></a><a href="/knowledge/pdpl-and-ai/"><b>PDPL والذكاء الاصطناعي</b><span>راجع حدود البيانات الشخصية عند تشغيل الأدوات.</span></a><a href="/knowledge/ai-governance-saudi/"><b>حوكمة الذكاء الاصطناعي في السعودية</b><span>ابدأ من دورة الاستخدام والمسؤوليات والمراجعة.</span></a></div>
           <p>وللاستفسار عن نطاق عام، <a href="/contact/">اطلب معلومات</a> عبر صفحة التواصل؛ النموذج يفتح رسالة بريد ولا يؤكد إرسالها أو استلامها.</p></section>
         <ProductContext slug="iso-42001-saudi" />

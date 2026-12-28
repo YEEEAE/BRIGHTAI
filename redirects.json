@@ -1161,6 +1161,10 @@
       "destination": "/docs/topics/ai-governance/"
     },
     {
+      "source": "/hub/agentic-ai-governance/",
+      "destination": "/docs/topics/ai-governance/"
+    },
+    {
       "source": "/hub/sdaia-ai-risk-management/",
       "destination": "/docs/topics/ai-risk/"
     },

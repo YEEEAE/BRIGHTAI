@@ -1,0 +1,28 @@
+{
+  "phase": "SEO-22.1",
+  "checked_at": "2026-12-28",
+  "original_execution_spec": {
+    "path": "Audit/SEO-MASTER/SEO-22/EXECUTION-SPEC.md",
+    "sha256": "ab44dea50342a619645d98c30d655584234d47692f70d23b24f02814d73329d9",
+    "bytes": 42258,
+    "matches_recorded_seo22_integrity": true
+  },
+  "original_acceptance_spec": {
+    "path": "Audit/SEO-MASTER/SEO-22/ACCEPTANCE-SPEC.json",
+    "sha256": "41d938858cab03bbb1da68b606e060bd6848b5465cae3ec1527c28c0b22636a1",
+    "matches_recorded_seo22_integrity": true
+  },
+  "criteria_count": 80,
+  "unique_ids": 80,
+  "ids_sequential_rec01_to_rec80": true,
+  "criteria_text_found_verbatim_in_spec": 80,
+  "criteria_missing_from_spec": [],
+  "descriptions_altered": false,
+  "recovery_spec": {
+    "path": "Audit/SEO-MASTER/SEO-22.1/EXECUTION-SPEC.md",
+    "sha256": "979f0f2cea039dd64ee373c938abf5f449a7ca049352ea66120823b68fff0c83",
+    "note": "SEO-22.1 instruction preserved from the session user message."
+  },
+  "historical_evidence_modified": false,
+  "verified": true
+}

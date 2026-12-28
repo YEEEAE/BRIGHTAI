@@ -1,0 +1,30 @@
+{
+ "generated_at": "2026-12-28",
+ "allowed_and_performed": [
+  "local source edits listed in CHANGED-FILES.md",
+  "local build and test runs",
+  "new files under Audit/SEO-MASTER/SEO-22.1/"
+ ],
+ "forbidden_and_not_performed": [
+  "git commit",
+  "git push",
+  "git merge",
+  "production deployment",
+  "production/Neon/Render/Cloudflare/DNS changes",
+  "Blogger writes",
+  "external outreach",
+  "paid credits",
+  "account creation"
+ ],
+ "historical_evidence_untouched": [
+  "Audit/SEO-MASTER/SEO-22/*",
+  "Audit/SEO-MASTER/SEO-08/*",
+  "Audit/SEO-MASTER/SEO-21.1/*"
+ ],
+ "preexisting_working_tree_files_untouched": [
+  "Audit/SEO-MASTER/SEO-22/COMPETITOR-INVENTORY.csv",
+  "Audit/SEO-MASTER/SEO-22/RECOMMENDATION-GAP-REGISTER.csv"
+ ],
+ "secrets_disclosed": false,
+ "production_config_touched": false
+}

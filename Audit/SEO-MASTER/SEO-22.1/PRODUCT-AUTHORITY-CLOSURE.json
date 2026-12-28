@@ -1,0 +1,77 @@
+{
+ "generated_at": "2026-12-28",
+ "basis": "Existing product pages already carry decision content from SEO-22 (product-answer-briefs.ts, product FAQ, comparison/WAF/limits sections, resources). All five product routes and /kernel/ were re-measured in the fresh build; no new marketing prose was added in SEO-22.1 because the required content already exists and passes claim/brand gates.",
+ "canonical_routes": {
+  "firewall": "/products/firewall/",
+  "risk_engine": "/products/risk-engine/",
+  "human_gate": "/products/human-gate/",
+  "ledger": "/products/ledger/",
+  "secure_chat": "/products/secure-chat/",
+  "kernel": "/kernel/"
+ },
+ "kernel_identity": {
+  "decision": "KEEP — Kernel is presented as the shared governance layer, not a sixth product",
+  "evidence": "/kernel/ main text 522 words; product entities 5 SoftwareApplication; brand gate products=5; no sixth product in sitemap"
+ },
+ "main_visible_word_counts": {
+  "firewall": 6763,
+  "risk_engine": 6583,
+  "human_gate": 6447,
+  "ledger": 9068,
+  "secure_chat": 10920,
+  "kernel": 522
+ },
+ "product_reviews": {
+  "/products/firewall/": {
+   "disposition": "KEEP_WITH_ANCHOR_FIXES",
+   "existing_content": "AI firewall definition, WAF vs AI firewall, input/output inspection, 5 policy decisions, evaluation checklist, limits, FAQ (4), product answer brief (8), evidence-to-request",
+   "claims_verified": "PC-05..PC-07",
+   "remaining": "AI gateway comparison not present as a dedicated question; covered editorially by hosting/gateway positioning in answer brief; no evidence gap for user-facing claims",
+   "evidence": "AEO-004..007, AEO-162? none new"
+  },
+  "/products/risk-engine/": {
+   "disposition": "KEEP_WITH_ANCHOR_FIXES",
+   "existing_content": "3x3 matrix, inherent vs residual risk, treatment ownership, human acceptance, NIST/ISO links, limits, FAQ (4), product answer brief (8), risk calculator resource",
+   "claims_verified": "PC-08..PC-09",
+   "remaining": "Evaluation of residual acceptance remains human-owned by design",
+   "evidence": "AEO-010..013"
+  },
+  "/products/human-gate/": {
+   "disposition": "KEEP_WITH_ANCHOR_FIXES",
+   "existing_content": "Human-in-the-loop, separation of duties, approval expiry, decision recording, scope-limited authority, FAQ (2), product answer brief (8), authority guide component",
+   "claims_verified": "PC-10..PC-11",
+   "remaining": "Human-on-the-loop terminology is not a separate FAQ item; covered by RMF human-oversight references; no product claim of full autonomy",
+   "evidence": "AEO-008..009"
+  },
+  "/products/ledger/": {
+   "disposition": "KEEP_WITH_ANCHOR_FIXES",
+   "existing_content": "What Ledger records, event sources, metadata bounds, hash chain/tamper-evident limits, signed export, verifier, limits, FAQ (12), product answer brief (8), lab examples",
+   "claims_verified": "PC-12..PC-16",
+   "remaining": "No blockchain/immutability claim (confirmed by claim gate)",
+   "evidence": "AEO-014..025"
+  },
+  "/products/secure-chat/": {
+   "disposition": "KEEP_WITH_ANCHOR_FIXES",
+   "existing_content": "Enterprise chat scope, approved model, data handling, provider processing, policy checks, isolation, explicit not-enabled list, limits, FAQ (12), product answer brief (8), evaluation resource",
+   "claims_verified": "PC-17..PC-22",
+   "remaining": "Real institutional payload processing is not approved; stated clearly",
+   "evidence": "AEO-026..037"
+  },
+  "/kernel/": {
+   "disposition": "KEEP",
+   "existing_content": "Shared identity/policy/audit layer, relations to 5 products, limits of the synthetic lab",
+   "claims_verified": "PC-01",
+   "remaining": "Enterprise integration readiness not proven and disclosed",
+   "evidence": "/kernel/ HTML"
+  }
+ },
+ "commercial_decision_content": {
+  "status": "SATISFIED_BY_EXISTING_SOURCE",
+  "evidence": "product-answer-briefs.ts (8 decision answers per product: how it works, selection criteria, evidence to request, Saudi data-governance link, limits, comparison, test before contract, who approves) rendered by ProductAnswerBrief.astro on all 5 product pages; /pricing/ trial vs pilot vs contract; /resources/ procurement tools",
+  "how_to_evaluate": "present per product",
+  "trial_shows": "synthetic scenarios and policy decisions",
+  "trial_does_not_show": "production readiness, real-data approval, compliance certification",
+  "security_governance_evidence": "/trust/, /compliance/, PRODUCT-CLAIMS-EVIDENCE.csv"
+ },
+ "claims_source_file": "Audit/SEO-MASTER/SEO-22.1/PRODUCT-CLAIMS-EVIDENCE.csv"
+}

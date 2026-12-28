@@ -1,0 +1,39 @@
+{
+ "phase": "SEO-22.1",
+ "generated_at": "2026-12-28",
+ "final_build": "dist/client at HEAD ab648f3cb + SEO-22.1 working-tree edits (rebuilt by npm run test:seo / seo:verify before the runs)",
+ "controlled_runs": [
+  {
+   "run": 1,
+   "checkedAt": "2026-12-28T12:30:41.534Z",
+   "browser": "159.0.8154.113",
+   "pages": 10,
+   "failures": [],
+   "result_count": 13
+  },
+  {
+   "run": 2,
+   "checkedAt": "2026-12-28T12:31:06.405Z",
+   "browser": "159.0.8154.113",
+   "pages": 10,
+   "failures": [],
+   "result_count": 13
+  },
+  {
+   "run": 3,
+   "checkedAt": "2026-12-28T12:31:32.603Z",
+   "browser": "159.0.8154.113",
+   "pages": 10,
+   "failures": [],
+   "result_count": 13
+  }
+ ],
+ "all_three_identical_outcome": true,
+ "tool": "tests/accessibility-performance-smoke.mjs (Playwright + axe-core; includes /auth/sign-up/ desktop sweep + mobile target-size)",
+ "previous_discrepancy": "SEO-21.1/SEO-22 recorded an initial failure then PASS on re-run without source change; root cause not recovered. Three controlled repetitions on the final build show no violations.",
+ "not_tested": {
+  "enabled_registration_state": "NOT_RUN — the smoke runs against the default local build (registration links unavailable). Enabled registration/auth states need an isolated database fixture plus runtime secrets; not executed in SEO-22.1 to avoid touching production configuration.",
+  "authenticated_workspace_journeys": "NOT_RUN for the same reason."
+ },
+ "assertions_disabled": false
+}

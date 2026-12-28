@@ -61,7 +61,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', '@id':
     </section>
     <ProductContext slug="ai-governance-saudi" />
     <GuideSources sources={["law", "commencement", "government", "nist", "iso"]} />
-    <section class="block" id="faq"><h2>أسئلة شائعة</h2>{faqs.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}</section>
+    <section class="block" id="faq"><h2>أسئلة شائعة</h2>{faqs.map(({ question, answer }, index) => <section id={`faq-ai-governance-saudi-${index + 1}`} aria-labelledby={`faq-ai-governance-saudi-${index + 1}-q`}><h3 id={`faq-ai-governance-saudi-${index + 1}-q`}>{question}</h3><p>{answer}</p></section>)}</section>
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     <p class="note">محتوى تعليمي من <a href="/about/">BRIGHTAI</a>؛ توثيق الإحالات لا يعني اعتمادًا قانونيًا أو أمنيًا لواقعتك، ولا يثبت إتاحة المنتجات تشغيلًا.</p>
   </article></div>

@@ -30,7 +30,7 @@ const pageTitles: Record<string, string> = {
   manufacturing: 'حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI',
 };
 const pagePath = `/solutions/${slug}/`;
-const pageFaq = faqSchema(pagePath, faqsFor(pagePath));
+
 const searchDescriptions: Record<string, string> = {
  government: 'حوكمة الذكاء الاصطناعي للحكومات السعودية: تحديد الخدمة والبيانات، مسؤولية القرار، الموافقات والتصعيد، ومراجعة الجهة المختصة قبل التشغيل.',
  finance: 'حوكمة الذكاء الاصطناعي في المصارف السعودية: بيانات العملاء، مخاطر التوصيات، المراجعة البشرية ومسؤولية القرار قبل اعتماد أي استخدام.',
@@ -136,6 +136,7 @@ const labExercises: Record<string, [string, string, string]> = {
 };
 const [exercise, exerciseTitle, exerciseDetail] = labExercises[slug];
 const direct = directAnswers[slug];
+const pageFaq = faqSchema(pagePath, faqsFor(pagePath), [{ question: direct.heading, answer: `${direct.answer} ${direct.closing}` }]);
 const related = relatedLinks[slug];
 ---
 <PageShell title={pageTitles[slug]} description={searchDescriptions[slug]} crumbs={[{ name: 'القطاعات', href: '/solutions/' }, { name: title }]} structuredData={pageFaq}>

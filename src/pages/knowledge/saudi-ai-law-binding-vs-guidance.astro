@@ -486,9 +486,9 @@ const timeline = [
           <section id="faq" class="sl-sec">
             <div class="sl-sec-head"><span class="sl-sec-no" aria-hidden="true">08</span><h2 id="faq-title">الأسئلة الشائعة</h2></div>
             <div class="sl-faq">
-              {faqItems.map((item) => (
-                <article>
-                  <h3>{item.q}</h3>
+              {faqItems.map((item, index) => (
+                <article id={`faq-saudi-ai-law-binding-vs-guidance-${index + 1}`} aria-labelledby={`faq-saudi-ai-law-binding-vs-guidance-${index + 1}-q`}>
+                  <h3 id={`faq-saudi-ai-law-binding-vs-guidance-${index + 1}-q`}>{item.q}</h3>
                   <p>{item.a}</p>
                 </article>
               ))}

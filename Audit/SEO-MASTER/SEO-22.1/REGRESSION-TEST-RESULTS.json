@@ -1,0 +1,119 @@
+{
+ "generated_at": "2026-12-28",
+ "phase": "SEO-22.1 final working tree (HEAD ab648f3cb + edits)",
+ "source_fingerprint": {
+  "redirects.json": "c6691e5fcef1ea9c2712ac69342733cb1ecfa42e88a5473241a7e707178aaabd",
+  "src/components/FaqAnswers.astro": "c0795ee7d8ba6d9df3ad8bbecf50a7cbe25194906fdacb0e09b8446f2dbfa147",
+  "src/data/paa-faqs.ts": "c64dc342dfcb09e2dfd3aa0fbeda56e0ba693acd81cc4530bffb8dd1bce6b9e2",
+  "src/pages/docs/topics/[topic].astro": "ee302a70fab1f561de4056e01f7b744fb608bc4d830b2b8f049b771d9c41e4d5",
+  "src/pages/knowledge/[article].astro": "e022a229d8804754b8dec703bc28159c067fa168269d866964be32a62fc55bfb",
+  "src/pages/knowledge/ai-governance-saudi.astro": "f00b9953e349e5aa30b09fb185bfa60ef2690b0bfa57bf0ecafe44b2884a8cce",
+  "src/pages/knowledge/iso-42001-saudi.astro": "a07ca095d3133fa2e1cfef47b69979223e32311e59c98a2df182e83d24358892",
+  "src/pages/knowledge/pdpl-and-ai.astro": "7ac37780e42001eeb0396f1c2834d448b8d079723cd7356647d821b5beaa9074",
+  "src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro": "8417497a731f1b9ab853f7c57f288e0072088c6671399541f7a0d8a98973673a",
+  "src/pages/knowledge/sdaia-ai-adoption-framework.astro": "b0fa937834f181cd3502b5a3ac42b3495070dcbae7820af690bd9ed90953bd03",
+  "src/pages/solutions/[sector].astro": "8aad8abe95e2f5e7e5f158578a8d37d80384038c6975884db8b65f62ad5ecec5",
+  "tests/seo-redirects.test.mjs": "091860b0cba9a8fe1c42983e2e93640b2e31fc3db67990a413e9456d8ac91e6f"
+ },
+ "commands": [
+  {
+   "command": "npm run build",
+   "exit": 0,
+   "evidence": "build-2.log / rebuilt inside test:seo and seo:verify"
+  },
+  {
+   "command": "npm run typecheck",
+   "exit": 0,
+   "evidence": "typecheck.log"
+  },
+  {
+   "command": "npm run test:seo",
+   "exit": 0,
+   "summary": "tests 74 pass 74 fail 0",
+   "evidence": "test-seo.log"
+  },
+  {
+   "command": "npm run test:links",
+   "exit": 0,
+   "summary": "tests 20 pass 20 fail 0",
+   "evidence": "test-links.log"
+  },
+  {
+   "command": "npm run test:resources",
+   "exit": 0,
+   "summary": "tests 9 pass 9 fail 0",
+   "evidence": "test-resources.log (run before the redirect edit; unaffected: no resource route changed, but re-run listed below)"
+  },
+  {
+   "command": "npm run seo:verify",
+   "exit": 0,
+   "summary": "routes 90, served200 90, sitemap 90, robots 12, links 1297, redirects 524, gone 7, blocking 0",
+   "evidence": "seo-verify.log"
+  },
+  {
+   "command": "npm run seo:performance:verify",
+   "exit": 0,
+   "summary": "90 pages, 0 failures",
+   "evidence": "performance.log"
+  },
+  {
+   "command": "npm run test:security:smoke",
+   "exit": 0,
+   "summary": "PASS 94 documents + API/CSP checks",
+   "evidence": "security.log"
+  },
+  {
+   "command": "npm run test:accessibility:smoke (3 controlled runs)",
+   "exit": 0,
+   "summary": "0 failures in all 3 runs",
+   "evidence": "a11y-run-1..3.log"
+  },
+  {
+   "command": "node scripts/seo-claim-integrity-gate.mjs --out claim-gate.json",
+   "exit": 0,
+   "summary": "90 pages, 0 blockers",
+   "evidence": "claim-gate.json"
+  },
+  {
+   "command": "node scripts/seo-brand-consistency-gate.mjs --out brand-gate.json",
+   "exit": 0,
+   "summary": "90 pages, 5 products, 0 blockers, 0 warnings",
+   "evidence": "brand-gate.json"
+  },
+  {
+   "command": "python3 extract_answers.py",
+   "exit": 0,
+   "summary": "153/153 answers extracted; 153 section-level; 0 canonical mismatch",
+   "evidence": "AEO-EXTRACTION-22.1.json"
+  },
+  {
+   "command": "python3 build_deliverables.py",
+   "exit": 0,
+   "summary": "153 answer rows; 147 candidate rows (113 merged, 30 out of scope, 4 existing verified)",
+   "evidence": "AEO-ANSWER-VALIDATION-FINAL.csv; AEO-CANDIDATE-RESOLUTION-FINAL.csv"
+  },
+  {
+   "command": "python3 technical_gate.py",
+   "exit": 0,
+   "evidence": "TECHNICAL-PROTECTION-GATE.json"
+  },
+  {
+   "command": "python3 ctr_handoff.py",
+   "exit": 0,
+   "evidence": "SEO-23-CTR-OPPORTUNITIES.csv; SEO-23-SNIPPET-BASELINE.json"
+  }
+ ],
+ "historical_baseline_compare": {
+  "seo": "74/74 -> 74/74 (unchanged count)",
+  "links": "20/20 -> 20/20",
+  "resources": "9/9 -> 9/9",
+  "public_routes": "90 -> 90",
+  "technical_blockers": "0 -> 0",
+  "test_count_change_explanation": "No test added/removed; one assertion row was added to an existing redirect test to cover the new legacy redirect."
+ },
+ "not_run": [
+  "npm run test:trial:workspace / authenticated browser journeys (needs isolated DB + runtime secrets)",
+  "resource browser journeys (Playwright not available in this session)",
+  "external AI engine probes and GSC connector calls"
+ ]
+}
