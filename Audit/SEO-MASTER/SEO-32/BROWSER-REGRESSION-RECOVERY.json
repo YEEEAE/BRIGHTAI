@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-12-28",
+  "playwright": "1.65.1",
+  "browser": "Chromium 159.0.8154.6 (official Playwright Chromium 1255)",
+  "installation": "PASS via npx playwright install chromium",
+  "cache": "~/Library/Caches/ms-playwright/chromium-1255",
+  "tests": [
+    {
+      "command": "npm run test:resources:browser",
+      "status": "PASS",
+      "passed": 3,
+      "failed": 0,
+      "coverage": [
+        "risk calculator residual interaction",
+        "security checklist interaction",
+        "RACI interaction + 320/390/1440 overflow"
+      ]
+    },
+    {
+      "command": "node --test tests/indexnow-discovery.test.mjs tests/seo-indexnow-readiness.test.mjs",
+      "status": "PASS",
+      "passed": 21,
+      "failed": 0,
+      "external_submission": "NOT_PERFORMED"
+    },
+    {
+      "command": "readiness assessment one-off browser smoke (local built output)",
+      "status": "PASS",
+      "question_count": 36,
+      "empty_submit_rejected": true,
+      "nine_answers_produced_incomplete_result": true,
+      "page_errors": []
+    }
+  ],
+  "limits": [
+    "Product readiness e2e was not run; no customer/system data was used.",
+    "IndexNow transport was not called."
+  ]
+}

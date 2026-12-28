@@ -1,0 +1,613 @@
+{
+  "source": "SEO-31 PAGE-KEYWORD-OWNERSHIP.csv plus 90-route build/live sitemap and parity",
+  "status": "PROVISIONAL; not fully reconciled to raw GSC query-page data",
+  "cluster_count": 13,
+  "clusters": {
+    "brand": {
+      "page_count": 6,
+      "pages": [
+        {
+          "url": "https://brightai.live/",
+          "type": "home",
+          "intent": "navigational",
+          "owner_keyword": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية"
+        },
+        {
+          "url": "https://brightai.live/about/",
+          "type": "about",
+          "intent": "navigational",
+          "owner_keyword": "عن BRIGHTAI"
+        },
+        {
+          "url": "https://brightai.live/authors/",
+          "type": "editorial",
+          "intent": "navigational",
+          "owner_keyword": "الناشر والمساهمون"
+        },
+        {
+          "url": "https://brightai.live/authors/brightai-team/",
+          "type": "editorial",
+          "intent": "navigational",
+          "owner_keyword": "فريق التحرير القديم"
+        },
+        {
+          "url": "https://brightai.live/authors/yazeed-alshareef/",
+          "type": "editorial",
+          "intent": "navigational",
+          "owner_keyword": "ملف المؤلف الشخصي"
+        },
+        {
+          "url": "https://brightai.live/trust/",
+          "type": "trust",
+          "intent": "informational",
+          "owner_keyword": "الثقة والشفافية في حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "standards": {
+      "page_count": 12,
+      "pages": [
+        {
+          "url": "https://brightai.live/compliance/",
+          "type": "compliance",
+          "intent": "informational",
+          "owner_keyword": "حوكمة ومتطلبات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC"
+        },
+        {
+          "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "ISO/IEC 42001 للمنشآت السعودية"
+        },
+        {
+          "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية"
+        },
+        {
+          "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "قانون الذكاء الاصطناعي في السعودية"
+        },
+        {
+          "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية"
+        },
+        {
+          "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "إطار تبني الذكاء الاصطناعي من سدايا"
+        },
+        {
+          "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا"
+        },
+        {
+          "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "مبادئ الذكاء الاصطناعي التوليدي من سدايا"
+        },
+        {
+          "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+          "type": "resource",
+          "intent": "informational",
+          "owner_keyword": "أنظمة الذكاء الاصطناعي في السعودية"
+        }
+      ]
+    },
+    "commercial": {
+      "page_count": 6,
+      "pages": [
+        {
+          "url": "https://brightai.live/contact/",
+          "type": "contact",
+          "intent": "transactional",
+          "owner_keyword": "تواصل مع BRIGHTAI"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+          "type": "article",
+          "intent": "commercial",
+          "owner_keyword": "بنود عقود الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+          "type": "article",
+          "intent": "commercial",
+          "owner_keyword": "تقييم موردي الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+          "type": "article",
+          "intent": "commercial",
+          "owner_keyword": "كيف تختار منصة حوكمة ذكاء اصطناعي"
+        },
+        {
+          "url": "https://brightai.live/pricing/",
+          "type": "pricing",
+          "intent": "commercial",
+          "owner_keyword": "أسعار حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "مقارنة حلول حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "privacy": {
+      "page_count": 6,
+      "pages": [
+        {
+          "url": "https://brightai.live/data-handling/",
+          "type": "trust",
+          "intent": "informational",
+          "owner_keyword": "معالجة بيانات التجربة"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "إقامة بيانات الذكاء الاصطناعي في السعودية"
+        },
+        {
+          "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تسرب بيانات عبر AI"
+        },
+        {
+          "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "حماية بيانات المنشأة عند استخدام ChatGPT"
+        },
+        {
+          "url": "https://brightai.live/pillars/privacy/",
+          "type": "pillar",
+          "intent": "informational",
+          "owner_keyword": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "governance": {
+      "page_count": 7,
+      "pages": [
+        {
+          "url": "https://brightai.live/docs/",
+          "type": "docs-hub",
+          "intent": "informational",
+          "owner_keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية"
+        },
+        {
+          "url": "https://brightai.live/docs/topics/ai-governance/",
+          "type": "topic",
+          "intent": "informational",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-employee-training/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تدريب الموظفين على الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تنفيذ حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-inventory-register/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "سجل جرد استخدامات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين"
+        },
+        {
+          "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "حوكمة البيانات وحوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "security": {
+      "page_count": 6,
+      "pages": [
+        {
+          "url": "https://brightai.live/docs/topics/ai-data-security/",
+          "type": "topic",
+          "intent": "informational",
+          "owner_keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "هلوسة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "سياسة التزييف العميق للمنشآت"
+        },
+        {
+          "url": "https://brightai.live/knowledge/prompt-injection/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "Prompt Injection"
+        },
+        {
+          "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "اكتشاف Shadow AI"
+        },
+        {
+          "url": "https://brightai.live/pillars/safety/",
+          "type": "pillar",
+          "intent": "informational",
+          "owner_keyword": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "risk": {
+      "page_count": 3,
+      "pages": [
+        {
+          "url": "https://brightai.live/docs/topics/ai-risk/",
+          "type": "topic",
+          "intent": "informational",
+          "owner_keyword": "مسار تقييم مخاطر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تقييم أثر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "تقييم مخاطر الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "product": {
+      "page_count": 20,
+      "pages": [
+        {
+          "url": "https://brightai.live/governance-lab/",
+          "type": "lab",
+          "intent": "transactional",
+          "owner_keyword": "مختبر حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/approval-information/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/approval-review/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "فصل المهام في الموافقة على الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/chat-request-review/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "مراجعة طلب المحادثة قبل الإرسال للنموذج"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/chat-response-review/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "مراجعة إجابة النموذج في المحادثة المؤسسية"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/evidence-export/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "تصدير أدلة تدقيق الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/evidence-verification/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "التحقق من سجل قرارات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/input-policy/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "اختبار سياسة مدخلات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/output-review/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "تنقيح مخرجات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/policy-versioning/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "إدارة إصدارات سياسات الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/risk-matrix/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "مصفوفة مخاطر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/risk-treatment/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "تقييم الخطر المتبقي للذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/governance-lab/workspace-access/",
+          "type": "lab",
+          "intent": "informational",
+          "owner_keyword": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/kernel/",
+          "type": "lab",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل"
+        },
+        {
+          "url": "https://brightai.live/products/",
+          "type": "product-index",
+          "intent": "commercial",
+          "owner_keyword": "منصة حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/products/firewall/",
+          "type": "product",
+          "intent": "commercial",
+          "owner_keyword": "جدار حماية الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/products/human-gate/",
+          "type": "product",
+          "intent": "commercial",
+          "owner_keyword": "الرقابة البشرية"
+        },
+        {
+          "url": "https://brightai.live/products/ledger/",
+          "type": "product",
+          "intent": "commercial",
+          "owner_keyword": "سجل تدقيق الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/products/risk-engine/",
+          "type": "product",
+          "intent": "commercial",
+          "owner_keyword": "إدارة مخاطر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/products/secure-chat/",
+          "type": "product",
+          "intent": "commercial",
+          "owner_keyword": "محادثة ذكاء اصطناعي مؤسسية"
+        }
+      ]
+    },
+    "audit": {
+      "page_count": 2,
+      "pages": [
+        {
+          "url": "https://brightai.live/knowledge/ai-audit-trail/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل"
+        },
+        {
+          "url": "https://brightai.live/pillars/transparency/",
+          "type": "pillar",
+          "intent": "informational",
+          "owner_keyword": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    },
+    "oversight": {
+      "page_count": 2,
+      "pages": [
+        {
+          "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "العدالة والتحيز في أنظمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI"
+        }
+      ]
+    },
+    "sector": {
+      "page_count": 8,
+      "pages": [
+        {
+          "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي"
+        },
+        {
+          "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+          "type": "article",
+          "intent": "informational",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية"
+        },
+        {
+          "url": "https://brightai.live/solutions/",
+          "type": "sector-index",
+          "intent": "commercial",
+          "owner_keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع"
+        },
+        {
+          "url": "https://brightai.live/solutions/enterprise/",
+          "type": "sector",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي للشركات"
+        },
+        {
+          "url": "https://brightai.live/solutions/finance/",
+          "type": "sector",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي في المصارف"
+        },
+        {
+          "url": "https://brightai.live/solutions/government/",
+          "type": "sector",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي للحكومات"
+        },
+        {
+          "url": "https://brightai.live/solutions/healthcare/",
+          "type": "sector",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية"
+        },
+        {
+          "url": "https://brightai.live/solutions/manufacturing/",
+          "type": "sector",
+          "intent": "commercial",
+          "owner_keyword": "حوكمة الذكاء الاصطناعي للتصنيع"
+        }
+      ]
+    },
+    "legal": {
+      "page_count": 2,
+      "pages": [
+        {
+          "url": "https://brightai.live/privacy/",
+          "type": "legal",
+          "intent": "navigational",
+          "owner_keyword": "الخصوصية"
+        },
+        {
+          "url": "https://brightai.live/terms/",
+          "type": "legal",
+          "intent": "navigational",
+          "owner_keyword": "الشروط وحدود الاستخدام"
+        }
+      ]
+    },
+    "editorial": {
+      "page_count": 10,
+      "pages": [
+        {
+          "url": "https://brightai.live/resources/",
+          "type": "resource-index",
+          "intent": "commercial",
+          "owner_keyword": "أصول حوكمة الذكاء الاصطناعي العربية"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-governance-readiness/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-risk-calculator/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "حاسبة مخاطر الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-risk-register/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "سجل مخاطر الذكاء الاصطناعي Excel"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-security-checklist/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "قائمة تحقق أمن الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-use-policy-generator/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "مولد سياسة استخدام الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/ai-use-policy/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "قالب سياسة استخدام الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي"
+        },
+        {
+          "url": "https://brightai.live/resources/secure-chat-evaluation/",
+          "type": "resource",
+          "intent": "commercial",
+          "owner_keyword": "قائمة تقييم المحادثة المؤسسية الآمنة"
+        },
+        {
+          "url": "https://brightai.live/services/",
+          "type": "services",
+          "intent": "commercial",
+          "owner_keyword": "استشارات حوكمة الذكاء الاصطناعي"
+        }
+      ]
+    }
+  },
+  "protection": "Product, sector, knowledge, documentation and public resource purposes remain separate; no mass merge."
+}

@@ -1,0 +1,183 @@
+{
+  "phase": "SEO-32",
+  "generated_at": "2026-12-28",
+  "baseline_head": "cd1f056c73b2488067b992f12cf0c1d949a9de04",
+  "files": [
+    {
+      "path": "ACCEPTANCE-SPEC.json",
+      "sha256": "e3618971bf95c1d76a1b52c7b22af40bba4581f959687ea7a4c4ba6013dcd720",
+      "bytes": 34527
+    },
+    {
+      "path": "BASELINE-FREEZE.json",
+      "sha256": "32dad5afdefa7f82232f184f4de2f49240b49790f139bb2bbe11272134dbbfe6",
+      "bytes": 906
+    },
+    {
+      "path": "BROWSER-REGRESSION-RECOVERY.json",
+      "sha256": "f53c828cb81e3381028418b02cf269ea81b97d4cffc7ddd86aa84851bfd708df",
+      "bytes": 1193
+    },
+    {
+      "path": "CANNIBALIZATION-CLASSIFICATION.json",
+      "sha256": "e34b9ae83b994354b161970c63bddbbb0073de4e8aaccf82895d88210989d80f",
+      "bytes": 358
+    },
+    {
+      "path": "CANNIBALIZATION-MASTER-REGISTER.csv",
+      "sha256": "4fa8b363e0134d7e082955f9a65d793d5ae7ba033b0dc481e82da7a00125bb79",
+      "bytes": 37860
+    },
+    {
+      "path": "CANNIBALIZATION-RESOLUTION-MATRIX.csv",
+      "sha256": "4736cb7647b2bb44bbfad3ad079067067705be5bb7d939b5e8ecfe1605cedb07",
+      "bytes": 11785
+    },
+    {
+      "path": "CONSOLIDATION-PROPOSALS.json",
+      "sha256": "6f523f14d08110d0819f8ee193bf242c883d067805b916107e564757bc8197f6",
+      "bytes": 204
+    },
+    {
+      "path": "CONTENT-DIFFERENTIATION-CHANGESET.json",
+      "sha256": "e9386c9bbd638d3b1dab1d504e307e3981c93e4881d2b799fcfc8a0372b00364",
+      "bytes": 324
+    },
+    {
+      "path": "CONTENT-SIMILARITY-MATRIX.csv",
+      "sha256": "6b0135a20bac7ce5b07815ae5de52f4c5422d8c9152b91b9e01bee44e15f33b1",
+      "bytes": 86200
+    },
+    {
+      "path": "EXECUTION-SPEC.md",
+      "sha256": "66441e2c017b84e7ef528619830dd7f8bea9dc4fa2c815953817cf8d04bc945f",
+      "bytes": 1140
+    },
+    {
+      "path": "EXECUTION-STATE.json",
+      "sha256": "875db2c832f3d71b5db172222f366d727a1b3f897d09c1d727c694d9bc84d50d",
+      "bytes": 2921
+    },
+    {
+      "path": "FAQ-OVERLAP-REGISTER.csv",
+      "sha256": "6936e67243cf8a782698ee6b33722d9ae624210882fbe2f01315a4dd0cd0c508",
+      "bytes": 34346
+    },
+    {
+      "path": "FINAL-VERIFICATION.json",
+      "sha256": "9b45cb792710f8b30d1c42046a472faef05a8891f975dcc7fe51b8dc182ff2f3",
+      "bytes": 1759
+    },
+    {
+      "path": "GSC-INDEXER-STATUS.json",
+      "sha256": "b4be37e619d755c74152cd938fbd4d30609876abf59293891d0f0549e0de8acf",
+      "bytes": 693
+    },
+    {
+      "path": "INTERNAL-AUTHORITY-MATRIX.csv",
+      "sha256": "2b109f25e07e05c1f91746a9c9cbd664f23ded7c6310c24efdddfe3b1908514e",
+      "bytes": 121858
+    },
+    {
+      "path": "KEYWORD-NORMALIZATION-MAP.csv",
+      "sha256": "6a470302cd78308f02a9c91d1fc03acfe9a698813c6b7df2554e9bf35a3b9e33",
+      "bytes": 238698
+    },
+    {
+      "path": "MASTER-KEYWORD-UNIVERSE.csv",
+      "sha256": "90eccbb55a1310885020a2c79397028ba5ac209ce4908bf14b60d5ae995769b5",
+      "bytes": 503488
+    },
+    {
+      "path": "MASTER-URL-INVENTORY.csv",
+      "sha256": "19fd60d7a536e12bc273f2b61ff11b268c7aba6898f5b87cd9cff4ec9f940a0d",
+      "bytes": 30260
+    },
+    {
+      "path": "MCP-CAPABILITY-MATRIX.json",
+      "sha256": "d6008045fbaaf930553e8e8e797656db84abe8be06724594e5dec84e38fb87cc",
+      "bytes": 2016
+    },
+    {
+      "path": "METADATA-OWNERSHIP-ALIGNMENT.csv",
+      "sha256": "c98b82daf27ff74e34b03c429b9f9d710ce78b02c9e1126d70c3e5a9ab41d7d4",
+      "bytes": 59900
+    },
+    {
+      "path": "POST-DEPLOY-MEASUREMENT-PLAN.md",
+      "sha256": "32c137073a0a7fbe90ac7d363f4a38c0528b1132409590e20dd108f04dcfd99e",
+      "bytes": 1154
+    },
+    {
+      "path": "PRIMARY-KEYWORD-OWNERSHIP.csv",
+      "sha256": "9e738d874db53a4231ae6f0e2ce0b3db254c6ba9391db86602148d845480ec90",
+      "bytes": 37819
+    },
+    {
+      "path": "PRODUCTION-LOCAL-PARITY.csv",
+      "sha256": "52a1ab886b7c88a2f8fab56282d6394788171eda35cd3a42d1fa63b7cb5d57c9",
+      "bytes": 123199
+    },
+    {
+      "path": "PROTECTED-KEYWORD-REGRESSION.csv",
+      "sha256": "5a00ff9fb8b4ad3987e5323ebbcefbd86e550e2f74974d471810819a6dbe592c",
+      "bytes": 11553
+    },
+    {
+      "path": "QUICK-WIN-REVALIDATION.csv",
+      "sha256": "5f87262c1a41d3429acc3352c09e6a97ba8e66dc74bbbb4acdcfadd6ffcf7038",
+      "bytes": 14954
+    },
+    {
+      "path": "REDIRECT-PROPOSALS.csv",
+      "sha256": "68ed0eb833d2c1c04ad99f5b2429620e94cd2a619f221ac8596baf97230f9507",
+      "bytes": 75
+    },
+    {
+      "path": "SEARCH-INTENT-EVIDENCE.json",
+      "sha256": "005a43c3d65da2cb01d5921eabfdf34c74a0c701916e5486e5717c1a64165219",
+      "bytes": 2600
+    },
+    {
+      "path": "SEARCH-INTENT-MATRIX.csv",
+      "sha256": "26b02191369124bc33f3792be8578c438f3dc38ed42e7d3eb9027a8dbed008bf",
+      "bytes": 33642
+    },
+    {
+      "path": "SECONDARY-KEYWORD-OWNERSHIP.csv",
+      "sha256": "dd25e7c6df9334f6450cf4c334efc305181bf7cb948dccfdd4c3618b02ea96a2",
+      "bytes": 61223
+    },
+    {
+      "path": "SEMANTIC-KEYWORD-CLUSTERS.csv",
+      "sha256": "7ee4314c4c3d031dce5d7a7840f07a2e7308ea5ba4e5602770758e968c717df8",
+      "bytes": 6383
+    },
+    {
+      "path": "SEO-32-EXECUTION-HANDOFF.md",
+      "sha256": "0de0b7d765e0a30682f696309eaa060012c19d782f9d98f7f482c203c8012b76",
+      "bytes": 2346
+    },
+    {
+      "path": "SEO-32-EXECUTIVE-SUMMARY.md",
+      "sha256": "f0e3215bd25d104f27e61f569b262587ee797f445162baa58abfc0ce4bbe89ba",
+      "bytes": 3570
+    },
+    {
+      "path": "SEO31-RECOVERY-GATE.json",
+      "sha256": "332c74746464e1309f5334710db6c7c02ad53e123e8200b6f3c2066cebbd9019",
+      "bytes": 17424
+    },
+    {
+      "path": "SITEWIDE-SEMANTIC-ARCHITECTURE.json",
+      "sha256": "8ed1992420f4cf3df1769edc1b5903dea27f8b0e4b95612b278bfc66cf79b5eb",
+      "bytes": 23475
+    },
+    {
+      "path": "TOPIC-CLUSTER-MAP.json",
+      "sha256": "2532cf97eb9d19f43bc68725c63947c48cff28380464f92d2df3fc13752216fd",
+      "bytes": 5771
+    }
+  ],
+  "integrity_note": "Hashes cover current local files; they do not prove source prompt was captured verbatim or external state was deployed."
+}

@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-28",
+  "server_discovery": "gsc-indexer-mcp tools not found in available MCP tool catalog",
+  "connection": "UNKNOWN / unavailable through this session",
+  "oauth_readiness": "NOT TESTED",
+  "verified_property_access": "not applicable to missing connector; Google SEO MCP lists sc-domain:brightai.live as siteOwner",
+  "sitemap_capability": "google-seo.gsc_list_sitemaps available",
+  "indexing_request_capability": "google-seo exposes write tool but not invoked",
+  "quotas": "GSC query data available; index inspection 19 URL calls succeeded; quota numbers not exposed by response",
+  "action": "Use google-seo as fallback; no OAuth change or indexing request."
+}

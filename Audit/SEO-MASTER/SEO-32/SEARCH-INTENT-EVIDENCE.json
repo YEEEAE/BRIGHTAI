@@ -1,0 +1,113 @@
+{
+  "provider": "Google SEO MCP / Search Console API",
+  "property": "sc-domain:brightai.live",
+  "retrieved": "2026-12-28",
+  "search_type": "web",
+  "data_state": "final",
+  "end_date": "2026-12-25",
+  "country_code_filter": "sau",
+  "query_page_dimensions": [
+    "query",
+    "page"
+  ],
+  "periods": [
+    {
+      "period": "7d",
+      "start": "2026-12-21",
+      "end": "2026-12-25",
+      "rows": 26,
+      "returned_row_totals": {
+        "clicks": 0,
+        "impressions": 66
+      }
+    },
+    {
+      "period": "28d",
+      "start": "2026-11-30",
+      "end": "2026-12-25",
+      "rows": 74,
+      "returned_row_totals": {
+        "clicks": 0,
+        "impressions": 417
+      }
+    },
+    {
+      "period": "90d",
+      "start": "2026-09-29",
+      "end": "2026-12-25",
+      "rows": 149,
+      "returned_row_totals": {
+        "clicks": 1,
+        "impressions": 1405
+      }
+    },
+    {
+      "period": "180d",
+      "start": "2026-07-01",
+      "end": "2026-12-25",
+      "rows": 157,
+      "returned_row_totals": {
+        "clicks": 1,
+        "impressions": 1423
+      }
+    },
+    {
+      "period": "365d",
+      "start": "2025-12-28",
+      "end": "2026-12-25",
+      "rows": 157,
+      "returned_row_totals": {
+        "clicks": 1,
+        "impressions": 1423
+      }
+    },
+    {
+      "period": "maximum available ~16 months",
+      "start": "2025-09-04",
+      "end": "2026-12-25",
+      "rows": 157,
+      "returned_row_totals": {
+        "clicks": 1,
+        "impressions": 1423
+      }
+    }
+  ],
+  "global_periods": [
+    {
+      "period": "7d",
+      "rows": 29,
+      "returned_row_totals": {
+        "clicks": 0,
+        "impressions": 81
+      }
+    },
+    {
+      "period": "28d",
+      "rows": 92,
+      "returned_row_totals": {
+        "clicks": 5,
+        "impressions": 521
+      }
+    },
+    {
+      "period": "90d",
+      "rows": 183,
+      "returned_row_totals": {
+        "clicks": 7,
+        "impressions": 1638
+      }
+    },
+    {
+      "period": "180d/365d/~16mo",
+      "rows": 191,
+      "returned_row_totals": {
+        "clicks": 7,
+        "impressions": 1659
+      }
+    }
+  ],
+  "interpretation": "Totals are totals of returned query-page rows, not property totals. Absence of a row is not zero demand. GSC average position is not a fixed rank.",
+  "pagination": "rowLimit 25000; each returned result was below the limit.",
+  "raw_evidence_preserved_locally": false,
+  "limitation": "MCP response contents were summarized but complete raw rows were not saved locally; query-URL time switching cannot be calculated from these aggregate windows."
+}

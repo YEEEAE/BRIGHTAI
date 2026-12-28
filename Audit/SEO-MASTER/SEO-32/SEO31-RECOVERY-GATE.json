@@ -1,0 +1,423 @@
+{
+  "phase": "SEO-31 recovery gate",
+  "captured_at": "2026-12-28",
+  "source": "SEO-31/SEO-31-ACCEPTANCE.json",
+  "source_counts": {
+    "PASS": 47,
+    "PARTIAL": 30,
+    "BLOCKED": 3,
+    "NOT_RUN": 0
+  },
+  "reviewed_count": 33,
+  "records": [
+    {
+      "id": "S31-07",
+      "original_status": "PARTIAL",
+      "expected": "استكمال النواقص المحلية الممكنة.",
+      "actual_from_seo31": "Local recovery captured; external/history work remains partial",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/BROWSER-REGRESSION-RECOVERY.json",
+        "SEO-32/EXECUTION-STATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-09",
+      "original_status": "PARTIAL",
+      "expected": "توثيق الاستدعاءات والصلاحيات.",
+      "actual_from_seo31": "Calls, permissions and limitations documented",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json",
+        "SEO-32/GSC-INDEXER-STATUS.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-11",
+      "original_status": "PARTIAL",
+      "expected": "التحقق من حالة النشر.",
+      "actual_from_seo31": "Live/local reconciliation captured; deployment not claimed",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/PRODUCTION-LOCAL-PARITY.csv",
+        "SEO-32/MASTER-URL-INVENTORY.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-14",
+      "original_status": "PARTIAL",
+      "expected": "محاولة استكمال الطلب للكلمات الـ566.",
+      "actual_from_seo31": "Demand recovery attempted; unknowns remain",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MASTER-KEYWORD-UNIVERSE.csv",
+        "SEO-32/SEMANTIC-KEYWORD-CLUSTERS.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-19",
+      "original_status": "PARTIAL",
+      "expected": "تحديد المجموعات ذات الأولوية.",
+      "actual_from_seo31": "Priority list derived from QW + P0/P1; not expanded beyond evidence",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/QUICK-WIN-REVALIDATION.csv",
+        "SEO-32/SEMANTIC-KEYWORD-CLUSTERS.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-20",
+      "original_status": "PARTIAL",
+      "expected": "رصد Google السعودي بأدلة.",
+      "actual_from_seo31": "30 Saudi web-search queries recorded, not confirmed Google SERPs",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "next_action": "Fresh GSC reads/19 URL inspections obtained; raw rows and status analysis still need local preservation."
+    },
+    {
+      "id": "S31-21",
+      "original_status": "BLOCKED",
+      "expected": "رصد Bing السعودي عند توفره.",
+      "actual_from_seo31": "Bing unavailable; no Bing observations made",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json"
+      ],
+      "next_action": "No connected Bing/backlink authority provider; keep UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "S31-23",
+      "original_status": "PARTIAL",
+      "expected": "توثيق SERP features عند توفرها.",
+      "actual_from_seo31": "SERP features not exposed by provider; marked unknown",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-27",
+      "original_status": "PARTIAL",
+      "expected": "جلب محتوى المنافسين الفعلي.",
+      "actual_from_seo31": "66 scrape attempts, 56 HTTP 200",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-28",
+      "original_status": "PARTIAL",
+      "expected": "تحليل صفحات المنافسين.",
+      "actual_from_seo31": "Partial actual page audit fields stored for fetched pages",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-29",
+      "original_status": "PARTIAL",
+      "expected": "التحقق من ملاءمة المنافس لكل استعلام.",
+      "actual_from_seo31": "Competitor relevance still partial; classification does not equal commercial equivalence",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-30",
+      "original_status": "PARTIAL",
+      "expected": "بناء Competitive Gap Matrix.",
+      "actual_from_seo31": "Provider visibility gap matrix generated; content gap scoring remains incomplete",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "No verified per-competitor gap/score evidence; preserve no-fabricated-score decision."
+    },
+    {
+      "id": "S31-32",
+      "original_status": "PARTIAL",
+      "expected": "بناء Competitive Advantage Scorecard.",
+      "actual_from_seo31": "Competitive scorecard intentionally has no fabricated scores",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "No verified per-competitor gap/score evidence; preserve no-fabricated-score decision."
+    },
+    {
+      "id": "S31-34",
+      "original_status": "PARTIAL",
+      "expected": "تنفيذ Quick Wins المثبتة.",
+      "actual_from_seo31": "Evidence-backed local content additions made to applicable pages",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/QUICK-WIN-REVALIDATION.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-35",
+      "original_status": "PARTIAL",
+      "expected": "تفعيل فرص الأولوية المرتفعة.",
+      "actual_from_seo31": "All 66 P0/P1 reviewed; relevant local updates implemented where substantiated",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/QUICK-WIN-REVALIDATION.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-36",
+      "original_status": "PARTIAL",
+      "expected": "تغطية جميع الصفحات المؤهلة.",
+      "actual_from_seo31": "All 90 eligible pages in page coverage inventory",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "LOCALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/MASTER-URL-INVENTORY.csv",
+        "SEO-32/PRODUCTION-LOCAL-PARITY.csv"
+      ],
+      "next_action": "Local+live sitemap reconciliation: 90 URLs in each, same URL set; final verify all category scopes."
+    },
+    {
+      "id": "S31-37",
+      "original_status": "PARTIAL",
+      "expected": "مراجعة الصفحات الـ60 عديمة الظهور المرصود.",
+      "actual_from_seo31": "60 historical zero-visibility pages carried into recovery register",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-38",
+      "original_status": "PARTIAL",
+      "expected": "تنفيذ الإصلاحات المثبتة لهذه الصفحات.",
+      "actual_from_seo31": "No broad edits without evidence; specific pages updated where substantiated",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/CANNIBALIZATION-MASTER-REGISTER.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-41",
+      "original_status": "PARTIAL",
+      "expected": "تحليل Human Gate تنافسيًا.",
+      "actual_from_seo31": "Human Gate product reviewed; direct competitor equivalence not established",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-43",
+      "original_status": "PARTIAL",
+      "expected": "تحليل Secure Chat تنافسيًا.",
+      "actual_from_seo31": "Secure Chat local scope reviewed; external competitor match incomplete",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-46",
+      "original_status": "PARTIAL",
+      "expected": "تحسين المحتوى التجاري عند الحاجة.",
+      "actual_from_seo31": "Commercial sector context edits made; no production/availability claim",
+      "classification": "INSUFFICIENT_EVIDENCE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-47",
+      "original_status": "PARTIAL",
+      "expected": "مراجعة جميع صفحات القطاعات.",
+      "actual_from_seo31": "Five sector pages updated and full 90-page inventory includes all routes",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "LOCALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "next_action": "Local+live sitemap reconciliation: 90 URLs in each, same URL set; final verify all category scopes."
+    },
+    {
+      "id": "S31-48",
+      "original_status": "PARTIAL",
+      "expected": "مراجعة جميع المقالات المعرفية.",
+      "actual_from_seo31": "Knowledge page inventory and targeted changes recorded",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "LOCALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "next_action": "Local+live sitemap reconciliation: 90 URLs in each, same URL set; final verify all category scopes."
+    },
+    {
+      "id": "S31-49",
+      "original_status": "PARTIAL",
+      "expected": "مراجعة جميع الموارد العامة.",
+      "actual_from_seo31": "Resource routes included in full page inventory",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "LOCALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "next_action": "Local+live sitemap reconciliation: 90 URLs in each, same URL set; final verify all category scopes."
+    },
+    {
+      "id": "S31-52",
+      "original_status": "PARTIAL",
+      "expected": "التحقق من نية البحث.",
+      "actual_from_seo31": "Existing intent matrix retained and targeted pages mapped",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEARCH-INTENT-MATRIX.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-55",
+      "original_status": "BLOCKED",
+      "expected": "تحليل فجوات Backlinks عند توفر الأدلة.",
+      "actual_from_seo31": "Backlink metrics blocked; provider not connected",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json"
+      ],
+      "next_action": "No backlink provider/authority export is connected; keep backlink metrics UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "S31-56",
+      "original_status": "BLOCKED",
+      "expected": "تحليل فجوات السلطة الرقمية.",
+      "actual_from_seo31": "External authority metrics blocked; no authorized source",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json"
+      ],
+      "next_action": "No backlink provider/authority export is connected; keep backlink metrics UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "S31-57",
+      "original_status": "PARTIAL",
+      "expected": "تحسين توزيع الروابط الداخلية.",
+      "actual_from_seo31": "Relevant contextual linking included; full authority scoring remains partial",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/INTERNAL-AUTHORITY-MATRIX.csv"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    },
+    {
+      "id": "S31-62",
+      "original_status": "PARTIAL",
+      "expected": "متابعة صفحات Google الـ19.",
+      "actual_from_seo31": "Current 90 URL inspection recorded; historical 19 reconciliation available",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/SEO31-RECOVERY-GATE.json"
+      ],
+      "next_action": "Fresh GSC reads/19 URL inspections obtained; raw rows and status analysis still need local preservation."
+    },
+    {
+      "id": "S31-63",
+      "original_status": "PARTIAL",
+      "expected": "متابعة Bing.",
+      "actual_from_seo31": "Bing blocked due no connection",
+      "classification": "EXTERNAL_ACCESS_REQUIRED",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/MCP-CAPABILITY-MATRIX.json"
+      ],
+      "next_action": "No Bing Webmaster connection; keep Bing observations UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "S31-74",
+      "original_status": "PARTIAL",
+      "expected": "نجاح اختبارات الموارد وIndexNow.",
+      "actual_from_seo31": "Resource unit tests pass; browser suite blocked by missing browser",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "LOCALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "next_action": "Browser resource and IndexNow suites now pass; retain no-send boundary."
+    },
+    {
+      "id": "S31-75",
+      "original_status": "PARTIAL",
+      "expected": "سلامة الأمان والأداء والوصول.",
+      "actual_from_seo31": "Security, accessibility smoke and performance budget pass; browser tests blocked",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIALLY_RECOVERED",
+      "new_evidence": [
+        "SEO-32/BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "next_action": "Security/accessibility smoke and browser resources pass; rerun performance verification and preserve field-vs-lab distinction."
+    },
+    {
+      "id": "S31-76",
+      "original_status": "PARTIAL",
+      "expected": "اكتمال تغطية التنفيذ.",
+      "actual_from_seo31": "Coverage records exist; full competitive scorecard is not complete",
+      "classification": "LOCALLY_ACTIONABLE",
+      "recovery_status": "PARTIAL",
+      "new_evidence": [
+        "SEO-32/SEO-32-EXECUTIVE-SUMMARY.md"
+      ],
+      "next_action": "Revalidate under SEO-32; do not treat former status as completed."
+    }
+  ],
+  "gate": "PARTIAL",
+  "limitations": [
+    "Competitive gap/advantage scorecards remain unverified; pre-existing no-fabricated-score decisions retained.",
+    "No confirmed Google SERP ranking or Bing data.",
+    "Exact prompt source persistence remains unresolved.",
+    "Some original SEO-31 checks are supported only by SEO-31 artifacts; this triage does not independently redo all original work."
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "phase": "SEO-32 — Search Intent Consolidation & Keyword Cannibalization Closure",
+  "generated_at": "2026-12-28",
+  "summary": {
+    "total": 80,
+    "counts": {
+      "NOT_RUN": 8,
+      "PASS": 19,
+      "PARTIAL": 51,
+      "BLOCKED": 2
+    }
+  },
+  "criteria": [
+    {
+      "id": "S32-01",
+      "expected": "حفظ المواصفات الأصلية حرفيًا.",
+      "actual": "المواصفة الموجودة سجل يوضح تعذر الحفظ الحرفي؛ لم يُحفظ نص المستخدم كاملًا.",
+      "evidence": [
+        "EXECUTION-SPEC.md",
+        "SPEC-INTEGRITY.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "لا يُعدّل هذا القيد دون استرجاع النص الحرفي.",
+      "next_action": null
+    },
+    {
+      "id": "S32-02",
+      "expected": "حفظ معايير القبول الثمانين.",
+      "actual": "تم إنشاء 80 سجلًا بالمعرّفات S32-01..80 من قائمة القبول المقدمة.",
+      "evidence": [
+        "ACCEPTANCE-SPEC.json"
+      ],
+      "status": "PASS",
+      "limitations": "الأدلة التفصيلية تُضاف لكل دفعة.",
+      "next_action": null
+    },
+    {
+      "id": "S32-03",
+      "expected": "التحقق من SHA-256.",
+      "actual": "SHA-256 محسوب للمواصفة المسجلة ومعايير القبول الحالية.",
+      "evidence": [
+        "SPEC-INTEGRITY.json"
+      ],
+      "status": "PASS",
+      "limitations": "الهاش يثبت الملف الموجود وليس اكتمال النص الأصلي.",
+      "next_action": null
+    },
+    {
+      "id": "S32-04",
+      "expected": "إنشاء سجل تنفيذ دائم.",
+      "actual": "EXECUTION-STATE.json محفوظ.",
+      "evidence": [
+        "EXECUTION-STATE.json"
+      ],
+      "status": "PASS",
+      "limitations": "يحدث بعد الدفعات.",
+      "next_action": null
+    },
+    {
+      "id": "S32-05",
+      "expected": "تثبيت Git baseline.",
+      "actual": "HEAD يطابق cd1f056c73b2488067b992f12cf0c1d949a9de04 والشجرة نظيفة عند البداية.",
+      "evidence": [
+        "BASELINE-FREEZE.json"
+      ],
+      "status": "PASS",
+      "limitations": "لا يُثبت نشر الإنتاج.",
+      "next_action": null
+    },
+    {
+      "id": "S32-06",
+      "expected": "مراجعة نواقص SEO-31.",
+      "actual": "قُرئ SEO-31 acceptance + handoff + quick-win + 43-case sources.",
+      "evidence": [
+        "SEO31-RECOVERY-GATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "تحتاج مصفوفة Recovery تفصيلية لإغلاقها.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-07",
+      "expected": "إغلاق النواقص المحلية الممكنة.",
+      "actual": "استعيد Chromium وشغّلت مجموعة اختبار الموارد وIndexNow.",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "باقي نواقص SEO-31 لم تُغلق جميعًا.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-08",
+      "expected": "معالجة تعذر Chromium.",
+      "actual": "Playwright 1.65.1؛ تم تنزيل Chromium رسميًا إلى cache وشُغلت الاختبارات.",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "status": "PASS",
+      "limitations": "لا يتضمن اعتماد متصفح آخر.",
+      "next_action": null
+    },
+    {
+      "id": "S32-09",
+      "expected": "إعادة اختبار الموارد بالمتصفح.",
+      "actual": "Resource browser tests: 3/3 PASS (risk calculator، checklist، RACI).",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "status": "PASS",
+      "limitations": "الاختبارات تصف الحالة المحلية المبنية.",
+      "next_action": null
+    },
+    {
+      "id": "S32-10",
+      "expected": "إعادة اختبار IndexNow.",
+      "actual": "IndexNow tests منفصلة: 21/21 PASS.",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "status": "PASS",
+      "limitations": "لم يُرسل أي رابط إلى IndexNow.",
+      "next_action": null
+    },
+    {
+      "id": "S32-11",
+      "expected": "إعادة التحقق من Quick Wins الـ39.",
+      "actual": "42 Quick Win rows reviewed lexically; 39 marked locally implemented by SEO-31. New exact-text check is only a lexical signal; no intent/competitive fit claim.",
+      "evidence": [
+        "QUICK-WIN-REVALIDATION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "The 42 opportunities were not each re-adjudicated for current search intent or competitor gap; do not treat text presence as validity.",
+      "next_action": "Re-review each row against current query/page evidence and distinct intent."
+    },
+    {
+      "id": "S32-12",
+      "expected": "اكتشاف أدوات MCP.",
+      "actual": "اكتشفت Google SEO GSC وFirecrawl وPlaywright وIndexNow وChatSEO وOpenSEO.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "بعض الأدوات المطلوبة غير متاحة أو غير مستكشفة فعليًا.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-13",
+      "expected": "توثيق الصلاحيات والاستدعاءات.",
+      "actual": "قراءة فقط؛ 3 خصائص GSC يملكها الحساب.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لم تُسجل كل scopes والحصص لكل MCP.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-14",
+      "expected": "تشخيص gsc-indexer-mcp.",
+      "actual": "لم يظهر gsc-indexer namespace/أداة في discovery؛ google-seo يعمل.",
+      "evidence": [
+        "GSC-INDEXER-STATUS.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "لا يجوز تغيير OAuth.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-15",
+      "expected": "منع الطلبات الخارجية غير المصرح بها.",
+      "actual": "لا إرسال أو تعديل خارجي منفذ.",
+      "evidence": [
+        "EXECUTION-STATE.json"
+      ],
+      "status": "PASS",
+      "limitations": "IndexNow submit وGoogle indexing APIs لم تُستدعَ.",
+      "next_action": null
+    },
+    {
+      "id": "S32-16",
+      "expected": "تحديث مخزون الروابط.",
+      "actual": "local and live sitemap both 90 URLs, exact URL set.",
+      "evidence": [
+        "MASTER-URL-INVENTORY.csv"
+      ],
+      "status": "PASS",
+      "limitations": "لم تكتمل مصالحة كل تاريخ/redirect/params.",
+      "next_action": null
+    },
+    {
+      "id": "S32-17",
+      "expected": "تصنيف جميع الروابط.",
+      "actual": "90 URL canonical من sitemap المحلية/الحيّة أُدرجت.",
+      "evidence": [
+        "MASTER-URL-INVENTORY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "الأنواع الخاصة والتاريخية خارج حصر كامل.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-18",
+      "expected": "مصالحة الإنتاج والبيئة المحلية.",
+      "actual": "90 live URLs returned 200; title/description/H1/canonical matched 90/90; content fingerprints matched 89/90.",
+      "evidence": [
+        "PRODUCTION-LOCAL-PARITY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "One contact page differs only where the live fetch masks the email; no production release SHA is available.",
+      "next_action": "Resolve the documented limitation before claiming complete reconciliation."
+    },
+    {
+      "id": "S32-19",
+      "expected": "تحديث GSC السعودي.",
+      "actual": "GSC SA query+page: 7d,28d,90d,180d,365d,~16mo.",
+      "evidence": [
+        "SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "الصفوف الخام الكاملة لم تُحفَظ في الملف المحلي.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-20",
+      "expected": "تحديث GSC العالمي.",
+      "actual": "GSC global query+page للفترات نفسها.",
+      "evidence": [
+        "SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "المخرجات aggregation وليست totals للخاصية.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-21",
+      "expected": "توثيق فترات وأبعاد البيانات.",
+      "actual": "المصدر sc-domain:brightai.live، web/final، end 2026-12-25، SA filter country=sau؛ row counts مسجلة بالمحادثة.",
+      "evidence": [
+        "SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "status": "PASS",
+      "limitations": "لا pagination لأن كل نتيجة ضمن حد 25k، لكن raw file غير محفوظ.",
+      "next_action": null
+    },
+    {
+      "id": "S32-22",
+      "expected": "استخراج Query-Page evidence.",
+      "actual": "أُستخرجت query+page rows عبر GSC Search Analytics.",
+      "evidence": [
+        "SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لم تُحفظ جميع الصفوف محليًا.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-23",
+      "expected": "تحليل تغير URL عبر الزمن.",
+      "actual": "window data 90d مع GSC cannibalization 23 query groups؛ verified redirect behavior لعدد من paths.",
+      "evidence": [
+        "SEARCH-INTENT-EVIDENCE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "ليست تاريخية يومية/أسبوعية، التبديل لا يُحسم.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-24",
+      "expected": "مراجعة الكلمات الـ665.",
+      "actual": "تمت مراجعة صفوف الكلمات الـ665؛ 365 مسندة/مرشحة بملكية معلنة و300 بلا owner.",
+      "evidence": [
+        "MASTER-KEYWORD-UNIVERSE.csv",
+        "KEYWORD-NORMALIZATION-MAP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "الـ300 غير المسندة لا تُعامل كفرص مؤكدة؛ لا دمج GSC حديث شامل.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-25",
+      "expected": "مراجعة الكلمات غير المتحققة من الطلب.",
+      "actual": "تمت إعادة تصنيف حالة الطلب في 665 صفًا مع الاحتفاظ بالمصدر القديم.",
+      "evidence": [
+        "MASTER-KEYWORD-UNIVERSE.csv",
+        "SEMANTIC-KEYWORD-CLUSTERS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "566 مسجلًا تاريخيًا UNKNOWN؛ ولا يتوفر volume/KD/CPC.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-26",
+      "expected": "تطبيق التطبيع العربي التحليلي.",
+      "actual": "تم تطبيق تطبيع تحليلي على 665 عبارة مع إبقاء الأصل، ولا تُدمج النوايا.",
+      "evidence": [
+        "KEYWORD-NORMALIZATION-MAP.csv"
+      ],
+      "status": "PASS",
+      "limitations": "تطبيع حرفي/إملائي لا يثبت التكافؤ الدلالي.",
+      "next_action": null
+    },
+    {
+      "id": "S32-27",
+      "expected": "إنشاء المجموعات الدلالية.",
+      "actual": "أنشئت 20 مجموعة مبنية على owner/intent في سجل SEO-31؛ 20 صفًا ambiguous و300 بلا owner.",
+      "evidence": [
+        "SEMANTIC-KEYWORD-CLUSTERS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "خريطة جزئية معلنة وليست حصرًا دلاليًا مكتملًا.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-28",
+      "expected": "التحقق من نية البحث.",
+      "actual": "صفوف 90 صفحة تحمل intent المعلن، وحُفظت مع حالة الاستدلال.",
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Google SERP intent لم يُراجع لجميع الاستعلامات.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-29",
+      "expected": "فصل النية المثبتة عن المستنتجة.",
+      "actual": "تم فصل intent المعلن/المستنتج عن evidence direct.",
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا توجد annotation مباشرة لكل SERP/query.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-30",
+      "expected": "مراجعة الحالات الـ43.",
+      "actual": "صُنفت 43 حالة حسب نوع الدليل: 20 query-page ملاحظة و23 تداخلًا معلنًا.",
+      "evidence": [
+        "CANNIBALIZATION-MASTER-REGISTER.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لم تثبت أي حالة كضرر نهائي أو تم حلها فرديًا.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-31",
+      "expected": "اكتشاف الحالات الجديدة.",
+      "actual": "أُنشئ similarity/FAQ signals للمراجعة.",
+      "evidence": [
+        "CONTENT-SIMILARITY-MATRIX.csv",
+        "FAQ-OVERLAP-REGISTER.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "الإشارات ليست حالات ضرر جديدة محسومة.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-32",
+      "expected": "تصنيف جميع حالات التداخل.",
+      "actual": "كل 43 سجلًا بقي دون قرار تغييري لغياب دليل كافٍ.",
+      "evidence": [
+        "CANNIBALIZATION-CLASSIFICATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "التصنيف النهائي للتداخلات المؤذية غير مثبت.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-33",
+      "expected": "فصل التداخل الضار عن الطبيعي.",
+      "actual": "لا حالة صُنفت ضارة اعتمادًا على shared query alone.",
+      "evidence": [
+        "CANNIBALIZATION-CLASSIFICATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "ذلك لا يثبت غياب ضرر غير مكتشف.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-34",
+      "expected": "تحليل مجموعة حوكمة الذكاء الاصطناعي.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-35",
+      "expected": "تحليل مجموعة الاستشارات.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-36",
+      "expected": "تحليل مجموعة تقييم المخاطر.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-37",
+      "expected": "تحليل مجموعة تصنيف البيانات.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-38",
+      "expected": "تحليل مجموعة أخلاقيات الذكاء الاصطناعي.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-39",
+      "expected": "تحليل مجموعة الامتثال التنظيمي.",
+      "actual": null,
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-40",
+      "expected": "حماية استعلامات العلامة التجارية.",
+      "actual": null,
+      "evidence": [
+        "PROTECTED-KEYWORD-REGRESSION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-41",
+      "expected": "تحديد الملكية الرئيسية للمجموعات.",
+      "actual": null,
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-42",
+      "expected": "تحديد الصفحات الداعمة.",
+      "actual": null,
+      "evidence": [
+        "SECONDARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-43",
+      "expected": "توثيق أسباب قرارات الملكية.",
+      "actual": null,
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-44",
+      "expected": "بناء الخريطة الدلالية للموقع.",
+      "actual": "خريطة أولية لـ90 مالك URL ومجموعات intent معتمدة على SEO-31.",
+      "evidence": [
+        "SITEWIDE-SEMANTIC-ARCHITECTURE.json",
+        "TOPIC-CLUSTER-MAP.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "300 كلمة بلا مالك و20 مرشحًا ambiguous؛ تتطلب استكمالًا.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-45",
+      "expected": "فصل نوايا المنتجات الخمسة.",
+      "actual": "سجل ملكية الصفحة فصل product routes حسب purpose وintent المعلن.",
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا SERP annotation حديثة.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-46",
+      "expected": "مراجعة دور Kernel.",
+      "actual": "Kernel معزول في خريطة ownership/intent الخاصة به.",
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا تقييم تنافسية كامل مقابل governance lab.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-47",
+      "expected": "فصل نوايا القطاعات.",
+      "actual": "صفحات القطاعات موجودة في سجل المالكين منفصلة بالـURL والنية المعلنة.",
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "التحقق query-by-query غير مكتمل.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-48",
+      "expected": "فصل المعرفة والتوثيق.",
+      "actual": "فصل مقاصد docs/knowledge وفق سجل SEO-31.",
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا إثبات search intent مباشر لجميع الصفحات.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-49",
+      "expected": "فصل نوايا الأدوات والموارد.",
+      "actual": "تم تسجيل أنواع صفحات الموارد والأدوات كل على حدة.",
+      "evidence": [
+        "PRIMARY-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا بحث SERP/طلب مكتمل.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-50",
+      "expected": "تحليل تشابه المحتوى.",
+      "actual": "قياس تشابه نصوص main للموقع كاملًا كإشارة مراجعة، مع استبعاد tokens العامة.",
+      "evidence": [
+        "CONTENT-SIMILARITY-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "312 زوجًا عند Jaccard ≥0.08؛ يلزم تفسير بشري قبل الاستنتاج.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-51",
+      "expected": "تحليل تداخل FAQ والإجابات.",
+      "actual": "رصد 118 تطابق heading سؤال بين الأزواج عبر النص المبني.",
+      "evidence": [
+        "FAQ-OVERLAP-REGISTER.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا يُقارن تكافؤ الأجوبة ولا يثبت canonical/intent المنافسة.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-52",
+      "expected": "اختيار استراتيجية معالجة لكل حالة.",
+      "actual": "سجل التداخل يحدد NO_CHANGE_PENDING_CASE_LEVEL_EVIDENCE لكل الصفوف.",
+      "evidence": [
+        "CANNIBALIZATION-RESOLUTION-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "استراتيجية لا يمكن اختيارها دون تحقق الحالة.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-53",
+      "expected": "تنفيذ تمييز المحتوى المثبت.",
+      "actual": "لا إصلاح محتوى محلي بعد؛ لا يوجد ضرر مؤكد تم إثباته.",
+      "evidence": [
+        "CONTENT-DIFFERENTIATION-CHANGESET.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "ينتظر classification + evidence.",
+      "next_action": null
+    },
+    {
+      "id": "S32-54",
+      "expected": "توثيق مقترحات الدمج.",
+      "actual": "لا مقترح دمج حتى الآن.",
+      "evidence": [
+        "CONSOLIDATION-PROPOSALS.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "الدمج يحتاج إذن مالك ولا توجد معادلة مثبتة.",
+      "next_action": null
+    },
+    {
+      "id": "S32-55",
+      "expected": "منع الدمج غير المصرح به.",
+      "actual": "لا حذف/دمج/تحويل منفذ.",
+      "evidence": [
+        "CONSOLIDATION-PROPOSALS.json"
+      ],
+      "status": "PASS",
+      "limitations": "تُحفظ الصفحات كما هي.",
+      "next_action": null
+    },
+    {
+      "id": "S32-56",
+      "expected": "التحقق من canonical.",
+      "actual": "90/90 صفحة: title/description/H1/canonical متطابقة محليًا وحيًا حسب parity scan.",
+      "evidence": [
+        "PRODUCTION-LOCAL-PARITY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "هذا تحقق parity لا فحص كل قواعد canonical على variants.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-57",
+      "expected": "معالجة Parameter variants المثبتة.",
+      "actual": null,
+      "evidence": [
+        "MASTER-URL-INVENTORY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-58",
+      "expected": "مراجعة الروابط التاريخية العشرة.",
+      "actual": null,
+      "evidence": [
+        "SEO31-RECOVERY-GATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-59",
+      "expected": "تحليل شبكة الروابط الداخلية.",
+      "actual": "مصدر graph الرسمي: 90 صفحة/1590 edge/0 orphan/0 weak/max depth 3.",
+      "evidence": [
+        "INTERNAL-AUTHORITY-MATRIX.csv"
+      ],
+      "status": "PASS",
+      "limitations": "شبكة محلية مبنية فقط وليست crawl لكل URL أو Google graph.",
+      "next_action": null
+    },
+    {
+      "id": "S32-60",
+      "expected": "تحسين الروابط السياقية.",
+      "actual": "اختبارات internal graph: 90 صفحة/1590 main edges/0 blocking/max depth 3.",
+      "evidence": [
+        "INTERNAL-AUTHORITY-MATRIX.csv"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "تحسينات تغيير الروابط لم تُنفذ.",
+      "next_action": null
+    },
+    {
+      "id": "S32-61",
+      "expected": "توافق Metadata مع الملكية.",
+      "actual": "title/H1/canonical match 90/90 وربط أولي مع keyword owners.",
+      "evidence": [
+        "METADATA-OWNERSHIP-ALIGNMENT.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "الملاءمة الدلالية بين metadata والنية لم تُحسم.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-62",
+      "expected": "حماية مكتسبات SEO-23.",
+      "actual": null,
+      "evidence": [
+        "PROTECTED-KEYWORD-REGRESSION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-63",
+      "expected": "حماية مكتسبات SEO-31.",
+      "actual": null,
+      "evidence": [
+        "PROTECTED-KEYWORD-REGRESSION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-64",
+      "expected": "حماية AEO/GEO.",
+      "actual": null,
+      "evidence": [
+        "SITEWIDE-SEMANTIC-ARCHITECTURE.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S32-65",
+      "expected": "حماية الكلمات الـ29.",
+      "actual": "تم حفظ 29 عبارة/target من Ranking Protection ومقارنتها بالمخزون الحي.",
+      "evidence": [
+        "PROTECTED-KEYWORD-REGRESSION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "هدفان historical targets خارج sitemap ونتيجتهما ليست revalidated current owner.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-66",
+      "expected": "حماية مقال ChatGPT.",
+      "actual": "مقال الحماية موجود في الـ29 وسجل SEO-31 يذكر unchanged؛ لا تعديل مصدر في SEO-32.",
+      "evidence": [
+        "PROTECTED-KEYWORD-REGRESSION.csv",
+        "SEO31-RECOVERY-GATE.json"
+      ],
+      "status": "PASS",
+      "limitations": "اختبار الإجابة السابق موثق في SEO-31 ولا يعاد في هذا التشغيل.",
+      "next_action": null
+    },
+    {
+      "id": "S32-67",
+      "expected": "متابعة صفحات Google الـ19.",
+      "actual": null,
+      "evidence": [
+        "SEO31-RECOVERY-GATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-68",
+      "expected": "متابعة Bing.",
+      "actual": "Bing Webmaster غير متاح.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "المخرجات UNKNOWN.",
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-69",
+      "expected": "التحقق من جاهزية IndexNow.",
+      "actual": null,
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-70",
+      "expected": "حفظ Before Evidence.",
+      "actual": null,
+      "evidence": [
+        "BASELINE-FREEZE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": null,
+      "next_action": "أكمل وفق دليل وقيود المعيار."
+    },
+    {
+      "id": "S32-71",
+      "expected": "تنفيذ الإصلاحات المحلية المثبتة.",
+      "actual": null,
+      "evidence": [
+        "CONTENT-DIFFERENTIATION-CHANGESET.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S32-72",
+      "expected": "حفظ After Evidence.",
+      "actual": null,
+      "evidence": [
+        "CONTENT-DIFFERENTIATION-CHANGESET.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S32-73",
+      "expected": "نجاح Build وTypecheck.",
+      "actual": "Final run: build + SEO suite PASS (74/74) and typecheck PASS (0 errors, 0 warnings, 28 hints).",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json",
+        "FINAL-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "limitations": "Automated local evidence only; no production validation.",
+      "next_action": null
+    },
+    {
+      "id": "S32-74",
+      "expected": "نجاح SEO والروابط والموارد.",
+      "actual": "Final run: link tests 20/20, resource unit 11/11, Chromium browser 3/3, IndexNow unit 21/21.",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json",
+        "FINAL-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "limitations": "IndexNow submission was not performed.",
+      "next_action": null
+    },
+    {
+      "id": "S32-75",
+      "expected": "سلامة الأمان والأداء والوصول.",
+      "actual": "Security smoke and accessibility smoke both exited PASS; browser resource checks 3/3.",
+      "evidence": [
+        "BROWSER-REGRESSION-RECOVERY.json",
+        "FINAL-VERIFICATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Not a broad security assessment, field CWV measurement, or WCAG conformance claim.",
+      "next_action": "Do not extend this evidence to production/field behavior."
+    },
+    {
+      "id": "S32-76",
+      "expected": "سلامة الأدلة وعدم اختلاق النتائج.",
+      "actual": "لا نتائج مختلقة؛ GSC aggregations منفصلة عن property totals.",
+      "evidence": [
+        "SPEC-INTEGRITY.json",
+        "SEARCH-INTENT-EVIDENCE.json",
+        "FINAL-VERIFICATION.json"
+      ],
+      "status": "PASS",
+      "limitations": "حفظ raw data incomplete.",
+      "next_action": null
+    },
+    {
+      "id": "S32-77",
+      "expected": "اكتمال تغطية التنفيذ.",
+      "actual": "مصفوفة artifacts تغطي 90 صفحات و665 keywords و43 cases.",
+      "evidence": [
+        "EXECUTION-STATE.json",
+        "FINAL-VERIFICATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "التغطية لا تساوي إغلاق هدف SEO-32 الكامل.",
+      "next_action": "استكمل الأدلة المطلوبة قبل إغلاق هذا المعيار."
+    },
+    {
+      "id": "S32-78",
+      "expected": "اكتمال التقرير التفاعلي.",
+      "actual": "تقرير تفاعلي لم يُنشأ بعد.",
+      "evidence": [
+        "SEO-32-EXECUTIVE-SUMMARY.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "NOT_RUN.",
+      "next_action": null
+    },
+    {
+      "id": "S32-79",
+      "expected": "إعداد خطة القياس بعد النشر.",
+      "actual": "POST-DEPLOY-MEASUREMENT-PLAN.md created as a non-activated plan.",
+      "evidence": [
+        "POST-DEPLOY-MEASUREMENT-PLAN.md"
+      ],
+      "status": "PASS",
+      "limitations": "No deployment, indexing request, or post-deploy measurement was authorized or performed.",
+      "next_action": null
+    },
+    {
+      "id": "S32-80",
+      "expected": "إعداد تسليم SEO-33.",
+      "actual": "SEO-32-EXECUTION-HANDOFF.md created with open gates and explicit no-SEO-33 boundary.",
+      "evidence": [
+        "SEO-32-EXECUTION-HANDOFF.md"
+      ],
+      "status": "PASS",
+      "limitations": "This is a handoff artifact only; SEO-33 was not started.",
+      "next_action": null
+    }
+  ]
+}

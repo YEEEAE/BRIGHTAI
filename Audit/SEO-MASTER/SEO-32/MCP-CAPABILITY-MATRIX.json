@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-28",
+  "discovery": [
+    "google-seo",
+    "firecrawl",
+    "playwright",
+    "indexnow",
+    "chatseo",
+    "openseo"
+  ],
+  "capabilities": [
+    {
+      "server": "google-seo",
+      "status": "AVAILABLE_READ",
+      "observed": "gsc_list_sites; gsc_search_analytics; gsc_cannibalization; gsc_index_coverage; gsc_list_sitemaps",
+      "auth_observation": "three properties listed as siteOwner; domain property sc-domain:brightai.live used",
+      "write_calls": "none"
+    },
+    {
+      "server": "gsc-indexer-mcp",
+      "status": "NOT_FOUND_IN_AVAILABLE_TOOL_DISCOVERY",
+      "observed": "no gsc-indexer namespace or tools returned",
+      "oauth": "not changed"
+    },
+    {
+      "server": "firecrawl",
+      "status": "AVAILABLE",
+      "observed": "search/scrape tools exist; not called in this phase"
+    },
+    {
+      "server": "playwright",
+      "status": "AVAILABLE_LOCAL_AND_MCP",
+      "observed": "local Playwright 1.65.1; Chromium installed from official Playwright CDN"
+    },
+    {
+      "server": "indexnow",
+      "status": "AVAILABLE",
+      "observed": "indexnow_submit_urls and key generation discovered; no validate/check ownership MCP tool found in indexed tool discovery; local test validators executed",
+      "writes": "no submissions"
+    },
+    {
+      "server": "chatseo",
+      "status": "AVAILABLE",
+      "observed": "one brightai.live site, GSC linked; no agent job started"
+    },
+    {
+      "server": "openseo",
+      "status": "AVAILABLE_LIMITED",
+      "observed": "one Default project, domain field null; no paid research call"
+    }
+  ],
+  "not_found_or_not_checked": [
+    "Ahrefs MCP",
+    "Semrush MCP",
+    "Keyword Tool",
+    "Keyword.com",
+    "VibeSEO",
+    "Bing Webmaster Tools",
+    "HYPD",
+    "Cloudflare resources",
+    "Render deployment status",
+    "Blogger",
+    "indexnow_validate MCP",
+    "indexnow_check_ownership MCP"
+  ],
+  "restrictions": "No quota bypass; no paid research; no OAuth modification; no live writes."
+}

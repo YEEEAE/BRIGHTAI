@@ -1,0 +1,34 @@
+{
+  "phase": "SEO-32",
+  "captured_at": "2026-12-28",
+  "repository": "YEEEAE/BRIGHTAI",
+  "git": {
+    "head": "cd1f056c73b2488067b992f12cf0c1d949a9de04",
+    "branch": "main",
+    "initial_worktree": "clean",
+    "matches_user_reviewed_baseline": true
+  },
+  "node": "v22.23.5",
+  "package_manager": "npm 10.9.7",
+  "seo31_supplied_baseline": {
+    "acceptance": "47 PASS / 30 PARTIAL / 3 BLOCKED",
+    "cannibalization_records": 43,
+    "quick_wins": 42,
+    "implemented_locally_claimed": 39,
+    "eligible_pages": 90,
+    "keywords": 665
+  },
+  "limits": {
+    "production_deployment": "NOT VERIFIED",
+    "confirmed_google_rankings": "UNAVAILABLE",
+    "bing_indexation": "UNKNOWN"
+  },
+  "prohibited_external_actions_not_performed": [
+    "deploy",
+    "git commit/push/merge",
+    "IndexNow submission",
+    "Google indexing request",
+    "OAuth mutation",
+    "page deletion/merge/redirect"
+  ]
+}

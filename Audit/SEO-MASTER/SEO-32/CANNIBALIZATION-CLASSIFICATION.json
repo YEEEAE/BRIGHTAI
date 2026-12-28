@@ -1,0 +1,10 @@
+{
+  "phase": "SEO-32",
+  "records": 43,
+  "source_evidence_counts": {
+    "GSC_MULTI_PAGE_OBSERVATION": 20,
+    "DECLARED_PHRASE_OVERLAP": 23
+  },
+  "confirmed_harmful": "NOT_ESTABLISHED — case-level proof absent",
+  "note": "This is not proof of no harmful cannibalization. No source-changing action is justified from the currently preserved evidence."
+}

@@ -1,0 +1,68 @@
+{
+  "phase": "SEO-32",
+  "status": "PARTIAL",
+  "updated_at": "2026-12-28",
+  "completed_batches": [
+    {
+      "batch": "baseline, bootstrap, and browser recovery",
+      "status": "PASS_WITH_SCOPE_LIMITS",
+      "evidence": [
+        "HEAD baseline recorded; workspace changes limited to Audit/SEO-MASTER/SEO-32",
+        "Chromium official Playwright install; resource browser 3/3 and IndexNow unit 21/21; no outbound submission"
+      ]
+    },
+    {
+      "batch": "live/local inventory and technical parity",
+      "status": "PARTIAL",
+      "evidence": [
+        "local+live sitemap exact set 90",
+        "90 live URLs HTTP 200",
+        "metadata parity 90/90; content fingerprint parity 89/90, contact email masking difference",
+        "canonical pages graph 90/1590 edges/0 orphan/0 weak/max depth 3"
+      ]
+    },
+    {
+      "batch": "keyword and overlap triage",
+      "status": "PARTIAL",
+      "evidence": [
+        "665 keyword rows preserved and normalized analytically",
+        "300 no declared owner; 20 multi-page candidate records; 566 historical UNKNOWN demand",
+        "43 preflight overlaps split into 20 GSC observations and 23 declared phrase overlaps, none labeled harmful",
+        "90 ownership rows, 42 quick wins lexically checked only; intent and fresh GSC join incomplete"
+      ]
+    },
+    {
+      "batch": "protection and handoff",
+      "status": "PARTIAL",
+      "evidence": [
+        "29 protected keyword baseline copied; no source changes",
+        "execution handoff and post-deploy measurement plan drafted but not activated"
+      ]
+    }
+  ],
+  "gates": {
+    "SPEC_INTEGRITY_GATE": "BLOCKED — exact full original prompt not present",
+    "SEO31_RECOVERY_GATE": "PARTIAL — 33 historical partial/blocked entries triaged; external and evidence gaps remain",
+    "RAW_GSC_GATE": "PARTIAL — query/page rows summarized but not locally captured; date switching unproven",
+    "KEYWORD_OWNERSHIP_GATE": "PARTIAL — 665 assessed; 300 unassigned, 20 ambiguous candidate rows",
+    "CANNIBALIZATION_GATE": "PARTIAL — 43 registered but harmfulness not proven case by case",
+    "CONTENT_CHANGE_GATE": "NO_CHANGE — no proven target; preserve existing content",
+    "PROTECTED_29_GATE": "PARTIAL — 29 recorded, historical targets need reconciliation; no source changed",
+    "BING_GATE": "BLOCKED — no Bing Webmaster source",
+    "SEO33_GATE": "NOT_STARTED — not authorized/started"
+  },
+  "external_actions_not_done": [
+    "deploy",
+    "git commit/push/merge",
+    "IndexNow submit",
+    "Google indexing request",
+    "OAuth mutation",
+    "merge/delete/redirect pages",
+    "SEO-33"
+  ],
+  "final_verification": {
+    "record": "FINAL-VERIFICATION.json",
+    "status": "PASS_WITH_LIMITATIONS",
+    "summary": "SEO 74/74; typecheck 0 errors/0 warnings/28 hints; links 20/20; resources 11/11; browser 3/3; IndexNow 21/21; security/accessibility smoke PASS."
+  }
+}

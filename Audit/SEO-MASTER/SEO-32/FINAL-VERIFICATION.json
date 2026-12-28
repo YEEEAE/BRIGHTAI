@@ -1,0 +1,64 @@
+{
+  "captured_at": "2026-12-28",
+  "git_head": "cd1f056c73b2488067b992f12cf0c1d949a9de04",
+  "scope": "local build/tests and local SEO evidence only; no source write or external submission",
+  "checks": [
+    {
+      "command": "npm run test:seo",
+      "status": "PASS",
+      "tests": 74,
+      "failures": 0,
+      "build": "PASS",
+      "notes": "includes built site SEO, route, claims, topical and evidence-integrity tests"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "hints": 28
+    },
+    {
+      "command": "npm run test:links",
+      "status": "PASS",
+      "tests": 20,
+      "failures": 0,
+      "graph": "90 pages / 1590 main edges / 0 blocking / max depth 3"
+    },
+    {
+      "command": "npm run test:resources",
+      "status": "PASS",
+      "tests": 11,
+      "failures": 0
+    },
+    {
+      "command": "npm run test:resources:browser",
+      "status": "PASS",
+      "tests": 3,
+      "failures": 0,
+      "browser": "Chromium via Playwright local build"
+    },
+    {
+      "command": "node --test tests/indexnow-discovery.test.mjs tests/seo-indexnow-readiness.test.mjs",
+      "status": "PASS",
+      "tests": 21,
+      "failures": 0,
+      "network_submission": "NOT_PERFORMED"
+    },
+    {
+      "command": "npm run test:security:smoke",
+      "status": "PASS",
+      "failures": 0
+    },
+    {
+      "command": "npm run test:accessibility:smoke",
+      "status": "PASS",
+      "failures": 0
+    }
+  ],
+  "limitations": [
+    "Local smoke and automated tests do not prove production deployment or Google/Bing rankings.",
+    "Field Core Web Vitals and broad WCAG conformance were not established.",
+    "No site source files were modified in this phase."
+  ]
+}

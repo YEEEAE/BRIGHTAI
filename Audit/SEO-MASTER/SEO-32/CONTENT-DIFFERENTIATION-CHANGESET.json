@@ -1,0 +1,6 @@
+{
+  "status": "NO_SOURCE_CHANGE",
+  "reason": "No confirmed harmful cannibalization or source-specific corrective change was established by preflight overlap and aggregated GSC observations.",
+  "before_after": [],
+  "next_action": "Only implement after case-level overlap, intent, canonical and ranking evidence review."
+}
