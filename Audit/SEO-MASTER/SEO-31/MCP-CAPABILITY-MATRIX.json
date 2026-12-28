@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-12-28T21:45:00+03:00",
+  "tools": [
+    {
+      "service": "google-seo / GSC",
+      "capability": "gsc_search_analytics, gsc_index_coverage",
+      "status": "CONNECTED_AND_USED",
+      "scope": "brightai.live verified siteOwner",
+      "calls": "5 GSC totals windows; 90 URL index inspections",
+      "permissions": "read",
+      "data_sent": "site URL, dates, country filter, URL set",
+      "limitations": "GSC final data through 2026-12-25; average position not fixed rank; query anonymization."
+    },
+    {
+      "service": "firecrawl",
+      "capability": "firecrawl_search, firecrawl_scrape",
+      "status": "CONNECTED_AND_USED",
+      "calls": "30 Saudi-targeted general web queries; 66 deduped competitor page scrape attempts",
+      "permissions": "public web read",
+      "data_sent": "public search queries and URLs",
+      "limitations": "General web search, not confirmed Google SERP; 56 HTTP 200, 10 scrape failures; extraction may omit content."
+    },
+    {
+      "service": "OpenSEO",
+      "status": "CONNECTED_NOT_USED_FOR_KEYWORD_METRICS",
+      "project_id": "42dc000d-5c6a-4016-8710-f9a88d5be3b4",
+      "limitations": "Project location configuration US/en; no Saudi volume/KD call used; no spend/credits."
+    },
+    {
+      "service": "ChatSEO",
+      "status": "CONNECTED_NOT_USED",
+      "site_id": "58b004ac-471b-4ffb-a69e-70e56db4f9d8",
+      "limitations": "Not needed for this local implementation batch."
+    },
+    {
+      "service": "Playwright MCP",
+      "status": "AVAILABLE_NOT_USED_FOR_LIVE_BROWSER",
+      "limitations": "Local browser test failed because Playwright browser binary absent; no install attempted."
+    },
+    {
+      "service": "IndexNow",
+      "status": "TOOLS_DISCOVERED_NO_SUBMISSION",
+      "permissions": "submission not authorized",
+      "limitations": "No key exposed or submission made."
+    },
+    {
+      "service": "Blogger",
+      "status": "CONNECTED_READ_ONLY_NOT_USED",
+      "limitations": "No edits or publishing."
+    },
+    {
+      "service": "Bing Webmaster",
+      "status": "NOT_CONNECTED",
+      "limitations": "Bing SERP/indexation unknown."
+    },
+    {
+      "service": "Cloudflare",
+      "status": "AVAILABLE_NOT_USED",
+      "limitations": "No DNS/Worker changes in scope."
+    },
+    {
+      "service": "Render",
+      "status": "AVAILABLE_NOT_USED",
+      "limitations": "No deploy in scope."
+    },
+    {
+      "service": "Ahrefs/Semrush/Similarweb/Keyword Tool/Keyword.com/VibeSEO",
+      "status": "NOT_CONNECTED_OR_NOT_AUTHORIZED",
+      "limitations": "No volume, KD, CPC, backlink or traffic estimates."
+    }
+  ],
+  "calls_not_made": [
+    "IndexNow submit",
+    "Google indexing request",
+    "Blogger write",
+    "paid provider calls",
+    "Cloudflare/Render writes",
+    "Bing ranking lookup"
+  ]
+}

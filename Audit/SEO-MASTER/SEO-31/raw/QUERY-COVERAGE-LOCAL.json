@@ -1,0 +1,596 @@
+[
+ {
+  "source": "QW",
+  "page": "/solutions/finance/",
+  "query": "ai consultant riyadh",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/firewall/",
+  "query": "ai firewall",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 1,
+  "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall"
+ },
+ {
+  "source": "QW",
+  "page": "/products/ledger/",
+  "query": "aib audit",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger"
+ },
+ {
+  "source": "QW",
+  "page": "/products/firewall/",
+  "query": "firewall ia",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 1,
+  "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/sdaia-ai-adoption-framework/",
+  "query": "saudi vision 2030 ai",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 3,
+  "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/sdaia-ai-adoption-framework/",
+  "query": "اختصار سدايا",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/government/",
+  "query": "استشارات حوكمة الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "أفضل ممارسات حكم الذكاء الاصطناعي الوكالي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 6,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/government/",
+  "query": "الأمن السيبراني بالذكاء الاصطناعي للحكومات",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/manufacturing/",
+  "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "الذكاء الاصطناعي في إدارة الهوية والوصول",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/sdaia-ai-adoption-framework/",
+  "query": "الذكاء الاصطناعي في إكسبو 2030",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 4,
+  "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/finance/",
+  "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/government/",
+  "query": "الذكاء التجاري للحكومات",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 3,
+  "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/ledger/",
+  "query": "تحليل سجلات الذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "تحول الذكاء الاصطناعي مشكلة حوكمة",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/risk-engine/",
+  "query": "تصنيف بيانات الذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/government/",
+  "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/firewall/",
+  "query": "جدار حماية الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 4,
+  "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/finance/",
+  "query": "حوكمة البيانات في المصارف",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 3,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "حوكمة الذكاء الاصطناعي الوكالي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/finance/",
+  "query": "حوكمة الذكاء الاصطناعي في المصارف",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/government/",
+  "query": "حوكمة الذكاء الاصطناعي للحكومات",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/solutions/healthcare/",
+  "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "حوكمة الذكاء الاصطناعي والتعلم الآلي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "حوكمة الهوية للوكلاء الذكية",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "دليل حكم الذكاء الاصطناعي الوكالي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/sdaia-ai-adoption-framework/",
+  "query": "دليل مختصر لحوكمة البيانات",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/ledger/",
+  "query": "سجل ai",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 1,
+  "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger"
+ },
+ {
+  "source": "QW",
+  "page": "/products/ledger/",
+  "query": "سجل الذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 3,
+  "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger"
+ },
+ {
+  "source": "QW",
+  "page": "/resources/ai-risk-register/",
+  "query": "سجل مخاطر الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 4,
+  "title": "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي بمعادلات حقيقية | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "قائمة مراجعة حكم وأمن ذكاء اصطناعي llm",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 7,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/sdaia-ai-ethics-self-assessment/",
+  "query": "قائمة مراجعة حوكمة البيانات",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/ai-governance-healthcare/",
+  "query": "كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 10,
+  "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/pdpl-and-ai/",
+  "query": "متطلبات تخزين البيانات للذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/ai-governance-healthcare/",
+  "query": "مزايا حكم البيانات في الرعاية الصحية",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "منصة الحوكمة البيانات الوطنية",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/",
+  "query": "منصة المراقبة الاصطناعية",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 3,
+  "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/products/",
+  "query": "منصة حوكمة الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 4,
+  "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/knowledge/ai-governance-healthcare/",
+  "query": "نعم",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 1,
+  "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI"
+ },
+ {
+  "source": "QW",
+  "page": "/docs/topics/ai-governance/",
+  "query": "نموذج نضج حوكمة الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/products/firewall/",
+  "query": "bright firewall",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 2,
+  "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall"
+ },
+ {
+  "source": "P1",
+  "page": "/docs/",
+  "query": "brightai.site",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 1,
+  "title": "أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/products/",
+  "query": "governance solution",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/pdpl-and-ai/",
+  "query": "pdpl arabic",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/pdpl-and-ai/",
+  "query": "pdpl automation",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/products/risk-engine/",
+  "query": "predictive risk engine",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 3,
+  "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/saudi-ai-ethics-principles/",
+  "query": "اخلاقيات الذكاء الاصطناعي سدايا",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية | BRIGHTAI"
+ },
+ {
+  "source": "P0",
+  "page": "/solutions/healthcare/",
+  "query": "اعطي مثال",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 2,
+  "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/solutions/healthcare/",
+  "query": "الذكاء الاصطناعي السريري السعودية",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/solutions/healthcare/",
+  "query": "الذكاء الاصطناعي الصحي",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 3,
+  "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/solutions/finance/",
+  "query": "الذكاء الاصطناعي المحادثة في المصارف",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/ai-hallucinations-controls/",
+  "query": "الظهور في إجابات الذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/products/risk-engine/",
+  "query": "أنظمة كشف المخاطر بالذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine"
+ },
+ {
+  "source": "P0",
+  "page": "/products/risk-engine/",
+  "query": "تقييم المخاطر بالذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/ai-governance-saudi/",
+  "query": "جمعية حوكمة الذكاء الاصطناعي",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 4,
+  "title": "تنفيذ حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/solutions/enterprise/",
+  "query": "حلول ai للشركات",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 2,
+  "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/solutions/enterprise/",
+  "query": "حلول الذكاء الاصطناعي للمؤسسات mea",
+  "kind": "PARTIAL_TERMS",
+  "inTitle": false,
+  "words": 5,
+  "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI"
+ },
+ {
+  "source": "P0",
+  "page": "/solutions/manufacturing/",
+  "query": "حوكمة الذكاء الاصطناعي",
+  "kind": "EXACT_TEXT",
+  "inTitle": true,
+  "words": 3,
+  "title": "حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/protect-company-data-chatgpt/",
+  "query": "عمل",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 1,
+  "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI"
+ },
+ {
+  "source": "P0",
+  "page": "/solutions/enterprise/",
+  "query": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 11,
+  "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI"
+ },
+ {
+  "source": "P0",
+  "page": "/solutions/enterprise/",
+  "query": "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 10,
+  "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/docs/topics/ai-governance/",
+  "query": "ما المقصود بحوكمة الذكاء الاصطناعي في تجارب المؤسسات؟",
+  "kind": "MISSING",
+  "inTitle": false,
+  "words": 6,
+  "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI"
+ },
+ {
+  "source": "P1",
+  "page": "/knowledge/protect-company-data-chatgpt/",
+  "query": "هل البيانات آمنة مع chatgpt",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 3,
+  "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI"
+ },
+ {
+  "source": "P0",
+  "page": "/solutions/finance/",
+  "query": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+  "kind": "EXACT_TEXT",
+  "inTitle": false,
+  "words": 9,
+  "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI"
+ }
+]

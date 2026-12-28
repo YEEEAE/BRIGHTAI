@@ -1,0 +1,2024 @@
+{
+ "generated": "2026-12-28T18:15:12.906Z",
+ "queries": [
+  "حوكمة الذكاء الاصطناعي",
+  "حوكمة الذكاء الاصطناعي في السعودية",
+  "استشارات حوكمة الذكاء الاصطناعي",
+  "حوكمة الذكاء الاصطناعي في المصارف",
+  "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+  "حوكمة الذكاء الاصطناعي للحكومات",
+  "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+  "حوكمة البيانات في المصارف",
+  "تنفيذ حوكمة الذكاء الاصطناعي",
+  "الذكاء الاصطناعي الوكالي في التصنيع",
+  "جدار حماية الذكاء الاصطناعي",
+  "ai firewall",
+  "ai firewall saudi",
+  "سجل الذكاء الاصطناعي",
+  "ai audit trail",
+  "سجل تدقيق الذكاء الاصطناعي",
+  "الإشراف البشري على الذكاء الاصطناعي",
+  "human in the loop ai governance",
+  "تقييم مخاطر الذكاء الاصطناعي",
+  "ai risk assessment saudi",
+  "إطار سدايا لتبني الذكاء الاصطناعي",
+  "سدايا حوكمة الذكاء الاصطناعي",
+  "متطلبات pdpl للذكاء الاصطناعي",
+  "iso 42001 saudi",
+  "حماية بيانات الشركة chatgpt",
+  "الامتثال التنظيمي للذكاء الاصطناعي",
+  "منصة حوكمة الذكاء الاصطناعي",
+  "حاسبة مخاطر الذكاء الاصطناعي",
+  "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+  "تنظيمات الذكاء الاصطناعي في السعودية"
+ ],
+ "domainCount": {
+  "sdaia.gov.sa": 31,
+  "governanceacademy.sa": 5,
+  "aiga.org.sa": 6,
+  "x.com": 5,
+  "ibm.com": 17,
+  "rmg-sa.com": 6,
+  "youtube.com": 6,
+  "managers.sa": 3,
+  "un.org": 2,
+  "mavenagi.com": 3,
+  "dgp.sdaia.gov.sa": 6,
+  "vsrp.co.uk": 3,
+  "esi.edu.sa": 4,
+  "aleqt.com": 1,
+  "swsam.sa": 3,
+  "nexelbylogic.ai": 2,
+  "leap.sa": 1,
+  "kaizen.sa": 1,
+  "kxp.biz": 1,
+  "raqmanh.sa": 1,
+  "blogs.worldbank.org": 2,
+  "ae.linkedin.com": 9,
+  "iftc-edu.ae": 2,
+  "search.mandumah.com": 1,
+  "eurisko.net": 1,
+  "qnb.com": 1,
+  "microsoft.com": 3,
+  "jeahs.com": 2,
+  "ihi.org": 1,
+  "instagram.com": 3,
+  "ar.aztechtraining.com": 2,
+  "hbku.edu.qa": 1,
+  "rb.iu.edu.sa": 1,
+  "agilefortraining.com": 1,
+  "emro.who.int": 1,
+  "coreconcept.sa": 1,
+  "waiu.org": 1,
+  "worldgovernmentssummit.org": 1,
+  "gentextraining.com": 1,
+  "jinfo.journals.ekb.eg": 1,
+  "sab.com": 1,
+  "masrafeyoun.ebi.gov.eg": 1,
+  "sdk.finance": 1,
+  "adcb.com": 1,
+  "journals.ajsrp.com": 1,
+  "rulebook.sama.gov.sa": 1,
+  "nozomtechs.com": 1,
+  "kau.edu.sa": 1,
+  "bilytica.sa": 1,
+  "futureuae.com": 1,
+  "tingsaudi.com": 1,
+  "sap.com": 3,
+  "ultralytics.com": 1,
+  "exabeam.com": 1,
+  "dataswans.com": 1,
+  "cisco.com": 1,
+  "truefoundry.com": 1,
+  "learn.microsoft.com": 1,
+  "securiti.ai": 4,
+  "protectstar.com": 2,
+  "facebook.com": 3,
+  "brightai.live": 3,
+  "virtuthinko.com": 1,
+  "akamai.com": 1,
+  "f5.com": 1,
+  "checkpoint.com": 1,
+  "play.google.com": 3,
+  "paloaltonetworks.com": 1,
+  "pipelab.org": 1,
+  "radware.com": 1,
+  "info.support.huawei.com": 1,
+  "blog.cloudflare.com": 1,
+  "is.com.sa": 1,
+  "detasad.com": 1,
+  "afaqtek.sa": 1,
+  "spa.gov.sa": 5,
+  "elioplus.com": 1,
+  "infratech.com.sa": 1,
+  "protecto.ai": 1,
+  "my.gov.sa": 4,
+  "sijil.ai": 1,
+  "sajjelai.com": 1,
+  "goaie.abegs.org": 2,
+  "openai.com": 1,
+  "jotform.com": 1,
+  "scispace.com": 1,
+  "support.google.com": 1,
+  "verifywise.ai": 1,
+  "swept.ai": 1,
+  "bitstric.com": 1,
+  "papers.ssrn.com": 1,
+  "auditrail.ai": 1,
+  "decagon.ai": 1,
+  "trullion.com": 1,
+  "delos.so": 1,
+  "zettacorelabs.com": 1,
+  "veritaschain.org": 1,
+  "withtimer.com": 1,
+  "mona.ws": 1,
+  "a3audit.ai": 2,
+  "ryr.ae": 1,
+  "intosaijournal.org": 1,
+  "openforai.com": 1,
+  "unesco.org": 1,
+  "psu.edu.sa": 1,
+  "masaar.net": 1,
+  "shrm.org": 1,
+  "linkedin.com": 1,
+  "emerald.com": 1,
+  "tungstenautomation.com": 1,
+  "dataiku.com": 1,
+  "researchgate.net": 1,
+  "clinicalleader.com": 1,
+  "idc.com": 1,
+  "arxiv.org": 1,
+  "nist.gov": 2,
+  "trendmicro.com": 2,
+  "wazenco.com": 2,
+  "lumatech.sa": 1,
+  "icaire.org": 2,
+  "docs.modulos.ai": 1,
+  "bdoalamri.com": 1,
+  "ahlancyber.com": 1,
+  "digital.nemko.com": 1,
+  "crux.sa": 1,
+  "qanoniah.com": 2,
+  "iristechnology.me": 1,
+  "wady.sa": 1,
+  "datasec.sa": 2,
+  "navaia.sa": 1,
+  "qadipro.ai": 1,
+  "origami.sa": 1,
+  "nsaq.ai": 1,
+  "grclens.net": 1,
+  "resecurity.com": 1,
+  "sgs.com": 1,
+  "theknowledgeacademy.com": 1,
+  "vinsys.com": 1,
+  "smg-aw.com": 1,
+  "reconn.io": 1,
+  "aiqi.org": 1,
+  "gaqm.org": 1,
+  "scube.ltd": 1,
+  "beyondcarbon.pro": 1,
+  "help.openai.com": 1,
+  "nilexdigitalsystems.com": 1,
+  "skyhighsecurity.com": 1,
+  "waqi.ai": 1,
+  "botpress.com": 1,
+  "alfaisal.com.sa": 1,
+  "navoapp.ai": 1,
+  "archerirm.com": 1,
+  "moltazim.com": 1,
+  "developers.google.com": 1,
+  "ibscorporates.com": 1,
+  "saudipedia.com": 1,
+  "govi.sa": 1,
+  "novasyc.com": 1,
+  "rushdai.com": 1,
+  "reddit.com": 1,
+  "noeldcosta.com": 1,
+  "unesdoc.unesco.org": 1,
+  "aliflabs.ai": 1,
+  "ar.anderson.ae": 1,
+  "fa.gov.sa": 1,
+  "tamkeenai.ae": 1,
+  "laws.boe.gov.sa": 1,
+  "ar.wikipedia.org": 1,
+  "dga.gov.sa": 1,
+  "ncar.gov.sa": 1
+ },
+ "urlCount": {
+  "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf": 7,
+  "https://governanceacademy.sa/ar/TrainingProgram/Details/4258": 5,
+  "https://aiga.org.sa/?page_id=786": 5,
+  "https://x.com/AIGA_KSA?lang=ar": 3,
+  "https://www.ibm.com/sa-ar/think/topics/ai-governance": 3,
+  "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/": 4,
+  "https://www.youtube.com/watch?v=DKXjgdmodrs": 1,
+  "https://managers.sa/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/": 3,
+  "https://www.un.org/global-dialogue-ai-governance/ar": 1,
+  "https://www.mavenagi.com/ar/glossary/ai-governance": 1,
+  "https://dgp.sdaia.gov.sa/": 4,
+  "https://vsrp.co.uk/index.php/ijfaes/ar/article/view/507": 3,
+  "https://esi.edu.sa/courses/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84-%D9%84%D9%85%D8%AA/": 4,
+  "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%B1%D8%AC%D8%B9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-1770862": 1,
+  "https://www.ibm.com/sa-ar/consulting/ai-governance": 1,
+  "https://swsam.sa/ai-governance/": 2,
+  "https://nexelbylogic.ai/ar/saudi-arabia/ai-governance": 2,
+  "https://leap.sa/services/enterprise-ai": 1,
+  "https://kaizen.sa/artificial-intelligence-sector-at-kaizen-consulting/": 1,
+  "https://kxp.biz/ar/services/it-ai-governance": 1,
+  "https://www.ibm.com/sa-ar/solutions/ai-governance": 1,
+  "https://raqmanh.sa/governancesphere": 1,
+  "https://blogs.worldbank.org/ar/voices/from-data-to-inference--why-ai-governance-matters-for-central-ba": 2,
+  "https://ae.linkedin.com/pulse/ai-governance-banking-how-build-secure-development-isodf?tl=ar": 1,
+  "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/": 2,
+  "https://search.mandumah.com/Record/1578193": 1,
+  "https://eurisko.net/ar/ai-governance-for-banks-in-saudi-arabia-and-the-uae-what-to-put-in-place/": 1,
+  "https://qnb.com/sites/qnb/qnbqatar/document/ar/DataAIGovernanceStatement": 1,
+  "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-in-banking": 2,
+  "https://jeahs.com/index.php/jeahs/article/view/609": 2,
+  "https://www.ibm.com/sa-ar/think/topics/data-governance-in-banking": 2,
+  "https://www.ihi.org/ar/library/blog/ai-governance-maximizing-benefit-and-minimizing-harm-patients-providers-and-health": 1,
+  "https://www.instagram.com/reel/Dd1R5EKKUIB/": 1,
+  "https://ar.aztechtraining.com/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA-%D9%88%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89": 1,
+  "https://www.hbku.edu.qa/ar/news/governing-healthcare-ai": 1,
+  "https://rb.iu.edu.sa/Research/Details/128037": 1,
+  "https://agilefortraining.com/blog/%D9%83%D9%8A%D9%81-%D8%AA%D8%B6%D8%A8%D8%B7-%D9%81%D8%B1%D9%82-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://www.emro.who.int/ar/media/news/who-highlights-responsible-ai-governance-as-a-public-health-priority-at-rc73.html": 1,
+  "https://ae.linkedin.com/pulse/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%86%D8%AD%D9%88-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A2%D9%85%D9%86-darwish-md-jpcac": 1,
+  "https://coreconcept.sa/course/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D9%88%D8%AA%D8%AF%D9%81%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89": 1,
+  "https://waiu.org/ar/reports/healthcare": 1,
+  "https://www.un.org/global-dialogue-ai-governance/ar/faq": 1,
+  "https://www.worldgovernmentssummit.org/ar/observer/reports/%D8%AA%D8%A3%D8%AB%D9%8A%D8%B1-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A": 1,
+  "https://www.gentextraining.com/ar/articles/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%B4%D8%B1%D8%A7%D8%A1-%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%AA%D8%AD%D9%82%D9%82-%D9%84%D8%B6%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A1%D9%84%D8%A9-%D9%88%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9": 1,
+  "https://www.ibm.com/sa-ar/think/topics/ai-in-banking": 1,
+  "https://jinfo.journals.ekb.eg/article_264278.html": 1,
+  "https://www.sab.com/ar/about-us/newsroom/news-year-2024/sab-is-leading-digital-services-and-enhancing-artificial-intelligence-AI/": 1,
+  "https://masrafeyoun.ebi.gov.eg/2025/04/30/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86/": 1,
+  "https://sdk.finance/ar/blog/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81/": 1,
+  "https://www.youtube.com/watch?v=tdXxgaOYU_c": 1,
+  "https://www.mavenagi.com/ar/glossary/ai-for-banking-support": 1,
+  "https://www.adcb.com/ar/consumer-education-awareness/starting-out/reimagining-banking-with-ai-tools": 1,
+  "https://journals.ajsrp.com/index.php/jeals/ar/article/view/1589": 1,
+  "https://rulebook.sama.gov.sa/ar/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-0": 1,
+  "https://ae.linkedin.com/pulse/data-governance-banking-industry-understanding-its-importance-6w8cf?tl=ar": 1,
+  "https://nozomtechs.com/ar/blogs/what-is-data-governance-enterprise-data-management-and-compliance-systems": 1,
+  "https://www.rmg-sa.com/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%AA%D9%87%D8%A7-%D9%81/": 1,
+  "https://kau.edu.sa/ar/internal-regulations/regulation/9addb931-fb5a-4d52-8508-2e2a802a640f": 1,
+  "https://www.bilytica.sa/solutions/data-governance/": 1,
+  "https://futureuae.com/ar-AE/Mainpage/Item/10616/%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D9%90%D8%AD%D8%A9-%D8%AC%D9%87%D9%88%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://www.ibm.com/sa-ar/think/topics/ai-in-manufacturing": 1,
+  "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Agentic_AI_090725.V.pdf": 1,
+  "https://www.tingsaudi.com/ar/guides/ai-for-manufacturing-saudi-arabia": 1,
+  "https://www.sap.com/mena-ar/resources/ai-in-manufacturing": 1,
+  "https://www.ultralytics.com/ar/solutions/computer-vision-in-manufacturing": 1,
+  "https://www.youtube.com/watch?v=pdhAhxY1k4c": 1,
+  "https://ae.linkedin.com/pulse/agentic-ai-manufacturing-why-your-digital-foundation-more-jayasekara-ocy3e?tl=ar": 1,
+  "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-in-manufacturing": 1,
+  "https://www.exabeam.com/ar/explainers/ai-cyber-security/agentic-ai-how-it-works-and-7-real-world-use-cases/": 1,
+  "https://dataswans.com/ar/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9/": 1,
+  "https://www.cisco.com/site/ae/ar/solutions/security/hybrid-mesh-firewall/index.html": 1,
+  "https://www.truefoundry.com/ar/blog/what-is-llm-firewall": 1,
+  "https://ae.linkedin.com/pulse/ai-firewall-security-new-front-line-cyber-defense-jigar-shah-fj6bc?tl=ar": 1,
+  "https://learn.microsoft.com/ar-sa/azure/firewall/overview": 1,
+  "https://securiti.ai/ar/gencore/llm-firewalls/": 1,
+  "https://www.protectstar.com/ar/blog/firewall-ai-for-android-blocking-government-level-espionage-and-cyber-attacks": 1,
+  "https://www.facebook.com/elwataniatvweb/videos/%D8%AE%D9%84%D9%8A%D8%A9-%D9%8A%D9%82%D8%B8%D8%A9-%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%D8%A9%D8%AC%D8%AF%D8%A7%D8%B1-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A/2213319669583718/": 1,
+  "https://brightai.live/products/firewall/": 1,
+  "https://virtuthinko.com/ar/the-human-firewall-in-the-age-of-ai": 1,
+  "https://www.protectstar.com/ar/blog/making-the-most-of-firewall-ai-two-tips-to-enhance-your-devices-security": 1,
+  "https://www.akamai.com/products/firewall-for-ai": 1,
+  "https://www.f5.com/glossary/ai-firewalls": 1,
+  "https://www.checkpoint.com/solutions/ai-network-firewall/": 1,
+  "https://play.google.com/store/apps/details?id=com.protectstar.firewall.android&hl=en": 1,
+  "https://www.paloaltonetworks.com/network-security/hardware-firewall-innovations": 1,
+  "https://pipelab.org/learn/open-source-ai-firewall/": 1,
+  "https://www.radware.com/cyberpedia/ai-firewall/": 1,
+  "https://info.support.huawei.com/info-finder/encyclopedia/en/AI+Firewall.html": 1,
+  "https://www.youtube.com/watch?v=zKj_QCsOpsg": 1,
+  "https://blog.cloudflare.com/firewall-for-ai/": 1,
+  "https://www.rmg-sa.com/en/saudi-firewall-the-first-line/": 1,
+  "https://is.com.sa/service/5-AI-Security": 1,
+  "https://www.detasad.com/firewall/": 1,
+  "https://www.afaqtek.sa/ai-security-saudi-arabia": 1,
+  "https://www.spa.gov.sa/en/N2318401": 1,
+  "https://elioplus.com/middle-east/saudi-arabia/channel-partners/firewall": 1,
+  "https://www.youtube.com/watch?v=m7xRDypVa1Q": 1,
+  "https://www.infratech.com.sa/": 1,
+  "https://www.protecto.ai/compliance/saudi-pdpl/": 1,
+  "https://my.gov.sa/en/news/16609": 1,
+  "https://sijil.ai/": 1,
+  "https://sajjelai.com/": 1,
+  "https://www.youtube.com/watch?v=VH6lSfnnD0U": 1,
+  "https://sdaia.gov.sa/ar/default.aspx": 3,
+  "https://goaie.abegs.org/": 1,
+  "https://openai.com/ar/": 1,
+  "https://www.jotform.com/ar/tools/ai-tools/": 1,
+  "https://scispace.com/ar": 1,
+  "https://support.google.com/chrome/answer/15305774?hl=ar": 1,
+  "https://play.google.com/store/apps/details?id=co.appnation.geniechat&hl=ar": 1,
+  "https://verifywise.ai/lexicon/ai-model-audit-trail": 1,
+  "https://www.swept.ai/ai-audit-trail": 1,
+  "https://bitstric.com/solutions/ai-audit-trail": 1,
+  "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6476019": 1,
+  "https://auditrail.ai/": 1,
+  "https://decagon.ai/glossary/what-is-an-ai-audit-trail": 1,
+  "https://trullion.com/blog/ai-audit-trail/": 1,
+  "https://delos.so/blog/ai-audit-trails-enterprise-explainability": 1,
+  "https://zettacorelabs.com/insights/ai-audit-trail-architecture": 1,
+  "https://veritaschain.org/guides/ai-audit-trail/": 1,
+  "https://www.mavenagi.com/ar/glossary/ai-audit-trail": 1,
+  "https://withtimer.com/ar/glossary/ai-audit-trail": 1,
+  "https://mona.ws/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D9%88%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA/%D8%B3%D8%AC%D9%84-%D8%AA%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://a3audit.ai/ar": 1,
+  "https://ae.linkedin.com/pulse/recorder-stand-putting-ai-audit-trail-through-its-own-luis-de-sousa-xnsoe?tl=ar": 1,
+  "https://brightai.live/products/ledger/": 1,
+  "https://www.ibm.com/sa-ar/think/topics/ai-audit": 1,
+  "https://ryr.ae/ar/services/ai-audit/": 1,
+  "https://www.intosaijournal.org/ar/journal-entry/the-use-of-artificial-intelligence-ai-in-the-execution-of-audits/": 1,
+  "https://openforai.com/ar/insights/ai-audit-pdpl": 1,
+  "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf": 1,
+  "https://www.unesco.org/ar/artificial-intelligence/recommendation-ethics": 1,
+  "https://www.sap.com/mena-ar/products/artificial-intelligence/ai-ethics.html": 2,
+  "https://psu.edu.sa/ar/TL0017-ai-ethics-policy": 1,
+  "https://masaar.net/ar/%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81-%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A/": 1,
+  "https://a3audit.ai/ar/learn/terms/human-oversight-of-ai": 1,
+  "https://www.shrm.org/mena/ar/labs/resources/the-human-oversight-imperative": 1,
+  "https://www.facebook.com/EgyptDarAlIfta/posts/%D9%8A%D8%AC%D8%A8-%D9%88%D8%B6%D8%B9-%D9%85%D9%8A%D8%AB%D8%A7%D9%82-%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D9%8A%D8%A4%D8%B7%D9%91%D8%B1-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%91%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%D9%91-%D9%88%D9%81%D9%82-%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7%D9%84%D8%B6%D9%88%D8%A7%D8%A8%D8%B7/1193118429514437/": 1,
+  "https://dgp.sdaia.gov.sa/wps/wcm/connect/7dce6d02-d67e-49d0-adf5-f41d31e195e3/ai-principles-AR.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE-7dce6d02-d67e-49d0-adf5-f41d31e195e3-p6E4Ie5": 1,
+  "https://www.ibm.com/sa-ar/think/topics/ai-ethics": 1,
+  "https://www.ibm.com/think/insights/liability-laundering-problem-human-in-the-loop-not-governance-strategy": 1,
+  "https://www.linkedin.com/pulse/human-in-the-loop-ai-governance-design-choice-vicente-carvalho-kfqsc": 1,
+  "https://www.emerald.com/jm2/article/doi/10.1108/JM2-12-2025-0674/1366733/Human-in-the-loop-how-managers-can-govern-AI": 1,
+  "https://www.ibm.com/think/topics/human-in-the-loop": 1,
+  "https://www.tungstenautomation.com/blog/human-in-the-loop-ai-enterprise-governance-best-practices": 1,
+  "https://www.dataiku.com/blog/human-in-the-loop-ai-agents": 1,
+  "https://www.researchgate.net/publication/392232152_Human-in-the-Loop_AI_Enhancing_Transparency_and_Accountability": 1,
+  "https://www.clinicalleader.com/doc/human-in-the-loop-in-ai-validation-and-control-from-principle-to-practice-0001": 1,
+  "https://www.idc.com/resource-center/definitions/what-is-human-on-the-loop-ai-supervision/": 1,
+  "https://arxiv.org/html/2603.05510v1": 1,
+  "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf": 2,
+  "https://www.ibm.com/sa-ar/think/insights/ai-risk-management": 2,
+  "https://securiti.ai/ar/ai-risk-assessment/": 2,
+  "https://my.gov.sa/ar/news/2832182": 1,
+  "https://www.nist.gov/document/nist-ai-risk-management-framework-arabic": 2,
+  "https://www.trendmicro.com/ar_sa/what-is/ai/ai-risk-management.html": 2,
+  "https://wazenco.com/%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1/": 1,
+  "https://x.com/SDAIA_SA/status/2076945835904913419": 1,
+  "https://ae.linkedin.com/pulse/before-assessing-ai-risk-establish-your-role-michael-hall-cpele?tl=ar": 1,
+  "https://lumatech.sa/glossary/ai-risk-assessment": 1,
+  "https://www.spa.gov.sa/en/N2633781": 1,
+  "https://icaire.org/research/publications/risk-based-ai-assurance": 1,
+  "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx": 1,
+  "https://docs.modulos.ai/frameworks/saudi-ai-risk-management": 1,
+  "https://www.bdoalamri.com/en-gb/insights/ai-governance-in-saudi-arabia-who-is-accountable-when-ai-gets-it-wrong": 1,
+  "https://ahlancyber.com/ar/blog/ai-risk-assessment/": 1,
+  "https://digital.nemko.com/regulations/ai-regulation-in-saudi-arabia": 1,
+  "https://crux.sa/services/ai-risk-governance": 1,
+  "https://my.gov.sa/en/news/2833711": 1,
+  "https://icaire.org/publications/pdf/Risk-Based_AI_Assurance_ICAIRE_Framework_Paper.pdf": 1,
+  "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf": 3,
+  "https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx": 3,
+  "https://qanoniah.com/File/BWEMOyxXr7b1lk2L4gmeNdwDJ-%D8%A5%D8%B7%D8%A7%D8%B1-%D8%AA%D8%A8%D9%86%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-2024": 1,
+  "https://x.com/SDAIA_SA/status/1949099967496216848?lang=ar": 1,
+  "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx": 4,
+  "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx": 1,
+  "https://www.spa.gov.sa/N2216881": 1,
+  "https://sdaia.gov.sa/ar/MediaCenter/Initiatives/Pages/default.aspx": 1,
+  "https://www.instagram.com/p/DhYG7sZJIst/": 1,
+  "https://sdaia.gov.sa/ar/Research/Pages/EducationIntelligence.aspx": 1,
+  "https://sdaia.gov.sa/ar/Research/Pages/DataProtection.aspx": 3,
+  "https://www.instagram.com/sdaia.saudi/?hl=ar": 1,
+  "https://www.iristechnology.me/ar/sdaia-ai-governance": 1,
+  "https://wady.sa/pdpl-saudi-compliance-guide/": 1,
+  "https://datasec.sa/ar/compliance/pdpl": 1,
+  "https://navaia.sa/blog/%D9%86%D8%B8%D8%A7%D9%85-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-pdpl-%D9%88%D9%88%D9%83%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%A7-%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8": 1,
+  "https://qadipro.ai/blog/legal-ai-and-pdpl": 1,
+  "https://origami.sa/blog/saudi-pdpl-compliance-guide-for-businesses/": 1,
+  "https://nsaq.ai/ar/blog/pdpl-generative-ai-saudi/": 1,
+  "https://www.grclens.net/ar/frameworks/pdpl/": 1,
+  "https://www.resecurity.com/ar/compliance/pdpl-saudi-arabi": 1,
+  "https://www.sgs.com/en-sa/services/iso-iec-42001-2023-artificial-intelligence-management-systems-lead-auditor-training-course": 1,
+  "https://www.theknowledgeacademy.com/sa/courses/iso-42001-training-course/": 1,
+  "https://www.vinsys.com/training/sa/quality-management/iso-42001-la-certification": 1,
+  "https://www.spa.gov.sa/en/N2137042": 1,
+  "https://smg-aw.com/our-services/certification/artificial-intelligence/iso-iec-420012023/saudi-arabia/": 1,
+  "https://reconn.io/en-pk/blogs/ai-governance/iso-42001-saudi-arabia?srsltid=AY6E963_PjHLWywPwao7ipUJVAqHWIrO8irIMue1FuNV9xD-4wVYqXo7": 1,
+  "https://www.aiqi.org/42001-course": 1,
+  "https://gaqm.org/certifications/iso_certifications/iso-iec-42001-la": 1,
+  "https://www.scube.ltd/blog/iso-42001-certification-in-saudi-arabia": 1,
+  "https://beyondcarbon.pro/standards/iso-42001": 1,
+  "https://help.openai.com/ar/articles/20001340-complying-with-data-protection-laws-for-chatgpt-sites": 1,
+  "https://brightai.live/knowledge/protect-company-data-chatgpt/": 1,
+  "https://nilexdigitalsystems.com/articles/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%B4%D8%A7%D8%AA-%D8%AC%D9%8A-%D8%A8%D9%8A-%D8%AA%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA": 1,
+  "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/GPDPL": 1,
+  "https://datasec.sa/ar/services/genai-data-protection": 1,
+  "https://www.skyhighsecurity.com/ar/industry-perspectives/adopt-chatgpt-without-putting-your-business-critical-data-at-risk.html/": 1,
+  "https://waqi.ai/ar/blog/chatgpt-pdpl-saudi-arabia": 1,
+  "https://botpress.com/ar/blog/does-chatgpt-save-data": 1,
+  "https://alfaisal.com.sa/blog/chatgpt-legal-security-risks": 1,
+  "https://www.navoapp.ai/ar/blogs/ai-data-protection/": 1,
+  "https://www.ibm.com/sa-ar/think/topics/regulatory-compliance": 1,
+  "https://securiti.ai/ar/ai-compliance/": 1,
+  "https://ae.linkedin.com/pulse/ai-accuracy-regulatory-compliance-what-actually-why-lbkhe?tl=ar": 1,
+  "https://www.ibm.com/sa-ar/new/announcements/accelerate-ai-compliance-with-regulatory-horizon-scanning": 1,
+  "https://www.archerirm.com/ar/post/ai-agent-compliance-how-guardrails-enforce-policy-in-real-time": 1,
+  "https://moltazim.com/solutions/regulatory-compliance": 1,
+  "https://developers.google.com/solutions/content-driven/data-storage/regulatory-compliance?hl=ar": 1,
+  "https://ibscorporates.com/consulting/digital-compliance-AI-related-regulations-advisory.html": 1,
+  "https://aiga.org.sa/": 1,
+  "https://saudipedia.com/%D9%85%D9%86%D8%B5%D8%A9-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9": 1,
+  "https://govi.sa/": 1,
+  "https://novasyc.com/resources/guides": 1,
+  "https://rushdai.com/governance": 1,
+  "https://www.reddit.com/r/AI_Agents/comments/1tivgs1/we_built_a_free_ai_risk_calculator_that_runs_in/?tl=ar": 1,
+  "https://noeldcosta.com/ar/ai-risk-management-framework-a-step-by-step-guide-for-2025/": 1,
+  "https://play.google.com/store/apps/details?id=com.dataexperts.airiskcalculator&hl=ar": 1,
+  "https://www.facebook.com/AlArabiya/videos/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%AA-%D8%A3%D8%AF%D8%A7%D8%A9-%D8%AA%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%AA%D8%AA%D9%86%D8%A8%D8%A3-%D8%A8%D9%85%D9%88%D8%B9%D8%AF-%D9%88%D9%81%D8%A7%D8%A9-%D8%A7%D9%84%D8%A8%D8%B4%D8%B1/3835150766729616/": 1,
+  "https://goaie.abegs.org/reports/30": 1,
+  "https://unesdoc.unesco.org/ark:/48223/pf0000385198_ara": 1,
+  "https://ae.linkedin.com/pulse/ai-readiness-assessment-measure-your-enterprise-maturity-ztcpe?tl=ar": 1,
+  "https://aliflabs.ai/aira_ar.html": 1,
+  "https://ar.anderson.ae/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D9%83%D9%8A%D9%81-%D8%AA%D9%8F%D8%AC%D8%B1%D9%8A-%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D9%8B-%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D9%82%D8%A8%D9%84-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://swsam.sa/ai-governance/iso-42001-readiness/": 1,
+  "https://ar.aztechtraining.com/articles/%D8%AA%D9%82%D9%8A%D9%8A%D9%85-%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://fa.gov.sa/Services/ProgramDetails/9b129b58-01cf-45e1-875c-b42600c1827e": 1,
+  "https://www.tamkeenai.ae/assessment": 1,
+  "https://my.gov.sa/ar/content/109729": 1,
+  "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/cb98b088-6d6f-41a7-8633-acfc00b6db02/1#!": 1,
+  "https://www.spa.gov.sa/ar/N2687918": 1,
+  "https://qanoniah.com/File/POZl513E6qoWwjvoe0G2BdaxD-%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9-%D9%84%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A": 1,
+  "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9": 1,
+  "https://dga.gov.sa/ar/programs/AI-Productivity": 1,
+  "https://wazenco.com/%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A/": 1,
+  "https://ncar.gov.sa/document-details/eyJpdiI6ImU1U3YrdDNxUTJuNnVRL090SElmc0E9PSIsInZhbHVlIjoidGpCbWt4Z3dzK1h5bUhueU9OU0RUUT09IiwibWFjIjoiOTRmMTlhNTNjZmE2ZDA1MjgxZDZlYjI5MWEzZDJlNDAwNzM2Njg2MWNjYmU4YTkzOTBlOGZhYTNjODM1OGUyOCIsInRhZyI6IiJ9": 1
+ },
+ "candidates": [
+  {
+   "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf",
+   "count": 7,
+   "title": "استشراف حوكمة الذكاء العام االصطناعي",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258",
+   "count": 5,
+   "title": "حوكمة الذكاء الاصطناعي",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://aiga.org.sa/?page_id=786",
+   "count": 5,
+   "title": "عن الجمعية",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/",
+   "count": 4,
+   "title": "حوكمة الذكاء الاصطناعي في السعودية | بناء استراتيجية ذكاء ...",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://dgp.sdaia.gov.sa/",
+   "count": 4,
+   "title": "منصة حوكمة البيانات الوطنية",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://esi.edu.sa/courses/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84-%D9%84%D9%85%D8%AA/",
+   "count": 4,
+   "title": "حوكمة الذكاء الاصطناعي والامتثال لمتطلبات سدايا (SDAIA)",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+   "count": 4,
+   "title": "أنظمة ولوائح الهيئة السعودية للبيانات والذكاء الاصطناعي",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 1
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/ai-governance",
+   "count": 3,
+   "title": "ما المقصود بحوكمة الذكاء الاصطناعي؟",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://managers.sa/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+   "count": 3,
+   "title": "حوكمة الذكاء الاصطناعي - المدراء | The Managers",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://vsrp.co.uk/index.php/ijfaes/ar/article/view/507",
+   "count": 3,
+   "title": "دور حوكمة الذكاء الاصطناعي في تعزيز الخصوصية وبناء الثقة ...",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/default.aspx",
+   "count": 3,
+   "title": "سدايا | الهيئة السعودية للبيانات والذكاء الاصطناعي",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf",
+   "count": 3,
+   "title": "إﻃـــــــﺎر ﺗﺒﻨﻲ اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx",
+   "count": 3,
+   "title": "الذكاء الاصطناعي | الهيئة السعودية للبيانات والذكاء ...",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 3
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/Research/Pages/DataProtection.aspx",
+   "count": 3,
+   "title": "حماية البيانات الهيئة السعودية للبيانات والذكاء الاصطناعي",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://swsam.sa/ai-governance/",
+   "count": 2,
+   "title": "استشارات حوكمة الذكاء الاصطناعي في السعودية - سوسام (SWSAM)",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://nexelbylogic.ai/ar/saudi-arabia/ai-governance",
+   "count": 2,
+   "title": "استشارات حوكمة الذكاء الاصطناعي للقيادات التنفيذية بالسعودية",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://blogs.worldbank.org/ar/voices/from-data-to-inference--why-ai-governance-matters-for-central-ba",
+   "count": 2,
+   "title": "من البيانات إلى الاستدلال: أسباب أهمية حوكمة الذكاء الاصطناعي ...",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 4
+  },
+  {
+   "url": "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/",
+   "count": 2,
+   "title": "حوكمة الذكاء الاصطناعي: دليل للحكومات والصحة والمصارف",
+   "query": "حوكمة الذكاء الاصطناعي للحكومات",
+   "pos": 5
+  },
+  {
+   "url": "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-in-banking",
+   "count": 2,
+   "title": "حالات استخدام الذكاء الاصطناعي في القطاع المصرفي ومزاياه",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 7
+  },
+  {
+   "url": "https://jeahs.com/index.php/jeahs/article/view/609",
+   "count": 2,
+   "title": "تأثير الذكاء الاصطناعي على إدارة المخاطر في البنوك السعودية",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 5
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/data-governance-in-banking",
+   "count": 2,
+   "title": "ما المقصود بحوكمة البيانات في القطاع المصرفي؟",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 2
+  },
+  {
+   "url": "https://www.sap.com/mena-ar/products/artificial-intelligence/ai-ethics.html",
+   "count": 2,
+   "title": "الذكاء الاصطناعي المسؤول",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf",
+   "count": 2,
+   "title": "اإلطار الوطني إلدارة مخاطر الذكاء االصطناعي",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/insights/ai-risk-management",
+   "count": 2,
+   "title": "إدارة المخاطر في الذكاء الاصطناعي",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://securiti.ai/ar/ai-risk-assessment/",
+   "count": 2,
+   "title": "تقييم مخاطر الذكاء الاصطناعي: الاستراتيجيات والأدوات ...",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.nist.gov/document/nist-ai-risk-management-framework-arabic",
+   "count": 2,
+   "title": "إطار عمل إدارة مخاطر الذكاء الاصطناعي ( AI RMF 1.0 )",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://www.trendmicro.com/ar_sa/what-is/ai/ai-risk-management.html",
+   "count": 2,
+   "title": "ما المقصود بإدارة مخاطر ذكاء اصطناعي (AI)؟ | تريند مايكرو (AR)",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://www.un.org/global-dialogue-ai-governance/ar",
+   "count": 1,
+   "title": "Global Dialogue on AI Governance",
+   "query": "حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://www.mavenagi.com/ar/glossary/ai-governance",
+   "count": 1,
+   "title": "ما هو حوكمة الذكاء الاصطناعي؟ التعريف والأمثلة",
+   "query": "حوكمة الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%B1%D8%AC%D8%B9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-1770862",
+   "count": 1,
+   "title": "البنك الدولي: تجربة السعودية في حوكمة الذكاء الاصطناعي مرجع ...",
+   "query": "حوكمة الذكاء الاصطناعي في السعودية",
+   "pos": 8
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/consulting/ai-governance",
+   "count": 1,
+   "title": "استشارات حوكمة الذكاء الاصطناعي",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://leap.sa/services/enterprise-ai",
+   "count": 1,
+   "title": "حلول الذكاء الاصطناعي للشركات في السعودية - واثب LEAP RD&O",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://kaizen.sa/artificial-intelligence-sector-at-kaizen-consulting/",
+   "count": 1,
+   "title": "حوِّل أعمالك باستخدام الذكاء الاصطناعي اليوم",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://kxp.biz/ar/services/it-ai-governance",
+   "count": 1,
+   "title": "استشارات حوكمة تقنية المعلومات والذكاء الاصطناعي",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/solutions/ai-governance",
+   "count": 1,
+   "title": "برامج وحلول حوكمة الذكاء الاصطناعي",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://raqmanh.sa/governancesphere",
+   "count": 1,
+   "title": "GRC",
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/ai-governance-banking-how-build-secure-development-isodf?tl=ar",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي في البنوك: كيفية بناء دورة حياة آمنة ...",
+   "query": "حوكمة الذكاء الاصطناعي في المصارف",
+   "pos": 2
+  },
+  {
+   "url": "https://search.mandumah.com/Record/1578193",
+   "count": 1,
+   "title": "الوصف: نحو حوكمة قانونية للذكاء الاصطناعي في القطاع المصرفي",
+   "query": "حوكمة الذكاء الاصطناعي في المصارف",
+   "pos": 4
+  },
+  {
+   "url": "https://eurisko.net/ar/ai-governance-for-banks-in-saudi-arabia-and-the-uae-what-to-put-in-place/",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي للبنوك في السعودية والإمارات",
+   "query": "حوكمة الذكاء الاصطناعي في المصارف",
+   "pos": 5
+  },
+  {
+   "url": "https://qnb.com/sites/qnb/qnbqatar/document/ar/DataAIGovernanceStatement",
+   "count": 1,
+   "title": "مجموعة QNB بيان بشأن حوكمة الذكاء االصطناعي والبيانات",
+   "query": "حوكمة الذكاء الاصطناعي في المصارف",
+   "pos": 6
+  },
+  {
+   "url": "https://www.ihi.org/ar/library/blog/ai-governance-maximizing-benefit-and-minimizing-harm-patients-providers-and-health",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي: تعظيم الفوائد وتقليل الضرر ...",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 1
+  },
+  {
+   "url": "https://ar.aztechtraining.com/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA-%D9%88%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89",
+   "count": 1,
+   "title": "دورة الذكاء الاصطناعي في الرعاية الصحية",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 3
+  },
+  {
+   "url": "https://www.hbku.edu.qa/ar/news/governing-healthcare-ai",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية: النهج الحقيقي ...",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 4
+  },
+  {
+   "url": "https://rb.iu.edu.sa/Research/Details/128037",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي القائمة على الأدلة في الرعاية الصحية",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 5
+  },
+  {
+   "url": "https://agilefortraining.com/blog/%D9%83%D9%8A%D9%81-%D8%AA%D8%B6%D8%A8%D8%B7-%D9%81%D8%B1%D9%82-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "كيف تضبط فرق الرعاية الصحية مسارات العلاج بالذكاء الاصطناعي؟",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 6
+  },
+  {
+   "url": "https://www.emro.who.int/ar/media/news/who-highlights-responsible-ai-governance-as-a-public-health-priority-at-rc73.html",
+   "count": 1,
+   "title": "منظمة الصحة العالمية تُسلّط الضوء على الحوكمة المسؤولة للذكاء ...",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 7
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%86%D8%AD%D9%88-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A2%D9%85%D9%86-darwish-md-jpcac",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية: نحو تطبيق آمن",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 8
+  },
+  {
+   "url": "https://coreconcept.sa/course/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D9%88%D8%AA%D8%AF%D9%81%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية ودعم القرار السريري",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 9
+  },
+  {
+   "url": "https://waiu.org/ar/reports/healthcare",
+   "count": 1,
+   "title": "الذكاء الاصطناعي + الرعاية الصحية — تقرير تنفيذي",
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "pos": 10
+  },
+  {
+   "url": "https://www.un.org/global-dialogue-ai-governance/ar/faq",
+   "count": 1,
+   "title": "الأسئلة الشائعة | حوار عالمي حول حوكمة الذكاء الاصطناعي",
+   "query": "حوكمة الذكاء الاصطناعي للحكومات",
+   "pos": 3
+  },
+  {
+   "url": "https://www.worldgovernmentssummit.org/ar/observer/reports/%D8%AA%D8%A3%D8%AB%D9%8A%D8%B1-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A",
+   "count": 1,
+   "title": "تأثير حوكمة الذكاء الاصطناعي على القطاع الحكومي",
+   "query": "حوكمة الذكاء الاصطناعي للحكومات",
+   "pos": 8
+  },
+  {
+   "url": "https://www.gentextraining.com/ar/articles/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%B4%D8%B1%D8%A7%D8%A1-%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%AA%D8%AD%D9%82%D9%82-%D9%84%D8%B6%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A1%D9%84%D8%A9-%D9%88%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
+   "count": 1,
+   "title": "حوكمة شراء حلول الذكاء الاصطناعي في القطاع الحكومي: قائمة ...",
+   "query": "حوكمة الذكاء الاصطناعي للحكومات",
+   "pos": 10
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/ai-in-banking",
+   "count": 1,
+   "title": "استخدام الذكاء الاصطناعي في مجال الخدمات المصرفية",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 1
+  },
+  {
+   "url": "https://jinfo.journals.ekb.eg/article_264278.html",
+   "count": 1,
+   "title": "دور الذكاء الاصطناعي في تحسين أداء الخدمات المصرفية",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 2
+  },
+  {
+   "url": "https://www.sab.com/ar/about-us/newsroom/news-year-2024/sab-is-leading-digital-services-and-enhancing-artificial-intelligence-AI/",
+   "count": 1,
+   "title": "البنك السعودي الأول ريادة في الخدمات الرقمية وتعزيز مرحلة ...",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 3
+  },
+  {
+   "url": "https://masrafeyoun.ebi.gov.eg/2025/04/30/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86/",
+   "count": 1,
+   "title": "الخدمات المصرفية في عصر الذكاء الاصطناعي (AI)",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 4
+  },
+  {
+   "url": "https://sdk.finance/ar/blog/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%81/",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في البرمجيات المصرفية: حالات الاستخدام ...",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 6
+  },
+  {
+   "url": "https://www.mavenagi.com/ar/glossary/ai-for-banking-support",
+   "count": 1,
+   "title": "ما هو الذكاء الاصطناعي لدعم الخدمات المصرفية؟ التعريف",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 9
+  },
+  {
+   "url": "https://www.adcb.com/ar/consumer-education-awareness/starting-out/reimagining-banking-with-ai-tools",
+   "count": 1,
+   "title": "أدوات الذكاء الاصطناعي ترسم ملامح جديدة للخدمات المصرفية",
+   "query": "الذكاء الاصطناعي في أمن المصرفية الرقمية",
+   "pos": 10
+  },
+  {
+   "url": "https://journals.ajsrp.com/index.php/jeals/ar/article/view/1589",
+   "count": 1,
+   "title": "أثر حوكمة المصارف علي تحسين الأداء المالي – دراسة تطبيقية على ...",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 1
+  },
+  {
+   "url": "https://rulebook.sama.gov.sa/ar/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-0",
+   "count": 1,
+   "title": "الحوكمة - SAMA Rulebook - البنك المركزي السعودي",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 3
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/data-governance-banking-industry-understanding-its-importance-6w8cf?tl=ar",
+   "count": 1,
+   "title": "حوكمة البيانات في قطاع البنوك: فهم أهميتها",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 6
+  },
+  {
+   "url": "https://nozomtechs.com/ar/blogs/what-is-data-governance-enterprise-data-management-and-compliance-systems",
+   "count": 1,
+   "title": "ما هي حوكمة البيانات؟ | نظام امتثال إدارة البيانات للمؤسسات",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 7
+  },
+  {
+   "url": "https://www.rmg-sa.com/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%AA%D9%87%D8%A7-%D9%81/",
+   "count": 1,
+   "title": "تطبيق ضوابط إدارة البيانات وحوكمتها في المؤسسات المالية",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 8
+  },
+  {
+   "url": "https://kau.edu.sa/ar/internal-regulations/regulation/9addb931-fb5a-4d52-8508-2e2a802a640f",
+   "count": 1,
+   "title": "سياسة حوكمة البيانات بجامعة الملك عبدالعزيز",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 9
+  },
+  {
+   "url": "https://www.bilytica.sa/solutions/data-governance/",
+   "count": 1,
+   "title": "استشارات حوكمة البيانات وضوابط NDMO في السعودية - Bilytica",
+   "query": "حوكمة البيانات في المصارف",
+   "pos": 10
+  },
+  {
+   "url": "https://futureuae.com/ar-AE/Mainpage/Item/10616/%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D9%90%D8%AD%D8%A9-%D8%AC%D9%87%D9%88%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "جهود الأمم المتحدة لحوكمة الذكاء الاصطناعي",
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/ai-in-manufacturing",
+   "count": 1,
+   "title": "كيف يتم استخدام الذكاء الاصطناعي في التصنيع؟",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 1
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Agentic_AI_090725.V.pdf",
+   "count": 1,
+   "title": "اﻟﺬﻛــﺎء اﻻﺻﻄﻨــﺎﻋﻲ اﻟﺘﻮﻛـﻴـﻠـﻲ",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 2
+  },
+  {
+   "url": "https://www.tingsaudi.com/ar/guides/ai-for-manufacturing-saudi-arabia",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في التصنيع: من التوليدي إلى الوكالي | تينغ",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 3
+  },
+  {
+   "url": "https://www.sap.com/mena-ar/resources/ai-in-manufacturing",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في مجال التصنيع: دليل شامل",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 4
+  },
+  {
+   "url": "https://www.ultralytics.com/ar/solutions/computer-vision-in-manufacturing",
+   "count": 1,
+   "title": "الرؤية الحاسوبية في التصنيع باستخدام Ultralytics YOLO",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 5
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/agentic-ai-manufacturing-why-your-digital-foundation-more-jayasekara-ocy3e?tl=ar",
+   "count": 1,
+   "title": "الذكاء الاصطناعي الوكيلي في التصنيع: لماذا أساسه الرقمي أهم ...",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 7
+  },
+  {
+   "url": "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-in-manufacturing",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في التصنيع: تحسين الكفاءة - Copilot",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 8
+  },
+  {
+   "url": "https://www.exabeam.com/ar/explainers/ai-cyber-security/agentic-ai-how-it-works-and-7-real-world-use-cases/",
+   "count": 1,
+   "title": "ما هو الذكاء الاصطناعي الوكالي وكيف يعمل",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 9
+  },
+  {
+   "url": "https://dataswans.com/ar/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D8%B9/",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في مجال التصنيع: التطبيقات العملية ...",
+   "query": "الذكاء الاصطناعي الوكالي في التصنيع",
+   "pos": 10
+  },
+  {
+   "url": "https://www.cisco.com/site/ae/ar/solutions/security/hybrid-mesh-firewall/index.html",
+   "count": 1,
+   "title": "جدار حماية الشبكة الهجينة | الإدارة الموحدة للذكاء الاصطناعي",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://www.truefoundry.com/ar/blog/what-is-llm-firewall",
+   "count": 1,
+   "title": "ما هو جدار حماية نماذج اللغة الكبيرة (LLM)؟ أمن الذكاء الاصطناعي ...",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/ai-firewall-security-new-front-line-cyber-defense-jigar-shah-fj6bc?tl=ar",
+   "count": 1,
+   "title": "جدار حماية الذكاء الاصطناعي وأمن الذكاء الاصطناعي: الخط الأمامي ...",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://learn.microsoft.com/ar-sa/azure/firewall/overview",
+   "count": 1,
+   "title": "ما هو Azure Firewall؟",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://securiti.ai/ar/gencore/llm-firewalls/",
+   "count": 1,
+   "title": "Context-aware LLM Firewalls",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://www.protectstar.com/ar/blog/firewall-ai-for-android-blocking-government-level-espionage-and-cyber-attacks",
+   "count": 1,
+   "title": "جدار حماية ذكي للأندرويد: يحمي من التجسس والهجمات ...",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://virtuthinko.com/ar/the-human-firewall-in-the-age-of-ai",
+   "count": 1,
+   "title": "جدار الحماية البشري في عصر الذكاء الاصطناعي | فيرتيوثينكو",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://www.protectstar.com/ar/blog/making-the-most-of-firewall-ai-two-tips-to-enhance-your-devices-security",
+   "count": 1,
+   "title": "الاستفادة القصوى من جدار الحماية الذكي: نصيحتان لتعزيز ...",
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.akamai.com/products/firewall-for-ai",
+   "count": 1,
+   "title": "Protection and Security for AI and LLM Applications",
+   "query": "ai firewall",
+   "pos": 1
+  },
+  {
+   "url": "https://www.f5.com/glossary/ai-firewalls",
+   "count": 1,
+   "title": "AI Firewalls: Protecting Your AI Systems",
+   "query": "ai firewall",
+   "pos": 2
+  },
+  {
+   "url": "https://www.checkpoint.com/solutions/ai-network-firewall/",
+   "count": 1,
+   "title": "AI Network Firewall | Secure AI Traffic, Agents & Applications",
+   "query": "ai firewall",
+   "pos": 3
+  },
+  {
+   "url": "https://www.paloaltonetworks.com/network-security/hardware-firewall-innovations",
+   "count": 1,
+   "title": "AI-Powered Next Generation Hardware Firewall",
+   "query": "ai firewall",
+   "pos": 5
+  },
+  {
+   "url": "https://pipelab.org/learn/open-source-ai-firewall/",
+   "count": 1,
+   "title": "AI vs LLM vs Agent Firewall: Open Source (2026) - PipeLab",
+   "query": "ai firewall",
+   "pos": 6
+  },
+  {
+   "url": "https://www.radware.com/cyberpedia/ai-firewall/",
+   "count": 1,
+   "title": "AI Firewall: 5 Key Functions, Pros/Cons & Best Practices ...",
+   "query": "ai firewall",
+   "pos": 7
+  },
+  {
+   "url": "https://info.support.huawei.com/info-finder/encyclopedia/en/AI+Firewall.html",
+   "count": 1,
+   "title": "What Is an AI Firewall (AIFW)?",
+   "query": "ai firewall",
+   "pos": 8
+  },
+  {
+   "url": "https://blog.cloudflare.com/firewall-for-ai/",
+   "count": 1,
+   "title": "Cloudflare announces Firewall for AI",
+   "query": "ai firewall",
+   "pos": 10
+  },
+  {
+   "url": "https://www.rmg-sa.com/en/saudi-firewall-the-first-line/",
+   "count": 1,
+   "title": "Saudi Firewall: The First Line of Defense for Securing ...",
+   "query": "ai firewall saudi",
+   "pos": 1
+  },
+  {
+   "url": "https://is.com.sa/service/5-AI-Security",
+   "count": 1,
+   "title": "AI Security - Innovative Solutions",
+   "query": "ai firewall saudi",
+   "pos": 2
+  },
+  {
+   "url": "https://www.detasad.com/firewall/",
+   "count": 1,
+   "title": "FIREWALL | DETASAD - ICT Services in Saudi Arabia",
+   "query": "ai firewall saudi",
+   "pos": 3
+  },
+  {
+   "url": "https://www.afaqtek.sa/ai-security-saudi-arabia",
+   "count": 1,
+   "title": "AI Security & Governance Services Saudi Arabia - AFAQtek",
+   "query": "ai firewall saudi",
+   "pos": 4
+  },
+  {
+   "url": "https://www.spa.gov.sa/en/N2318401",
+   "count": 1,
+   "title": "SDAIA Signs Deals with Global Companies to Enhance AI ...",
+   "query": "ai firewall saudi",
+   "pos": 5
+  },
+  {
+   "url": "https://elioplus.com/middle-east/saudi-arabia/channel-partners/firewall",
+   "count": 1,
+   "title": "Best Firewall IT companies in Saudi Arabia",
+   "query": "ai firewall saudi",
+   "pos": 6
+  },
+  {
+   "url": "https://www.infratech.com.sa/",
+   "count": 1,
+   "title": "Infratech - Cybersecurity Solutions Provider In Saudi Arabia",
+   "query": "ai firewall saudi",
+   "pos": 8
+  },
+  {
+   "url": "https://www.protecto.ai/compliance/saudi-pdpl/",
+   "count": 1,
+   "title": "PDPL Saudi Arabia: Use AI Without Exposing Data | Protecto",
+   "query": "ai firewall saudi",
+   "pos": 9
+  },
+  {
+   "url": "https://my.gov.sa/en/news/16609",
+   "count": 1,
+   "title": "Telecom Provider Salam Launches Innovative Firewall at ...",
+   "query": "ai firewall saudi",
+   "pos": 10
+  },
+  {
+   "url": "https://sijil.ai/",
+   "count": 1,
+   "title": "سجل الذكاء الاصطناعي",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://sajjelai.com/",
+   "count": 1,
+   "title": "سجّل AI — دفتر حساباتك، بصوتك",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://goaie.abegs.org/",
+   "count": 1,
+   "title": "منصة الذكاء الاصطناعي: الصفحة الرئيسة",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://openai.com/ar/",
+   "count": 1,
+   "title": "OpenAI | الأبحاث والنشر",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://www.jotform.com/ar/tools/ai-tools/",
+   "count": 1,
+   "title": "أدوات الذكاء الاصطناعي | دليل الأدوات",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://scispace.com/ar",
+   "count": 1,
+   "title": "منصة الذكاء الاصطناعي للبحث العلمي",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://support.google.com/chrome/answer/15305774?hl=ar",
+   "count": 1,
+   "title": "البحث في سجلّ التصفّح على Chrome باستخدام الذكاء ...",
+   "query": "سجل الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://verifywise.ai/lexicon/ai-model-audit-trail",
+   "count": 1,
+   "title": "AI audit trail | AI Governance Lexicon",
+   "query": "ai audit trail",
+   "pos": 1
+  },
+  {
+   "url": "https://www.swept.ai/ai-audit-trail",
+   "count": 1,
+   "title": "AI Audit Trail: Compliance, Accountability & Evidence",
+   "query": "ai audit trail",
+   "pos": 2
+  },
+  {
+   "url": "https://bitstric.com/solutions/ai-audit-trail",
+   "count": 1,
+   "title": "AI Audit Trail for Enterprise AI",
+   "query": "ai audit trail",
+   "pos": 3
+  },
+  {
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6476019",
+   "count": 1,
+   "title": "AI Audit Trails and the Architecture of Accountability",
+   "query": "ai audit trail",
+   "pos": 4
+  },
+  {
+   "url": "https://auditrail.ai/",
+   "count": 1,
+   "title": "auditrail.ai - AI-Powered Audit Trail & Compliance Automation",
+   "query": "ai audit trail",
+   "pos": 5
+  },
+  {
+   "url": "https://decagon.ai/glossary/what-is-an-ai-audit-trail",
+   "count": 1,
+   "title": "What is an AI audit trail? Recording agent decisions - Decagon",
+   "query": "ai audit trail",
+   "pos": 6
+  },
+  {
+   "url": "https://trullion.com/blog/ai-audit-trail/",
+   "count": 1,
+   "title": "AI Audit Trail in Accounting: What It Is and Why It Matters",
+   "query": "ai audit trail",
+   "pos": 7
+  },
+  {
+   "url": "https://delos.so/blog/ai-audit-trails-enterprise-explainability",
+   "count": 1,
+   "title": "AI Audit Trails | Workers Delos",
+   "query": "ai audit trail",
+   "pos": 8
+  },
+  {
+   "url": "https://zettacorelabs.com/insights/ai-audit-trail-architecture",
+   "count": 1,
+   "title": "AI Audit Trail Architecture: Sources to Actions | ZettaCore Labs",
+   "query": "ai audit trail",
+   "pos": 9
+  },
+  {
+   "url": "https://veritaschain.org/guides/ai-audit-trail/",
+   "count": 1,
+   "title": "AI Audit Trail: Decision Example and Review Checklist | VSO",
+   "query": "ai audit trail",
+   "pos": 10
+  },
+  {
+   "url": "https://www.mavenagi.com/ar/glossary/ai-audit-trail",
+   "count": 1,
+   "title": "ما هو سجل تدقيق الذكاء الاصطناعي؟ التعريف والأمثلة",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://withtimer.com/ar/glossary/ai-audit-trail",
+   "count": 1,
+   "title": "What is سجل تدقيق الذكاء الاصطناعي? · Timer Glossary",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://mona.ws/%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D9%88%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA/%D8%B3%D8%AC%D9%84-%D8%AA%D8%AF%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "سجل تدقيق الذكاء الاصطناعي: ما الذي يجب تسجيله لكل سؤال ...",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://a3audit.ai/ar",
+   "count": 1,
+   "title": "A³ Audit | منصة المراجعة الداخلية بالذكاء الاصطناعي",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/recorder-stand-putting-ai-audit-trail-through-its-own-luis-de-sousa-xnsoe?tl=ar",
+   "count": 1,
+   "title": "وضع سجل تدقيق ذكاء اصطناعي من خلال تقييم أمني خاص به",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/ai-audit",
+   "count": 1,
+   "title": "ما المقصود بتدقيق الذكاء الاصطناعي؟",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://ryr.ae/ar/services/ai-audit/",
+   "count": 1,
+   "title": "تدقيق الذكاء الاصطناعي وخدمات الضمان | RYR",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://www.intosaijournal.org/ar/journal-entry/the-use-of-artificial-intelligence-ai-in-the-execution-of-audits/",
+   "count": 1,
+   "title": "استخدام الذكاء الاصطناعي (الذكاء الاصطناعي) في تنفيذ ...",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://openforai.com/ar/insights/ai-audit-pdpl",
+   "count": 1,
+   "title": "تدقيق الذكاء الاصطناعي في ضوء نظام حماية البيانات الشخصية",
+   "query": "سجل تدقيق الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf",
+   "count": 1,
+   "title": "أﺧﻼﻗﻴﺎت اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://www.unesco.org/ar/artificial-intelligence/recommendation-ethics",
+   "count": 1,
+   "title": "أخلاقيات الذكاء الاصطناعي",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://psu.edu.sa/ar/TL0017-ai-ethics-policy",
+   "count": 1,
+   "title": "جامعة الأمير سلطان | الاستخدام الأخلاقي والمسؤول للذكاء ...",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://masaar.net/ar/%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81-%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A/",
+   "count": 1,
+   "title": "الإشراف البشري - Masaar - مسار",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://a3audit.ai/ar/learn/terms/human-oversight-of-ai",
+   "count": 1,
+   "title": "الإشراف البشري على الذكاء الاصطناعي: المعنى والمثال والخطأ ...",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://www.shrm.org/mena/ar/labs/resources/the-human-oversight-imperative",
+   "count": 1,
+   "title": "ضرورة الإشراف البشري: كيف ينبغي (ولا ينبغي) أن تدعم ...",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://dgp.sdaia.gov.sa/wps/wcm/connect/7dce6d02-d67e-49d0-adf5-f41d31e195e3/ai-principles-AR.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE-7dce6d02-d67e-49d0-adf5-f41d31e195e3-p6E4Ie5",
+   "count": 1,
+   "title": "مبادئ أخلاقيات الذكاء الاصطناعي",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/ai-ethics",
+   "count": 1,
+   "title": "ما المقصود بأخلاقيات الذكاء الاصطناعي؟",
+   "query": "الإشراف البشري على الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.ibm.com/think/insights/liability-laundering-problem-human-in-the-loop-not-governance-strategy",
+   "count": 1,
+   "title": "Why 'human in the loop' alone is not a governance strategy",
+   "query": "human in the loop ai governance",
+   "pos": 1
+  },
+  {
+   "url": "https://www.linkedin.com/pulse/human-in-the-loop-ai-governance-design-choice-vicente-carvalho-kfqsc",
+   "count": 1,
+   "title": "The Human-in-the-Loop Is an AI Governance Design ...",
+   "query": "human in the loop ai governance",
+   "pos": 2
+  },
+  {
+   "url": "https://www.emerald.com/jm2/article/doi/10.1108/JM2-12-2025-0674/1366733/Human-in-the-loop-how-managers-can-govern-AI",
+   "count": 1,
+   "title": "Human-in-the-loop: how managers can govern AI ...",
+   "query": "human in the loop ai governance",
+   "pos": 3
+  },
+  {
+   "url": "https://www.ibm.com/think/topics/human-in-the-loop",
+   "count": 1,
+   "title": "What Is Human In The Loop (HITL)?",
+   "query": "human in the loop ai governance",
+   "pos": 4
+  },
+  {
+   "url": "https://www.tungstenautomation.com/blog/human-in-the-loop-ai-enterprise-governance-best-practices",
+   "count": 1,
+   "title": "Human-in-the-Loop AI: Enterprise Governance Best Practices",
+   "query": "human in the loop ai governance",
+   "pos": 5
+  },
+  {
+   "url": "https://www.dataiku.com/blog/human-in-the-loop-ai-agents",
+   "count": 1,
+   "title": "Human-in-the-loop AI agents: governance design patterns",
+   "query": "human in the loop ai governance",
+   "pos": 6
+  },
+  {
+   "url": "https://www.researchgate.net/publication/392232152_Human-in-the-Loop_AI_Enhancing_Transparency_and_Accountability",
+   "count": 1,
+   "title": "(PDF) Human-in-the-Loop AI: Enhancing Transparency ...",
+   "query": "human in the loop ai governance",
+   "pos": 7
+  },
+  {
+   "url": "https://www.clinicalleader.com/doc/human-in-the-loop-in-ai-validation-and-control-from-principle-to-practice-0001",
+   "count": 1,
+   "title": "Human-In-The-Loop In AI Validation And Control",
+   "query": "human in the loop ai governance",
+   "pos": 8
+  },
+  {
+   "url": "https://www.idc.com/resource-center/definitions/what-is-human-on-the-loop-ai-supervision/",
+   "count": 1,
+   "title": "What Is Human-on-the-Loop AI Supervision?",
+   "query": "human in the loop ai governance",
+   "pos": 9
+  },
+  {
+   "url": "https://arxiv.org/html/2603.05510v1",
+   "count": 1,
+   "title": "Exploring Human-in-the-Loop Themes in AI Application ...",
+   "query": "human in the loop ai governance",
+   "pos": 10
+  },
+  {
+   "url": "https://my.gov.sa/ar/news/2832182",
+   "count": 1,
+   "title": "\"سدايا\" تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي ليكون ...",
+   "query": "تقييم مخاطر الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://wazenco.com/%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1/",
+   "count": 1,
+   "title": "سدايا تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي في المملكة ...",
+   "query": "تقييم مخاطر الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/before-assessing-ai-risk-establish-your-role-michael-hall-cpele?tl=ar",
+   "count": 1,
+   "title": "قبل تقييم مخاطر الذكاء الاصطناعي، حدد دورك",
+   "query": "تقييم مخاطر الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://lumatech.sa/glossary/ai-risk-assessment",
+   "count": 1,
+   "title": "ما هو تقييم مخاطر الذكاء الاصطناعي (AI Risk Assessment)؟",
+   "query": "تقييم مخاطر الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.spa.gov.sa/en/N2633781",
+   "count": 1,
+   "title": "SDAIA Introduces National Framework for Managing AI Risks",
+   "query": "ai risk assessment saudi",
+   "pos": 1
+  },
+  {
+   "url": "https://icaire.org/research/publications/risk-based-ai-assurance",
+   "count": 1,
+   "title": "Risk-Based AI Assurance in the Saudi Public Sector",
+   "query": "ai risk assessment saudi",
+   "pos": 2
+  },
+  {
+   "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx",
+   "count": 1,
+   "title": "SDAIA Publications | Reports, Guides & AI Research",
+   "query": "ai risk assessment saudi",
+   "pos": 3
+  },
+  {
+   "url": "https://docs.modulos.ai/frameworks/saudi-ai-risk-management",
+   "count": 1,
+   "title": "Saudi AI Risk Management - Modulos Documentation",
+   "query": "ai risk assessment saudi",
+   "pos": 4
+  },
+  {
+   "url": "https://www.bdoalamri.com/en-gb/insights/ai-governance-in-saudi-arabia-who-is-accountable-when-ai-gets-it-wrong",
+   "count": 1,
+   "title": "AI Governance in Saudi Arabia 2026: Board Accountability",
+   "query": "ai risk assessment saudi",
+   "pos": 5
+  },
+  {
+   "url": "https://ahlancyber.com/ar/blog/ai-risk-assessment/",
+   "count": 1,
+   "title": "AI Risk Assessment: Identify & Manage AI Risks",
+   "query": "ai risk assessment saudi",
+   "pos": 6
+  },
+  {
+   "url": "https://digital.nemko.com/regulations/ai-regulation-in-saudi-arabia",
+   "count": 1,
+   "title": "AI Regulation in Saudi Arabia: PDPL & SDAIA Guide",
+   "query": "ai risk assessment saudi",
+   "pos": 7
+  },
+  {
+   "url": "https://crux.sa/services/ai-risk-governance",
+   "count": 1,
+   "title": "AI Risk Governance in Saudi Arabia | SDAIA AI Ethics & ISO ...",
+   "query": "ai risk assessment saudi",
+   "pos": 8
+  },
+  {
+   "url": "https://my.gov.sa/en/news/2833711",
+   "count": 1,
+   "title": "SDAIA Showcases National AI Risk Management ...",
+   "query": "ai risk assessment saudi",
+   "pos": 9
+  },
+  {
+   "url": "https://icaire.org/publications/pdf/Risk-Based_AI_Assurance_ICAIRE_Framework_Paper.pdf",
+   "count": 1,
+   "title": "Risk-Based AI Assurance in the Saudi Public Sector",
+   "query": "ai risk assessment saudi",
+   "pos": 10
+  },
+  {
+   "url": "https://qanoniah.com/File/BWEMOyxXr7b1lk2L4gmeNdwDJ-%D8%A5%D8%B7%D8%A7%D8%B1-%D8%AA%D8%A8%D9%86%D9%8A-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-2024",
+   "count": 1,
+   "title": "إطار تبني الذكاء الاصطناعي - 2024",
+   "query": "إطار سدايا لتبني الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx",
+   "count": 1,
+   "title": "إصدارات سدايا | الهيئة السعودية للبيانات والذكاء ...",
+   "query": "إطار سدايا لتبني الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://www.spa.gov.sa/N2216881",
+   "count": 1,
+   "title": "علوم وتقنيات / \"سدايا\" تصدر وثيقة إطار تبني الذكاء ...",
+   "query": "إطار سدايا لتبني الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/MediaCenter/Initiatives/Pages/default.aspx",
+   "count": 1,
+   "title": "مبادرات سدايا في البيانات والذكاء الاصطناعي | المركز الإعلامي",
+   "query": "إطار سدايا لتبني الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/Research/Pages/EducationIntelligence.aspx",
+   "count": 1,
+   "title": "الإطار الأكاديمي السعودي لمؤهلات تخصصات الذكاء الاصطناعي",
+   "query": "إطار سدايا لتبني الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.iristechnology.me/ar/sdaia-ai-governance",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي وإدارة مخاطره وفق سدايا | IRIS Technology",
+   "query": "سدايا حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://wady.sa/pdpl-saudi-compliance-guide/",
+   "count": 1,
+   "title": "نظام PDPL السعودي بالعربي: دليل الامتثال والغرامات 2026",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://datasec.sa/ar/compliance/pdpl",
+   "count": 1,
+   "title": "نظام حماية البيانات الشخصية PDPL: دليل عملي | داتاسك - DataSec",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://navaia.sa/blog/%D9%86%D8%B8%D8%A7%D9%85-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-pdpl-%D9%88%D9%88%D9%83%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%A7-%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8",
+   "count": 1,
+   "title": "نظام حماية البيانات PDPL ووكلاء الذكاء الاصطناعي: ما المطلوب",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://qadipro.ai/blog/legal-ai-and-pdpl",
+   "count": 1,
+   "title": "الذكاء الاصطناعي القانوني ونظام حماية البيانات الشخصية ...",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://origami.sa/blog/saudi-pdpl-compliance-guide-for-businesses/",
+   "count": 1,
+   "title": "نظام حماية البيانات الشخصية (PDPL): دليل عملي لأصحاب ...",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://nsaq.ai/ar/blog/pdpl-generative-ai-saudi/",
+   "count": 1,
+   "title": "نظام حماية البيانات الشخصية والذكاء التوليدي في السعودية - نسق",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://www.grclens.net/ar/frameworks/pdpl/",
+   "count": 1,
+   "title": "برمجية الالتزام بنظام حماية البيانات الشخصية PDPL - GRCLens",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://www.resecurity.com/ar/compliance/pdpl-saudi-arabi",
+   "count": 1,
+   "title": "الامتثال لقانون PDPL في السعودية",
+   "query": "متطلبات pdpl للذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.sgs.com/en-sa/services/iso-iec-42001-2023-artificial-intelligence-management-systems-lead-auditor-training-course",
+   "count": 1,
+   "title": "ISO/IEC 42001:2023 Artificial Intelligence Management ...",
+   "query": "iso 42001 saudi",
+   "pos": 1
+  },
+  {
+   "url": "https://www.theknowledgeacademy.com/sa/courses/iso-42001-training-course/",
+   "count": 1,
+   "title": "ISO 42001 Training Course - - - Saudi Arabia",
+   "query": "iso 42001 saudi",
+   "pos": 2
+  },
+  {
+   "url": "https://www.vinsys.com/training/sa/quality-management/iso-42001-la-certification",
+   "count": 1,
+   "title": "ISO 42001 (LA) Certification Training in Saudi Arabia",
+   "query": "iso 42001 saudi",
+   "pos": 3
+  },
+  {
+   "url": "https://www.spa.gov.sa/en/N2137042",
+   "count": 1,
+   "title": "SDAIA Becomes First Global Entity to Achieve ISO 42001 ...",
+   "query": "iso 42001 saudi",
+   "pos": 4
+  },
+  {
+   "url": "https://smg-aw.com/our-services/certification/artificial-intelligence/iso-iec-420012023/saudi-arabia/",
+   "count": 1,
+   "title": "ISO/IEC 42001 Certification in Saudi Arabia",
+   "query": "iso 42001 saudi",
+   "pos": 5
+  },
+  {
+   "url": "https://reconn.io/en-pk/blogs/ai-governance/iso-42001-saudi-arabia?srsltid=AY6E963_PjHLWywPwao7ipUJVAqHWIrO8irIMue1FuNV9xD-4wVYqXo7",
+   "count": 1,
+   "title": "ISO 42001 in Saudi Arabia: SDAIA and PDPL",
+   "query": "iso 42001 saudi",
+   "pos": 6
+  },
+  {
+   "url": "https://www.aiqi.org/42001-course",
+   "count": 1,
+   "title": "ISO/IEC 42001 Course | Master AI Standards Today",
+   "query": "iso 42001 saudi",
+   "pos": 7
+  },
+  {
+   "url": "https://gaqm.org/certifications/iso_certifications/iso-iec-42001-la",
+   "count": 1,
+   "title": "ISO/IEC 42001:2023 - Certified Lead Auditor",
+   "query": "iso 42001 saudi",
+   "pos": 8
+  },
+  {
+   "url": "https://www.scube.ltd/blog/iso-42001-certification-in-saudi-arabia",
+   "count": 1,
+   "title": "How to Get ISO 42001 Certified in Saudi Arabia: A Guide",
+   "query": "iso 42001 saudi",
+   "pos": 9
+  },
+  {
+   "url": "https://beyondcarbon.pro/standards/iso-42001",
+   "count": 1,
+   "title": "ISO/IEC 42001 AI Management System in Saudi Arabia",
+   "query": "iso 42001 saudi",
+   "pos": 10
+  },
+  {
+   "url": "https://help.openai.com/ar/articles/20001340-complying-with-data-protection-laws-for-chatgpt-sites",
+   "count": 1,
+   "title": "الامتثال لقوانين حماية البيانات عند استخدام المواقع في ...",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 1
+  },
+  {
+   "url": "https://nilexdigitalsystems.com/articles/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%B4%D8%A7%D8%AA-%D8%AC%D9%8A-%D8%A8%D9%8A-%D8%AA%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+   "count": 1,
+   "title": "استخدام ChatGPT في الشركة وقانون حماية البيانات | Nilex",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 3
+  },
+  {
+   "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/GPDPL",
+   "count": 1,
+   "title": "دليل نظام حماية البيانات الشخصية - Details - سدايا",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 4
+  },
+  {
+   "url": "https://datasec.sa/ar/services/genai-data-protection",
+   "count": 1,
+   "title": "منع تسرب البيانات إلى الذكاء الاصطناعي التوليدي - DataSec",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 5
+  },
+  {
+   "url": "https://www.skyhighsecurity.com/ar/industry-perspectives/adopt-chatgpt-without-putting-your-business-critical-data-at-risk.html/",
+   "count": 1,
+   "title": "اعتماد ChatGPT دون تعريض البيانات الهامة لعملك للخطر",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 6
+  },
+  {
+   "url": "https://waqi.ai/ar/blog/chatgpt-pdpl-saudi-arabia",
+   "count": 1,
+   "title": "هل يُسمح باستخدام ChatGPT في السعودية؟",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 7
+  },
+  {
+   "url": "https://botpress.com/ar/blog/does-chatgpt-save-data",
+   "count": 1,
+   "title": "هل يحتفظ ChatGPT ببياناتك؟ (وغيرها من مخاوف الخصوصية)",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 8
+  },
+  {
+   "url": "https://alfaisal.com.sa/blog/chatgpt-legal-security-risks",
+   "count": 1,
+   "title": "ثلاثة مخاطر في استخدام ChatGPT داخل العمل القانوني السرّي",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 9
+  },
+  {
+   "url": "https://www.navoapp.ai/ar/blogs/ai-data-protection/",
+   "count": 1,
+   "title": "نظام حماية البيانات الشخصية والذكاء الاصطناعي: دليل الشركات",
+   "query": "حماية بيانات الشركة chatgpt",
+   "pos": 10
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/think/topics/regulatory-compliance",
+   "count": 1,
+   "title": "ما المقصود بالامتثال التنظيمي؟",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 1
+  },
+  {
+   "url": "https://securiti.ai/ar/ai-compliance/",
+   "count": 1,
+   "title": "الامتثال للذكاء الاصطناعي: ما هو وكيف يساعد الذكاء ...",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 2
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/ai-accuracy-regulatory-compliance-what-actually-why-lbkhe?tl=ar",
+   "count": 1,
+   "title": "دقة الذكاء الاصطناعي في الامتثال التنظيمي: ما هي فعلا",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://www.ibm.com/sa-ar/new/announcements/accelerate-ai-compliance-with-regulatory-horizon-scanning",
+   "count": 1,
+   "title": "تسريع الامتثال للوائح التنظيمية المتعلقة بالذكاء الاصطناعي",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://www.archerirm.com/ar/post/ai-agent-compliance-how-guardrails-enforce-policy-in-real-time",
+   "count": 1,
+   "title": "امتثال الوكلاء المعتمدين على الذكاء الاصطناعي: كيف تعمل آليات ...",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://moltazim.com/solutions/regulatory-compliance",
+   "count": 1,
+   "title": "تبسيط الامتثال التنظيمي",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://developers.google.com/solutions/content-driven/data-storage/regulatory-compliance?hl=ar",
+   "count": 1,
+   "title": "الامتثال التنظيمي لتطبيقات الويب | Solutions ...",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://ibscorporates.com/consulting/digital-compliance-AI-related-regulations-advisory.html",
+   "count": 1,
+   "title": "الامتثال الرقمي وحوكمة أنظمة الذكاء الاصطناعي - IBS Consulting",
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://aiga.org.sa/",
+   "count": 1,
+   "title": "جمعية حوكمة الذكاء الاصطناعي – نسعى للتمكين في مجال حوكمة ...",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://saudipedia.com/%D9%85%D9%86%D8%B5%D8%A9-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9",
+   "count": 1,
+   "title": "منصة حوكمة البيانات الوطنية",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://govi.sa/",
+   "count": 1,
+   "title": "حوكمة وتنمية البيانات الرقمية - GOVI",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://novasyc.com/resources/guides",
+   "count": 1,
+   "title": "الأدلة العملية: حوكمة الذكاء الاصطناعي خطوة بخطوة - نوفا",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://rushdai.com/governance",
+   "count": 1,
+   "title": "حوكمة الذكاء الاصطناعي والامتثال | رشد",
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://www.reddit.com/r/AI_Agents/comments/1tivgs1/we_built_a_free_ai_risk_calculator_that_runs_in/?tl=ar",
+   "count": 1,
+   "title": "بنينا حاسبة مجانية لمخاطر الذكاء الاصطناعي بتطلع النتيجة ...",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://noeldcosta.com/ar/ai-risk-management-framework-a-step-by-step-guide-for-2025/",
+   "count": 1,
+   "title": "إطار إدارة مخاطر الذكاء الاصطناعي: دليل خطوة بخطوة لعام 2026",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://goaie.abegs.org/reports/30",
+   "count": 1,
+   "title": "مخاطر الذكاء الاصطناعي على الأمن ومستقبل العمل",
+   "query": "حاسبة مخاطر الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://unesdoc.unesco.org/ark:/48223/pf0000385198_ara",
+   "count": 1,
+   "title": "منهجية تقييم الجاهزية. أداة توصية اليونسكو بشأن الأخلاقيات ...",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 3
+  },
+  {
+   "url": "https://ae.linkedin.com/pulse/ai-readiness-assessment-measure-your-enterprise-maturity-ztcpe?tl=ar",
+   "count": 1,
+   "title": "تقييم جاهزية الذكاء الاصطناعي: قس نضج الذكاء الاصطناعي في ...",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 4
+  },
+  {
+   "url": "https://aliflabs.ai/aira_ar.html",
+   "count": 1,
+   "title": "تقييم الجاهزية للذكاء الاصطناعي - Alif Labs",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 5
+  },
+  {
+   "url": "https://ar.anderson.ae/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D9%83%D9%8A%D9%81-%D8%AA%D9%8F%D8%AC%D8%B1%D9%8A-%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D9%8B-%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D9%82%D8%A8%D9%84-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "تقييم جاهزية البيانات للذكاء الاصطناعي: دليل عملي للمؤسسات",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 6
+  },
+  {
+   "url": "https://swsam.sa/ai-governance/iso-42001-readiness/",
+   "count": 1,
+   "title": "تقييم الجاهزية لمعيار ISO/IEC 42001 - سوسام (SWSAM)",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 7
+  },
+  {
+   "url": "https://ar.aztechtraining.com/articles/%D8%AA%D9%82%D9%8A%D9%8A%D9%85-%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "تقييم جاهزية البيانات لمشروعات الذكاء الاصطناعي",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 8
+  },
+  {
+   "url": "https://fa.gov.sa/Services/ProgramDetails/9b129b58-01cf-45e1-875c-b42600c1827e",
+   "count": 1,
+   "title": "تفاصيل برنامج تدريبي ( برنامج الجاهزية للذكاء الاصطناعي )",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 9
+  },
+  {
+   "url": "https://www.tamkeenai.ae/assessment",
+   "count": 1,
+   "title": "TamkeenAI — قيّم جاهزيتك | AI Readiness Self-Assessment",
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "pos": 10
+  },
+  {
+   "url": "https://my.gov.sa/ar/content/109729",
+   "count": 1,
+   "title": "تنظيم الذكاء الاصطناعي",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 2
+  },
+  {
+   "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/cb98b088-6d6f-41a7-8633-acfc00b6db02/1#!",
+   "count": 1,
+   "title": "تنظيم هيئة الحكومة الرقمية - Laws",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 4
+  },
+  {
+   "url": "https://www.spa.gov.sa/ar/N2687918",
+   "count": 1,
+   "title": "علوم وتقنيات / تنظيمات وسياسات الذكاء الاصطناعي بالمملكة ...",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 5
+  },
+  {
+   "url": "https://qanoniah.com/File/POZl513E6qoWwjvoe0G2BdaxD-%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9-%D9%84%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%84%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "count": 1,
+   "title": "الترتيبات التنظيمية للهيئة السعودية للبيانات والذكاء ...",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 6
+  },
+  {
+   "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1_%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+   "count": 1,
+   "title": "الذكاء الاصطناعي في السعودية",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 7
+  },
+  {
+   "url": "https://dga.gov.sa/ar/programs/AI-Productivity",
+   "count": 1,
+   "title": "برنامج رفع الانتاجية بالذكاء الاصطناعي",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 8
+  },
+  {
+   "url": "https://wazenco.com/%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A/",
+   "count": 1,
+   "title": "التنظيم القانوني للذكاء الاصطناعي في المملكة العربية ... - Wazen",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 9
+  },
+  {
+   "url": "https://ncar.gov.sa/document-details/eyJpdiI6ImU1U3YrdDNxUTJuNnVRL090SElmc0E9PSIsInZhbHVlIjoidGpCbWt4Z3dzK1h5bUhueU9OU0RUUT09IiwibWFjIjoiOTRmMTlhNTNjZmE2ZDA1MjgxZDZlYjI5MWEzZDJlNDAwNzM2Njg2MWNjYmU4YTkzOTBlOGZhYTNjODM1OGUyOCIsInRhZyI6IiJ9",
+   "count": 1,
+   "title": "إنشاء الهيئة السعودية للبيانات والذكاء الاصطناعي والمركز ...",
+   "query": "تنظيمات الذكاء الاصطناعي في السعودية",
+   "pos": 10
+  }
+ ]
+}

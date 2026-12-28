@@ -1,0 +1,7 @@
+{
+  "status": "PASS_BUDGET_CHECK; NO_BEFORE_AFTER_DELTA_CLAIM",
+  "after": "npm run seo:performance:verify — 90 pages, 0 failures",
+  "before": "SEO-30 historical artifact; exact same-environment comparable run not rerun before content changes",
+  "delta": "NOT_COMPUTED",
+  "reason": "No performance improvement claim; content edits were small and static build budget passed."
+}

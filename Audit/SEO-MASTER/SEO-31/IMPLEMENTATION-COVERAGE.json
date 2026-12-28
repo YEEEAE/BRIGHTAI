@@ -1,0 +1,14 @@
+{
+  "pages_in_local_sitemap": 90,
+  "pages_with_before_after_capture": 90,
+  "pages_changed_locally": 14,
+  "quick_wins": {
+    "total": 42,
+    "implemented_locally": 39,
+    "no_change_justified": 2,
+    "deferred": 0,
+    "insufficient_evidence": 1
+  },
+  "high_priority_unique": 66,
+  "coverage_note": "All 42 quick wins and all 66 P0/P1 were reviewed; deduplicated list has 66 rows. Coverage classification is text-match + page-change evidence, not measured ranking lift."
+}

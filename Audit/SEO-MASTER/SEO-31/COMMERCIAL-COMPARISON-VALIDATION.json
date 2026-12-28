@@ -1,0 +1,9 @@
+{
+  "status": "NO_VENDOR_BY_VENDOR_PRODUCT_COMPARISON_PUBLISHED",
+  "reason": "Available competitors include regulators, publishers, training providers and vendors with non-equivalent products. Evidence insufficient for fair feature claims.",
+  "guardrails": [
+    "No competitor text copied",
+    "No unverified price/features claimed",
+    "Category comparison only; not vendor ranking"
+  ]
+}

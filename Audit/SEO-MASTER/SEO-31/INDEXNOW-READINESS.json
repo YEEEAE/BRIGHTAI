@@ -1,0 +1,8 @@
+{
+  "status": "READINESS_ONLY_NO_SUBMISSION",
+  "source": "SEO-30/INDEXNOW-READINESS.json",
+  "checked_at": "2026-12-28",
+  "submission": "NOT_PERFORMED; requires separate owner approval",
+  "key_or_ownership": "Do not expose key; no submission attempted",
+  "restriction": "No IndexNow/Google indexing request without separate owner approval."
+}

@@ -1,0 +1,123 @@
+{
+  "captured_at": "2026-12-28T21:45:00+03:00",
+  "before_source": "raw/BEFORE-EVIDENCE.json",
+  "after_source": "raw/AFTER-EVIDENCE.json",
+  "count_before": 90,
+  "count_after": 90,
+  "changed_pages": [
+    {
+      "path": "/docs/",
+      "before_main_words": 2002,
+      "after_main_words": 2002,
+      "before_main_sha256": "a974ff27527f4d2126c9778ad3e9b6b39acef5e87d2e0824bb4cd63711e28667",
+      "after_main_sha256": "39f8698f89a50d9d6a6988964ea28dabf1927dc15e18f8d0744da4285e0208ed",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/docs/topics/ai-governance/",
+      "before_main_words": 921,
+      "after_main_words": 1380,
+      "before_main_sha256": "31cf88b8cc0f19e20c7ea186be2e3aa0b583c4b0c12494c6263812e898b71778",
+      "after_main_sha256": "4ccdbf656723e2b810de46adcae4133fab7d94453c7513c4c9c41c8501ae0781",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/knowledge/ai-governance-healthcare/",
+      "before_main_words": 1064,
+      "after_main_words": 1260,
+      "before_main_sha256": "6487197b750cde2edff498caf6e22da530de1e5f442aedfce65070e602cb2ab2",
+      "after_main_sha256": "a11b653a0e5b2d585b075a919842e4cc6c2152158ea4e165c287b8800af5e0d1",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/knowledge/pdpl-and-ai/",
+      "before_main_words": 2458,
+      "after_main_words": 2640,
+      "before_main_sha256": "f981dea097404782cb7d5b71ffdd879777f7bd23da9dde892cde2b3ffde7cdc7",
+      "after_main_sha256": "eb4d2edcb20090894f529b6e429dcd0c1a7c9ce4588f2a750eb3f9dd4316000d",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/knowledge/sdaia-ai-adoption-framework/",
+      "before_main_words": 3732,
+      "after_main_words": 3894,
+      "before_main_sha256": "d36db14de35b57ddd02c9988c37379611f3f94cc566632f229e5cd5c05df0a1e",
+      "after_main_sha256": "a6487694637a46037e893c32be4045dbe9cc3f87e4eabbff47a9f4d5e8dc1278",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/products/",
+      "before_main_words": 1198,
+      "after_main_words": 1302,
+      "before_main_sha256": "d16a5d03e0549479d71ae0529918dd201268d889afbb93c0181b7805d77e3ff8",
+      "after_main_sha256": "324de978a00f600146e2fbb4d309566c1c7466f64ac75d130def579514cf8357",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/products/firewall/",
+      "before_main_words": 6839,
+      "after_main_words": 6927,
+      "before_main_sha256": "85b4a9a20405f3c83fe04c12168dec1372cb484870638c9049ee9a50aa314dd6",
+      "after_main_sha256": "daf5c4e2cd59fab609225ddb0bd9bca263f3e80d467b86bb2502086321e04e78",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/products/ledger/",
+      "before_main_words": 9158,
+      "after_main_words": 9240,
+      "before_main_sha256": "88ef5b962a3af175f4ed075ec0da1aa00ba3262c70eb429a70f0e87c48aef827",
+      "after_main_sha256": "2c099120d38b09dace726ac2ad92deea5243a6d91e73e8780b89685e5bc20f8d",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/products/risk-engine/",
+      "before_main_words": 6680,
+      "after_main_words": 6836,
+      "before_main_sha256": "7a0e1c067b3db8fe5b386d0b723cd2ca1073174bd39a2a1a20e617cffb3e51ee",
+      "after_main_sha256": "93ce6a8126256b2da4f196aae19148f4ac3d88171c0611ff46f9ba5aa3801703",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/solutions/enterprise/",
+      "before_main_words": 718,
+      "after_main_words": 824,
+      "before_main_sha256": "a207fc39285d1c98cb4059bf12d22f99f8035f8f0db48a2ec098584f88eef312",
+      "after_main_sha256": "2fa74f2b59e1251ba2b12cc552cb3fc9b022c22ce90e0c7146643314d87ff599",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/solutions/finance/",
+      "before_main_words": 934,
+      "after_main_words": 1107,
+      "before_main_sha256": "89eae68239bde62015cbf224c566cd76272329859161b9f833e8df83b36954d7",
+      "after_main_sha256": "68f83f0719b59223bcd14ddea8ba54d7911274df2f21a19518b9f3ac4d000321",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/solutions/government/",
+      "before_main_words": 831,
+      "after_main_words": 935,
+      "before_main_sha256": "1b133cbd3a1e4bf23f084cfe5c7c859dc6722b6ffc5624b82543f9c3e8348d24",
+      "after_main_sha256": "03ba6ec12667422d1ca27d8ddb77e66eae8e68ba568da9d93dcbd0aec0ff266e",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/solutions/healthcare/",
+      "before_main_words": 834,
+      "after_main_words": 983,
+      "before_main_sha256": "e5876343b668f44ef83cc367d28fbd53645c7578c8a4dd3df620be9a80413edf",
+      "after_main_sha256": "9ddbea84b6e69e6a0840688c19860a870e95e877169edc9b3d4de668b314941a",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    },
+    {
+      "path": "/solutions/manufacturing/",
+      "before_main_words": 720,
+      "after_main_words": 818,
+      "before_main_sha256": "76a90f4bc3ad6cc1f54c5a24662e6e25b0e2c1ec944d643223bd35af72790539",
+      "after_main_sha256": "f55722fda113f91c3a9a77b7c9b880582d8aee8618849b18fac34e3a77d16c93",
+      "change_status": "IMPLEMENTED_LOCALLY"
+    }
+  ],
+  "protected_chatgpt_path_unchanged": true,
+  "limitations": "Capture reflects local production build only; not proof of live deployment or external ranking."
+}

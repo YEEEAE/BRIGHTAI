@@ -1,0 +1,16 @@
+{
+  "status": "PARTIAL",
+  "changes": [
+    "Added context-linked sections in five /solutions/ sector routes.",
+    "Added specific subsections and FAQs in the governance hub.",
+    "Added product category explainers and links in Firewall, Risk Engine, Ledger and platform pages.",
+    "Added links to existing source pages/resources; no URL or canonical changed."
+  ],
+  "no_new_redirects": true,
+  "protected_chatgpt_route_unchanged": true,
+  "evidence": [
+    "BEFORE-EVIDENCE.json",
+    "AFTER-EVIDENCE.json",
+    "git diff -- src"
+  ]
+}

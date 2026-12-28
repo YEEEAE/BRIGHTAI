@@ -1,0 +1,83 @@
+{
+  "generated": "2026-12-28T21:45:00+03:00",
+  "status": "PARTIAL",
+  "products": [
+    {
+      "product": "Firewall",
+      "brightai_page": "/products/firewall/",
+      "observed_competitor_set": [
+        "IBM",
+        "Akamai",
+        "Cisco",
+        "Securiti",
+        "TrueFoundry"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    },
+    {
+      "product": "Risk Engine",
+      "brightai_page": "/products/risk-engine/",
+      "observed_competitor_set": [
+        "IBM",
+        "Akamai",
+        "Cisco",
+        "Securiti",
+        "TrueFoundry"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    },
+    {
+      "product": "Human Gate",
+      "brightai_page": "/products/human-gate/",
+      "observed_competitor_set": [
+        "IBM",
+        "SWSAM",
+        "governance/consulting providers"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    },
+    {
+      "product": "Ledger",
+      "brightai_page": "/products/ledger/",
+      "observed_competitor_set": [
+        "IBM",
+        "Akamai",
+        "Cisco",
+        "Securiti",
+        "TrueFoundry"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    },
+    {
+      "product": "Secure Chat",
+      "brightai_page": "/products/secure-chat/",
+      "observed_competitor_set": [
+        "IBM",
+        "SWSAM",
+        "governance/consulting providers"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    },
+    {
+      "product": "Kernel",
+      "brightai_page": "/products//",
+      "observed_competitor_set": [
+        "IBM",
+        "SWSAM",
+        "governance/consulting providers"
+      ],
+      "comparison_basis": "Provider web-search observations + fetched pages; category overlap, not direct equivalence.",
+      "gap": "Explain precise product scope and non-claims; compare controls and evidence requirements, not vendor capabilities without sourcing."
+    }
+  ],
+  "limitations": [
+    "Most products are category-adjacent rather than direct like-for-like competitors.",
+    "Search-provider presence is not proof of rank or sales.",
+    "No competitor performance, backlink, pricing parity, or customer outcome data verified."
+  ]
+}

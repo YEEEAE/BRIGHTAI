@@ -1,0 +1,54 @@
+{
+  "status": "PASS_WITH_ONE_ENVIRONMENT_BLOCK",
+  "checks": [
+    {
+      "command": "npm run build",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "result": "0 errors, 0 warnings, 28 hints"
+    },
+    {
+      "command": "npm run test:seo",
+      "status": "PASS",
+      "tests": 74
+    },
+    {
+      "command": "npm run test:links",
+      "status": "PASS",
+      "tests": 20
+    },
+    {
+      "command": "npm run test:resources",
+      "status": "PASS",
+      "tests": 11
+    },
+    {
+      "command": "npm run test:resources:browser",
+      "status": "BLOCKED_ENVIRONMENT",
+      "tests": 3,
+      "reason": "Playwright chromium_headless_shell executable missing; no browser install performed."
+    },
+    {
+      "command": "npm run test:security:smoke",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run test:accessibility:smoke",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run seo:verify",
+      "status": "PASS",
+      "result": "90 routes, 0 blockers"
+    },
+    {
+      "command": "npm run seo:performance:verify",
+      "status": "PASS",
+      "result": "90 pages, 0 failures"
+    }
+  ],
+  "limitations": "No claim of production release, UAT, or complete cross-browser accessibility."
+}

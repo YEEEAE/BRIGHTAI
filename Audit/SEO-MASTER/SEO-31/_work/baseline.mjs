@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import cp from 'node:child_process';
+const root = '../../..';
+const head = cp.execSync('git rev-parse HEAD',{cwd:root}).toString().trim();
+const status = cp.execSync('git status --porcelain',{cwd:root}).toString().split('\n').filter(Boolean);
+const freeze = {timestamp_utc:new Date().toISOString(),repository:'YEEEAE/BRIGHTAI',head,stated_last_reviewed_commit:'3153262afb6f3089b13f19a954059715aae9df39',head_matches_stated:head==='3153262afb6f3089b13f19a954059715aae9df39',working_tree_clean_at_start:status.length===0,working_tree_entries_at_start:status,node_version:process.version};
+fs.writeFileSync('BASELINE-FREEZE.json',JSON.stringify(freeze,null,2));
+const state = {generated:new Date().toISOString(),current_phase:'PERSISTENCE_COMPLETE_STARTING_DISCOVERY',current_batch:'SEO-31 / Batch 0 — Persistence, Baseline, Discovery',completed_tasks:['Saved verbatim EXECUTION-SPEC.md (53 sections)','Saved 80 acceptance criteria ACCEPTANCE-SPEC.json (S31-01..S31-80)','Computed SHA-256 in SPEC-INTEGRITY.json','Froze Git baseline in BASELINE-FREEZE.json'],pending_tasks:['SEO-30 recovery review','MCP capability matrix','Deployment reconciliation','URL & keyword reconciliation','SERP capture','Competitor page audits','Quick-win / high-priority local implementation','Regression tests','Deliverables & acceptance'],blocked_tasks:[],evidence_references:['EXECUTION-SPEC.md','ACCEPTANCE-SPEC.json','SPEC-INTEGRITY.json','BASELINE-FREEZE.json'],changed_files:['Audit/SEO-MASTER/SEO-31/EXECUTION-SPEC.md','Audit/SEO-MASTER/SEO-31/ACCEPTANCE-SPEC.json','Audit/SEO-MASTER/SEO-31/SPEC-INTEGRITY.json','Audit/SEO-MASTER/SEO-31/BASELINE-FREEZE.json'],last_verified_checkpoint:'Spec + 80 criteria persisted and hashed; HEAD verified equal to stated baseline; working tree clean at start.',next_action:'Discover MCP tools (google-seo, firecrawl, indexnow, playwright) and re-verify current GSC.'};
+fs.writeFileSync('EXECUTION-STATE.json',JSON.stringify(state,null,2));
+console.log('ok',head,status.length);

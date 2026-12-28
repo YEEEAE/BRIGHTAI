@@ -1,0 +1,739 @@
+{
+ "generated": "2026-12-28",
+ "phase": "SEO-31 — Saudi SERP Competitor Displacement & Competitive Advantage Engineering",
+ "spec_source": "EXECUTION-SPEC.md",
+ "status_definitions": {
+  "PASS": "evidence supports the criterion fully within its stated scope",
+  "PARTIAL": "substantial work done but a named part is missing/limited",
+  "FAIL": "not met",
+  "BLOCKED": "external dependency prevents",
+  "NOT_RUN": "not executed",
+  "NOT_APPLICABLE": "not applicable"
+ },
+ "summary": {
+  "total": 80,
+  "counts": {}
+ },
+ "criteria": [
+  {
+   "id": "S31-01",
+   "expected": "حفظ المواصفات حرفيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-02",
+   "expected": "حفظ معايير القبول الثمانين.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-03",
+   "expected": "التحقق من SHA-256.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-04",
+   "expected": "إنشاء سجل تقدم دائم.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-05",
+   "expected": "تثبيت Git baseline.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-06",
+   "expected": "مراجعة نواقص SEO-30.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-07",
+   "expected": "استكمال النواقص المحلية الممكنة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-08",
+   "expected": "اكتشاف أدوات MCP.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-09",
+   "expected": "توثيق الاستدعاءات والصلاحيات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-10",
+   "expected": "منع تجاوز الحصص والقيود.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-11",
+   "expected": "التحقق من حالة النشر.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-12",
+   "expected": "مصالحة مخزون الروابط.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-13",
+   "expected": "مراجعة الكلمات الـ665.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-14",
+   "expected": "محاولة استكمال الطلب للكلمات الـ566.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-15",
+   "expected": "توثيق مصادر الكلمات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-16",
+   "expected": "منع اختلاق أحجام البحث.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-17",
+   "expected": "مراجعة فرص P0/P1.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-18",
+   "expected": "إزالة التكرار بين الفرص.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-19",
+   "expected": "تحديد المجموعات ذات الأولوية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-20",
+   "expected": "رصد Google السعودي بأدلة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-21",
+   "expected": "رصد Bing السعودي عند توفره.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-22",
+   "expected": "فصل مصادر الرصد.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-23",
+   "expected": "توثيق SERP features عند توفرها.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-24",
+   "expected": "اكتشاف المنافسين الفعليين.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-25",
+   "expected": "تصنيف المنافسين.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-26",
+   "expected": "إنشاء Competitor Universe.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-27",
+   "expected": "جلب محتوى المنافسين الفعلي.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-28",
+   "expected": "تحليل صفحات المنافسين.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-29",
+   "expected": "التحقق من ملاءمة المنافس لكل استعلام.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-30",
+   "expected": "بناء Competitive Gap Matrix.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-31",
+   "expected": "فصل الفجوات المثبتة عن الفرضيات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-32",
+   "expected": "بناء Competitive Advantage Scorecard.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-33",
+   "expected": "مراجعة Quick Wins الـ42.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-34",
+   "expected": "تنفيذ Quick Wins المثبتة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-35",
+   "expected": "تفعيل فرص الأولوية المرتفعة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-36",
+   "expected": "تغطية جميع الصفحات المؤهلة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-37",
+   "expected": "مراجعة الصفحات الـ60 عديمة الظهور المرصود.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-38",
+   "expected": "تنفيذ الإصلاحات المثبتة لهذه الصفحات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-39",
+   "expected": "تحليل AI Firewall تنافسيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-40",
+   "expected": "تحليل AI Risk Engine تنافسيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-41",
+   "expected": "تحليل Human Gate تنافسيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-42",
+   "expected": "تحليل Ledger تنافسيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-43",
+   "expected": "تحليل Secure Chat تنافسيًا.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-44",
+   "expected": "مراجعة AIGAS Kernel.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-45",
+   "expected": "توثيق المزايا الفعلية للمنتجات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-46",
+   "expected": "تحسين المحتوى التجاري عند الحاجة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-47",
+   "expected": "مراجعة جميع صفحات القطاعات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-48",
+   "expected": "مراجعة جميع المقالات المعرفية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-49",
+   "expected": "مراجعة جميع الموارد العامة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-50",
+   "expected": "توثيق Information Gain.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-51",
+   "expected": "سلامة المقارنات التجارية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-52",
+   "expected": "التحقق من نية البحث.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-53",
+   "expected": "تحديث ملكية الكلمات.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-54",
+   "expected": "مراجعة حالات التداخل الـ43.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-55",
+   "expected": "تحليل فجوات Backlinks عند توفر الأدلة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-56",
+   "expected": "تحليل فجوات السلطة الرقمية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-57",
+   "expected": "تحسين توزيع الروابط الداخلية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-58",
+   "expected": "تحليل Snippets المنافسة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-59",
+   "expected": "حماية مكتسبات SEO-23.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-60",
+   "expected": "حماية مكتسبات AEO/GEO.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-61",
+   "expected": "التحقق من الادعاءات التنظيمية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-62",
+   "expected": "متابعة صفحات Google الـ19.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-63",
+   "expected": "متابعة Bing.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-64",
+   "expected": "التحقق من جاهزية IndexNow.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-65",
+   "expected": "منع الإرسال دون موافقة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-66",
+   "expected": "مراجعة الروابط العشرة التاريخية.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-67",
+   "expected": "حماية الكلمات الـ29.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-68",
+   "expected": "حماية مقال ChatGPT المرجعي.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-69",
+   "expected": "حفظ Before Evidence قبل التعديل.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-70",
+   "expected": "تنفيذ التحسينات المحلية المثبتة.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-71",
+   "expected": "توثيق After Evidence.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-72",
+   "expected": "نجاح Build وTypecheck.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-73",
+   "expected": "نجاح اختبارات SEO والروابط.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-74",
+   "expected": "نجاح اختبارات الموارد وIndexNow.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-75",
+   "expected": "سلامة الأمان والأداء والوصول.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-76",
+   "expected": "اكتمال تغطية التنفيذ.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-77",
+   "expected": "سلامة الأدلة ومعايير القبول.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-78",
+   "expected": "اكتمال التقرير التفاعلي.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-79",
+   "expected": "إعداد خطة القياس بعد النشر.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  },
+  {
+   "id": "S31-80",
+   "expected": "إعداد تسليم SEO-32.",
+   "actual": null,
+   "evidence": [],
+   "status": "NOT_RUN",
+   "limitations": null,
+   "next_action": null
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "blockers": [
+    {
+      "id": "L-01",
+      "status": "BLOCKED",
+      "issue": "Playwright browser binary missing for resource browser tests",
+      "evidence": "npm run test:resources:browser failure: chromium_headless_shell executable missing",
+      "impact": "3 browser tests not run successfully; other resource unit tests pass."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "source": "SEO-30 acceptance and handoff",
+  "reviewed_incomplete": [
+    "S30-07",
+    "S30-09",
+    "S30-17",
+    "S30-34",
+    "S30-58",
+    "S30-61",
+    "S30-64",
+    "S30-74"
+  ],
+  "recovery": [
+    {
+      "criterion": "S30-07",
+      "status": "PARTIAL",
+      "reason": "Original SEO-29 verbatim specification remains unavailable."
+    },
+    {
+      "criterion": "S30-09",
+      "status": "PARTIAL",
+      "reason": "Bing/Cloudflare/Render access remains unavailable."
+    },
+    {
+      "criterion": "S30-17",
+      "status": "PARTIAL",
+      "reason": "Historical 10 error URL lifecycle still needs owner decision."
+    },
+    {
+      "criterion": "S30-34",
+      "status": "PARTIAL",
+      "reason": "43 overlap records retained for SEO-32 preflight; no merges."
+    },
+    {
+      "criterion": "S30-58",
+      "status": "PARTIAL",
+      "reason": "Quick-win activation now locally reviewed; not all opportunities qualify for an edit."
+    },
+    {
+      "criterion": "S30-61",
+      "status": "PARTIAL",
+      "reason": "Saudi Firecrawl results obtained, but not confirmed Google SERPs."
+    },
+    {
+      "criterion": "S30-64",
+      "status": "BLOCKED",
+      "reason": "No Bing Webmaster access."
+    },
+    {
+      "criterion": "S30-74",
+      "status": "PASS_LOCAL_CAPTURE",
+      "reason": "Complete local before/after for all 90 routes; not production after evidence."
+    }
+  ]
+}

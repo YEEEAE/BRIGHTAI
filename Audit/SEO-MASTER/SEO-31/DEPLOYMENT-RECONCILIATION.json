@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-28T21:45:00+03:00",
+  "source_head": "3153262afb6f3089b13f19a954059715aae9df39",
+  "local_build": {
+    "sitemap_pages": 90,
+    "pages_present": 90,
+    "build": "PASS",
+    "version_file": "3153262afb6f"
+  },
+  "live_production": {
+    "urls_checked": 90,
+    "http_200": 90,
+    "identical_html_fingerprints_to_local": 89,
+    "different_fingerprint": 1,
+    "difference": "/contact/ live HTML 491 bytes larger though extracted title/description/canonical/H1/headings match; exact byte diff not attributed.",
+    "deployment_status": "EXTERNAL_RESULT_UNKNOWN; owner/CI deployment record not available"
+  },
+  "gsc_index_coverage": {
+    "Submitted and indexed": 71,
+    "Blocked by robots.txt": 2,
+    "URL is unknown to Google": 17
+  },
+  "robots_and_sitemap": "Prior live check in SEO-30 raw evidence: robots public paths allowed and sitemap index points to sitemap-0.xml; not re-captured in this batch.",
+  "private_routes": "Protected paths not edited; no auth/CSP changes.",
+  "interpretation": "Live baseline was checked before SEO-31 local changes. This does not prove SEO-31 is deployed."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "IMPLEMENTED_LOCALLY",
+  "changed_pages": [
+    "/docs/",
+    "/docs/topics/ai-governance/",
+    "/knowledge/ai-governance-healthcare/",
+    "/knowledge/pdpl-and-ai/",
+    "/knowledge/sdaia-ai-adoption-framework/",
+    "/products/",
+    "/products/firewall/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/solutions/enterprise/",
+    "/solutions/finance/",
+    "/solutions/government/",
+    "/solutions/healthcare/",
+    "/solutions/manufacturing/"
+  ],
+  "changed_files": [
+    "src/components/SectorContentExtension.astro",
+    "src/data/knowledge-guides.ts",
+    "src/data/knowledge-hubs.ts",
+    "src/data/paa-faqs.ts",
+    "src/pages/knowledge/pdpl-and-ai.astro",
+    "src/pages/knowledge/sdaia-ai-adoption-framework.astro",
+    "src/pages/products/index.astro"
+  ],
+  "content_only": true,
+  "url_canonicals_redirects_unchanged": true,
+  "no_index_submission": true
+}

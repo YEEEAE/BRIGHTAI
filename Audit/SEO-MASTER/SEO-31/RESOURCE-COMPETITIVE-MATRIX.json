@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "resource_pages": [
+    "/resources/ai-governance-readiness/",
+    "/resources/ai-governance-solutions-comparison/",
+    "/resources/ai-risk-calculator/",
+    "/resources/ai-risk-register/",
+    "/resources/ai-security-checklist/",
+    "/resources/ai-use-policy-generator/",
+    "/resources/ai-use-policy/",
+    "/resources/responsibility-evidence-matrix/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/resources/secure-chat-evaluation/"
+  ],
+  "findings": "SEO-30 page audit and local source inventory reviewed. No resource-specific competitor audit beyond 30 broad queries; no downloads or resource product claims changed.",
+  "evidence": "SEO-30/PAGE-AUDIT-RAW.json; src/data/resource-catalog.ts; raw SERP batches"
+}

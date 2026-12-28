@@ -1,0 +1,20 @@
+{
+  "status": "PASS_LOCAL_GATES; CLAIM_REVIEW_PARTIAL",
+  "changed_content_scope": [
+    "governance hub",
+    "SDAIA framework FAQs",
+    "PDPL FAQ",
+    "sector pages",
+    "product explainers"
+  ],
+  "guardrails": [
+    "No assertion that SDAIA framework is binding",
+    "No blanket PDPL compliance statement",
+    "No clinical advice or claim of medical-device approval",
+    "No production availability/certification/SLA claim",
+    "Hypothetical examples labeled as hypothetical",
+    "Saudi Vision 2030 relationship described as context, not an official endorsement"
+  ],
+  "validation": "npm run test:seo passed, including claim-integrity and brand-consistency gates.",
+  "source_references": "Page-level official references already present; changed copy links to existing referenced pages."
+}

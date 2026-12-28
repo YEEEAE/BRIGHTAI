@@ -1,0 +1,32 @@
+{
+  "blockers": [
+    {
+      "id": "E-01",
+      "service": "Bing Webmaster",
+      "status": "BLOCKED",
+      "issue": "No authorized connection",
+      "impact": "Bing ranking/indexation unknown."
+    },
+    {
+      "id": "E-02",
+      "service": "Ahrefs/Semrush/Similarweb/paid keyword tools",
+      "status": "NOT_CONNECTED",
+      "issue": "No authorized backlink or volume provider",
+      "impact": "Search volume, KD, CPC, traffic potential, backlink counts unknown."
+    },
+    {
+      "id": "E-03",
+      "service": "Deployment owner/CI",
+      "status": "OWNER_SIDE_UNKNOWN",
+      "issue": "No deployment permission/evidence",
+      "impact": "Local changes not deployed; live site remains baseline snapshot."
+    },
+    {
+      "id": "E-04",
+      "service": "Google SERP direct capture",
+      "status": "NOT_CONFIRMED",
+      "issue": "Firecrawl web search is general web-search observation",
+      "impact": "No confirmed Google rank/feature evidence."
+    }
+  ]
+}

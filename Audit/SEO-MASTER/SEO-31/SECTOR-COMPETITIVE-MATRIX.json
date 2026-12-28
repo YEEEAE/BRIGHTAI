@@ -1,0 +1,13 @@
+{
+  "status": "PARTIAL",
+  "sectors": [
+    "government",
+    "finance",
+    "healthcare",
+    "enterprise",
+    "manufacturing"
+  ],
+  "provider_sample_queries": 30,
+  "notes": "Local sector pages contain defined purpose, direct answer, hypothetical scenario and links. New local context sections added to all five. Not proof of improved ranking.",
+  "evidence": "src/pages/solutions/[sector].astro; src/components/SectorContentExtension.astro; raw SERP batches"
+}

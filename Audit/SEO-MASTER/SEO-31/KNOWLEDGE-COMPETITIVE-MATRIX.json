@@ -1,0 +1,11 @@
+{
+  "status": "PARTIAL",
+  "pages_reviewed": 33,
+  "new_local_sections": [
+    "/docs/topics/ai-governance/ — agentic governance, enterprise experiments, identity/access and maturity/coverage answers",
+    "/knowledge/sdaia-ai-adoption-framework/ — SDAIA abbreviation and Vision 2030 context FAQs",
+    "/knowledge/pdpl-and-ai/ — Arabic PDPL, automation and data storage FAQs",
+    "/knowledge/ai-governance-healthcare/ — medical decision support / data governance / clinical AI FAQs"
+  ],
+  "limitations": "All pages were inventoried; detailed competitor matching was available for only 30 query clusters, and content originality/authority scoring remains incomplete."
+}

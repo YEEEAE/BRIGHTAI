@@ -1,0 +1,343 @@
+{
+  "generated": "2026-12-28T21:45:00+03:00",
+  "entries": [
+    {
+      "path": "ACCEPTANCE-SPEC.json",
+      "sha256": "97b830b20b7b22bf91b9eccd712b6331ca068c78f9bfcf8fbe1c8e19a1dc9dc2",
+      "bytes": 16492
+    },
+    {
+      "path": "AEO-GEO-PROTECTION.json",
+      "sha256": "06007f5985be223121c3427da0b29143a05b0af4baadbc03f65675365699491a",
+      "bytes": 493
+    },
+    {
+      "path": "AUTHORITY-GAP-REGISTER.csv",
+      "sha256": "aa1668d2824aec562bc591d1bed5c0386d3c6452a11806a345c2e5de4977f006",
+      "bytes": 864
+    },
+    {
+      "path": "BASELINE-FREEZE.json",
+      "sha256": "f2fd1e4be29dc48203c6b9c882b21e7876012825191c397ab47675307fb58ccc",
+      "bytes": 392
+    },
+    {
+      "path": "BEFORE-AFTER-EVIDENCE.json",
+      "sha256": "4fddcdb6c518412b2648b4c24933a31562a6cecd282688ee8997fcb72f035d57",
+      "bytes": 5316
+    },
+    {
+      "path": "BING-INDEXATION-STATUS.csv",
+      "sha256": "944523110aa1dd0a501d54c906f3e8549e8ec0a2ef91f341f82e5bae4d56b8bf",
+      "bytes": 274
+    },
+    {
+      "path": "CANNIBALIZATION-EVIDENCE.csv",
+      "sha256": "06b4dd7ece0a2660e0982e646ca2a21eb89423b7ddc9fea259e4bc34df669604",
+      "bytes": 22704
+    },
+    {
+      "path": "CHANGED-FILES.md",
+      "sha256": "8a488a3ee481b767809bd7b209fa6f27ba3053dfba52c9df68d3eaac38175604",
+      "bytes": 1142
+    },
+    {
+      "path": "COMMERCIAL-COMPARISON-VALIDATION.json",
+      "sha256": "a43c723a92e395e0ea8cba7cfea82aee06510113ff168d800a4dca065fee7202",
+      "bytes": 395
+    },
+    {
+      "path": "COMPETITIVE-ADVANTAGE-SCORECARD.csv",
+      "sha256": "e6bb9d214c8e7ce44a497e0a19c914670d6cf6d0bc1d6496ff93eb2e4f3bb962",
+      "bytes": 22903
+    },
+    {
+      "path": "COMPETITIVE-GAP-MATRIX.csv",
+      "sha256": "06876ba2aa2d7e3610c801541c2d7ceecf7fe157c230e8b1514ccbd1fff650c2",
+      "bytes": 20893
+    },
+    {
+      "path": "COMPETITOR-BACKLINK-GAPS.csv",
+      "sha256": "82243746ba84ba8fcd4600b9d72c9e173bac0ef597b351ddd56face61e54c5d4",
+      "bytes": 5846
+    },
+    {
+      "path": "COMPETITOR-CLASSIFICATION.csv",
+      "sha256": "a1d29f2957b055cb34d7a9a1fa6c8660f7c18fb043218053eb5130471cf98f24",
+      "bytes": 32638
+    },
+    {
+      "path": "COMPETITOR-CONTENT-MATRIX.csv",
+      "sha256": "3f9e36d0c12a09eaa13a8efa2cf289109a6bdac6e6a5e179ecc7aa9dd7e6703f",
+      "bytes": 71949
+    },
+    {
+      "path": "COMPETITOR-PAGE-AUDITS.json",
+      "sha256": "7a430a9de2a9eeb08129297af9d68f9c2a6e7307248c06eb54fd015a8ad42a7e",
+      "bytes": 413332
+    },
+    {
+      "path": "COMPETITOR-UNIVERSE.csv",
+      "sha256": "52a1acf1f5b807f0a5fa88b72b49bda011bac9fe90cc19394f7a1c0559069a9b",
+      "bytes": 86723
+    },
+    {
+      "path": "DEPLOYMENT-RECONCILIATION.json",
+      "sha256": "69a42b4badfc93813486a3d1ee5c4633a54ffa0410b83b95c63964390de06e68",
+      "bytes": 1129
+    },
+    {
+      "path": "EXECUTION-SPEC.md",
+      "sha256": "5b6d560ebd92154f64441b2d3ed17f6d31b90f772f7ee6acf8caa78a6b544069",
+      "bytes": 41089
+    },
+    {
+      "path": "EXECUTION-STATE.json",
+      "sha256": "6c2c33b47491da63359fe42b777e7fb762e92b1502e17d18c3933be93f861070",
+      "bytes": 2316
+    },
+    {
+      "path": "EXTERNAL-BLOCKERS-REGISTER.json",
+      "sha256": "af4c219d8c36a66c85b307f2cd080ac488e99f3b212be4cfb167a1c5f44e5be0",
+      "bytes": 982
+    },
+    {
+      "path": "GOOGLE-19-URL-RECOVERY.csv",
+      "sha256": "da128c93c1be7c9afb71bcebfd60958674c789d19290aa6aeb418d2c689ebc74",
+      "bytes": 12196
+    },
+    {
+      "path": "HIGH-PRIORITY-ACTIVATION.csv",
+      "sha256": "dccdd534d5fe2137011491f881b5c4ac087aff8771aee3ed8fc2fb70b3bb2fd4",
+      "bytes": 28487
+    },
+    {
+      "path": "HISTORICAL-ERROR-RECOVERY.csv",
+      "sha256": "07ec06109e48c77d4422c1965c97c23e0aad7fd1eb1c9cda454d9f08924766fc",
+      "bytes": 3228
+    },
+    {
+      "path": "IMPLEMENTATION-COVERAGE.json",
+      "sha256": "441401aeb64bc2d9f6e14b441fba6ea9c157cede9c09b140f53401c1a25bf733",
+      "bytes": 480
+    },
+    {
+      "path": "INDEXNOW-READINESS.json",
+      "sha256": "4491bf805a8249125304228e1a5e1bd1c79980041b5657b1386e3aff02c143bf",
+      "bytes": 347
+    },
+    {
+      "path": "INFORMATION-GAIN-REGISTER.csv",
+      "sha256": "672b83ce5cc7a187d3225047ae87904e9180075e5b88fb317a083a5d05cf8649",
+      "bytes": 1821
+    },
+    {
+      "path": "INTERNAL-AUTHORITY-CHANGESET.json",
+      "sha256": "8ff612570ae2e8e56780d001b1e723f83d9f1265f2f8f04939676a1b234b38e6",
+      "bytes": 542
+    },
+    {
+      "path": "KEYWORD-DEMAND-RECOVERY.csv",
+      "sha256": "c501f041fa689fb9c2c8706a89af4447f7b48001b0e6b8d322f3744de8b05991",
+      "bytes": 219035
+    },
+    {
+      "path": "KEYWORD-PROVENANCE-REGISTER.csv",
+      "sha256": "835fc78981dc4828bb80e9fca7852452611a50c7183a89098097dab8bb98845e",
+      "bytes": 401345
+    },
+    {
+      "path": "KNOWLEDGE-COMPETITIVE-MATRIX.json",
+      "sha256": "04a4959884cd09f7ec9d6d49a69a87327cfa11dd9d3f4e42776a07d6d2e127c7",
+      "bytes": 680
+    },
+    {
+      "path": "LOCAL-BLOCKERS-REGISTER.json",
+      "sha256": "ee0b58edff638db2e9c47f2372f08907253e901b157630ca9c262a083d98fa0d",
+      "bytes": 354
+    },
+    {
+      "path": "MASTER-KEYWORD-UNIVERSE.csv",
+      "sha256": "75f999ea0b317296aab809325c19bc6917d50a0276393d0edb99a288fe6974da",
+      "bytes": 389019
+    },
+    {
+      "path": "MASTER-URL-INVENTORY.csv",
+      "sha256": "0f68bd134dc2833d037098e13de60101610424b23eec62598c00144dddbc33b2",
+      "bytes": 242552
+    },
+    {
+      "path": "MCP-CAPABILITY-MATRIX.json",
+      "sha256": "5632085b3ebb816ecada97c0549585d068dae7e08d13e7a4f1226289840c8256",
+      "bytes": 2824
+    },
+    {
+      "path": "MUTATION-AUDIT.json",
+      "sha256": "4e759f52e7f9497b1ed005b8547a2eef4c928bfe0973c28d134eafa7eac698f2",
+      "bytes": 413
+    },
+    {
+      "path": "OWNER-ACTION-REQUEST.md",
+      "sha256": "2df5f05a505e17323f7f6aa50a7308d3a55b82e9be8ec8b355961f8762ffec04",
+      "bytes": 597
+    },
+    {
+      "path": "PAGE-COMPETITIVE-COVERAGE.csv",
+      "sha256": "421a511b4b8ee3da46cb89ff2c9e8bb8c57043f96f48788d8ea62c1d74f22233",
+      "bytes": 42369
+    },
+    {
+      "path": "PAGE-IMPLEMENTATION-CHANGESET.json",
+      "sha256": "62ef024dcb7cefaa60a862eb2776892ed517cc772634ccc37583fe9b4fd205b5",
+      "bytes": 903
+    },
+    {
+      "path": "PAGE-KEYWORD-OWNERSHIP.csv",
+      "sha256": "583ac5f142119194b2b30ca4d27eb205577dffc5a15751a1d19340fe7e6c3f45",
+      "bytes": 81734
+    },
+    {
+      "path": "PERFORMANCE-BEFORE-AFTER.json",
+      "sha256": "bfd10061f3499e25478ab2d3bedfb7dd3955bad292f3f78cbed39ead5c179654",
+      "bytes": 382
+    },
+    {
+      "path": "POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+      "sha256": "cb8ff3967894925a5a9bb3d99832653236adaf1f24f2ad71da2d7d821dc1b05c",
+      "bytes": 1289
+    },
+    {
+      "path": "PRIORITY-KEYWORD-CLUSTERS.csv",
+      "sha256": "05c2277fcca37338c45a30966dacdd874eff4a829d8d0d18102fa5c2fe7ca4c3",
+      "bytes": 15452
+    },
+    {
+      "path": "PRODUCT-COMPETITIVE-MATRIX.json",
+      "sha256": "37288bda079cbe926835547f4fb93765cec379b97dd6b0b9d4e1fe74c7981e96",
+      "bytes": 3260
+    },
+    {
+      "path": "PRODUCT-DIFFERENTIATION-EVIDENCE.json",
+      "sha256": "97a59f6fbdc37671d5686f5f5d179a23230db5595dd39997c83a779b4d666e7e",
+      "bytes": 809
+    },
+    {
+      "path": "QUICK-WIN-ACTIVATION.csv",
+      "sha256": "3b2239b47126a0f51bd58589b433fc5843d4a1a98e64bf44a98157c66a07dae2",
+      "bytes": 19905
+    },
+    {
+      "path": "RANKING-PROTECTION.json",
+      "sha256": "a3e6e5a1c7d4dec4a1d9f6e159b460c8bb3f2e1914a5bd99e1e841c2f6f5a314",
+      "bytes": 20785
+    },
+    {
+      "path": "REGRESSION-TEST-RESULTS.json",
+      "sha256": "e84fd1f7b5b6bf2c9eef1de5a4a46b3e07c28540b196bb53399592980798d321",
+      "bytes": 1284
+    },
+    {
+      "path": "REGULATORY-CLAIM-VALIDATION.json",
+      "sha256": "aaee333870e8c23e40ab65f5d55c4df6fedde049b2bb09fec143e79b85a5f633",
+      "bytes": 803
+    },
+    {
+      "path": "RESOURCE-COMPETITIVE-MATRIX.json",
+      "sha256": "da5ab3048f610ed8912e0f5020cd09a99a04fd2971377b18d6bd4ea2e254de7f",
+      "bytes": 755
+    },
+    {
+      "path": "SAUDI-BING-SERP-OBSERVATIONS.csv",
+      "sha256": "c04571f34448cb32234d6962ebe6b9d86048934992ccbe6ddf3429d6d6224eb7",
+      "bytes": 212
+    },
+    {
+      "path": "SAUDI-GOOGLE-SERP-OBSERVATIONS.csv",
+      "sha256": "781e6705ad70b5fb0dd4719e1f713d9f3058587e67614b1791e60d69716b2ec7",
+      "bytes": 247854
+    },
+    {
+      "path": "SEARCH-INTENT-MATRIX.csv",
+      "sha256": "18abd926a45f54eef1d8c84015fbc011e2b2d385a92d53891a185f56d7abaff1",
+      "bytes": 40540
+    },
+    {
+      "path": "SECTOR-COMPETITIVE-MATRIX.json",
+      "sha256": "0b5bf77a74bca3a93fea64cd0e3bd5426b2d5f57b78030598538bb3e4e1a9699",
+      "bytes": 466
+    },
+    {
+      "path": "SEO-31-ACCEPTANCE.json",
+      "sha256": "b4cbde92bc36f0a459f36a5aeab3da9d3ba872ed6559070984c039211fb1bd21",
+      "bytes": 30906
+    },
+    {
+      "path": "SEO-31-EXECUTIVE-SUMMARY.md",
+      "sha256": "d35347cf0191a54bb9db0d202ad0243d80d2b36fd07b8523986d54eff4e8883a",
+      "bytes": 1604
+    },
+    {
+      "path": "SEO-31-INTERACTIVE-REPORT.html",
+      "sha256": "17462b04421674e68849e103b1c6d27cfd80d42ce218fcb3a40448133bb587fa",
+      "bytes": 163533
+    },
+    {
+      "path": "SEO-31-MASTER-REPORT.md",
+      "sha256": "d73aff0e6126d7af022f96049df2f101d8de8ba3eb4680f0759669b4330aa7d2",
+      "bytes": 2663
+    },
+    {
+      "path": "SEO-32-EXECUTION-HANDOFF.md",
+      "sha256": "158dea8591cb7c2f5f6b2ba7462f42f163bf6a88a635024895edc5ca11422040",
+      "bytes": 1045
+    },
+    {
+      "path": "SEO-33-AUTHORITY-PREFLIGHT.md",
+      "sha256": "0d193e2d485ef071f822419fc59d7733c875408ca3ecac54d42474796c8762d7",
+      "bytes": 437
+    },
+    {
+      "path": "SEO-34-RESEARCH-OPPORTUNITIES.md",
+      "sha256": "80650369691a85f93d695ec7c9a9ce4f95649e8fe0a1c0e5f5f234839acc59db",
+      "bytes": 555
+    },
+    {
+      "path": "SEO30-RECOVERY-GATE.json",
+      "sha256": "208824808f59642e57dc9131c847249abb69a03952f7ad63912856c8885b99f8",
+      "bytes": 1408
+    },
+    {
+      "path": "SERP-FEATURES-REGISTER.csv",
+      "sha256": "b10998ddf35acbd9df3cdf4edbe9a31c2ff675bc3090a69753d8c13932308b8b",
+      "bytes": 6085
+    },
+    {
+      "path": "SNIPPET-COMPETITIVE-ANALYSIS.csv",
+      "sha256": "9880fe345b66a6bd80542444ef7702b07782ec450885b039ea9c566b7a4d4bcd",
+      "bytes": 57275
+    },
+    {
+      "path": "SPEC-INTEGRITY.json",
+      "sha256": "026639160efb505246a447fd6b4bede8d613379280b1bdde2a8472bc5d1a7264",
+      "bytes": 310
+    },
+    {
+      "path": "ZERO-VISIBILITY-RECOVERY.csv",
+      "sha256": "7e257708d9f7da6873ae21b9a5d0aaa4f116916dc70e5fbc04af7ab5d3210d97",
+      "bytes": 57646
+    }
+  ],
+  "raw_evidence": [
+    "raw/SERP-RAW-BATCH-A.json",
+    "raw/SERP-RAW-BATCH-B.json",
+    "raw/SERP-RAW-BATCH-C.json",
+    "raw/COMPETITOR-SCRAPE-RAW-1.json",
+    "raw/COMPETITOR-SCRAPE-RAW-2.json",
+    "raw/COMPETITOR-SCRAPE-RAW-3.json",
+    "raw/GSC-INDEX-COVERAGE-2026-12-28.json",
+    "raw/LOCAL-BUILD-BASELINE.json",
+    "raw/LIVE-PRODUCTION-BASELINE.json",
+    "raw/BEFORE-EVIDENCE.json",
+    "raw/AFTER-EVIDENCE.json"
+  ]
+}

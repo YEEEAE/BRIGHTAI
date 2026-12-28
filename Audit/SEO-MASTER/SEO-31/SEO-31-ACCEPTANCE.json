@@ -1,0 +1,901 @@
+{
+  "generated": "2026-12-28T21:45:00+03:00",
+  "phase": "BATCH_1_LOCAL_CONTENT_AND_DISCOVERY",
+  "spec_source": "EXECUTION-SPEC.md",
+  "status_definitions": {
+    "PASS": "evidence supports the criterion fully within its stated scope",
+    "PARTIAL": "substantial work done but a named part is missing/limited",
+    "FAIL": "not met",
+    "BLOCKED": "external dependency prevents",
+    "NOT_RUN": "not executed",
+    "NOT_APPLICABLE": "not applicable"
+  },
+  "summary": {
+    "PASS": 47,
+    "PARTIAL": 30,
+    "BLOCKED": 3,
+    "NOT_RUN": 0
+  },
+  "criteria": [
+    {
+      "id": "S31-01",
+      "expected": "حفظ المواصفات حرفيًا.",
+      "actual": "EXECUTION-SPEC.md saved verbatim",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-02",
+      "expected": "حفظ معايير القبول الثمانين.",
+      "actual": "80 criteria persisted",
+      "evidence": [
+        "ACCEPTANCE-SPEC.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-03",
+      "expected": "التحقق من SHA-256.",
+      "actual": "SHA-256 integrity record exists and baseline spec hashes were checked",
+      "evidence": [
+        "SPEC-INTEGRITY.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-04",
+      "expected": "إنشاء سجل تقدم دائم.",
+      "actual": "Persistent execution state exists",
+      "evidence": [
+        "EXECUTION-STATE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-05",
+      "expected": "تثبيت Git baseline.",
+      "actual": "HEAD equals frozen baseline",
+      "evidence": [
+        "BASELINE-FREEZE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-06",
+      "expected": "مراجعة نواقص SEO-30.",
+      "actual": "Eight SEO-30 incomplete criteria reviewed",
+      "evidence": [
+        "SEO30-RECOVERY-GATE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-07",
+      "expected": "استكمال النواقص المحلية الممكنة.",
+      "actual": "Local recovery captured; external/history work remains partial",
+      "evidence": [
+        "SEO30-RECOVERY-GATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-08",
+      "expected": "اكتشاف أدوات MCP.",
+      "actual": "MCP capability discovery performed",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-09",
+      "expected": "توثيق الاستدعاءات والصلاحيات.",
+      "actual": "Calls, permissions and limitations documented",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-10",
+      "expected": "منع تجاوز الحصص والقيود.",
+      "actual": "No quota/CAPTCHA bypass; paid calls not used",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-11",
+      "expected": "التحقق من حالة النشر.",
+      "actual": "Live/local reconciliation captured; deployment not claimed",
+      "evidence": [
+        "DEPLOYMENT-RECONCILIATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-12",
+      "expected": "مصالحة مخزون الروابط.",
+      "actual": "90 sitemap routes reconciled with local/live/GSC snapshot",
+      "evidence": [
+        "MASTER-URL-INVENTORY.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-13",
+      "expected": "مراجعة الكلمات الـ665.",
+      "actual": "665 keyword records retained and classified",
+      "evidence": [
+        "MASTER-KEYWORD-UNIVERSE.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-14",
+      "expected": "محاولة استكمال الطلب للكلمات الـ566.",
+      "actual": "Demand recovery attempted; unknowns remain",
+      "evidence": [
+        "KEYWORD-DEMAND-RECOVERY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-15",
+      "expected": "توثيق مصادر الكلمات.",
+      "actual": "Keyword provenance retained and annotated",
+      "evidence": [
+        "KEYWORD-PROVENANCE-REGISTER.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-16",
+      "expected": "منع اختلاق أحجام البحث.",
+      "actual": "No volume/KD/CPC fabricated",
+      "evidence": [
+        "KEYWORD-DEMAND-RECOVERY.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-17",
+      "expected": "مراجعة فرص P0/P1.",
+      "actual": "All P0/P1 reviewed",
+      "evidence": [
+        "HIGH-PRIORITY-ACTIVATION.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-18",
+      "expected": "إزالة التكرار بين الفرص.",
+      "actual": "Dedupe applied by owner + normalized query",
+      "evidence": [
+        "PRIORITY-KEYWORD-CLUSTERS.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-19",
+      "expected": "تحديد المجموعات ذات الأولوية.",
+      "actual": "Priority list derived from QW + P0/P1; not expanded beyond evidence",
+      "evidence": [
+        "PRIORITY-KEYWORD-CLUSTERS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-20",
+      "expected": "رصد Google السعودي بأدلة.",
+      "actual": "30 Saudi web-search queries recorded, not confirmed Google SERPs",
+      "evidence": [
+        "SAUDI-GOOGLE-SERP-OBSERVATIONS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-21",
+      "expected": "رصد Bing السعودي عند توفره.",
+      "actual": "Bing unavailable; no Bing observations made",
+      "evidence": [
+        "SAUDI-BING-SERP-OBSERVATIONS.csv"
+      ],
+      "status": "BLOCKED",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-22",
+      "expected": "فصل مصادر الرصد.",
+      "actual": "Provider search observations separated from confirmed SERP/GSC",
+      "evidence": [
+        "SAUDI-GOOGLE-SERP-OBSERVATIONS.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-23",
+      "expected": "توثيق SERP features عند توفرها.",
+      "actual": "SERP features not exposed by provider; marked unknown",
+      "evidence": [
+        "SERP-FEATURES-REGISTER.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-24",
+      "expected": "اكتشاف المنافسين الفعليين.",
+      "actual": "Competitors discovered from actual returned results",
+      "evidence": [
+        "COMPETITOR-UNIVERSE.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-25",
+      "expected": "تصنيف المنافسين.",
+      "actual": "Result domains classified by observed page type",
+      "evidence": [
+        "COMPETITOR-CLASSIFICATION.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-26",
+      "expected": "إنشاء Competitor Universe.",
+      "actual": "Observed competitor universe generated",
+      "evidence": [
+        "COMPETITOR-UNIVERSE.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-27",
+      "expected": "جلب محتوى المنافسين الفعلي.",
+      "actual": "66 scrape attempts, 56 HTTP 200",
+      "evidence": [
+        "COMPETITOR-PAGE-AUDITS.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-28",
+      "expected": "تحليل صفحات المنافسين.",
+      "actual": "Partial actual page audit fields stored for fetched pages",
+      "evidence": [
+        "COMPETITOR-PAGE-AUDITS.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-29",
+      "expected": "التحقق من ملاءمة المنافس لكل استعلام.",
+      "actual": "Competitor relevance still partial; classification does not equal commercial equivalence",
+      "evidence": [
+        "COMPETITOR-CLASSIFICATION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-30",
+      "expected": "بناء Competitive Gap Matrix.",
+      "actual": "Provider visibility gap matrix generated; content gap scoring remains incomplete",
+      "evidence": [
+        "COMPETITIVE-GAP-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-31",
+      "expected": "فصل الفجوات المثبتة عن الفرضيات.",
+      "actual": "Confirmed vs hypothesis/unknown distinctions present",
+      "evidence": [
+        "COMPETITIVE-GAP-MATRIX.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-32",
+      "expected": "بناء Competitive Advantage Scorecard.",
+      "actual": "Competitive scorecard intentionally has no fabricated scores",
+      "evidence": [
+        "COMPETITIVE-ADVANTAGE-SCORECARD.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-33",
+      "expected": "مراجعة Quick Wins الـ42.",
+      "actual": "42 Quick Wins reviewed and classified",
+      "evidence": [
+        "QUICK-WIN-ACTIVATION.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-34",
+      "expected": "تنفيذ Quick Wins المثبتة.",
+      "actual": "Evidence-backed local content additions made to applicable pages",
+      "evidence": [
+        "PAGE-IMPLEMENTATION-CHANGESET.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-35",
+      "expected": "تفعيل فرص الأولوية المرتفعة.",
+      "actual": "All 66 P0/P1 reviewed; relevant local updates implemented where substantiated",
+      "evidence": [
+        "HIGH-PRIORITY-ACTIVATION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-36",
+      "expected": "تغطية جميع الصفحات المؤهلة.",
+      "actual": "All 90 eligible pages in page coverage inventory",
+      "evidence": [
+        "PAGE-COMPETITIVE-COVERAGE.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-37",
+      "expected": "مراجعة الصفحات الـ60 عديمة الظهور المرصود.",
+      "actual": "60 historical zero-visibility pages carried into recovery register",
+      "evidence": [
+        "ZERO-VISIBILITY-RECOVERY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-38",
+      "expected": "تنفيذ الإصلاحات المثبتة لهذه الصفحات.",
+      "actual": "No broad edits without evidence; specific pages updated where substantiated",
+      "evidence": [
+        "ZERO-VISIBILITY-RECOVERY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-39",
+      "expected": "تحليل AI Firewall تنافسيًا.",
+      "actual": "Firewall query and fetched competitor category analysis captured",
+      "evidence": [
+        "PRODUCT-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-40",
+      "expected": "تحليل AI Risk Engine تنافسيًا.",
+      "actual": "Risk-engine category analysis captured",
+      "evidence": [
+        "PRODUCT-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-41",
+      "expected": "تحليل Human Gate تنافسيًا.",
+      "actual": "Human Gate product reviewed; direct competitor equivalence not established",
+      "evidence": [
+        "PRODUCT-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-42",
+      "expected": "تحليل Ledger تنافسيًا.",
+      "actual": "Ledger category and local scope reviewed",
+      "evidence": [
+        "PRODUCT-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-43",
+      "expected": "تحليل Secure Chat تنافسيًا.",
+      "actual": "Secure Chat local scope reviewed; external competitor match incomplete",
+      "evidence": [
+        "PRODUCT-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-44",
+      "expected": "مراجعة AIGAS Kernel.",
+      "actual": "Kernel shared-layer scope included",
+      "evidence": [
+        "PRODUCT-DIFFERENTIATION-EVIDENCE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-45",
+      "expected": "توثيق المزايا الفعلية للمنتجات.",
+      "actual": "Product scope and non-claims recorded",
+      "evidence": [
+        "PRODUCT-DIFFERENTIATION-EVIDENCE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-46",
+      "expected": "تحسين المحتوى التجاري عند الحاجة.",
+      "actual": "Commercial sector context edits made; no production/availability claim",
+      "evidence": [
+        "SECTOR-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-47",
+      "expected": "مراجعة جميع صفحات القطاعات.",
+      "actual": "Five sector pages updated and full 90-page inventory includes all routes",
+      "evidence": [
+        "SECTOR-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-48",
+      "expected": "مراجعة جميع المقالات المعرفية.",
+      "actual": "Knowledge page inventory and targeted changes recorded",
+      "evidence": [
+        "KNOWLEDGE-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-49",
+      "expected": "مراجعة جميع الموارد العامة.",
+      "actual": "Resource routes included in full page inventory",
+      "evidence": [
+        "RESOURCE-COMPETITIVE-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-50",
+      "expected": "توثيق Information Gain.",
+      "actual": "Information gain register records local differentiated additions",
+      "evidence": [
+        "INFORMATION-GAIN-REGISTER.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-51",
+      "expected": "سلامة المقارنات التجارية.",
+      "actual": "No unsupported vendor-by-vendor comparison published",
+      "evidence": [
+        "COMMERCIAL-COMPARISON-VALIDATION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-52",
+      "expected": "التحقق من نية البحث.",
+      "actual": "Existing intent matrix retained and targeted pages mapped",
+      "evidence": [
+        "SEARCH-INTENT-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-53",
+      "expected": "تحديث ملكية الكلمات.",
+      "actual": "90 page ownership records retained",
+      "evidence": [
+        "PAGE-KEYWORD-OWNERSHIP.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-54",
+      "expected": "مراجعة حالات التداخل الـ43.",
+      "actual": "43 overlap records retained; merge deferred SEO-32",
+      "evidence": [
+        "CANNIBALIZATION-EVIDENCE.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-55",
+      "expected": "تحليل فجوات Backlinks عند توفر الأدلة.",
+      "actual": "Backlink metrics blocked; provider not connected",
+      "evidence": [
+        "COMPETITOR-BACKLINK-GAPS.csv"
+      ],
+      "status": "BLOCKED",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-56",
+      "expected": "تحليل فجوات السلطة الرقمية.",
+      "actual": "External authority metrics blocked; no authorized source",
+      "evidence": [
+        "AUTHORITY-GAP-REGISTER.csv"
+      ],
+      "status": "BLOCKED",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-57",
+      "expected": "تحسين توزيع الروابط الداخلية.",
+      "actual": "Relevant contextual linking included; full authority scoring remains partial",
+      "evidence": [
+        "INTERNAL-AUTHORITY-CHANGESET.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-58",
+      "expected": "تحليل Snippets المنافسة.",
+      "actual": "Provider titles/snippets recorded without claiming Google snippets",
+      "evidence": [
+        "SNIPPET-COMPETITIVE-ANALYSIS.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-59",
+      "expected": "حماية مكتسبات SEO-23.",
+      "actual": "Ranking protection source retained",
+      "evidence": [
+        "RANKING-PROTECTION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-60",
+      "expected": "حماية مكتسبات AEO/GEO.",
+      "actual": "Protected ChatGPT route hash unchanged",
+      "evidence": [
+        "AEO-GEO-PROTECTION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-61",
+      "expected": "التحقق من الادعاءات التنظيمية.",
+      "actual": "Regulatory claims guarded; local tests passed",
+      "evidence": [
+        "REGULATORY-CLAIM-VALIDATION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-62",
+      "expected": "متابعة صفحات Google الـ19.",
+      "actual": "Current 90 URL inspection recorded; historical 19 reconciliation available",
+      "evidence": [
+        "GOOGLE-19-URL-RECOVERY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-63",
+      "expected": "متابعة Bing.",
+      "actual": "Bing blocked due no connection",
+      "evidence": [
+        "BING-INDEXATION-STATUS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-64",
+      "expected": "التحقق من جاهزية IndexNow.",
+      "actual": "IndexNow readiness reviewed with no submission",
+      "evidence": [
+        "INDEXNOW-READINESS.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-65",
+      "expected": "منع الإرسال دون موافقة.",
+      "actual": "No submission made absent approval",
+      "evidence": [
+        "INDEXNOW-READINESS.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-66",
+      "expected": "مراجعة الروابط العشرة التاريخية.",
+      "actual": "Historical errors retained pending owner decision",
+      "evidence": [
+        "HISTORICAL-ERROR-RECOVERY.csv"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-67",
+      "expected": "حماية الكلمات الـ29.",
+      "actual": "Ranking protection artifact retained",
+      "evidence": [
+        "RANKING-PROTECTION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-68",
+      "expected": "حماية مقال ChatGPT المرجعي.",
+      "actual": "Protected ChatGPT article unchanged",
+      "evidence": [
+        "AEO-GEO-PROTECTION.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-69",
+      "expected": "حفظ Before Evidence قبل التعديل.",
+      "actual": "Full local before snapshot captured before edits",
+      "evidence": [
+        "BEFORE-AFTER-EVIDENCE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-70",
+      "expected": "تنفيذ التحسينات المحلية المثبتة.",
+      "actual": "Local content implementation completed in scoped pages",
+      "evidence": [
+        "PAGE-IMPLEMENTATION-CHANGESET.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-71",
+      "expected": "توثيق After Evidence.",
+      "actual": "Full local after snapshot captured",
+      "evidence": [
+        "BEFORE-AFTER-EVIDENCE.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-72",
+      "expected": "نجاح Build وTypecheck.",
+      "actual": "Build and typecheck pass",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-73",
+      "expected": "نجاح اختبارات SEO والروابط.",
+      "actual": "SEO and link tests pass",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-74",
+      "expected": "نجاح اختبارات الموارد وIndexNow.",
+      "actual": "Resource unit tests pass; browser suite blocked by missing browser",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-75",
+      "expected": "سلامة الأمان والأداء والوصول.",
+      "actual": "Security, accessibility smoke and performance budget pass; browser tests blocked",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-76",
+      "expected": "اكتمال تغطية التنفيذ.",
+      "actual": "Coverage records exist; full competitive scorecard is not complete",
+      "evidence": [
+        "IMPLEMENTATION-COVERAGE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External data, coverage, live deployment or browser verification limitations apply; see cited artifact.",
+      "next_action": "Owner / authorized source required where applicable."
+    },
+    {
+      "id": "S31-77",
+      "expected": "سلامة الأدلة ومعايير القبول.",
+      "actual": "Evidence references stored; external rank claims not made",
+      "evidence": [
+        "EVIDENCE-INDEX.json"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-78",
+      "expected": "اكتمال التقرير التفاعلي.",
+      "actual": "Arabic RTL interactive dashboard with search, filters and acceptance section created",
+      "evidence": [
+        "SEO-31-INTERACTIVE-REPORT.html"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-79",
+      "expected": "إعداد خطة القياس بعد النشر.",
+      "actual": "Post-deployment measurement plan prepared",
+      "evidence": [
+        "POST-DEPLOYMENT-MEASUREMENT-PLAN.md"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    },
+    {
+      "id": "S31-80",
+      "expected": "إعداد تسليم SEO-32.",
+      "actual": "SEO-32 handoff prepared; SEO-32 not started",
+      "evidence": [
+        "SEO-32-EXECUTION-HANDOFF.md"
+      ],
+      "status": "PASS",
+      "limitations": null,
+      "next_action": null
+    }
+  ]
+}

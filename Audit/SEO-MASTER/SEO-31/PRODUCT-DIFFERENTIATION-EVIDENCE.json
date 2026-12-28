@@ -1,0 +1,22 @@
+{
+  "status": "PARTIAL",
+  "verified_local_scope": [
+    "Five independent product pages exist; AIGAS Kernel is shared foundation; local scope language and demo data warnings present.",
+    "Firewall: policy decisions at integrated request boundary.",
+    "Risk Engine: use-case risk assessment and residual risk.",
+    "Human Gate: scoped approval before action.",
+    "Ledger: evidence and audit trace; limits documented.",
+    "Secure Chat: institutional chat scope and declared exclusions."
+  ],
+  "not_claimed": [
+    "Production availability",
+    "Certifications or regulatory compliance",
+    "Universal protection or accuracy",
+    "Customer case outcomes"
+  ],
+  "evidence": [
+    "src/pages/products/*.astro",
+    "src/components/ProductAnswerBrief.astro",
+    "src/data/product-entities.ts"
+  ]
+}
