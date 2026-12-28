@@ -108,16 +108,24 @@ const MIRROR: Record<number, number> = {
   0x3c: 0x3e, 0x3e: 0x3c, 0xab: 0xbb, 0xbb: 0xab, 0x2039: 0x203a, 0x203a: 0x2039,
 };
 
-interface Unit { cp: number; drop: boolean }
+interface Unit { cp: number; source: string; index: number; drop: boolean }
 
-/** Shape one logical string and return visually ordered glyphs (LTR). */
-export function shapeToVisual(text: string): string {
-  const src = Array.from(text).map(ch => ch.codePointAt(0)!);
-  const units: Unit[] = src.map(cp => ({ cp, drop: false }));
+export interface ShapedText {
+  /** Glyph codepoints in logical extraction order. */
+  logical: { cp: number; source: string; visualIndex: number }[];
+  /** Glyph codepoints in visual left-to-right order. */
+  visual: { cp: number; source: string; index: number }[];
+  baseRTL: boolean;
+}
+
+/** Shape Arabic letters while retaining a mapping to their original text. */
+export function shapeText(text: string): ShapedText {
+  const units: Unit[] = Array.from(text).map((ch, index) => ({ cp: ch.codePointAt(0)!, source: ch, index, drop: false }));
 
   // 1) Contextual forms in logical order.
   for (let i = 0; i < units.length; i++) {
     const unit = units[i];
+    const baseCp = unit.cp;
     if (TRANSPARENT.has(unit.cp) || !FORMS[unit.cp]) continue;
     let p = i - 1;
     while (p >= 0 && (TRANSPARENT.has(units[p].cp) || units[p].drop)) p--;
@@ -130,9 +138,10 @@ export function shapeToVisual(text: string): string {
     const form = FORMS[unit.cp];
     unit.cp = form[joinPrev && joinNext ? 3 : joinPrev ? 1 : joinNext ? 2 : 0];
     // Lam-alef ligature: consume the following alef variant.
-    if (joinNext && nextCp && LAM_ALEF[nextCp]) {
+    if (baseCp === 0x0644 && joinNext && nextCp && LAM_ALEF[nextCp]) {
       const lig = LAM_ALEF[nextCp];
       unit.cp = lig[joinPrev ? 1 : 0];
+      unit.source += units[n].source;
       units[n].drop = true;
     }
   }
@@ -159,17 +168,38 @@ export function shapeToVisual(text: string): string {
 
   // 3) Reorder for the base direction; reverse glyphs inside RTL runs and
   // mirror brackets there.
+  const visual: Unit[] = [];
   const ordered = baseRTL ? [...runs].reverse() : runs;
-  const out: string[] = [];
   for (const run of ordered) {
     const items = run.kind === 'r' ? [...run.items].reverse() : run.items;
     for (const item of items) {
       let cp = item.cp;
       if (run.kind === 'r' && MIRROR[cp]) cp = MIRROR[cp];
-      out.push(String.fromCodePoint(cp));
+      visual.push({ ...item, cp });
     }
   }
-  return out.join('');
+  const visualIndexBySource = new Map(visual.map((item, visualIndex) => [item.index, visualIndex]));
+  return {
+    logical: glyphs.map(({ cp, source, index }) => ({ cp, source, visualIndex: visualIndexBySource.get(index) ?? 0 })),
+    visual: visual.map(({ cp, source, index }) => ({ cp, source, index })),
+    baseRTL,
+  };
+}
+
+/** Shape a string and return visually ordered glyphs (LTR). */
+export function shapeToVisual(text: string): string {
+  return shapeText(text).visual.map(({ cp }) => String.fromCodePoint(cp)).join('');
+}
+
+/** Map a presentation-form glyph back to the underlying logical Unicode. */
+export function logicalForPresentationForm(cp: number): string | undefined {
+  for (const [base, forms] of Object.entries(FORMS)) {
+    if (forms.includes(cp)) return String.fromCodePoint(Number(base));
+  }
+  for (const [alef, forms] of Object.entries(LAM_ALEF)) {
+    if (forms.includes(cp)) return String.fromCodePoint(0x0644, Number(alef));
+  }
+  return undefined;
 }
 
 /** Is the string predominantly Arabic? */

@@ -156,6 +156,7 @@ const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 
   import { scoreRisk, matrixGrid, bandFor, type RiskInputs } from '../../data/resources/risk-calculator';
   import { buildPdf, type PdfBlock } from '../../lib/resources/pdf';
   import { downloadBytes, downloadText, announce } from '../../lib/resources/download';
+  import { safeCsvCell } from '../../lib/resources/csv';
 
   const form = document.querySelector<HTMLFormElement>('[data-risk-form]');
   const result = document.querySelector<HTMLElement>('[data-risk-result]');
@@ -255,7 +256,7 @@ const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 
     if (!lastInputs || !lastResult) return;
     const headers = ['معرف الخطر','حالة الاستخدام','حساسية البيانات','الاستقلالية','المراجعة البشرية','الضوابط','المراقبة','الاكتشاف','الأثر على الأفراد','الاحتمالية','الأثر','الدرجة الأولى','التصنيف','إشارات الخطر','التصعيد','المخاطر المتبقية','الضوابط المقترحة'];
     const row = ['R-001', lastInputs.useCase || '[وصف حالة الاستخدام]', lastInputs.dataSensitivity, lastInputs.autonomy, lastInputs.humanReview, lastInputs.controls, lastInputs.monitoring, lastInputs.detectability, lastInputs.individualsImpact, lastInputs.likelihood, lastInputs.impact, lastResult.inherent, lastResult.bandTitle, String(lastResult.hazardPoints), lastResult.escalationText, '', lastResult.mitigations.join(' | ')];
-    const csv = `${headers.join(',')}\n${row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(',')}\n`;
+    const csv = `${headers.map(safeCsvCell).join(',')}\n${row.map(safeCsvCell).join(',')}\n`;
     downloadText(csv, 'ai-risk-register-row.csv', 'text/csv;charset=utf-8');
     statusEl.textContent = 'نُزّل ملف CSV لصف واحد يمكن إضافته إلى سجل المخاطر.';
     announce('نُزّل ملف CSV.');

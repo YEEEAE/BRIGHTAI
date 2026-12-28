@@ -73,7 +73,7 @@ export const DATA_SENSITIVITY: Record<RiskInputs['dataSensitivity'], { title: st
   internal: { title: 'بيانات داخلية', points: 1, detail: 'قد تكشف معلومات عن المنشأة.' },
   confidential: { title: 'بيانات سرية', points: 3, detail: 'أثر تجاري أو أمني كبير عند الكشف.' },
   personal: { title: 'بيانات شخصية', points: 3, detail: 'تُفعّل أحكام حماية البيانات الشخصية ونقل البيانات.' },
-  sensitive: { title: 'بيانات حساسة', points: 5, detail: 'فئات حساسة (صحية، مالية، هوية) تستوجب ضوابط قصوى.' },
+  sensitive: { title: 'بيانات مصنفة حساسة', points: 5, detail: 'استخدم هذا التصنيف فقط عند انطباق تعريف نظامي أو تصنيف معتمد لدى الجهة؛ لا يكفي كون البيانات مالية أو بيانات هوية وحده.' },
 };
 
 export const AUTONOMY: Record<RiskInputs['autonomy'], { title: string; points: number; detail: string }> = {
@@ -125,6 +125,16 @@ export function scoreRisk(inputs: RiskInputs, residual?: ResidualInputs): RiskRe
       throw new Error(`قيمة غير صالحة لـ ${name}: يجب أن تكون عددًا صحيحًا من 1 إلى 5.`);
     }
   };
+  const validateChoice = (value: string, options: Record<string, unknown>, name: string) => {
+    if (!Object.hasOwn(options, value)) throw new Error(`قيمة غير صالحة لـ ${name}.`);
+  };
+  validateChoice(inputs.dataSensitivity, DATA_SENSITIVITY, 'تصنيف البيانات');
+  validateChoice(inputs.autonomy, AUTONOMY, 'مستوى الاستقلالية');
+  validateChoice(inputs.humanReview, HUMAN_REVIEW, 'المراجعة البشرية');
+  validateChoice(inputs.controls, CONTROLS, 'الضوابط');
+  validateChoice(inputs.monitoring, MONITORING, 'المراقبة');
+  validateChoice(inputs.detectability, DETECTABILITY, 'قابلية الاكتشاف');
+  validateChoice(inputs.individualsImpact, INDIVIDUALS_IMPACT, 'الأثر على الأفراد');
   validate(inputs.likelihood, 'الاحتمالية');
   validate(inputs.impact, 'الأثر');
   const inherent = inputs.likelihood * inputs.impact;
@@ -192,8 +202,10 @@ export function scoreRisk(inputs: RiskInputs, residual?: ResidualInputs): RiskRe
     const residualBand = bandFor(score)!;
     residualResult = {
       score, band: residualBand, bandTitle: bandTitle(residualBand), delta: score - inherent,
-      valid: true,
-      note: 'المخاطر المتبقية تُقدّر مستقلة بعد الضوابط؛ لا تُشتق تلقائيًا من وجود الضابط.',
+      valid: score <= inherent,
+      note: score > inherent
+        ? 'الدرجة المتبقية أعلى من المتأصلة؛ راجع المدخلات لأن تقديرًا بعد الضوابط يفترض عادةً ألا يتجاوز خط الأساس دون تغير في السياق.'
+        : 'المخاطر المتبقية تُقدّر مستقلة بعد الضوابط؛ لا تُشتق تلقائيًا من وجود الضابط.',
     };
   }
 

@@ -8,7 +8,7 @@
 // - Object ids are assigned up front; each object is serialized with an exact
 //   byte length so the xref table is valid.
 
-import { shapeToVisual, isArabicText } from './arabic-shaping';
+import { shapeText, shapeToVisual, hasArabic, logicalForPresentationForm } from './arabic-shaping';
 
 const enc = new TextEncoder();
 
@@ -117,7 +117,7 @@ const hex = (n: number) => n.toString(16).toUpperCase().padStart(4, '0');
 
 /** Shape a string for visual (LTR) drawing and return glyph ids. */
 function glyphIds(text: string, font: FontMeta): number[] {
-  const visual = isArabicText(text) ? shapeToVisual(text) : text;
+  const visual = hasArabic(text) ? shapeToVisual(text) : text;
   const ids: number[] = [];
   for (const ch of visual) {
     const cp = ch.codePointAt(0)!;
@@ -127,48 +127,62 @@ function glyphIds(text: string, font: FontMeta): number[] {
   return ids;
 }
 
-function textWidth(glyphs: number[], size: number, font: FontMeta): number {
-  let units = 0;
-  for (const gid of glyphs) units += font.advances.get(gid) ?? 0;
-  return (units / font.unitsPerEm) * size;
+function shapedLine(text: string, size: number, font: FontMeta): GlyphLine {
+  const shaped = shapeText(text);
+  const advance = (cp: number) => ((font.advances.get(font.cmap.get(cp) ?? 0) ?? 0) / font.unitsPerEm) * size;
+  const visualWidths = shaped.visual.map(item => advance(item.cp));
+  const visualOffsets: number[] = [];
+  let width = 0;
+  for (const advance of visualWidths) { visualOffsets.push(width); width += advance; }
+  return {
+    text,
+    glyphs: shaped.logical.map(item => font.cmap.get(item.cp) ?? font.cmap.get(0x25a1) ?? 0),
+    positions: shaped.logical.map(item => visualOffsets[item.visualIndex] ?? 0),
+    advances: shaped.logical.map(item => advance(item.cp)),
+    width,
+  };
 }
 
-interface GlyphLine { glyphs: number[]; width: number }
+interface GlyphLine { text: string; glyphs: number[]; positions: number[]; advances: number[]; width: number }
 function wrap(text: string, size: number, width: number, font: FontMeta): GlyphLine[] {
-  const words = text.split(/\s+/).filter(Boolean);
+  const words = text.normalize('NFC').split(/\s+/u).filter(Boolean);
   const lines: GlyphLine[] = [];
-  let current: GlyphLine = { glyphs: [], width: 0 };
-  const space = textWidth(glyphIds(' ', font), size, font);
+  let currentText = '';
+  const makeLine = (value: string): GlyphLine => shapedLine(value, size, font);
   for (const word of words) {
-    const glyphs = glyphIds(word, font);
-    const wordWidth = textWidth(glyphs, size, font);
-    if (current.glyphs.length && current.width + space + wordWidth > width) {
-      lines.push(current);
-      current = { glyphs: [], width: 0 };
+    const candidate = currentText ? `${currentText} ${word}` : word;
+    const candidateLine = makeLine(candidate);
+    if (currentText && candidateLine.width > width) {
+      lines.push(makeLine(currentText));
+      currentText = word;
+    } else {
+      currentText = candidate;
     }
-    if (current.glyphs.length) { current.glyphs.push(font.cmap.get(0x20) ?? 0); current.width += space; }
-    current.glyphs.push(...glyphs);
-    current.width += wordWidth;
   }
-  if (current.glyphs.length) lines.push(current);
+  if (currentText) lines.push(makeLine(currentText));
   return lines;
 }
 
-interface Draw { x: number; y: number; size: number; glyphs: number[]; bold: boolean; color: [number, number, number] }
+interface Draw { x: number; y: number; size: number; text: string; glyphs: number[]; positions: number[]; advances: number[]; bold: boolean; color: [number, number, number] }
 interface LayoutPage { draws: Draw[]; rules: number[] }
 
 function layout(doc: PdfDocument, regular: FontMeta, bold: FontMeta): LayoutPage[] {
   const pages: LayoutPage[] = [{ draws: [], rules: [] }];
   let page = pages[0];
-  const pushPage = () => { page = { draws: [], rules: [] }; pages.push(page); };
   let y = PAGE_H - MARGIN_TOP;
+  const pushPage = () => {
+    page = { draws: [], rules: [] };
+    pages.push(page);
+    y = PAGE_H - MARGIN_TOP;
+  };
   const ensure = (needed: number) => { if (y - needed < MARGIN_BOTTOM) pushPage(); };
 
   const drawLines = (lines: GlyphLine[], size: number, lineHeight: number, options: { bold?: boolean; color?: [number, number, number]; indent?: number; ruleAfter?: boolean; bullet?: boolean } = {}) => {
     for (const line of lines) {
       ensure(size * lineHeight);
       page.draws.push({
-        x: MARGIN_X + (options.indent ?? 0), y, size, glyphs: line.glyphs,
+        x: MARGIN_X + (options.indent ?? 0) + (hasArabic(line.text) ? CONTENT_W - line.width : 0),
+        y, size, text: line.text, glyphs: line.glyphs, positions: line.positions, advances: line.advances,
         bold: options.bold ?? false, color: options.color ?? [0.12, 0.12, 0.12],
       });
       y -= size * lineHeight;
@@ -181,7 +195,7 @@ function layout(doc: PdfDocument, regular: FontMeta, bold: FontMeta): LayoutPage
     const lines = wrap(doc.title, 21, CONTENT_W, bold);
     for (const line of lines) {
       ensure(21 * 1.7);
-      page.draws.push({ x: MARGIN_X, y, size: 21, glyphs: line.glyphs, bold: true, color: [0.09, 0.09, 0.09] });
+      page.draws.push({ x: MARGIN_X + (hasArabic(line.text) ? CONTENT_W - line.width : 0), y, size: 21, text: line.text, glyphs: line.glyphs, positions: line.positions, advances: line.advances, bold: true, color: [0.09, 0.09, 0.09] });
       y -= 21 * 1.55;
     }
     y -= 2;
@@ -202,7 +216,7 @@ function layout(doc: PdfDocument, regular: FontMeta, bold: FontMeta): LayoutPage
         const lines = wrap(block.text ?? '', size, CONTENT_W, bold);
         for (const line of lines) {
           ensure(size * 1.9);
-          page.draws.push({ x: MARGIN_X, y, size, glyphs: line.glyphs, bold: true, color: [0.08, 0.08, 0.08] });
+          page.draws.push({ x: MARGIN_X + (hasArabic(line.text) ? CONTENT_W - line.width : 0), y, size, text: line.text, glyphs: line.glyphs, positions: line.positions, advances: line.advances, bold: true, color: [0.08, 0.08, 0.08] });
           y -= size * 1.5;
         }
         y -= size * 0.35;
@@ -215,7 +229,7 @@ function layout(doc: PdfDocument, regular: FontMeta, bold: FontMeta): LayoutPage
         const lines = wrap(block.text ?? '', size, CONTENT_W - 16, regular);
         if (!lines.length) break;
         ensure(size * 1.8 * lines.length + 4);
-        page.draws.push({ x: MARGIN_X + CONTENT_W - 6, y, size, glyphs: [regular.cmap.get(0x2022) ?? 0], bold: false, color: [0.25, 0.25, 0.25] });
+        page.draws.push({ x: MARGIN_X + CONTENT_W - 6, y, size, text: '•', glyphs: [regular.cmap.get(0x2022) ?? 0], positions: [0], advances: [size], bold: false, color: [0.25, 0.25, 0.25] });
         drawLines(lines, size, 1.8, { indent: 12 });
         break;
       }
@@ -255,9 +269,18 @@ function buildContentStream(pageLayout: LayoutPage, font: FontMeta, pageNo: numb
     ops.push(`0.82 0.84 0.86 RG 0.6 w ${MARGIN_X} ${rule.toFixed(2)} m ${(PAGE_W - MARGIN_X).toFixed(2)} ${rule.toFixed(2)} l S`);
   }
   for (const draw of pageLayout.draws) {
-    const hexStr = draw.glyphs.map(hex).join('');
     const [r, g, b] = draw.color;
-    ops.push(`BT /${draw.bold ? 'F2' : 'F1'} ${draw.size.toFixed(2)} Tf ${r.toFixed(2)} ${g.toFixed(2)} ${b.toFixed(2)} rg 1 0 0 1 ${draw.x.toFixed(2)} ${draw.y.toFixed(2)} Tm <${hexStr}> Tj ET`);
+    const array: string[] = [];
+    for (let i = 0; i < draw.glyphs.length; i++) {
+      array.push(`<${hex(draw.glyphs[i])}>`);
+      if (i + 1 < draw.glyphs.length) {
+        const cursor = draw.positions[i] + draw.advances[i];
+        const next = draw.positions[i + 1];
+        array.push(((cursor - next) / draw.size * 1000).toFixed(2));
+      }
+    }
+    const x = draw.x + (draw.positions[0] ?? 0);
+    ops.push(`/Span << /ActualText ${pdfString(draw.text)} >> BDC BT /${draw.bold ? 'F2' : 'F1'} ${draw.size.toFixed(2)} Tf ${r.toFixed(2)} ${g.toFixed(2)} ${b.toFixed(2)} rg 1 0 0 1 ${x.toFixed(2)} ${draw.y.toFixed(2)} Tm [${array.join(' ')}] TJ ET EMC`);
   }
   if (footer) {
     const text = `${footer}  ${pageNo} / ${total}`;
@@ -269,14 +292,25 @@ function buildContentStream(pageLayout: LayoutPage, font: FontMeta, pageNo: numb
 }
 
 function toUnicodeCMap(font: FontMeta): string {
-  const gidToCp = new Map<number, number>();
-  for (const [cp, gid] of font.cmap) if (!gidToCp.has(gid)) gidToCp.set(gid, cp);
-  const gids = [...gidToCp.keys()].sort((a, b) => a - b);
+  const gidToText = new Map<number, string>();
+  for (const [cp, gid] of font.cmap) {
+    const mapped = logicalForPresentationForm(cp) ?? String.fromCodePoint(cp);
+    if (!gidToText.has(gid) || mapped.length > (gidToText.get(gid)?.length ?? 0)) gidToText.set(gid, mapped);
+  }
+  const gids = [...gidToText.keys()].sort((a, b) => a - b);
   const blocks: string[] = [];
   for (let i = 0; i < gids.length; i += 100) {
     const group = gids.slice(i, i + 100);
     blocks.push(`${group.length} beginbfchar`);
-    for (const gid of group) blocks.push(`<${hex(gid)}> <${hex(gidToCp.get(gid)!)}>`);
+    for (const gid of group) {
+      const unicode = [...gidToText.get(gid)!].map(ch => {
+        const cp = ch.codePointAt(0)!;
+        if (cp <= 0xffff) return hex(cp);
+        const scalar = cp - 0x10000;
+        return hex(0xd800 + (scalar >> 10)) + hex(0xdc00 + (scalar & 0x3ff));
+      }).join('');
+      blocks.push(`<${hex(gid)}> <${unicode}>`);
+    }
     blocks.push('endbfchar');
   }
   return `/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange ${blocks.join(' ')} endcmap CMapName currentdict /CMap defineresource pop end end`;
@@ -329,12 +363,16 @@ export async function buildPdf(doc: PdfDocument): Promise<Uint8Array> {
     objects.set(idContent(i), stream(buildContentStream(pages[i], regular, i + 1, pageCount, doc.footer)));
   }
   const fontObj = (cid: number, cmap: number) => `<< /Type /Font /Subtype /Type0 /BaseFont /IBMPlexSansArabic /Encoding /Identity-H /DescendantFonts [${cid} 0 R] /ToUnicode ${cmap} 0 R >>`;
-  const cidFont = (desc: number) => `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /IBMPlexSansArabic /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${desc} 0 R /DW 1000 /CIDToGIDMap /Identity >>`;
+  const cidFont = (desc: number, font: FontMeta) => {
+    const widths = [...font.advances.entries()].sort(([a], [b]) => a - b)
+      .map(([, advance]) => Math.round(advance / font.unitsPerEm * 1000)).join(' ');
+    return `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /IBMPlexSansArabic /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${desc} 0 R /DW 1000 /W [0 [${widths}]] /CIDToGIDMap /Identity >>`;
+  };
   const descriptor = (file: number) => `<< /Type /FontDescriptor /FontName /IBMPlexSansArabic /Flags 4 /FontBBox [-500 -300 1600 1100] /ItalicAngle 0 /Ascent 950 /Descent -250 /CapHeight 700 /StemV 80 /FontFile2 ${file} 0 R >>`;
   objects.set(idF1, fontObj(idCid1, idCmap1));
   objects.set(idF2, fontObj(idCid2, idCmap2));
-  objects.set(idCid1, cidFont(idDesc1));
-  objects.set(idCid2, cidFont(idDesc2));
+  objects.set(idCid1, cidFont(idDesc1, regular));
+  objects.set(idCid2, cidFont(idDesc2, bold));
   objects.set(idFile1, stream(regularData, `/Length1 ${regularData.length}`));
   objects.set(idFile2, stream(boldData, `/Length1 ${boldData.length}`));
   objects.set(idCmap1, stream(toUnicodeCMap(regular)));

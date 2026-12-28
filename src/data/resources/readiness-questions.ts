@@ -413,17 +413,28 @@ export const MIN_ANSWSER_PER_AXIS = 3;
 
 export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   const warnings: string[] = [];
+  const validAnswers: AnswerMap = {};
+  let invalidCount = 0;
+  for (const question of QUESTIONS) {
+    const value = answers?.[question.id];
+    if (value === 'unknown' || value === 'na' ||
+      (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 4)) {
+      if (value !== undefined) validAnswers[question.id] = value;
+    } else if (value !== undefined) invalidCount++;
+  }
+  if (invalidCount) warnings.push(`تم استبعاد ${invalidCount} إجابة غير صالحة؛ استخدم قيمة من 0 إلى 4 أو «لا أعرف» أو «غير منطبق».`);
   const axes: AxisScore[] = AXES.map(axis => {
     const questions = QUESTIONS.filter(q => q.axis === axis.id);
-    const applicable = questions.filter(q => answers[q.id] !== 'na');
+    const applicable = questions.filter(q => validAnswers[q.id] !== 'na');
     const answeredApplicable = applicable.filter(q => {
-      const value = answers[q.id];
+      const value = validAnswers[q.id];
       return value !== undefined && value !== 'na' && value !== 'unknown';
     });
     const answered = answeredApplicable.length;
     const total = questions.length;
-    const points = answeredApplicable.reduce((sum, q) => sum + Number(answers[q.id] as number), 0);
-    const maxPoints = applicable.length * 4;
+    const points = answeredApplicable.reduce((sum, q) => sum + Number(validAnswers[q.id] as number), 0);
+    // Unanswered/unknown questions affect coverage, not the score denominator.
+    const maxPoints = answered * 4;
     const coverage = applicable.length ? answered / applicable.length : 0;
     let status: AxisScore['status'] = 'complete';
     let score: number | null = null;
@@ -447,10 +458,10 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
     ? Math.round((scored.reduce((sum, axis) => sum + (axis.score as number) * axis.weight, 0) / weightSum) * 10) / 10
     : null;
   const totalAnswered = QUESTIONS.filter(q => {
-    const v = answers[q.id];
+    const v = validAnswers[q.id];
     return v !== undefined && v !== 'unknown' && v !== 'na';
   }).length;
-  const totalApplicable = QUESTIONS.filter(q => answers[q.id] !== 'na').length;
+  const totalApplicable = QUESTIONS.filter(q => validAnswers[q.id] !== 'na').length;
   const coverage = Math.round((totalAnswered / QUESTIONS.length) * 100) / 100;
   const applicableCoverage = totalApplicable ? Math.round((totalAnswered / totalApplicable) * 100) / 100 : 0;
 
@@ -458,11 +469,11 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   if (incomplete) warnings.push('التغطية غير كافية لحساب نتيجة إجمالية مضللة: أجب عن 18 سؤالًا على الأقل على الأقل وفي أربعة محاور على الأقل.');
 
   const gapList = QUESTIONS.filter(q => {
-    const value = answers[q.id];
+    const value = validAnswers[q.id];
     return typeof value === 'number' && value <= 1;
   }).map(q => ({
     id: q.id, question: q.question, axis: q.axis, priority: q.priority,
-    recommendation: q.recommendation, answer: answers[q.id],
+    recommendation: q.recommendation, answer: validAnswers[q.id]!,
   }));
 
   const priorityRank: Record<string, number> = { critical: 0, high: 1, medium: 2 };
@@ -473,7 +484,7 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
     .map(axis => `${axis.title}: ${axis.score} / 100`);
 
   const criticalRisks = QUESTIONS.filter(q => q.priority === 'critical').filter(q => {
-    const value = answers[q.id];
+    const value = validAnswers[q.id];
     return typeof value === 'number' && value <= 1;
   }).map(q => ({ id: q.id, question: q.question, recommendation: q.recommendation }));
 
@@ -502,8 +513,8 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   ];
 
   return {
-    overall: incomplete ? overall : overall,
-    coverage, applicableCoverage, level: overall !== null ? levelFor(overall) : null,
+    overall: incomplete ? null : overall,
+    coverage, applicableCoverage, level: !incomplete && overall !== null ? levelFor(overall) : null,
     axes, strengths, gaps: sortedGaps, criticalRisks, recommendations, plan30, plan60, plan90,
     incomplete, warnings,
   };
