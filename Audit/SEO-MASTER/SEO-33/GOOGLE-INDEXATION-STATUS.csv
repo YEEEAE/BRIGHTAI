@@ -1,0 +1,5 @@
+﻿url,coverage_state,robots_state,last_crawl,sitemaps,canonical_mismatch,inspected_at,source,caveat
+https://brightai.live/governance-lab/,DISCOVERED_NOT_INDEXED,UNSPECIFIED,,sitemap-0.xml|sitemap-index.xml|sitemap.xml,false,2026-12-28,gsc_index_coverage,Point-in-time inspection; current production fetch not verified
+https://brightai.live/governance-lab/approval-information/,BLOCKED_ROBOTS_TXT,DISALLOWED,2026-12-25T18:52:18Z,,false,2026-12-28,gsc_index_coverage,"Current robots was previously observed to allow path; this is a historical last-crawl state, not a fresh crawl"
+https://brightai.live/governance-lab/evidence-verification/,BLOCKED_ROBOTS_TXT,DISALLOWED,2026-12-25T19:51:46Z,,false,2026-12-28,gsc_index_coverage,"Current robots was previously observed to allow path; this is a historical last-crawl state, not a fresh crawl"
+https://brightai.live/resources/ai-governance-solutions-comparison/,DISCOVERED_NOT_INDEXED,UNSPECIFIED,,sitemap-0.xml|sitemap-index.xml|sitemap.xml,false,2026-12-28,gsc_index_coverage,Point-in-time inspection; not proof of ranking

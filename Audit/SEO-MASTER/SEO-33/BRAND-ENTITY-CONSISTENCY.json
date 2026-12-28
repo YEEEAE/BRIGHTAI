@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL",
+  "evidence": [
+    "../../../../src/data/entity-identity.ts",
+    "../SEO-16/ENTITY-IDENTITY-REGISTER.csv",
+    "../SEO-18/BRAND-MENTION-INVENTORY.csv"
+  ],
+  "verified_guardrails": [
+    "No legal name, certification, or official sameAs claim unless sourced and approved.",
+    "Historical mentions include multiple WRONG_ENTITY records and must not be counted as BRIGHT AI authority."
+  ],
+  "current_gap": "External legal entity and official profile identity remains not verified; no matching-entity external mention was confirmed in the available evidence.",
+  "action": "Keep external identity/mention records classified by evidence; do not add schema sameAs or legal details based on brand-name similarity."
+}

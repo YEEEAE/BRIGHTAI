@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-28",
+  "status": "PARTIAL_EXTERNAL_DATA_UNAVAILABLE",
+  "primary_domain": "brightai.live",
+  "current_authority_metrics": {
+    "value": "UNKNOWN",
+    "reason": "No authorized connected backlink index returned a current crawl or source-level backlink rows."
+  },
+  "provider_snapshots": [
+    {
+      "provider": "Moz via OpenSEO",
+      "measurement_date": "2026-09-25",
+      "data_state": "HISTORICAL_CACHED",
+      "domain_authority": 1,
+      "page_authority": 22,
+      "referring_domains": 23,
+      "referring_pages": 29,
+      "nofollow_pages": 29,
+      "lost_pages": 50,
+      "lost_referring_domains": 9,
+      "limitations": "Historical crawl; not current and not Google metrics."
+    },
+    {
+      "provider": "Google Search Console",
+      "measurement_date": "2026-12-28 read; data through 2026-12-25",
+      "data_state": "NO_LINKS_REPORT_TOOL",
+      "metrics": "Search Analytics only; cannot infer backlinks from search rows."
+    },
+    {
+      "provider": "Blogger MCP",
+      "measurement_date": "2026-12-28",
+      "data_state": "OWNED_PROPERTY_ONLY",
+      "posts": 60,
+      "brightai_live_url_occurrences": 62,
+      "posts_with_site_link": 13,
+      "limitations": "Owned media; not independent authority; no current HTTP/link attributes validated."
+    }
+  ],
+  "independent_editorial_referring_domains": "UNKNOWN_NOT_ZERO",
+  "verified_live_external_backlinks": "UNKNOWN_NOT_ZERO",
+  "verified_acquired_backlinks_campaign": "0 confirmed in local campaign evidence; no outreach or submissions executed",
+  "provider_metrics_not_interchangeable": true
+}

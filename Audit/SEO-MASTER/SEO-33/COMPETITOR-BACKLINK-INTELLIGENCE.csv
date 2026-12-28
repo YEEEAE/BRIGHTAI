@@ -1,0 +1,6 @@
+﻿domain,competitor_type,evidence_url,web_presence_status,backlink_metrics,link_intersect_status,next_evidence_needed
+a3audit.ai,governance/audit,https://a3audit.ai/,historical SEO-18/31 discovery only,UNKNOWN,NOT_RUN,Authorized backlink index with source URLs and provider-specific freshness
+securiti.ai,AI security/governance,https://securiti.ai/gencore/llm-firewalls/,historical SEO-18/31 discovery only,UNKNOWN,NOT_RUN,Same index/provider window as BrightAI; verify source and destination page directly
+metamynd.ai,AI risk platform,https://metamynd.ai/en/platform/risk-engine,historical SEO-18 discovery only,UNKNOWN,NOT_RUN,Same index/provider window as BrightAI; validate direct relevance
+zatechnologies.sa,Saudi enterprise/AI compliance,https://zatechnologies.sa/ai-compliance,historical SEO-18 discovery only,UNKNOWN,NOT_RUN,Authorized backlink index; validate whether direct product competitor
+labarna.ai,Saudi/GCC enterprise AI,https://www.labarna.ai/blog/complying-saudi-pdpl-enterprise-ai-mena,historical SEO-18 discovery only,UNKNOWN,NOT_RUN,Authorized backlink index; validate relevance and link pages

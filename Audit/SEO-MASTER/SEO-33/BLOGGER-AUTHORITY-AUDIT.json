@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-28",
+  "blog_id": "2729694145689950763",
+  "access_mode": "read_only",
+  "live_posts": 60,
+  "observations": {
+    "posts_with_anchor_tags": 60,
+    "anchor_tag_occurrences": 519,
+    "brightai_live_url_occurrences": 62,
+    "posts_with_brightai_live_links": 13,
+    "brightaii_com_occurrences": 335,
+    "posts_with_brightaii_com": 45,
+    "demo_url_occurrences": 3,
+    "posts_with_demo_urls": 2,
+    "external_url_occurrences_not_brightai_or_blogspot": 365
+  },
+  "limitations": [
+    "Counts are parser/regex-derived from post payloads, not a complete normalized link-by-link inventory.",
+    "No source post content was modified; no backlink target was fetched or declared live-verified.",
+    "The possible historical discrepancy (SEO-17 341 vs current 335 brightaii.com occurrences) is kept explicit.",
+    "Owned Blogger is not independent authority."
+  ],
+  "safety": "No Blogger write/publish action performed."
+}

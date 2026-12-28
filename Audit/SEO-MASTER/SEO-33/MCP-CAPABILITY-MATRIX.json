@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-28",
+  "scope": "read-only capability discovery for SEO-33",
+  "external_mutations_performed": [],
+  "tools": [
+    {
+      "service": "google-seo / Search Console",
+      "capability": "gsc_search_analytics; gsc_index_coverage",
+      "status": "CONNECTED_AND_USED_READ_ONLY",
+      "evidence": "149 query-page rows; 19 URL inspections (12 UNKNOWN, 5 DISCOVERED_NOT_INDEXED, 2 BLOCKED_ROBOTS in this call)",
+      "permissions_used": "read",
+      "cost_quota": "not exposed by tool result",
+      "limitations": "GSC final data through 2026-12-25; query privacy/row limitations; position is average position, not a fixed rank."
+    },
+    {
+      "service": "Blogger",
+      "capability": "list_posts; get_post; update_post/create_post also exposed",
+      "status": "READ_CONNECTED_AND_USED; WRITE_NOT_USED",
+      "evidence": "60 live posts fetched; aggregate link review below",
+      "permissions_used": "read only in this task",
+      "cost_quota": "not exposed",
+      "limitations": "No write or publish permission granted."
+    },
+    {
+      "service": "OpenSEO",
+      "capability": "backlink overview/profile tools exist and require projectId; uncached overview up to 115 credits and profile page up to 45 credits",
+      "status": "TOOLS_DISCOVERED_BUT_NO_MATCHING_PROJECT",
+      "evidence": "Prior list_projects(domain=brightai.live) returned no project",
+      "permissions_used": "no backlink execution",
+      "cost_quota": "paid-credit cost documented in tool schema; none spent",
+      "limitations": "No project creation or credit spend without authorization."
+    },
+    {
+      "service": "Firecrawl",
+      "capability": "search and scrape",
+      "status": "CONNECTED_AVAILABLE; NOT_USED_IN_THIS_BATCH",
+      "evidence": "Prior SEO-31 used 30 general web queries / 66 competitor scrape attempts; current schema confirms search is billed per request and page retrieval per URL",
+      "permissions_used": "none in this batch",
+      "cost_quota": "credits depend on lane/operation; no live search credits spent here",
+      "limitations": "General search results are not verified Google SERPs or link graph data."
+    },
+    {
+      "service": "Ahrefs / Semrush / Similarweb",
+      "capability": "backlink and authority indexes",
+      "status": "NOT_CONNECTED",
+      "permissions_used": "none",
+      "cost_quota": "unknown"
+    },
+    {
+      "service": "Bing Webmaster",
+      "capability": "indexation/backlink data",
+      "status": "ACCESS_NOT_ESTABLISHED",
+      "permissions_used": "none"
+    },
+    {
+      "service": "SubmitForBacklinks / VibeSEO / HYPD / OpenAEO / Keyword Tool",
+      "capability": "submission or visibility tools",
+      "status": "NO_CONNECTED_TOOL_FOUND_IN_AVAILABLE_DISCOVERY",
+      "permissions_used": "none",
+      "limitations": "No account, submission history, or live result asserted."
+    },
+    {
+      "service": "gsc-indexer",
+      "capability": "indexing workflow tools exposed; local OAuth setup previously reported unavailable/404",
+      "status": "NOT_USED_FOR_SUBMISSION",
+      "permissions_used": "none",
+      "limitations": "No IndexNow or Google submission performed."
+    }
+  ],
+  "safety": "Reads only; no project creation, paid lookup, outreach, Blogger edit/publish, indexing submission, or external write."
+}

@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-28",
+  "status": "PARTIAL",
+  "rows": [
+    {
+      "provider": "Moz/OpenSEO cached",
+      "scope": "brightai.live domain",
+      "metrics": "DA 1; PA 22; RD 23; pages 29; nofollow pages 29; lost pages 50 / 9 RD",
+      "measurement": "lastCrawled 2026-09-25",
+      "classification": "HISTORICAL_ONLY"
+    },
+    {
+      "provider": "Blogger",
+      "scope": "owned blog content",
+      "metrics": "60 live posts; 62 brightai.live URL occurrences in 13 posts",
+      "measurement": "read 2026-12-28",
+      "classification": "OWNED_PROPERTY_NOT_INDEPENDENT"
+    },
+    {
+      "provider": "GSC",
+      "scope": "Search Analytics and URL inspection",
+      "metrics": "149 query-page rows; no backlink graph",
+      "measurement": "query window 2026-09-28..2026-12-25; inspection 2026-12-28",
+      "classification": "NOT_A_BACKLINK_PROVIDER"
+    },
+    {
+      "provider": "Ahrefs/Semrush/Similarweb",
+      "scope": "domain and competitors",
+      "metrics": "DATA_UNAVAILABLE",
+      "measurement": "2026-12-28",
+      "classification": "NOT_CONNECTED"
+    },
+    {
+      "provider": "Firecrawl",
+      "scope": "public search and page scrape",
+      "metrics": "no link graph / no authority scores",
+      "measurement": "historic SEO-31 sample only",
+      "classification": "DISCOVERY_NOT_BACKLINK_EVIDENCE"
+    }
+  ],
+  "reconciliation_rule": "Never combine provider-specific authority scores or convert missing values into zero."
+}

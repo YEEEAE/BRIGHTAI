@@ -1,0 +1,21 @@
+{
+  "phase": "SEO-33 to SEO-34",
+  "status": "NOT_STARTED",
+  "authorization": "SEO-34 must not start automatically",
+  "known_inputs": [
+    "SEO-32 300 unassigned keywords and 20 candidate multi-owner cases remain provisional.",
+    "SEO-32 current GSC snapshot has 23 multi-page query signals but does not prove harm.",
+    "SEO-31 competitor gap and authority metrics remain unknown without backlink index.",
+    "SEO-18 resource set and campaign drafts exist historically; current public-resource health is not freshly verified.",
+    "No current independent backlink inventory or acquired links verified."
+  ],
+  "SEO34_scope_to_prepare": [
+    "source-backed citation opportunities",
+    "resource performance and evidence/data requirements",
+    "research questions with real collection methodology",
+    "competitor linked asset types once source-level backlink evidence is available",
+    "citation destination eligibility and privacy controls",
+    "annual report or regulatory research only after data collection and validation"
+  ],
+  "handoff_gate": "Do not claim research findings or launch SEO-34 work until owner explicitly authorizes its start."
+}

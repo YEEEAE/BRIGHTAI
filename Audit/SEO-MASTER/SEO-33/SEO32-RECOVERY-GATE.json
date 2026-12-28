@@ -1,0 +1,59 @@
+{
+  "phase": "SEO-32 recovery within SEO-33",
+  "status": "PARTIAL",
+  "as_of": "2026-12-28",
+  "source_files": [
+    "../SEO-32/SEO-32-EXECUTION-HANDOFF.md",
+    "../SEO-32/MASTER-KEYWORD-UNIVERSE.csv",
+    "../SEO-32/PRIMARY-KEYWORD-OWNERSHIP.csv",
+    "../SEO-32/SECONDARY-KEYWORD-OWNERSHIP.csv",
+    "../SEO-32/CANNIBALIZATION-MASTER-REGISTER.csv",
+    "../SEO-32/MASTER-URL-INVENTORY.csv",
+    "SEO32-GSC-CURRENT-OBSERVATIONS.csv"
+  ],
+  "evidence": {
+    "keyword_universe": {
+      "rows": 665,
+      "unassigned": 300,
+      "candidate_multi_page": 20,
+      "demand_note": "254 of the 300 unassigned rows are autocomplete suggestions; 27 have first-party GSC-observed demand; 19 registry-declared. These classes do not establish one owner."
+    },
+    "gsc_sa_query_page": {
+      "property": "sc-domain:brightai.live",
+      "date_range": [
+        "2026-09-28",
+        "2026-12-25"
+      ],
+      "search_type": "web",
+      "country_filter": "SA",
+      "returned_query_page_rows": 149,
+      "returned_row_totals": {
+        "clicks": 1,
+        "impressions": 1410
+      },
+      "distinct_queries": 73,
+      "distinct_pages": 69,
+      "queries_with_multiple_distinct_paths": 23,
+      "multi_path_observation_rows": "SEO32-GSC-CURRENT-OBSERVATIONS.csv",
+      "limitations": [
+        "Search Console is a sampled/limited query report; impressions are summed per query-page row, not a site-level total.",
+        "The daily/weekly grain was not fetched in this batch.",
+        "Multiple ranking URLs alone do not prove same intent, ranking suppression, or harmful cannibalization."
+      ]
+    },
+    "url_inventory": "SEO-32 inventory records 90 URLs; use its recorded local/live parity only as the 2026-12-28 historical audit, not a new live HTTP verification.",
+    "historical_targets": "29 protected keyword rows remain protected; no route or page changes made."
+  },
+  "local_closure": {
+    "closed": [],
+    "not_closed": [
+      "Exact original SEO-32 prompt/raw row package not available as local files.",
+      "300 unassigned keywords require page/intent-level review; current GSC group summary is insufficient for full reassignment.",
+      "20 candidate multi-owner records and 43 overlap cases require content/intent and daily/weekly switching analysis.",
+      "Historical URL/parameter targets and protected destinations have not been altered.",
+      "Final SEO-32 full regression/reacceptance not rerun in this batch."
+    ]
+  },
+  "gate": "NOT_CLOSED",
+  "decision": "Preserve provisional ownership and existing URLs; no merge, deletion, redirect, or protected-page edit."
+}

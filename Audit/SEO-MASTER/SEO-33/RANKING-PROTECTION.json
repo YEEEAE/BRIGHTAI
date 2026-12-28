@@ -1,0 +1,11 @@
+{
+  "status": "PRESERVED_NO_SOURCE_CHANGE",
+  "protected_keyword_count": 29,
+  "protected_article": "protect-company-data-chatgpt",
+  "protected_routes_or_assets_not_changed": true,
+  "evidence": [
+    "../SEO-32/PROTECTED-KEYWORD-REGRESSION.csv",
+    "../SEO-32/SEO-32-EXECUTION-HANDOFF.md"
+  ],
+  "gsc_observation": "The GSC report shows 1 click / 7 impressions for “منصة حوكمة الذكاء الاصطناعي” to /solutions/ai-governance-platform/ (average position 6.71); no route or keyword ownership change is inferred."
+}

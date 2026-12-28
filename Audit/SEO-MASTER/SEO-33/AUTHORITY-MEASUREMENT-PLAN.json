@@ -1,0 +1,40 @@
+{
+  "status": "PLAN_ONLY_NOT_BASELINE",
+  "cadence_days": [
+    7,
+    14,
+    28,
+    60,
+    90,
+    180
+  ],
+  "required_repeatable_fields": [
+    "provider_name",
+    "provider_scope",
+    "provider_as_of",
+    "referring_domains",
+    "referring_pages",
+    "backlinks",
+    "link_attributes",
+    "new_lost",
+    "target_pages",
+    "Saudi_or_GCC_relevance",
+    "independent_vs_owned",
+    "verified_live_status",
+    "GSC_SA_clicks_impressions",
+    "referral_sessions_conversions_if_connected"
+  ],
+  "rules": [
+    "Use same provider/scope for comparisons.",
+    "Keep historical data and new live snapshots separate.",
+    "Do not attribute rank changes to links without causal evidence.",
+    "No target guarantees; quality and editorial fit precede volume.",
+    "No paid lookups without approval."
+  ],
+  "planning_targets": {
+    "30d": "qualify up to 50 evidence-backed prospects and prepare up to 20 approvals; 3–5 independent domains are a planning goal only",
+    "90d": "10–20 domains and 10 mentions are goals only",
+    "180d": "25–40 relevant domains are goals only"
+  },
+  "actual_verified_acquisitions": 0
+}

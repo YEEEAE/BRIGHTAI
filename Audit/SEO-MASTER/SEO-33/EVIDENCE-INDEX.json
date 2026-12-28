@@ -1,0 +1,279 @@
+{
+  "phase": "SEO-33",
+  "generated": "2026-12-28",
+  "count": 53,
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/ACCEPTANCE-SPEC.json",
+      "sha256": "922a82256d04097c629e5d87d3bca8910ba6f0b95fb86a3ac4319282e669dfd9",
+      "bytes": 34850
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/AUTHORITY-BASELINE.json",
+      "sha256": "8987225afc856d5cd4031f6a1f2ebb1ca5b11b3d50eded5df1168de11ab7d574",
+      "bytes": 1605
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/AUTHORITY-GROWTH-PLAN.md",
+      "sha256": "eecb3520594418aa8ce3d484e4eb014d80f10f67f9af16be0d211f5ca7ba0a7b",
+      "bytes": 2517
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/AUTHORITY-MEASUREMENT-PLAN.json",
+      "sha256": "4d088feb510f53e454e221e70d320117a9137ebfd7d7266782cfa6bf243acb06",
+      "bytes": 1139
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/AUTHORITY-PROVIDER-RECONCILIATION.json",
+      "sha256": "889fef9a9091f8e4ae59f82091379404e746f8cfe19c1046c5c141600c12fad2",
+      "bytes": 1463
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/BASELINE-FREEZE.json",
+      "sha256": "789662938940c73fe3d146a1f347983d9852d5bffe6daa339d0e4e4549a94fad",
+      "bytes": 548
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/BLOGGER-AUTHORITY-AUDIT.json",
+      "sha256": "19689543bfb164009908eda4319abd4420208d0bbd6b680a9ea6e7945240903c",
+      "bytes": 946
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/BLOGGER-PROPOSED-CHANGESET.json",
+      "sha256": "dc1147c493d49a64793c2d9f6bcbcfe30aa52c6a23ae912b8e7437567960471d",
+      "bytes": 1128
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/BRAND-ENTITY-CONSISTENCY.json",
+      "sha256": "2d6e111db0a12e5352c45731d3fb5b5e146c4c9c7ed5eb7e536d61ad52f86204",
+      "bytes": 742
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/CHANGED-FILES.md",
+      "sha256": "74c1f03ce4965cd99cc37209d984443d508e243cf3ff67514e230ad7917bd177",
+      "bytes": 1985
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/COMPETITOR-BACKLINK-INTELLIGENCE.csv",
+      "sha256": "be5b8516f79535a535a6699b2e47cf7debc16862c16286afcb463770c7dbfdd5",
+      "bytes": 1123
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/EXECUTION-SPEC.md",
+      "sha256": "2dde2ec9fa521ce3f29cad6f035676142e5337e8a2d94512dfafbf61675cd95c",
+      "bytes": 19225
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/EXECUTION-STATE.json",
+      "sha256": "c71dce182cf581bec507f40a6e756936a19869f54b7eae0ec5ced539909c7c56",
+      "bytes": 1466
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/EXTERNAL-BLOCKERS-REGISTER.json",
+      "sha256": "3f5806831b355e96a1f1208b3d1cdedc7aa6ff60d9137db2acda3d7c5119be6d",
+      "bytes": 1860
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/GOOGLE-INDEXATION-STATUS.csv",
+      "sha256": "f77693b9b3264164fb479c0a0f12b8349c81797c5af419c3d01eb9f092ff58b9",
+      "bytes": 1076
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/HISTORICAL-BACKLINK-RECONCILIATION.csv",
+      "sha256": "7685eb3792f6f01128c210d84fac9d2858997fa8f120f38ac8bfff1a6cfe515c",
+      "bytes": 1543
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/INDEXNOW-READINESS.json",
+      "sha256": "0bfed35fd15a6e050707fa9d371aa3d570794218e2b299240b3ee4c00fa4dddf",
+      "bytes": 457
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/LOCAL-BLOCKERS-REGISTER.json",
+      "sha256": "c325831e6482f539133823a9bcde7abc5be6264ff956084e7dfa0522ff2c30cc",
+      "bytes": 1539
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/MCP-CAPABILITY-MATRIX.json",
+      "sha256": "9eecd2efa1b192623e8093411d02ed863a1229ad771944c2e0bb39c92cbab0d0",
+      "bytes": 3324
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/MUTATION-AUDIT.json",
+      "sha256": "01bbe81c78ae96212b83265b515ed5bf7cb4e72a11389822c64834607d0e5113",
+      "bytes": 823
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/OWNED-BACKLINK-REGISTER.csv",
+      "sha256": "d8aedf490a37aaf970bf60deb42c904c199001dddbd675f4d8988391dd77a8ef",
+      "bytes": 1074
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/OWNER-ACTION-REQUEST.md",
+      "sha256": "caaa6f4764e3d55641da281e0303adb052f1c91000616acac281883444862e35",
+      "bytes": 1245
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/RANKING-PROTECTION.json",
+      "sha256": "efb46e5a1e7389b6fb22bd7b3768567466c0d4948506cd25fe29598757a86c73",
+      "bytes": 542
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/build.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/build.log",
+      "sha256": "28039bad3c2f9fcbb88155841d3b392b9c5134467bb699375d7117fe586dff3b",
+      "bytes": 7748
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/seo_performance.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/seo_performance.log",
+      "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+      "bytes": 134
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/seo_verify.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/seo_verify.log",
+      "sha256": "d9d8c99511ec1da40f8a539b4ae46a46e139d9a2a5575e412eb0cd4e0d2c9614",
+      "bytes": 8059
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_accessibility.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_accessibility.log",
+      "sha256": "af9e0c304821cde8eba676f437d2297d87eccd9fab256a3df77468a833717e21",
+      "bytes": 137787
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_indexnow.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_indexnow.log",
+      "sha256": "7ad0e862d0a36b9a35b2d0a1154f8cc1ba970cd7535acf12d119ac058ee9497b",
+      "bytes": 4052
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_links.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_links.log",
+      "sha256": "44a295ba531b66cd4cc393b8291bacfae0953471407fe00e0c702368922baa3b",
+      "bytes": 4360
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_resources.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_resources.log",
+      "sha256": "5d033774a98071483e7b353ebcc73ac6a3a95761c08bd2035a7d8401c620b0bd",
+      "bytes": 2805
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_security.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_security.log",
+      "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88",
+      "bytes": 358
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_seo.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/test_seo.log",
+      "sha256": "c81057bfbba6ddb3a74a403048a418695f15ba8091e7f29a7b2529b3e847c826",
+      "bytes": 24515
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/typecheck.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-LOGS/typecheck.log",
+      "sha256": "cba7a4513411d708b4cdda06c24939d7d057a8cf4c3ef2f018acab56d3f52bdf",
+      "bytes": 9422
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/REGRESSION-TEST-RESULTS.json",
+      "sha256": "85bce77fee078fcc14c751830008e2480cf5d919cef7ba868f8346338fc41a04",
+      "bytes": 3207
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO-33-ACCEPTANCE.json",
+      "sha256": "a8d091f522b615021d2cf514d5e6899f6fdab3a388030219cbf05cd6696642d9",
+      "bytes": 39463
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO-33-EXECUTIVE-SUMMARY.md",
+      "sha256": "d66182d7f0b941e3373f3039858ff81b007848cd890a2610f4155df2ec004bdc",
+      "bytes": 2693
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO-33-INTERACTIVE-REPORT.html",
+      "sha256": "7c238dc0107b4bb88e877e5f57d5ffd9ad80810ca6e12ebd686171da27b42c57",
+      "bytes": 75780
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO-33-MASTER-REPORT.md",
+      "sha256": "86b0801a573825c22c45f94a0daa7a089ca2299bedd58990657755270bee72e5",
+      "bytes": 3496
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO-34-EXECUTION-HANDOFF.json",
+      "sha256": "31a15cd41100abc317d6b8243587b312687d6a0e37f425aa13c17cda928b3b82",
+      "bytes": 1166
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO31-CARRYOVER-REGISTER.json",
+      "sha256": "21cc2e766823cbffba0cff1663d4aa1d4b30b5d90540c830718bbe208476110a",
+      "bytes": 1794
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO32-GSC-CURRENT-OBSERVATIONS.csv",
+      "sha256": "b3b9b9fb629818b19cc9a15cfe439200eade83b6cb3227930b541bee37f44c72",
+      "bytes": 3836
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SEO32-RECOVERY-GATE.json",
+      "sha256": "0c93ca4a9a5c3d75fa95628c3806015fbdc3f347af7274c4e3c548c4acfc5f99",
+      "bytes": 2614
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-33/SPEC-INTEGRITY.json",
+      "sha256": "c1c83bfacaa3a4be67dd9650b8bc28977ac455b871598b86feaa914a79877058",
+      "bytes": 1041
+    }
+  ],
+  "integrity_scope": "SHA-256 of saved SEO-33 files except this self-referential index; proves saved-byte integrity only, not literal preservation of an unavailable original prompt or truth of external provider claims.",
+  "immutable_spec_hashes": {
+    "EXECUTION-SPEC.md": "2dde2ec9fa521ce3f29cad6f035676142e5337e8a2d94512dfafbf61675cd95c",
+    "ACCEPTANCE-SPEC.json": "922a82256d04097c629e5d87d3bca8910ba6f0b95fb86a3ac4319282e669dfd9",
+    "BASELINE-FREEZE.json": "789662938940c73fe3d146a1f347983d9852d5bffe6daa339d0e4e4549a94fad"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-12-28",
+  "status": "PARTIAL",
+  "blockers": [
+    {
+      "id": "LB-S33-01",
+      "area": "SEO-32 keyword ownership",
+      "severity": "HIGH",
+      "state": "OPEN",
+      "evidence": "300 unassigned, 20 multi-owner; 149 SA query-page rows current window; no full daily/weekly joins or page-level manual intent adjudication",
+      "impact": "No final owner assignment or harmful cannibalization conclusion."
+    },
+    {
+      "id": "LB-S33-02",
+      "area": "Resource destination verification",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "Local source route files exist for 8 named assets; current GSC URL inspection is mixed (11 UNKNOWN, 6 discovered-not-indexed, 2 robots-blocked across 19 tested URLs incl. non-assets).",
+      "impact": "No current public HTTP/canonical/functional validation because direct site fetches timed out."
+    },
+    {
+      "id": "LB-S33-03",
+      "area": "Blogger legacy link changeset",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "335 typo-domain and 3 /demo/ URL occurrence signals; row-level mapping not persisted.",
+      "impact": "Cannot safely edit posts or assert exact replacement targets."
+    },
+    {
+      "id": "LB-S33-04",
+      "area": "SEO-31 carryover",
+      "severity": "MEDIUM",
+      "state": "OPEN",
+      "evidence": "39/42 Quick Wins need fresh substantive revalidation; competitor authority and scorecard unknown.",
+      "impact": "No page/competitor prioritization at link-source level."
+    }
+  ]
+}

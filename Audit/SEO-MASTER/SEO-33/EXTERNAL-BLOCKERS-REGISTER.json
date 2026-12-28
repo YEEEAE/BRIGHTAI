@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-28",
+  "status": "BLOCKED_EXTERNAL",
+  "blockers": [
+    {
+      "id": "EB-S33-01",
+      "area": "Current backlink inventory and authority metrics",
+      "state": "BLOCKED",
+      "evidence": "No connected Ahrefs/Semrush/Similarweb; OpenSEO project list for brightai.live empty in prior read; current OpenSEO calls are credit-gated.",
+      "required": "Owner-authorized provider/project and credits, or source-level export."
+    },
+    {
+      "id": "EB-S33-02",
+      "area": "Competitor link intersection",
+      "state": "BLOCKED",
+      "evidence": "30 historical competitor domains; 0 verified competitor backlinks.",
+      "required": "Same backlink provider and comparable date window for BrightAI + competitors."
+    },
+    {
+      "id": "EB-S33-03",
+      "area": "Public mentions/outreach channels",
+      "state": "PARTIAL",
+      "evidence": "Existing SEO-18 inventory has wrong-entity/owned/unverified records; no current mention crawl in this batch.",
+      "required": "Current public web discovery; outreach approval remains separate."
+    },
+    {
+      "id": "EB-S33-04",
+      "area": "Bing indexation and link data",
+      "state": "BLOCKED",
+      "evidence": "Bing Webmaster access not established.",
+      "required": "Owner-authorized connection."
+    },
+    {
+      "id": "EB-S33-05",
+      "area": "IndexNow/Google indexing request",
+      "state": "NOT_PERFORMED",
+      "evidence": "No indexing submission authorized; Google Indexing API not applicable to ordinary pages.",
+      "required": "Separate explicit owner authorization for any submission."
+    },
+    {
+      "id": "EB-S33-06",
+      "area": "Acquired links",
+      "state": "NO_ACTION",
+      "evidence": "No outreach or submission was performed.",
+      "required": "Owner approval per specific opportunity before contact/submit."
+    }
+  ]
+}

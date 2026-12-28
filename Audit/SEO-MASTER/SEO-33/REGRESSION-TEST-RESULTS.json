@@ -1,0 +1,97 @@
+{
+  "phase": "SEO-33",
+  "executed_at": "2026-12-28",
+  "working_tree_baseline_head": "248b069f01ab28b4c3360db003a4aac0f1cd257a",
+  "source_changes_in_seo33": false,
+  "summary": {
+    "total_checks": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "build",
+      "command": "npm run build",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Astro build complete; version.json 248b069f01ab",
+      "raw_log": "REGRESSION-LOGS/build.log"
+    },
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "0 errors, 0 warnings, 28 hints",
+      "raw_log": "REGRESSION-LOGS/typecheck.log"
+    },
+    {
+      "id": "test_seo",
+      "command": "npm run test:seo",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "74 tests, 74 PASS, 0 FAIL, 0 skipped",
+      "raw_log": "REGRESSION-LOGS/test_seo.log"
+    },
+    {
+      "id": "test_links",
+      "command": "npm run test:links",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "20 tests, 20 PASS, 0 FAIL, 0 skipped",
+      "raw_log": "REGRESSION-LOGS/test_links.log"
+    },
+    {
+      "id": "test_resources",
+      "command": "npm run test:resources",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "11 tests, 11 PASS, 0 FAIL, 0 skipped",
+      "raw_log": "REGRESSION-LOGS/test_resources.log"
+    },
+    {
+      "id": "test_indexnow",
+      "command": "node --test tests/seo-indexnow-readiness.test.mjs tests/indexnow-discovery.test.mjs",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "21 tests, 21 PASS, 0 FAIL, 0 skipped (readiness/unit only; no submission)",
+      "raw_log": "REGRESSION-LOGS/test_indexnow.log"
+    },
+    {
+      "id": "test_security",
+      "command": "npm run test:security:smoke",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "PASS: 94 built documents, auth, app, Secure Chat, API GET/POST/OPTIONS, GA4 fixture, Astro assets, CSP reporting",
+      "raw_log": "REGRESSION-LOGS/test_security.log"
+    },
+    {
+      "id": "test_accessibility",
+      "command": "npm run test:accessibility:smoke",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "0 failures in smoke scope",
+      "raw_log": "REGRESSION-LOGS/test_accessibility.log"
+    },
+    {
+      "id": "seo_performance",
+      "command": "npm run seo:performance:verify",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Performance budget: 90 pages, 0 failures",
+      "raw_log": "REGRESSION-LOGS/seo_performance.log"
+    },
+    {
+      "id": "seo_verify",
+      "command": "npm run seo:verify",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "90 routes, 90 served200, sitemap 90, 1302 links, 524 redirects, 7 gone, 90 rendered, 5 products, 0 blocking, 0 issue types",
+      "raw_log": "REGRESSION-LOGS/seo_verify.log"
+    }
+  ],
+  "limitations": [
+    "These checks validate the current local build and repository tests only; they do not verify production deployment, live Google/Bing indexation, backlink acquisition, or field Core Web Vitals.",
+    "No browser E2E suite was run in this batch; Chromium executable availability was not rechecked."
+  ]
+}

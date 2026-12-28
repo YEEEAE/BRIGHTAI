@@ -1,0 +1,47 @@
+{
+  "phase": "SEO-31 carryover review",
+  "status": "PARTIAL",
+  "as_of": "2026-12-28",
+  "evidence": {
+    "competitive_gap_matrix": {
+      "rows": 30,
+      "source_type": "Firecrawl general web search",
+      "google_serp_confirmed": false
+    },
+    "competitive_advantage_scorecard": {
+      "rows": 90,
+      "diagnostic_scores": "UNKNOWN; no evidence-supported current competitor authority measurements"
+    },
+    "competitor_backlink_gaps": {
+      "rows": 30,
+      "verified_backlink_rows": 0,
+      "status": "UNKNOWN / BLOCKED_EXTERNAL"
+    },
+    "authority_gap_register": {
+      "rows": 4,
+      "brightai_external_authority": "UNKNOWN",
+      "competitor_authority": "UNKNOWN"
+    },
+    "quick_win_revalidation": {
+      "rows": 42,
+      "historically_implemented_locally": 39,
+      "no_change_justified": 2,
+      "insufficient_evidence": 1,
+      "intent_fit": "NOT_REVIEWED for all 42",
+      "competitive_gap_link": "NOT_REVALIDATED for all 42",
+      "prior_validation": "lexical/metadata-level only; no fresh rank position or traffic claim"
+    },
+    "competitor_scrape_history": {
+      "attempts": 66,
+      "http_200": 56,
+      "as_of": "2026-12-28 historical"
+    }
+  },
+  "open_work": [
+    "Revalidate all 42 Quick Win rows (39 historically IMPLEMENTED_LOCALLY, 2 NO_CHANGE_JUSTIFIED, 1 INSUFFICIENT_EVIDENCE) against current page, intent, and GSC rows; none are intent-validated yet.",
+    "Recheck competitor page topical relevance and proven product category before calling it a direct competitor.",
+    "Build backlink gap and authority scoring only when a connected authorized index returns source URLs and provider-scoped metrics.",
+    "Do not interpret Firecrawl rank/order or frequency as Google rankings or authority."
+  ],
+  "gate": "NOT_CLOSED"
+}

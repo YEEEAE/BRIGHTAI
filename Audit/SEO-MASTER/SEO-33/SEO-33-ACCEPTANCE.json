@@ -1,0 +1,919 @@
+{
+  "phase": "SEO-33",
+  "updated_at": "2026-12-28",
+  "status": "IN_PROGRESS",
+  "source": "ACCEPTANCE-SPEC.json; evidence-based runtime assessment",
+  "summary": {
+    "total": 80,
+    "counts": {
+      "PASS": 12,
+      "PARTIAL": 36,
+      "FAIL": 0,
+      "BLOCKED": 10,
+      "NOT_RUN": 22,
+      "NOT_APPLICABLE": 0
+    }
+  },
+  "criteria": [
+    {
+      "id": "S33-01",
+      "expected": "حفظ المواصفة التنفيذية المعتمدة مع المحافظة على جميع المتطلبات المتاحة (semantic equivalence وفق override).",
+      "actual": "Saved semantic-equivalent specification; literal original wording not claimed.",
+      "evidence": [
+        "EXECUTION-SPEC.md",
+        "SPEC-INTEGRITY.json"
+      ],
+      "status": "PASS",
+      "limitations": "Owner override permits semantic equivalence.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-02",
+      "expected": "حفظ معايير القبول الثمانين كاملة.",
+      "actual": "80 acceptance criteria are present in the saved specification.",
+      "evidence": [
+        "ACCEPTANCE-SPEC.json"
+      ],
+      "status": "PASS",
+      "limitations": "All 80 identifiers were validated in the saved file.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-03",
+      "expected": "التحقق من سلامة المواصفة الدلالية والهاش الفعلي.",
+      "actual": "Saved spec, acceptance and baseline SHA-256 values verified on saved bytes.",
+      "evidence": [
+        "SPEC-INTEGRITY.json"
+      ],
+      "status": "PASS",
+      "limitations": "Integrity does not prove literal-source preservation.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-04",
+      "expected": "إنشاء سجل تنفيذ دائم وتحديثه بعد كل دفعة.",
+      "actual": "سجل تنفيذ محيّن بالدفعتين النهائيتين؛ التحديث يدوي لا آلي بعد كل دفعة مستقبلية",
+      "evidence": [
+        "EXECUTION-STATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "لا自动化 hook مُفعّل ضمن النطاق.",
+      "next_action": "Maintain manual state updates within authorization."
+    },
+    {
+      "id": "S33-05",
+      "expected": "تثبيت Git baseline والتحقق من HEAD وworking tree.",
+      "actual": "Baseline HEAD is recorded; current tree has untracked SEO-33 artifacts, so not clean.",
+      "evidence": [
+        "BASELINE-FREEZE.json",
+        "git status"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Baseline freeze predates current batch and is not a clean working tree.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-06",
+      "expected": "مراجعة جميع نواقص SEO-32.",
+      "actual": "SEO-32 handoff and unresolved items were reviewed; several are still open.",
+      "evidence": [
+        "SEO32-RECOVERY-GATE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Original prompt and raw historical GSC rows unavailable.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-07",
+      "expected": "إغلاق نواقص SEO-32 المحلية الممكنة.",
+      "actual": "Current GSC query/page snapshot was read and recorded; full local recovery/reacceptance not completed.",
+      "evidence": [
+        "SEO32-GSC-CURRENT-OBSERVATIONS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No source or URL changes performed.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-08",
+      "expected": "مراجعة الكلمات الـ300 بلا مالك.",
+      "actual": "300 unassigned rows classified by evidence/demand provenance; not individually assigned.",
+      "evidence": [
+        "SEO32-RECOVERY-GATE.json",
+        "../SEO-32/MASTER-KEYWORD-UNIVERSE.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Page intent review required.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-09",
+      "expected": "مراجعة حالات الملكية متعددة الصفحات الـ20.",
+      "actual": "23 current multi-path query signals recorded; not treated as harmful cannibalization.",
+      "evidence": [
+        "SEO32-GSC-CURRENT-OBSERVATIONS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No content overlap or daily switching analysis.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-10",
+      "expected": "تحديد الوجهات المستقرة المؤهلة.",
+      "actual": "Prior 90-URL parity and current GSC observations inform candidates; public HTTP/canonical fetch timed out.",
+      "evidence": [
+        "../SEO-32/MASTER-URL-INVENTORY.csv",
+        "GOOGLE-INDEXATION-STATUS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No fresh public page fetch.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-11",
+      "expected": "مراجعة نواقص SEO-31 المحمولة.",
+      "actual": "SEO-31 carryovers captured; scorecard remains unknown and quick wins not fully revalidated.",
+      "evidence": [
+        "SEO31-CARRYOVER-REGISTER.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No current competitor link index.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-12",
+      "expected": "اكتشاف أدوات MCP المتاحة فعليًا.",
+      "actual": "Relevant GSC, Blogger, OpenSEO, Firecrawl and gsc-indexer capabilities discovered.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Not every named provider has a connected account.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-13",
+      "expected": "توثيق صلاحيات الأدوات وتكلفتها/حصصها.",
+      "actual": "Tool schema cost/permission constraints recorded.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Some quota/cost values are not exposed or not checked.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-14",
+      "expected": "استخراج Authority baseline الحالي من مصادر متاحة.",
+      "actual": "Current provider authority snapshot unavailable.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Only historical Moz 2026-09-25 data; no connected index.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-15",
+      "expected": "فصل مقاييس السلطة حسب المزود.",
+      "actual": "Provider metrics are separated and labeled historical/owned/unavailable.",
+      "evidence": [
+        "AUTHORITY-PROVIDER-RECONCILIATION.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Current values unavailable.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-16",
+      "expected": "مصالحة بيانات backlinks التاريخية SEO-17/18/19 وما بعدها.",
+      "actual": "SEO-17/18/31 facts reconciled; Blogger legacy link counts differ and remain flagged.",
+      "evidence": [
+        "HISTORICAL-BACKLINK-RECONCILIATION.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No line-level historical records.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-17",
+      "expected": "إنشاء مخزون الروابط الحالية مع الحقول المطلوبة.",
+      "actual": "No complete row-level live backlink inventory can be produced from available tools.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "No source-level backlink provider.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-18",
+      "expected": "التحقق المباشر من الروابط المتاحة وعدم الاكتفاء بالمزود.",
+      "actual": "No external backlinks returned for direct verification.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "No connected source inventory.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-19",
+      "expected": "تحليل referring domains دون تضخيم التكرار.",
+      "actual": "Current referring domains cannot be deduplicated without provider rows.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Missing source-level evidence.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-20",
+      "expected": "تحليل referring pages.",
+      "actual": "Current referring pages unavailable.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Missing source-level evidence.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-21",
+      "expected": "تحليل link attributes: follow/nofollow/sponsored/UGC.",
+      "actual": "External link rel attributes unavailable.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Owned blog aggregate lacks row-level link attributes.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-22",
+      "expected": "فصل السلطة المستقلة عن الروابط المملوكة.",
+      "actual": "Owned Blogger link aggregate explicitly separated from independent authority.",
+      "evidence": [
+        "OWNED-BACKLINK-REGISTER.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No independent link rows.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-23",
+      "expected": "اكتشاف إشارات العلامة الخارجية.",
+      "actual": "Historical mention inventory reviewed; no new current mention crawl performed.",
+      "evidence": [
+        "../SEO-18/BRAND-MENTION-INVENTORY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Known records include wrong-entity and unverified sources.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-24",
+      "expected": "التحقق من هوية الإشارة وعدم الخلط مع علامة مشابهة.",
+      "actual": "Historical same-name false positives classified as WRONG_ENTITY.",
+      "evidence": [
+        "../SEO-18/BRAND-MENTION-INVENTORY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Current mentions not exhaustively crawled.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-25",
+      "expected": "اكتشاف unlinked mentions المؤهلة.",
+      "actual": "No current unlinked-mention discovery in this batch.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Firecrawl paid search not run.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-26",
+      "expected": "اكتشاف backlinks المفقودة.",
+      "actual": "Lost backlinks cannot be confirmed from current provider.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Moz lost count is historical only.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-27",
+      "expected": "اكتشاف الروابط المكسورة والوجهات التاريخية.",
+      "actual": "Blogger /demo/ and legacy-domain link issue signals recorded.",
+      "evidence": [
+        "BLOGGER-AUTHORITY-AUDIT.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Exact source URLs and external targets need row-level review.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-28",
+      "expected": "إعداد إصلاحات الوجهات المثبتة دون تحويل عشوائي.",
+      "actual": "No destination replacement is proven; no repair proposed as an implemented change.",
+      "evidence": [
+        "BLOGGER-PROPOSED-CHANGESET.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Approval and exact URL evidence needed.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-29",
+      "expected": "تحديد المنافسين المناسبين بحسب النوع.",
+      "actual": "Competitor classes and historical competitor URLs reviewed.",
+      "evidence": [
+        "SEO31-CARRYOVER-REGISTER.json",
+        "COMPETITOR-BACKLINK-INTELLIGENCE.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Some direct competitor categories need validation.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-30",
+      "expected": "تحليل روابط المنافسين المتاحة بالأدلة.",
+      "actual": "Competitor backlink metrics unavailable.",
+      "evidence": [
+        "COMPETITOR-BACKLINK-INTELLIGENCE.csv"
+      ],
+      "status": "BLOCKED",
+      "limitations": "No authorized backlink index.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-31",
+      "expected": "تحليل link intersect مع صفحات وآلية اكتساب وأصل ملائم.",
+      "actual": "Link intersection cannot be run without competitor and own source-level link datasets.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "No evidence rows.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-32",
+      "expected": "إنشاء سجل فرص سعودية مؤهل دون اختلاق العدد.",
+      "actual": "Historical opportunity lists exist; no fresh prospect discovery or scoring.",
+      "evidence": [
+        "../SEO-18/COMPETITOR-DISCOVERY.csv",
+        "../SEO-18/COMMUNITY-OPPORTUNITIES.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No current page-level qualification.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-33",
+      "expected": "التحقق من الفرص على مستوى الصفحة.",
+      "actual": "Current page-by-page prospect verification not completed.",
+      "evidence": [
+        "SEO31-CARRYOVER-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Need fresh page fetches.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-34",
+      "expected": "تقييم الفرص بمنهج 100 نقطة المعلن.",
+      "actual": "No new opportunity scores assigned.",
+      "evidence": [
+        "SEO31-CARRYOVER-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No new qualified prospects.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-35",
+      "expected": "رفض فرص spam والمخاطر المعروفة.",
+      "actual": "Historical wrong-entity and spam-risk classifications preserved; no new opportunity screen.",
+      "evidence": [
+        "../SEO-18/BRAND-MENTION-INVENTORY.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No current candidate set.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-36",
+      "expected": "التحقق من أهلية الوجهات العامة والثابتة.",
+      "actual": "Prior parity inventory plus GSC inspection reviewed; public HTTP/canonical status not freshly confirmed.",
+      "evidence": [
+        "../SEO-32/MASTER-URL-INVENTORY.csv",
+        "GOOGLE-INDEXATION-STATUS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Direct public fetch timed out.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-37",
+      "expected": "ربط الوجهات بملكية الكلمات/النية.",
+      "actual": "Current observed GSC query-page paths recorded for 23 multi-path queries; no final ownership assigned.",
+      "evidence": [
+        "SEO32-GSC-CURRENT-OBSERVATIONS.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Page-intent adjudication pending.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-38",
+      "expected": "إعداد deep-link strategy طبيعية.",
+      "actual": "No complete deep-link strategy approved.",
+      "evidence": [
+        "SEO32-RECOVERY-GATE.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Ownership and destination eligibility gate remains open.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-39",
+      "expected": "إعداد anchor recommendations طبيعية.",
+      "actual": "No anchor recommendations prepared.",
+      "evidence": [
+        "SEO32-RECOVERY-GATE.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Destination and campaign evidence incomplete.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-40",
+      "expected": "حملة AI Firewall بميزات مثبتة.",
+      "actual": "No campaign-specific product proof package drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Existing product implementation evidence not assembled into campaign packet.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-41",
+      "expected": "حملة AI Risk Engine بميزات مثبتة.",
+      "actual": "No campaign-specific product proof package drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Same limitation as above.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-42",
+      "expected": "حملة Human Gate بميزات مثبتة.",
+      "actual": "No campaign-specific product proof package drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Same limitation as above.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-43",
+      "expected": "حملة Ledger بميزات مثبتة.",
+      "actual": "No campaign-specific product proof package drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Same limitation as above.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-44",
+      "expected": "حملة Secure Chat بميزات مثبتة.",
+      "actual": "No campaign-specific product proof package drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Same limitation as above.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-45",
+      "expected": "حفظ دور AIGAS Kernel المشترك.",
+      "actual": "Shared Kernel claim guardrails acknowledged from current identity/claim source; no campaign package.",
+      "evidence": [
+        "../../../../src/data/entity-identity.ts"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No copy claims or campaign-specific evidence compiled.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-46",
+      "expected": "إعداد حملات القطاعات الخمسة دون ادعاءات امتثال.",
+      "actual": "Sector campaign packs not drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No verified publisher or research asset set.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-47",
+      "expected": "تدقيق الأصول المعرفية الثمانية.",
+      "actual": "Eight resource source routes exist locally; functional tests were not run in this batch.",
+      "evidence": [
+        "../../../../src/pages/resources/"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Public-state verification unavailable.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-48",
+      "expected": "إصلاح عيوب الأصول المثبتة محليًا.",
+      "actual": "No proven defect repaired; no source change made.",
+      "evidence": [
+        "LOCAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Evidence did not establish a safe local source correction.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-49",
+      "expected": "اكتشاف resource-page opportunities الحقيقية.",
+      "actual": "No new resource-page opportunity discovery.",
+      "evidence": [
+        "../SEO-18/"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No current web search in this batch.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-50",
+      "expected": "إعداد 12 زاوية PR مدعومة بمحتوى حقيقي.",
+      "actual": "12 PR angles not drafted.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Need real underlying evidence and current qualified publisher set.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-51",
+      "expected": "التحقق من ادعاءات الزوايا الإعلامية.",
+      "actual": "No PR claims prepared.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No angles drafted.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-52",
+      "expected": "إعداد رسائل تواصل مخصصة حتى 40 فرصة مؤهلة.",
+      "actual": "No new personalized outreach drafts.",
+      "evidence": [
+        "../SEO-18/SEO-18-EXECUTIVE-SUMMARY.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Historical drafts not freshly reassessed; no contact.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-53",
+      "expected": "التحقق من قنوات التواصل العامة المنشورة.",
+      "actual": "No current public contact-channel verification.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No fresh prospect pages fetched.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-54",
+      "expected": "اكتشاف SubmitForBacklinks وقدراته الفعلية.",
+      "actual": "No SubmitForBacklinks connector found in available discovery.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External account/history unavailable.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-55",
+      "expected": "مراجعة حالة التقديم السابق وعدم تكرار طلب معلق.",
+      "actual": "Prior submission status not established.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "BLOCKED",
+      "limitations": "Do not resubmit without provider/account state.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-56",
+      "expected": "تدقيق Blogger قراءةً فقط.",
+      "actual": "60 live Blogger posts inspected; 519 anchors and legacy/demo URL signals summarized.",
+      "evidence": [
+        "BLOGGER-AUTHORITY-AUDIT.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No line-level link target/rel/canonical inventory.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-57",
+      "expected": "إعداد Blogger changeset دون نشر/تعديل غير مصرح.",
+      "actual": "Preparation-only changeset lists safe review needs; no edits made.",
+      "evidence": [
+        "BLOGGER-PROPOSED-CHANGESET.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Exact replacements and approval pending.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-58",
+      "expected": "تدقيق اتساق هوية الكيان التجاري.",
+      "actual": "Entity source and historical wrong-entity mentions reviewed.",
+      "evidence": [
+        "BRAND-ENTITY-CONSISTENCY.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "External legal identity/profiles not verified.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-59",
+      "expected": "مراجعة AI citations مع فصل أنواع الظهور.",
+      "actual": "No independent AI citation query executed.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No current query-based citation observation.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-60",
+      "expected": "اكتشاف فجوات مصادر الاستشهاد دون ادعاء ضمان.",
+      "actual": "Historical mention and source-gaps context preserved.",
+      "evidence": [
+        "../SEO-18/AI-SOURCE-GAP-ANALYSIS.md"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Current citation sampling not executed.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-61",
+      "expected": "تأهيل فرص المجتمعات المهنية واحترام قواعدها.",
+      "actual": "Eight historical community ideas remain draft/needs-investigation.",
+      "evidence": [
+        "../SEO-18/COMMUNITY-OPPORTUNITIES.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Community rules not freshly fetched; no posting.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-62",
+      "expected": "تأهيل الأدلة التجارية المناسبة فقط.",
+      "actual": "No fresh business-directory qualification.",
+      "evidence": [
+        "EXECUTION-SPEC.md"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No current listing verification.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-63",
+      "expected": "بناء نموذج توزيع السلطة الداخلية دون ادعاء PageRank.",
+      "actual": "SEO-32 internal authority matrix remains available; no PageRank claim made.",
+      "evidence": [
+        "../SEO-32/INTERNAL-AUTHORITY-MATRIX.csv"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No new distribution model calculated.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-64",
+      "expected": "إنشاء campaign pipeline بحالات ودليل انتقال.",
+      "actual": "No live campaign transitions recorded.",
+      "evidence": [
+        "BLOGGER-PROPOSED-CHANGESET.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "No outreach, submission or publication occurred.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-65",
+      "expected": "إعداد دفعة موافقة أولى حتى 20 فرصة.",
+      "actual": "No qualified approval batch assembled.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "NOT_RUN",
+      "limitations": "Current contacts and destinations not validated.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-66",
+      "expected": "منع التواصل غير المصرح به.",
+      "actual": "No outreach, submission, Blogger write, or indexing request executed.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json",
+        "INDEXNOW-READINESS.json"
+      ],
+      "status": "PASS",
+      "limitations": "Read-only operations only.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-67",
+      "expected": "فصل التقديم والقبول والنشر والتحقق.",
+      "actual": "No campaign transitions occurred; no complete pipeline rows exist.",
+      "evidence": [
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Pipeline remains unbuilt.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-68",
+      "expected": "التحقق من الروابط المكتسبة فعليًا إن وجدت.",
+      "actual": "No acquisitions claimed; actual verified new acquisition is 0.",
+      "evidence": [
+        "AUTHORITY-BASELINE.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Cannot verify a link that was not acquired.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-69",
+      "expected": "إعداد أهداف نمو تشغيلية غير مضمونة.",
+      "actual": "Planning-only targets documented separately from actual results.",
+      "evidence": [
+        "AUTHORITY-MEASUREMENT-PLAN.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "No forecast or guarantee.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-70",
+      "expected": "تنفيذ الإصلاحات المحلية المثبتة فقط.",
+      "actual": "No unverified local source changes were made.",
+      "evidence": [
+        "LOCAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "PASS",
+      "limitations": "Local fixes remain pending proof.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-71",
+      "expected": "متابعة Google وBing عبر الاتصالات المتاحة.",
+      "actual": "GSC index inspection performed; Bing access not established.",
+      "evidence": [
+        "GOOGLE-INDEXATION-STATUS.csv",
+        "EXTERNAL-BLOCKERS-REGISTER.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "19 sampled URLs, not all historical exclusions.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-72",
+      "expected": "سلامة استخدام IndexNow والتحقق دون submit غير مصرح.",
+      "actual": "No IndexNow submission performed.",
+      "evidence": [
+        "INDEXNOW-READINESS.json"
+      ],
+      "status": "PASS",
+      "limitations": "No submission authorized.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-73",
+      "expected": "حماية 29 كلمة والمقال المحمي ومكتسبات المراحل.",
+      "actual": "Protected keywords and article remain unchanged; no source changes.",
+      "evidence": [
+        "RANKING-PROTECTION.json"
+      ],
+      "status": "PASS",
+      "limitations": "No source files modified.",
+      "next_action": "No additional action for this criterion in the current evidence batch."
+    },
+    {
+      "id": "S33-74",
+      "expected": "نجاح build وtypecheck بعد آخر تعديل مصدري.",
+      "actual": "build وtypecheck نجحا بexit=0 على الشجرة النهائية بلا source changes",
+      "evidence": [
+        "REGRESSION-LOGS/build.log",
+        "REGRESSION-LOGS/typecheck.log",
+        "REGRESSION-TEST-RESULTS.json"
+      ],
+      "status": "PASS",
+      "limitations": "لا يثبت نشرًا أو production parity.",
+      "next_action": "No additional action for this criterion."
+    },
+    {
+      "id": "S33-75",
+      "expected": "نجاح SEO والروابط والموارد وIndexNow checks.",
+      "actual": "test:seo 74/74، test:links 20/20، test:resources 11/11، IndexNow readiness 21/21 بلاإرسال",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json",
+        "REGRESSION-LOGS/test_seo.log",
+        "REGRESSION-LOGS/test_links.log",
+        "REGRESSION-LOGS/test_resources.log",
+        "REGRESSION-LOGS/test_indexnow.log"
+      ],
+      "status": "PASS",
+      "limitations": "اختبارات محلية فقط؛ لم يُرسل IndexNow.",
+      "next_action": "No additional action for this criterion."
+    },
+    {
+      "id": "S33-76",
+      "expected": "سلامة الأمان والأداء والإتاحة ضمن حدود الفحوص.",
+      "actual": "security smoke 94 صفحة PASS، accessibility smoke 0 failures، performance 90 صفحة/0 failures",
+      "evidence": [
+        "REGRESSION-TEST-RESULTS.json",
+        "REGRESSION-LOGS/test_security.log",
+        "REGRESSION-LOGS/test_accessibility.log",
+        "REGRESSION-LOGS/seo_performance.log"
+      ],
+      "status": "PASS",
+      "limitations": "Smoke/local budget only؛ لا CWV ميداني ولا WCAG كامل.",
+      "next_action": "No additional action for this criterion."
+    },
+    {
+      "id": "S33-77",
+      "expected": "سلامة الأدلة وعدم اختلاق النتائج.",
+      "actual": "EVIDENCE-INDEX وMUTATION-AUDIT يسجلان كل الملفات والهاشات وحدود الأدلة، مع UNKNOWN بدل صفر عند غياب البيانات",
+      "evidence": [
+        "EVIDENCE-INDEX.json",
+        "MUTATION-AUDIT.json"
+      ],
+      "status": "PASS",
+      "limitations": "الهاش يثبت سلامة الملفات المحفوظة لا صحة الادعاءات الخارجية.",
+      "next_action": "No additional action for this criterion."
+    },
+    {
+      "id": "S33-78",
+      "expected": "اكتمال التقرير التفاعلي العربي RTL.",
+      "actual": "تقرير HTML عربي RTL تفاعلي بالبحث والفرز والفلاتر، دون طلبات شبكة بيانات، مكوّن من سجلات SEO-33 الفعلية",
+      "evidence": [
+        "SEO-33-INTERACTIVE-REPORT.html",
+        "CHANGED-FILES.md"
+      ],
+      "status": "PASS",
+      "limitations": "`21st check`: 0 errors/2 typography warnings؛ canonical/social/schema غير منطبقة على ملف محلي.",
+      "next_action": "No additional action for this criterion."
+    },
+    {
+      "id": "S33-79",
+      "expected": "إعداد خطة قياس authority بمواعيد 7–180 يومًا.",
+      "actual": "Measurement cadence and goals defined, but baseline metrics unavailable.",
+      "evidence": [
+        "AUTHORITY-MEASUREMENT-PLAN.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Plan only.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    },
+    {
+      "id": "S33-80",
+      "expected": "إعداد تسليم SEO-34 دون بدء تنفيذه.",
+      "actual": "SEO-34 handoff document exists; SEO-34 is explicitly not started.",
+      "evidence": [
+        "SEO-34-EXECUTION-HANDOFF.json"
+      ],
+      "status": "PARTIAL",
+      "limitations": "Handoff content is a preparation note, not a phase start.",
+      "next_action": "Continue only within current authorization; resolve evidence gaps before assigning PASS."
+    }
+  ]
+}

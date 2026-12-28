@@ -1,0 +1,13 @@
+{
+  "phase": "SEO-33",
+  "captured_at": "2026-12-28",
+  "git_head": "248b069f01ab28b4c3360db003a4aac0f1cd257a",
+  "git_status_short_at_freeze": "?? Audit/SEO-MASTER/SEO-33/",
+  "working_tree_clean_at_freeze": false,
+  "source_reference": "SEO-33 prompt in conversation + owner override",
+  "production_state": "NOT_ASSERTED",
+  "limitations": [
+    "The conversation provides the specification; literal original preservation is explicitly waived by owner.",
+    "Historical SEO-31/32 measures are not current external backlink measurements."
+  ]
+}

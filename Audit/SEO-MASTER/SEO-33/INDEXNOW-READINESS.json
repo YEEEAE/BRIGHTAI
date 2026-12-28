@@ -1,0 +1,8 @@
+{
+  "status": "NOT_SUBMITTED",
+  "submission_performed": false,
+  "google_supports_indexnow": false,
+  "evidence": "No source changes were made and no explicit indexing permission was granted.",
+  "preflight": "Existing SEO-28..32 local IndexNow tests are historical evidence only; this batch did not rerun submission readiness or send a request.",
+  "next_action": "Keep protected; do not submit until owner separately authorizes specific changed URLs."
+}

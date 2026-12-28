@@ -1,0 +1,33 @@
+{
+  "status": "PREPARATION_ONLY",
+  "write_authorized": false,
+  "changes": [
+    {
+      "issue": "Legacy typo-domain URLs",
+      "observed_count": 335,
+      "affected_posts": 45,
+      "proposal": "Prepare exact URL-level replacements only after resolving each destination and checking link context.",
+      "approval": "required before any Blogger update"
+    },
+    {
+      "issue": "Legacy /demo/ URLs",
+      "observed_count": 3,
+      "affected_posts": 2,
+      "proposal": "Inspect each exact source link and choose a contextually equivalent public destination; never redirect to homepage by default.",
+      "approval": "required before any Blogger update"
+    },
+    {
+      "issue": "Links to brightai.live",
+      "observed_count": 62,
+      "affected_posts": 13,
+      "proposal": "Preserve; classify destinations and rel attributes in a row-level inventory before optimizing.",
+      "approval": "required for edit"
+    }
+  ],
+  "not_proposed": [
+    "bulk rewriting all 60 posts",
+    "adding repetitive exact-match links",
+    "changing article titles or publication status",
+    "publishing a new post"
+  ]
+}
