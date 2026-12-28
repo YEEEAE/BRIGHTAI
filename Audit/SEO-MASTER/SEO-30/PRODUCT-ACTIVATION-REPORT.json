@@ -1,0 +1,558 @@
+{
+ "generated": "2026-12-28",
+ "report": "Product ranking activation (5 products + /products/ hub; AIGAS Kernel reviewed in documentation report)",
+ "categories": [
+  "products"
+ ],
+ "method": "Automated extraction from final local dist/client build for every page (metadata, canonicals, headings, schema, word counts, internal/external links, duplicate/overlap checks) + source registry + GSC query/page windows + Google URL Inspection + browser/unit regressions where applicable + targeted manual review of every flagged or changed page. No page is claimed manually read line-by-line unless noted.",
+ "limitations": [
+  "GSC rows omit anonymized queries; absence of a row is not proof of no demand.",
+  "Bing indexation UNKNOWN (no verified access).",
+  "Firecrawl search results are not confirmed Google SERP ranks.",
+  "Local verification is not deployment, indexing or ranking."
+ ],
+ "summary": {
+  "total_pages": 6,
+  "audited_pages": 6,
+  "pages_with_confirmed_local_issue": 0,
+  "pages_locally_repaired": 0,
+  "pages_requiring_external_indexation_action": 0,
+  "pages_with_no_confirmed_local_defect": 6,
+  "status_counts": {
+   "Submitted and indexed": 6
+  }
+ },
+ "review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+ "pages": [
+  {
+   "path": "/products/",
+   "url": "https://brightai.live/products/",
+   "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+   "h1": [
+    "منصة حوكمة الذكاء الاصطناعي AIGAS : منتجات حوكمة وأمان الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "منصة حوكمة الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-22T07:19:42Z",
+   "segment": "D",
+   "sa_impressions_28d": 1,
+   "sa_impressions_90d": 1,
+   "sa_impressions_365d": 1,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 90.0,
+   "historical_redirect_sa_impressions_365d": 28,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 44,
+    "description_present": true,
+    "description_length": 132,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 3,
+    "h2_count": 15,
+    "main_words": 1167,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 50,
+    "external_links": 1,
+    "inbound_main_sources": 31,
+    "inbound_nav_sources": 89,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.01,
+    "closest_same_category_page": "/products/ledger/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/products/firewall/",
+   "url": "https://brightai.live/products/firewall/",
+   "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+   "h1": [
+    "AIGAS Firewall · جدار حماية الذكاء الاصطناعي كل طلب يمر عبر سياسة واضحة"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "جدار حماية الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T20:47:37Z",
+   "segment": "G",
+   "sa_impressions_28d": 1,
+   "sa_impressions_90d": 1,
+   "sa_impressions_365d": 1,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 5.0,
+   "historical_redirect_sa_impressions_365d": 4,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 44,
+    "description_present": true,
+    "description_length": 157,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 17,
+    "main_words": 6839,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 23,
+    "external_links": 5,
+    "inbound_main_sources": 37,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.012,
+    "closest_same_category_page": "/products/secure-chat/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/products/human-gate/",
+   "url": "https://brightai.live/products/human-gate/",
+   "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+   "h1": [
+    "AIGAS Human Gate · الرقابة البشرية عندما يصبح القرار مهمًا، يتدخل الإنسان"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "الرقابة البشرية",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T19:07:31Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 62,
+    "description_present": true,
+    "description_length": 137,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 2,
+    "h2_count": 20,
+    "main_words": 6466,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 22,
+    "external_links": 3,
+    "inbound_main_sources": 32,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.011,
+    "closest_same_category_page": "/products/ledger/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/products/ledger/",
+   "url": "https://brightai.live/products/ledger/",
+   "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+   "h1": [
+    "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "سجل تدقيق الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T03:51:42Z",
+   "segment": "G",
+   "sa_impressions_28d": 4,
+   "sa_impressions_90d": 4,
+   "sa_impressions_365d": 4,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 8.0,
+   "historical_redirect_sa_impressions_365d": 11,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 58,
+    "description_present": true,
+    "description_length": 133,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 12,
+    "h2_count": 32,
+    "main_words": 9192,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 32,
+    "external_links": 4,
+    "inbound_main_sources": 35,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.011,
+    "closest_same_category_page": "/products/risk-engine/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/products/risk-engine/",
+   "url": "https://brightai.live/products/risk-engine/",
+   "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+   "h1": [
+    "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي المخاطر ليست مجهولة عندما تستطيع قياسها"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "إدارة مخاطر الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-21T23:20:43Z",
+   "segment": "D",
+   "sa_impressions_28d": 1,
+   "sa_impressions_90d": 1,
+   "sa_impressions_365d": 1,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 65.0,
+   "historical_redirect_sa_impressions_365d": 33,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 60,
+    "description_present": true,
+    "description_length": 147,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 18,
+    "main_words": 6668,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 32,
+    "external_links": 5,
+    "inbound_main_sources": 38,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.011,
+    "closest_same_category_page": "/products/ledger/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/products/secure-chat/",
+   "url": "https://brightai.live/products/secure-chat/",
+   "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+   "h1": [
+    "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية ذكاء اصطناعي يعمل داخل حدود مؤسستك"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "محادثة ذكاء اصطناعي مؤسسية",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T22:55:38Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 46,
+    "description_present": true,
+    "description_length": 144,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 12,
+    "h2_count": 29,
+    "main_words": 11007,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 45,
+    "external_links": 4,
+    "inbound_main_sources": 31,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.012,
+    "closest_same_category_page": "/products/firewall/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each product page checked for commercial intent, capabilities/disclaimers, limitations, FAQ/schema, pricing/trial/contact path, security/data-handling statements, internal links to knowledge/resources/lab, and official references. Product capability claims were not re-certified by code execution here; pages carry explicit non-certification disclaimers (counted below).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "path": "/products/",
+   "primary_keyword": "منصة حوكمة الذكاء الاصطناعي",
+   "disclaimer_phrase_count": 0,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/",
+    "/knowledge/choose-ai-governance-platform/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/"
+   ]
+  },
+  {
+   "path": "/products/firewall/",
+   "primary_keyword": "جدار حماية الذكاء الاصطناعي",
+   "disclaimer_phrase_count": 3,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/chat-request-review/",
+    "/governance-lab/input-policy/",
+    "/governance-lab/output-review/",
+    "/knowledge/prompt-injection/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/"
+   ]
+  },
+  {
+   "path": "/products/human-gate/",
+   "primary_keyword": "الرقابة البشرية",
+   "disclaimer_phrase_count": 3,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/approval-information/",
+    "/governance-lab/approval-review/",
+    "/governance-lab/evidence-verification/",
+    "/knowledge/ai-governance-committee-raci/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/human-review-checklist.md"
+   ]
+  },
+  {
+   "path": "/products/ledger/",
+   "primary_keyword": "سجل تدقيق الذكاء الاصطناعي",
+   "disclaimer_phrase_count": 10,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/evidence-export/",
+    "/governance-lab/evidence-verification/",
+    "/governance-lab/policy-versioning/",
+    "/knowledge/ai-audit-trail/",
+    "/knowledge/ai-governance-committee-raci/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-evidence-register-checklist.md",
+    "/resources/responsibility-evidence-matrix/"
+   ]
+  },
+  {
+   "path": "/products/risk-engine/",
+   "primary_keyword": "إدارة مخاطر الذكاء الاصطناعي",
+   "disclaimer_phrase_count": 0,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/approval-review/",
+    "/governance-lab/risk-matrix/",
+    "/governance-lab/risk-treatment/",
+    "/knowledge/ai-risk-assessment/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/pdpl-and-ai/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-risk-register/"
+   ]
+  },
+  {
+   "path": "/products/secure-chat/",
+   "primary_keyword": "محادثة ذكاء اصطناعي مؤسسية",
+   "disclaimer_phrase_count": 11,
+   "certification_claim_guard_matches": [],
+   "trial_or_contact_linked": true,
+   "product_related_links": [
+    "/governance-lab/",
+    "/governance-lab/chat-request-review/",
+    "/governance-lab/chat-response-review/",
+    "/governance-lab/output-review/",
+    "/knowledge/ai-governance-saudi/",
+    "/knowledge/ai-use-policy-employees/",
+    "/knowledge/data-classification-for-ai/",
+    "/knowledge/pdpl-and-ai/",
+    "/knowledge/prompt-injection/",
+    "/knowledge/protect-company-data-chatgpt/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/secure-chat-evaluation/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1012 @@
+{
+ "generated": "2026-12-28",
+ "method": "Built-HTML main-text scan + external official link domain inventory + strict certification/compliance-claim pattern scan + targeted context review of all hits for certification/compliance language. Not legal advice and not an external audit; policy classification is descriptive.",
+ "strict_claim_pattern": "(نحن\\s+معتمدون|حاصلون على شهادة|BRIGHTAI\\s+معتمد|نحن\\s+ملتزمون بالكامل|نضمن الامتثال|امتثالنا الكامل|معتمدون من سدايا|ISO/IEC 42001 معتمد|معتمد وفق ISO|نضمن لك الامتثال)",
+ "unsupported_claim_matches": [],
+ "frameworks": {
+  "ISO_IEC_42001": {
+   "classification": "Voluntary international management-system standard; certification requires accredited-body audit",
+   "official_domains": [
+    "iso.org",
+    "iaf.nu"
+   ],
+   "pages_mentioning": [
+    "/about/",
+    "/compliance/",
+    "/docs/",
+    "/docs/topics/ai-governance/",
+    "/knowledge/ai-governance-saudi/",
+    "/knowledge/iso-42001-saudi/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "/knowledge/sdaia-ai-ethics-self-assessment/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-governance-readiness/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/trust/"
+   ],
+   "pages_with_official_link": 1
+  },
+  "SDAIA": {
+   "classification": "Saudi official AI/data authority; its AI ethics principles, adoption framework and generative-AI guidelines are guidance/frameworks unless separately enacted",
+   "official_domains": [
+    "sdaia.gov.sa",
+    "dgp.sdaia.gov.sa"
+   ],
+   "pages_mentioning": [
+    "/authors/brightai-team/",
+    "/compliance/",
+    "/docs/",
+    "/docs/topics/ai-governance/",
+    "/knowledge/ai-contract-clauses/",
+    "/knowledge/ai-data-residency-saudi/",
+    "/knowledge/ai-employee-training/",
+    "/knowledge/ai-governance-committee-raci/",
+    "/knowledge/ai-governance-healthcare/",
+    "/knowledge/ai-governance-saudi/",
+    "/knowledge/ai-impact-assessment/",
+    "/knowledge/ai-risk-assessment/",
+    "/knowledge/ai-use-policy-employees/",
+    "/knowledge/data-breach-72-hours-ai/",
+    "/knowledge/data-classification-for-ai/",
+    "/knowledge/data-governance-vs-ai-governance/",
+    "/knowledge/iso-42001-saudi/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/pdpl-and-ai/",
+    "/knowledge/protect-company-data-chatgpt/",
+    "/knowledge/saudi-ai-ethics-principles/",
+    "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "/knowledge/saudi-ai-regulators-map/",
+    "/knowledge/sdaia-ai-adoption-framework/",
+    "/knowledge/sdaia-ai-ethics-self-assessment/",
+    "/knowledge/sdaia-generative-ai-guidelines/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-governance-readiness/",
+    "/resources/ai-use-policy/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/resources/secure-chat-evaluation/",
+    "/solutions/finance/",
+    "/solutions/government/",
+    "/solutions/healthcare/",
+    "/trust/"
+   ],
+   "pages_with_official_link": 28
+  },
+  "PDPL": {
+   "classification": "Saudi personal data protection law (binding statute)",
+   "official_domains": [
+    "sdaia.gov.sa",
+    "laws.boe.gov.sa",
+    "dgp.sdaia.gov.sa",
+    "uqn.gov.sa"
+   ],
+   "pages_mentioning": [
+    "/compliance/",
+    "/docs/",
+    "/docs/topics/ai-data-security/",
+    "/docs/topics/ai-governance/",
+    "/knowledge/ai-contract-clauses/",
+    "/knowledge/ai-data-residency-saudi/",
+    "/knowledge/ai-governance-financial-sector/",
+    "/knowledge/ai-governance-healthcare/",
+    "/knowledge/ai-governance-saudi/",
+    "/knowledge/ai-impact-assessment/",
+    "/knowledge/ai-risk-assessment/",
+    "/knowledge/ai-use-policy-employees/",
+    "/knowledge/data-breach-72-hours-ai/",
+    "/knowledge/data-classification-for-ai/",
+    "/knowledge/iso-42001-saudi/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/pdpl-and-ai/",
+    "/knowledge/protect-company-data-chatgpt/",
+    "/knowledge/saudi-ai-ethics-principles/",
+    "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "/knowledge/saudi-ai-regulators-map/",
+    "/knowledge/sdaia-ai-adoption-framework/",
+    "/knowledge/sdaia-ai-ethics-self-assessment/",
+    "/knowledge/sdaia-generative-ai-guidelines/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-governance-readiness/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/solutions/finance/",
+    "/solutions/healthcare/"
+   ],
+   "pages_with_official_link": 25
+  },
+  "NIST_AI_RMF": {
+   "classification": "Voluntary US NIST AI Risk Management Framework guidance",
+   "official_domains": [
+    "nist.gov",
+    "nvlpubs.nist.gov"
+   ],
+   "pages_mentioning": [
+    "/compliance/",
+    "/docs/",
+    "/docs/topics/ai-data-security/",
+    "/docs/topics/ai-governance/",
+    "/docs/topics/ai-risk/",
+    "/governance-lab/policy-versioning/",
+    "/governance-lab/risk-treatment/",
+    "/knowledge/ai-audit-trail/",
+    "/knowledge/ai-bias-fairness/",
+    "/knowledge/ai-governance-committee-raci/",
+    "/knowledge/ai-governance-healthcare/",
+    "/knowledge/ai-governance-saudi/",
+    "/knowledge/ai-hallucinations-controls/",
+    "/knowledge/ai-impact-assessment/",
+    "/knowledge/ai-inventory-register/",
+    "/knowledge/ai-risk-assessment/",
+    "/knowledge/ai-use-policy-employees/",
+    "/knowledge/choose-ai-governance-platform/",
+    "/knowledge/data-governance-vs-ai-governance/",
+    "/knowledge/deepfake-policy-organizations/",
+    "/knowledge/iso-42001-saudi/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/prompt-injection/",
+    "/knowledge/shadow-ai-detection/",
+    "/products/",
+    "/products/firewall/",
+    "/products/human-gate/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/ai-governance-readiness/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/solutions/enterprise/",
+    "/solutions/finance/",
+    "/solutions/manufacturing/",
+    "/trust/"
+   ],
+   "pages_with_official_link": 12
+  },
+  "NCA_ECC": {
+   "classification": "Saudi National Cybersecurity Authority controls framework (binding for entities within its regulatory scope; not a certification claim)",
+   "official_domains": [
+    "nca.gov.sa"
+   ],
+   "pages_mentioning": [
+    "/docs/",
+    "/docs/topics/ai-data-security/",
+    "/knowledge/ai-audit-trail/",
+    "/knowledge/ai-cybersecurity-nca/",
+    "/knowledge/ai-vendor-assessment/",
+    "/knowledge/data-governance-vs-ai-governance/",
+    "/knowledge/nist-ai-rmf-saudi/",
+    "/knowledge/prompt-injection/",
+    "/knowledge/saudi-ai-law-binding-vs-guidance/",
+    "/knowledge/saudi-ai-regulators-map/",
+    "/knowledge/sdaia-generative-ai-guidelines/",
+    "/knowledge/shadow-ai-detection/",
+    "/products/firewall/",
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/saudi-ai-regulatory-tracker/",
+    "/solutions/government/",
+    "/solutions/manufacturing/",
+    "/trust/"
+   ],
+   "pages_with_official_link": 14
+  },
+  "NDMO": {
+   "classification": "Saudi National Data Management Office data-management controls/regulations",
+   "official_domains": [
+    "ndmo.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "pages_mentioning": [
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/",
+    "/resources/saudi-ai-regulatory-tracker/"
+   ],
+   "pages_with_official_link": 2
+  },
+  "ISO_IEC_23894": {
+   "classification": "Voluntary international AI risk-management guidance standard",
+   "official_domains": [
+    "iso.org"
+   ],
+   "pages_mentioning": [
+    "/products/ledger/",
+    "/products/risk-engine/",
+    "/products/secure-chat/"
+   ],
+   "pages_with_official_link": 0
+  }
+ },
+ "pages": [
+  {
+   "path": "/about/",
+   "frameworks_mentioned": [
+    "ISO_IEC_42001"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/authors/brightai-team/",
+   "frameworks_mentioned": [
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/compliance/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/docs/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/docs/topics/ai-data-security/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/docs/topics/ai-governance/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/docs/topics/ai-risk/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/governance-lab/policy-versioning/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/governance-lab/risk-treatment/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-audit-trail/",
+   "frameworks_mentioned": [
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-bias-fairness/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-contract-clauses/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-cybersecurity-nca/",
+   "frameworks_mentioned": [
+    "NCA_ECC"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-data-residency-saudi/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-employee-training/",
+   "frameworks_mentioned": [
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-governance-committee-raci/",
+   "frameworks_mentioned": [
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-governance-financial-sector/",
+   "frameworks_mentioned": [
+    "PDPL"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-governance-healthcare/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-governance-saudi/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nvlpubs.nist.gov",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-hallucinations-controls/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-impact-assessment/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-inventory-register/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-risk-assessment/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-use-policy-employees/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/ai-vendor-assessment/",
+   "frameworks_mentioned": [
+    "NCA_ECC"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/choose-ai-governance-platform/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/data-breach-72-hours-ai/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/data-classification-for-ai/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/data-governance-vs-ai-governance/",
+   "frameworks_mentioned": [
+    "SDAIA",
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nvlpubs.nist.gov",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/deepfake-policy-organizations/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/iso-42001-saudi/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "iaf.nu"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/nist-ai-rmf-saudi/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nca.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/pdpl-and-ai/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/prompt-injection/",
+   "frameworks_mentioned": [
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/protect-company-data-chatgpt/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/saudi-ai-ethics-principles/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NCA_ECC",
+    "ISO_IEC_42001"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nca.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/saudi-ai-regulators-map/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NCA_ECC"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nca.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/sdaia-ai-adoption-framework/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/sdaia-generative-ai-guidelines/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NCA_ECC"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/knowledge/shadow-ai-detection/",
+   "frameworks_mentioned": [
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/firewall/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/human-gate/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/ledger/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NDMO",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "ISO_IEC_23894",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nca.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/risk-engine/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NDMO",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "ISO_IEC_23894",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/products/secure-chat/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NDMO",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "ISO_IEC_23894",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa",
+    "nca.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/resources/ai-governance-readiness/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/resources/ai-use-policy/",
+   "frameworks_mentioned": [
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/resources/saudi-ai-regulatory-tracker/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NDMO",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "ndmo.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/resources/secure-chat-evaluation/",
+   "frameworks_mentioned": [
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/solutions/enterprise/",
+   "frameworks_mentioned": [
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/solutions/finance/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/solutions/government/",
+   "frameworks_mentioned": [
+    "SDAIA",
+    "NCA_ECC"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/solutions/healthcare/",
+   "frameworks_mentioned": [
+    "PDPL",
+    "SDAIA"
+   ],
+   "official_reference_domains_in_external_links": [
+    "dgp.sdaia.gov.sa"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/solutions/manufacturing/",
+   "frameworks_mentioned": [
+    "NCA_ECC",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [
+    "nca.gov.sa",
+    "nvlpubs.nist.gov"
+   ],
+   "official_link_present_for_at_least_one_framework": true,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  },
+  {
+   "path": "/trust/",
+   "frameworks_mentioned": [
+    "SDAIA",
+    "NCA_ECC",
+    "ISO_IEC_42001",
+    "NIST_AI_RMF"
+   ],
+   "official_reference_domains_in_external_links": [],
+   "official_link_present_for_at_least_one_framework": false,
+   "strict_unsupported_claim_matches": [],
+   "context_review": "No unsupported certification/compliance guarantee sentence found; certification-language hits are informational or explicit disclaimers (e.g. \"لا تثبت شهادة...\")."
+  }
+ ],
+ "summary": {
+  "pages_mentioning_regulatory_framework": 58,
+  "unsupported_claim_pages": 0,
+  "frameworks_count": 7
+ }
+}

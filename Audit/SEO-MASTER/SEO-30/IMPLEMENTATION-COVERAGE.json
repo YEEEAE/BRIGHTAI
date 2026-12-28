@@ -1,0 +1,75 @@
+{
+ "generated": "2026-12-28",
+ "total_eligible_pages": 90,
+ "extraction_audit_method": "Final local build dist/client parsed for all 90 sitemap pages (metadata, canonical, robots, lang/dir, headings, JSON-LD, FAQ count, word counts, internal/external links, duplicate title/description, 8-gram overlap, click depth, inbound links, image alt); merged with registry intent/keyword/goal, 5-window GSC page/query data, Google URL Inspection for all 90, and per-category targeted review.",
+ "pages_extracted_and_audited": 90,
+ "pages_manually_line_by_line_reviewed": "Changed/flagged pages plus risk-affected pages inspected in source and browser; remaining pages assessed by full automated extraction + targeted checks, not claimed as manual line-by-line reading.",
+ "pages_with_confirmed_local_issues": 2,
+ "pages_with_locally_actionable_issues": 2,
+ "pages_locally_repaired_and_verified": 2,
+ "pages_requiring_external_indexation_action": 19,
+ "external_indexation_action_breakdown": {
+  "blocked_by_robots_at_last_google_crawl_current_robots_allows": [
+   "/governance-lab/approval-information/",
+   "/governance-lab/evidence-verification/"
+  ],
+  "unknown_to_google": [
+   "/governance-lab/",
+   "/governance-lab/approval-review/",
+   "/governance-lab/chat-request-review/",
+   "/governance-lab/chat-response-review/",
+   "/governance-lab/input-policy/",
+   "/governance-lab/output-review/",
+   "/governance-lab/policy-versioning/",
+   "/governance-lab/risk-matrix/",
+   "/governance-lab/risk-treatment/",
+   "/governance-lab/workspace-access/",
+   "/knowledge/nist-ai-rmf-saudi/",
+   "/resources/ai-governance-readiness/",
+   "/resources/ai-governance-solutions-comparison/",
+   "/resources/ai-risk-calculator/",
+   "/resources/ai-security-checklist/",
+   "/resources/ai-use-policy-generator/",
+   "/resources/saudi-ai-regulatory-tracker/"
+  ]
+ },
+ "pages_verified_healthy_locally_no_defect_found": 88,
+ "pages_with_insufficient_search_demand_evidence": 60,
+ "zero_direct_saudi_visibility_pages_365d": 60,
+ "category_page_counts": {
+  "home": 1,
+  "supporting": 9,
+  "authors": 3,
+  "documentation": 4,
+  "governance-lab": 13,
+  "kernel": 1,
+  "knowledge": 33,
+  "pillars": 3,
+  "products": 6,
+  "resources": 11,
+  "solutions": 6
+ },
+ "root_cause_class_counts": {
+  "CONFIRMED_ROOT_CAUSE": 2,
+  "NO_ISSUE_FOUND": 59,
+  "SUPPORTED_HYPOTHESIS": 17,
+  "UNVERIFIED_HYPOTHESIS": 12
+ },
+ "segment_counts": {
+  "A": 2,
+  "B": 17,
+  "C": 35,
+  "D": 7,
+  "E": 6,
+  "F": 6,
+  "G": 3,
+  "H": 1,
+  "J": 13
+ },
+ "local_repairs_complete_against_confirmed_issues": true,
+ "limitations": [
+  "No page is claimed to rank or be indexed because of these local changes; deployment, re-crawl and indexing are external and prohibited here.",
+  "Two pages were recorded by Google as blocked by robots at last crawl on 2026-12-25; current robots permits the paths, but re-crawl is not requested.",
+  "Bing indexation UNKNOWN."
+ ]
+}

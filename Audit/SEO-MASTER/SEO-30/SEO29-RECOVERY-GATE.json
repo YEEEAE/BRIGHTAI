@@ -1,0 +1,71 @@
+{
+ "generated": "2026-12-28",
+ "phase_reviewed": "Audit/SEO-MASTER/SEO-29/",
+ "overall": "PARTIAL",
+ "original_spec_available": false,
+ "original_spec_note": "Original verbatim SEO-29 specification is not available in reviewed artifacts; trusted owner copy required for exact comparison. Not claimed verbatim.",
+ "items": [
+  {
+   "item": "MASTER-KEYWORD-UNIVERSE.csv",
+   "status": "COMPLETED",
+   "evidence": "665 rows built from GSC queries, registry declarations and Google autocomplete; MASTER-KEYWORD-UNIVERSE.csv"
+  },
+  {
+   "item": "PAGE-KEYWORD-OWNERSHIP.csv",
+   "status": "COMPLETED",
+   "evidence": "90 page rows with primary/secondary ownership, evidence and confidence"
+  },
+  {
+   "item": "KEYWORD-OPPORTUNITY-SCORECARD.csv",
+   "status": "COMPLETED",
+   "evidence": "665 keyword rows scored with documented 25/20/15/15/10/10/5 weights; evidence completeness separate; 566 UNKNOWN due to no verified demand (no fabricated scores)"
+  },
+  {
+   "item": "ZERO-VISIBILITY-REGISTER.csv",
+   "status": "COMPLETED",
+   "evidence": "60 rows with 5 windows Saudi/global, Google status, Bing UNKNOWN, intent, demand, inbound, content readiness, root cause, priority, required action"
+  },
+  {
+   "item": "PAGE-KEYWORD-COVERAGE.json",
+   "status": "COMPLETED",
+   "evidence": "90 pages with title/description/H1/opening/body checks and keyword rows"
+  },
+  {
+   "item": "SEARCH-INTENT-MATRIX.csv",
+   "status": "COMPLETED",
+   "evidence": "90 rows with intent, buyer stage, observed query evidence, alignment"
+  },
+  {
+   "item": "QUICK-WIN-REGISTER.csv",
+   "status": "COMPLETED",
+   "evidence": "42 observed queries with SA position 4-30 in GSC returned rows; no volume/CTR benchmark invented"
+  },
+  {
+   "item": "COMPETITOR-KEYWORD-GAPS.csv",
+   "status": "PARTIAL",
+   "evidence": "Derived from 30 Firecrawl web observations (title/URL only), not confirmed Google SERP and no competitor page scraping; provisional for SEO-31"
+  },
+  {
+   "item": "CANNIBALIZATION-PREFLIGHT.csv",
+   "status": "COMPLETED",
+   "evidence": "43 rows: 20 GSC query->multi-page cases, shared head phrase, shared secondary declarations"
+  },
+  {
+   "item": "KEYWORD-PROVENANCE-REGISTER.csv",
+   "status": "COMPLETED",
+   "evidence": "853 provenance rows across GSC, registry, autocomplete"
+  },
+  {
+   "item": "RANKING-BASELINE.csv",
+   "status": "COMPLETED",
+   "evidence": "Keyword baseline with 5 GSC windows SA/global, owner, Google status"
+  },
+  {
+   "item": "empty_scorecard_recovered",
+   "status": "COMPLETED",
+   "evidence": "KEYWORD-OPPORTUNITY-SCORECARD.csv non-empty and reproducible via tools/build_keywords.py"
+  }
+ ],
+ "gate_status": "LOCAL_GAPS_RECOVERED_EXTERNAL_DATA_LIMITED",
+ "note": "SEO-29 original 80 criteria not re-evaluated verbatim because original spec unavailable; SEO-30 own S30 criteria evaluated in SEO-30-ACCEPTANCE.json."
+}

@@ -1,0 +1,122 @@
+
+> brightai-monorepo@2.0.0 build
+> astro build
+
+٢٠:٠١:١٤ [@astrojs/node] Enabling sessions with filesystem storage
+٢٠:٠١:١٤ [types] Generated 61ms
+٢٠:٠١:١٤ [build] output: "server"
+٢٠:٠١:١٤ [build] mode: "server"
+٢٠:٠١:١٤ [build] directory: /Users/yzydalshmry/Desktop/BRIGHTAI/dist/
+٢٠:٠١:١٤ [build] adapter: @astrojs/node
+٢٠:٠١:١٤ [build] Collecting build info...
+٢٠:٠١:١٤ [build] ✓ Completed in 162ms.
+٢٠:٠١:١٤ [build] Building server entrypoints...
+٢٠:٠١:١٥ [vite] ✓ built in 547ms
+٢٠:٠١:١٥ [vite] ✓ built in 340ms
+٢٠:٠١:١٦ [vite] ✓ built in 182ms
+
+ prerendering static routes 
+٢٠:٠١:١٦   ├─ /404.html (+42ms) 
+٢٠:٠١:١٦   ├─ /about/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /authors/brightai-team/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /authors/yazeed-alshareef/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /authors/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /compliance/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /contact/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /data-handling/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /docs/api-contract/index.html (+35ms) 
+٢٠:٠١:١٦   ├─ /docs/design-system/index.html (+7ms) 
+٢٠:٠١:١٦   ├─ /docs/openapi.json (+11ms) 
+٢٠:٠١:١٦   ├─ /docs/topics/ai-governance/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /docs/topics/ai-risk/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /docs/topics/ai-data-security/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /docs/index.html (+61ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/input-policy/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/output-review/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/risk-matrix/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/risk-treatment/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/approval-review/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/approval-information/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/evidence-verification/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/evidence-export/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/chat-request-review/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/chat-response-review/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/workspace-access/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/policy-versioning/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /governance-lab/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /kernel/index.html (+6ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-governance-saudi/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-risk-assessment/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-use-policy-employees/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/iso-42001-saudi/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/pdpl-and-ai/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/prompt-injection/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/protect-company-data-chatgpt/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/saudi-ai-ethics-principles/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/saudi-ai-law-binding-vs-guidance/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/sdaia-ai-adoption-framework/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/sdaia-ai-ethics-self-assessment/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /knowledge/sdaia-generative-ai-guidelines/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/shadow-ai-detection/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-hallucinations-controls/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/deepfake-policy-organizations/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-inventory-register/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-employee-training/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-vendor-assessment/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/data-classification-for-ai/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-governance-committee-raci/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-impact-assessment/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-audit-trail/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/saudi-ai-regulators-map/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/choose-ai-governance-platform/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-cybersecurity-nca/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-governance-financial-sector/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-governance-healthcare/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-bias-fairness/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-contract-clauses/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/data-breach-72-hours-ai/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/ai-data-residency-saudi/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/data-governance-vs-ai-governance/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /knowledge/nist-ai-rmf-saudi/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /pillars/safety/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /pillars/transparency/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /pillars/privacy/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /pricing/index.html (+20ms) 
+٢٠:٠١:١٦   ├─ /privacy/index.html (+4ms) 
+٢٠:٠١:١٦   ├─ /products/firewall/index.html (+11ms) 
+٢٠:٠١:١٦   ├─ /products/human-gate/index.html (+4ms) 
+٢٠:٠١:١٦   ├─ /products/ledger/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /products/risk-engine/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /products/secure-chat/index.html (+4ms) 
+٢٠:٠١:١٦   ├─ /products/index.html (+4ms) 
+٢٠:٠١:١٦   ├─ /request-access/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-governance-readiness/index.html (+4ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-governance-solutions-comparison/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-risk-calculator/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-risk-register/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-security-checklist/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-use-policy/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /resources/ai-use-policy-generator/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /resources/responsibility-evidence-matrix/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /resources/saudi-ai-regulatory-tracker/index.html (+5ms) 
+٢٠:٠١:١٦   ├─ /resources/secure-chat-evaluation/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /resources/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /services/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /solutions/government/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /solutions/finance/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /solutions/healthcare/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /solutions/enterprise/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /solutions/manufacturing/index.html (+1ms) 
+٢٠:٠١:١٦   ├─ /solutions/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /terms/index.html (+3ms) 
+٢٠:٠١:١٦   ├─ /trust/index.html (+2ms) 
+٢٠:٠١:١٦   ├─ /index.html (+4ms) 
+٢٠:٠١:١٦ ✓ Completed in 400ms.
+
+٢٠:٠١:١٦ [build] Rearranging server assets...
+٢٠:٠١:١٦ [build] ✓ Completed in 1.54s.
+٢٠:٠١:١٦ [@astrojs/sitemap] `sitemap-index.xml` created at `dist/client`
+٢٠:٠١:١٦ [brightai-seo-coverage] PASS: 90 public pages in sitemap and llms.txt (0 server-rendered); HTML aliases covered
+٢٠:٠١:١٦ [brightai-build-version] version.json: 3300a21541d3
+٢٠:٠١:١٦ [build] Server built in 1.84s
+٢٠:٠١:١٦ [build] Complete!

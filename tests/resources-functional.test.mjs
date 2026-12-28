@@ -46,6 +46,16 @@ const zipEntries = bytes => {
   return entries;
 };
 
+test('readiness results link the policy generator to its interactive route', async () => {
+  const source = await readFile(resolve(root, 'src/pages/resources/ai-governance-readiness.astro'), 'utf8');
+  const results = source.split('<div data-readiness-result hidden aria-live="polite">')[1]?.split('<script type="application/json" id="readiness-model"')[0];
+  const related = source.split('<section id="related">')[1]?.split('</section>')[0];
+  assert.ok(results && related);
+  for (const section of [results, related]) {
+    assert.match(section, /href="\/resources\/ai-use-policy-generator\/">مولد سياسة استخدام الذكاء الاصطناعي/);
+  }
+});
+
 test('readiness bank has 36 unique questions across the required weighted axes', () => {
   assert.equal(readiness.QUESTIONS.length, 36);
   assert.equal(new Set(readiness.QUESTIONS.map(question => question.id)).size, 36);
@@ -132,6 +142,37 @@ test('risk signals never silently change inherent score and residual risk is ind
   assert.equal(risky.residual.valid, false);
   assert.match(risky.residual.note, /أعلى من المتأصلة/);
   assert.match(risk.DATA_SENSITIVITY.sensitive.detail, /لا يكفي/);
+});
+
+test('risk calculator methodology describes escalation by inherent band as well as hazard signals', async () => {
+  const criticalWithoutSignals = risk.scoreRisk({ ...baseRisk, likelihood: 5, impact: 5 });
+  assert.equal(criticalWithoutSignals.hazardPoints, 0);
+  assert.equal(criticalWithoutSignals.escalation, 'stop');
+  const source = await readFile(resolve(root, 'src/pages/resources/ai-risk-calculator.astro'), 'utf8');
+  assert.match(source, /التصعيد[^<]*تصنيف الدرجة الأولى[^<]*إشارات الخطر/);
+  assert.match(source, /الدرجة الحرجة أو مجموع إشارات 18 فأكثر[^<]*اعتماد الإدارة العليا والمراجعة البشرية/);
+  assert.match(source, /الدرجة المرتفعة أو مجموع 12 فأكثر[^<]*لجنة الحوكمة/);
+  assert.match(source, /الدرجة المتوسطة أو مجموع 6 فأكثر[^<]*معالجة المالك/);
+  const choices = [
+    ['dataSensitivity', risk.DATA_SENSITIVITY], ['autonomy', risk.AUTONOMY],
+    ['humanReview', risk.HUMAN_REVIEW], ['controls', risk.CONTROLS],
+    ['monitoring', risk.MONITORING], ['detectability', risk.DETECTABILITY],
+    ['individualsImpact', risk.INDIVIDUALS_IMPACT],
+  ];
+  let candidates = [{ ...baseRisk }];
+  for (const [field, options] of choices) {
+    candidates = candidates.flatMap(candidate => Object.keys(options).map(value => ({ ...candidate, [field]: value })));
+  }
+  for (const [points, expected] of [[5, 'none'], [6, 'single_owner'], [11, 'single_owner'], [12, 'governance_committee'], [17, 'governance_committee'], [18, 'stop']]) {
+    const input = candidates.find(candidate => risk.scoreRisk(candidate).hazardPoints === points);
+    assert.ok(input, `missing fixture for ${points} signal points`);
+    assert.equal(risk.scoreRisk(input).escalation, expected);
+  }
+  for (const [likelihood, impact, expected] of [[2, 3, 'single_owner'], [3, 4, 'governance_committee'], [5, 5, 'stop']]) {
+    assert.equal(risk.scoreRisk({ ...baseRisk, likelihood, impact }).escalation, expected);
+  }
+  const highSignals = candidates.find(candidate => risk.scoreRisk(candidate).hazardPoints === 18);
+  assert.equal(risk.scoreRisk({ ...highSignals, likelihood: 2, impact: 3 }).escalation, 'stop');
 });
 
 test('security checklist and default RACI have usable coverage and catch missing assignments', () => {

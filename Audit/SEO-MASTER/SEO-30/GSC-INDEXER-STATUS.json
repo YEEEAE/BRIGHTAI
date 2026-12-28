@@ -1,0 +1,16 @@
+{
+ "generated": "2026-12-28",
+ "component": "gsc-indexer MCP",
+ "status": "NOT_CONFIGURED_EXTERNAL",
+ "last_recorded_error": "gsc_setup bundled OAuth download returned HTTP 404 (recorded in SEO-28/29; not retried this pass; no setup call made because it changes tool settings).",
+ "verified_this_pass": false,
+ "alternative_used": "google-seo MCP authorized as siteOwner for property https://brightai.live/ (totals, query/page/device/country, URL Inspection, autocomplete).",
+ "oauth_settings_modified": false,
+ "secrets_requested_or_exposed": false,
+ "owner_safe_instructions": [
+  "In a secure environment, configure a Google Cloud OAuth client for the Search Console API and complete gsc-indexer setup per its documentation.",
+  "Do not paste client secrets or refresh tokens into chat.",
+  "Verify property access for https://brightai.live/ and run a read-only gsc_list_sites check."
+ ],
+ "impact": "No blocking: GSC evidence collected via documented alternative. Quota usage of google-seo MCP was moderate (1 property totals, 90 URL inspections, ~12 window queries, 2 autocomplete batches)."
+}

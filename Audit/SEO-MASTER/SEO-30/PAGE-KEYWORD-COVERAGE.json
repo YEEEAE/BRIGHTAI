@@ -1,0 +1,5478 @@
+{
+ "generated": "2026-12-28",
+ "source": "dist/client built HTML + src/server/seo/page-registry.mjs",
+ "pages": [
+  {
+   "path": "/",
+   "url": "https://brightai.live/",
+   "primary_keyword": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "2/5",
+   "coverage_percent": 40,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة وأمان الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "BRIGHTAI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "bright ai",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "brightai official website",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في السعودية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "أمن الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سلامة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 80
+  },
+  {
+   "path": "/about/",
+   "url": "https://brightai.live/about/",
+   "primary_keyword": "عن BRIGHTAI",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "عن BRIGHTAI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "عن BRIGHTAI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة وأمان الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "مؤسسة",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/authors/",
+   "url": "https://brightai.live/authors/",
+   "primary_keyword": "الناشر والمساهمون",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "الناشر والمساهمون",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الناشر والمساهمون",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فريق التحرير",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "المراجعة التخصصية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 64
+  },
+  {
+   "path": "/authors/brightai-team/",
+   "url": "https://brightai.live/authors/brightai-team/",
+   "primary_keyword": "فريق التحرير القديم",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "فريق التحرير القديم",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فريق التحرير القديم",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فريق التحرير",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "نسبة التأليف",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حدود الأدلة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 64
+  },
+  {
+   "path": "/authors/yazeed-alshareef/",
+   "url": "https://brightai.live/authors/yazeed-alshareef/",
+   "primary_keyword": "ملف المؤلف الشخصي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "ملف المؤلف الشخصي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ملف المؤلف الشخصي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "المؤلف",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "التأليف",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "المراجعة",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 64
+  },
+  {
+   "path": "/compliance/",
+   "url": "https://brightai.live/compliance/",
+   "primary_keyword": "حوكمة ومتطلبات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "2/5",
+   "coverage_percent": 40,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة ومتطلبات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة ومتطلبات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "متطلبات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الالتزامات حسب القطاع",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/contact/",
+   "url": "https://brightai.live/contact/",
+   "primary_keyword": "تواصل مع BRIGHTAI",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تواصل مع BRIGHTAI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تواصل مع BRIGHTAI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تواصل",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "استفسار",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "طلب عرض سعر",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/data-handling/",
+   "url": "https://brightai.live/data-handling/",
+   "primary_keyword": "معالجة بيانات التجربة",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "معالجة بيانات التجربة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "معالجة بيانات التجربة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الاحتفاظ",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "المعالجون الفرعيون",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 70
+  },
+  {
+   "path": "/docs/",
+   "url": "https://brightai.live/docs/",
+   "primary_keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "أدلة حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 25
+    },
+    {
+     "keyword": "دليل عملي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/docs/topics/ai-data-security/",
+   "url": "https://brightai.live/docs/topics/ai-data-security/",
+   "primary_keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "أمان الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تصنيف البيانات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "حقن التعليمات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 4
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/docs/topics/ai-governance/",
+   "url": "https://brightai.live/docs/topics/ai-governance/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 24,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 24
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 24
+    },
+    {
+     "keyword": "الرقابة البشرية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "نموذج نضج حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الامتثال التنظيمي للذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي الوكالي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "وتحويل الذكاء الاصطناعي إلى مشكلة حوكمة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي والتعلم الآلي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "قائمة مراجعة حكم وأمن ذكاء اصطناعي LLM",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "مسؤوليات المراجعة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/docs/topics/ai-risk/",
+   "url": "https://brightai.live/docs/topics/ai-risk/",
+   "primary_keyword": "مسار تقييم مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مسار تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مسار تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تقييم المخاطر",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "مخاطر المورد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/",
+   "url": "https://brightai.live/governance-lab/",
+   "primary_keyword": "مختبر حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مختبر حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مختبر حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "AIGAS Governance Lab",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "أدلة تجربة حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 80
+  },
+  {
+   "path": "/governance-lab/approval-information/",
+   "url": "https://brightai.live/governance-lab/approval-information/",
+   "primary_keyword": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "طلب الاستكمال",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "معلومات داعمة للمعتمد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/approval-review/",
+   "url": "https://brightai.live/governance-lab/approval-review/",
+   "primary_keyword": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "طلب قرار اصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "فصل الطالب عن المعتمد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/chat-request-review/",
+   "url": "https://brightai.live/governance-lab/chat-request-review/",
+   "primary_keyword": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "قرار السياسة",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حماية البيانات قبل الاستدلال",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/chat-response-review/",
+   "url": "https://brightai.live/governance-lab/chat-response-review/",
+   "primary_keyword": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "قبول إجابات الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "صحة المخرجات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/evidence-export/",
+   "url": "https://brightai.live/governance-lab/evidence-export/",
+   "primary_keyword": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تصدير دليل حدث",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حزمة أدلة قرار AI",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/evidence-verification/",
+   "url": "https://brightai.live/governance-lab/evidence-verification/",
+   "primary_keyword": "التحقق من سجل قرارات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "التحقق من سجل قرارات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التحقق من سجل قرارات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التحقق من السجل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تتبّع دليل قرار AI",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/input-policy/",
+   "url": "https://brightai.live/governance-lab/input-policy/",
+   "primary_keyword": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تنقيح البيانات الحساسة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حجب الطلب",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/governance-lab/output-review/",
+   "url": "https://brightai.live/governance-lab/output-review/",
+   "primary_keyword": "تنقيح مخرجات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تنقيح مخرجات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تنقيح مخرجات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فحص مخرج النموذج",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ضوابط مشاركة الإجابات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/policy-versioning/",
+   "url": "https://brightai.live/governance-lab/policy-versioning/",
+   "primary_keyword": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مرجع السياسة وإصدارها",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حالة سياسة الحوكمة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/risk-matrix/",
+   "url": "https://brightai.live/governance-lab/risk-matrix/",
+   "primary_keyword": "مصفوفة مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مصفوفة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مصفوفة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مصفوفة الاحتمال والأثر",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "درجة مخاطر أصل ذكاء اصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/risk-treatment/",
+   "url": "https://brightai.live/governance-lab/risk-treatment/",
+   "primary_keyword": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "إجراء معالجة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "فعالية الضوابط",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/governance-lab/workspace-access/",
+   "url": "https://brightai.live/governance-lab/workspace-access/",
+   "primary_keyword": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التحكم بالوصول حسب الدور",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "العضوية والأدوار",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/kernel/",
+   "url": "https://brightai.live/kernel/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "AIGAS Kernel",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "مختبر حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "من السياسة إلى الدليل",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/knowledge/ai-audit-trail/",
+   "url": "https://brightai.live/knowledge/ai-audit-trail/",
+   "primary_keyword": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": false,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "0/5",
+   "coverage_percent": 0,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سجل تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "تقليل البيانات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "ضبط الوصول",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سلامة السجل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-bias-fairness/",
+   "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+   "primary_keyword": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التحيز في الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الإنصاف",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أخطاء القرار",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-contract-clauses/",
+   "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+   "primary_keyword": "بنود عقود الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "بنود عقود الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "بنود عقود الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "قائمة مراجعة العقد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "المعالجون الفرعيون",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-cybersecurity-nca/",
+   "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ضوابط NCA ECC",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الأمن السيبراني",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "المواءمة والأدلة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-data-residency-saudi/",
+   "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+   "primary_keyword": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "إقامة بيانات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "منطقة المعالجة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "نقل البيانات",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 5
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-employee-training/",
+   "url": "https://brightai.live/knowledge/ai-employee-training/",
+   "primary_keyword": "تدريب الموظفين على الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تدريب الموظفين على الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تدريب الموظفين على الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "السياسة إلى السلوك",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التصعيد والإبلاغ",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-governance-committee-raci/",
+   "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+   "primary_keyword": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "لجنة حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "مصفوفة RACI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "المسؤوليات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 4
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-governance-financial-sector/",
+   "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "المخاطر والتوصيات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "مسؤولية القرار",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-governance-healthcare/",
+   "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "القرار السريري",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "المراجعة المهنية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-governance-saudi/",
+   "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+   "primary_keyword": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 5,
+   "keyword_rows": [
+    {
+     "keyword": "تنفيذ حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "تنفيذ حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "دليل التنفيذ",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الجهات والشركات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في تجارب المؤسسات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-hallucinations-controls/",
+   "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+   "primary_keyword": "هلوسة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 6,
+   "keyword_rows": [
+    {
+     "keyword": "هلوسة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "هلوسة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "التحقق من الإجابات",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "المراجعة البشرية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-impact-assessment/",
+   "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+   "primary_keyword": "تقييم أثر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "تقييم أثر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "تقييم أثر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الأشخاص والقرارات",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "بدائل الاستخدام",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-inventory-register/",
+   "url": "https://brightai.live/knowledge/ai-inventory-register/",
+   "primary_keyword": "سجل جرد استخدامات الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "سجل جرد استخدامات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سجل جرد استخدامات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حصر الاستخدامات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "المالك والبيانات",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-risk-assessment/",
+   "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+   "primary_keyword": "تقييم مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "ورقة عمل المخاطر",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الضابط والمالك",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-use-policy-employees/",
+   "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+   "primary_keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سياسة استخدام الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الموظفون",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الاستخدام المسموح",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/ai-vendor-assessment/",
+   "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+   "primary_keyword": "تقييم موردي الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "تقييم موردي الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "تقييم موردي الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "أسئلة المورد",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "المناطق والمعالجون",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/choose-ai-governance-platform/",
+   "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+   "primary_keyword": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "منصة حوكمة ذكاء اصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مقارنة منصات حوكمة AI",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "نطاق التكامل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "إنفاذ السياسات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/data-breach-72-hours-ai/",
+   "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+   "primary_keyword": "تسرب بيانات عبر AI",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تسرب بيانات عبر AI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تسرب بيانات عبر AI",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تسرب البيانات",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "مهلة 72 ساعة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الإشعار النظامي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/data-classification-for-ai/",
+   "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+   "primary_keyword": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تصنيف البيانات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 8
+    },
+    {
+     "keyword": "البيانات الشخصية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "القناة والصلاحيات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/data-governance-vs-ai-governance/",
+   "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+   "primary_keyword": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "حوكمة البيانات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 16
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 10
+    },
+    {
+     "keyword": "الفرق والتكامل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/deepfake-policy-organizations/",
+   "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+   "primary_keyword": "سياسة التزييف العميق للمنشآت",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "سياسة التزييف العميق للمنشآت",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سياسة التزييف العميق للمنشآت",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "التزييف العميق",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الصوت والصورة المولدة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "التحقق من الطلبات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/iso-42001-saudi/",
+   "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+   "primary_keyword": "ISO/IEC 42001 للمنشآت السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "ISO/IEC 42001 للمنشآت السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ISO/IEC 42001 للمنشآت السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ISO 42001",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 9
+    },
+    {
+     "keyword": "نظام إدارة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 12
+    },
+    {
+     "keyword": "AIMS",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 5
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/nist-ai-rmf-saudi/",
+   "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+   "primary_keyword": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "NIST AI RMF",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 13
+    },
+    {
+     "keyword": "إطار إدارة مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "وظائف GOVERN وMAP وMEASURE وMANAGE",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الفرق بين NIST AI RMF وISO 42001",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/pdpl-and-ai/",
+   "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+   "primary_keyword": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "PDPL",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "حماية البيانات الشخصية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "المتحكم والمعالج",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/prompt-injection/",
+   "url": "https://brightai.live/knowledge/prompt-injection/",
+   "primary_keyword": "Prompt Injection",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "Prompt Injection",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "Prompt Injection",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "حقن التعليمات",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 9
+    },
+    {
+     "keyword": "طبقات الحماية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/protect-company-data-chatgpt/",
+   "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+   "primary_keyword": "حماية بيانات المنشأة عند استخدام ChatGPT",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "3/5",
+   "coverage_percent": 60,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "حماية بيانات المنشأة عند استخدام ChatGPT",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حماية بيانات المنشأة عند استخدام ChatGPT",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حماية بيانات المنشأة",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الإدخال الآمن",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "هل البيانات آمنة مع ChatGPT",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "هل البيانات آمنة مع chatgpt",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "بيانات المنشأة",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/saudi-ai-ethics-principles/",
+   "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+   "primary_keyword": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "3/5",
+   "coverage_percent": 60,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "أخلاقيات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 10
+    },
+    {
+     "keyword": "سدايا",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 12
+    },
+    {
+     "keyword": "المبادئ السبعة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 5
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "primary_keyword": "قانون الذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "3/5",
+   "coverage_percent": 60,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "قانون الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "قانون الذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "قانون الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "الملزم والإرشادي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سدايا",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 35
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/saudi-ai-regulators-map/",
+   "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+   "primary_keyword": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الجهات التنظيمية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "المتطلبات المنطبقة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سجل الجهات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/sdaia-ai-adoption-framework/",
+   "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+   "primary_keyword": "إطار تبني الذكاء الاصطناعي من سدايا",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "إطار تبني الذكاء الاصطناعي من سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "إطار تبني الذكاء الاصطناعي من سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "إطار تبني الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 13
+    },
+    {
+     "keyword": "سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 20
+    },
+    {
+     "keyword": "مستويات النضج",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+   "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+   "primary_keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "3/5",
+   "coverage_percent": 60,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 8
+    },
+    {
+     "keyword": "سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 19
+    },
+    {
+     "keyword": "معالجة الفجوات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/sdaia-generative-ai-guidelines/",
+   "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+   "primary_keyword": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": false,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الذكاء الاصطناعي التوليدي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 19
+    },
+    {
+     "keyword": "سدايا",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 9
+    },
+    {
+     "keyword": "نسخة الجهات الحكومية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 14
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/knowledge/shadow-ai-detection/",
+   "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+   "primary_keyword": "اكتشاف Shadow AI",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "اكتشاف Shadow AI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "اكتشاف Shadow AI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "Shadow AI",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "الاستخدامات غير المعتمدة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حصر الأدوات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/pillars/privacy/",
+   "url": "https://brightai.live/pillars/privacy/",
+   "primary_keyword": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الخصوصية وحماية البيانات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الغرض والقناة",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "المستلمون",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 80
+  },
+  {
+   "path": "/pillars/safety/",
+   "url": "https://brightai.live/pillars/safety/",
+   "primary_keyword": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "السلامة والموثوقية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "حدود النظام",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "التحقق والإيقاف",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 74
+  },
+  {
+   "path": "/pillars/transparency/",
+   "url": "https://brightai.live/pillars/transparency/",
+   "primary_keyword": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الشفافية والمساءلة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "توثيق القرار",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الملكية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 74
+  },
+  {
+   "path": "/pricing/",
+   "url": "https://brightai.live/pricing/",
+   "primary_keyword": "أسعار حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "أسعار حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "أسعار حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "كم تبدأ أسعار منظومة AIGAS المتكاملة؟",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "تكلفة منصة الحوكمة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "عرض سعر",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/privacy/",
+   "url": "https://brightai.live/privacy/",
+   "primary_keyword": "الخصوصية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 5,
+   "keyword_rows": [
+    {
+     "keyword": "الخصوصية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "الخصوصية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "Google Analytics",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "ملفات الارتباط",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/products/",
+   "url": "https://brightai.live/products/",
+   "primary_keyword": "منصة حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 5,
+   "keyword_rows": [
+    {
+     "keyword": "منصة حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "منصة حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 5
+    },
+    {
+     "keyword": "منتجات حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "AIGAS",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 15
+    },
+    {
+     "keyword": "منتجات حوكمة وأمان الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "منتجات أمان الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/products/firewall/",
+   "url": "https://brightai.live/products/firewall/",
+   "primary_keyword": "جدار حماية الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 7,
+   "keyword_rows": [
+    {
+     "keyword": "جدار حماية الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "جدار حماية الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "حماية الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "أمن الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "فحص الطلبات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سياسة الحماية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/products/human-gate/",
+   "url": "https://brightai.live/products/human-gate/",
+   "primary_keyword": "الرقابة البشرية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 6,
+   "keyword_rows": [
+    {
+     "keyword": "الرقابة البشرية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "الرقابة البشرية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "الإشراف البشري",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "Human Gate",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 13
+    },
+    {
+     "keyword": "الموافقات البشرية على قرارات الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/products/ledger/",
+   "url": "https://brightai.live/products/ledger/",
+   "primary_keyword": "سجل تدقيق الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 10,
+   "keyword_rows": [
+    {
+     "keyword": "سجل تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 10
+    },
+    {
+     "keyword": "سجل تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 10
+    },
+    {
+     "keyword": "سجل AI",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "Ledger",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 42
+    },
+    {
+     "keyword": "تدقيق الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 13
+    },
+    {
+     "keyword": "توثيق قرارات الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/products/risk-engine/",
+   "url": "https://brightai.live/products/risk-engine/",
+   "primary_keyword": "إدارة مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "إدارة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "إدارة مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "Risk Engine",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 10
+    },
+    {
+     "keyword": "تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 13
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/products/secure-chat/",
+   "url": "https://brightai.live/products/secure-chat/",
+   "primary_keyword": "محادثة ذكاء اصطناعي مؤسسية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "محادثة ذكاء اصطناعي مؤسسية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "محادثة ذكاء اصطناعي مؤسسية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "Secure Chat",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 40
+    },
+    {
+     "keyword": "محادثات الذكاء الاصطناعي المؤسسية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "ذكاء اصطناعي مؤسسي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/resources/",
+   "url": "https://brightai.live/resources/",
+   "primary_keyword": "أصول حوكمة الذكاء الاصطناعي العربية",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "أصول حوكمة الذكاء الاصطناعي العربية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أصول حوكمة الذكاء الاصطناعي العربية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أصول حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "قوالب عربية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أدوات العمل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/resources/ai-governance-readiness/",
+   "url": "https://brightai.live/resources/ai-governance-readiness/",
+   "primary_keyword": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "اختبار جاهزية الذكاء الاصطناعي للشركات",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "تقييم جاهزية الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أداة تفاعلية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/resources/ai-governance-solutions-comparison/",
+   "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+   "primary_keyword": "مقارنة حلول حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مقارنة حلول حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مقارنة حلول حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مقارنة أدوات حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "AI Gateway",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "AI Firewall",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/resources/ai-risk-calculator/",
+   "url": "https://brightai.live/resources/ai-risk-calculator/",
+   "primary_keyword": "حاسبة مخاطر الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "حاسبة مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حاسبة مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "حاسبة تقييم مخاطر الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مصفوفة المخاطر",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/resources/ai-risk-register/",
+   "url": "https://brightai.live/resources/ai-risk-register/",
+   "primary_keyword": "سجل مخاطر الذكاء الاصطناعي Excel",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "سجل مخاطر الذكاء الاصطناعي Excel",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سجل مخاطر الذكاء الاصطناعي Excel",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "قالب سجل مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "نموذج سجل مخاطر الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "XLSX",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 6
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/resources/ai-security-checklist/",
+   "url": "https://brightai.live/resources/ai-security-checklist/",
+   "primary_keyword": "قائمة تحقق أمن الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "قائمة تحقق أمن الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "قائمة تحقق أمن الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "قائمة فحص أمن الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "ضوابط استخدام الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "تقييم أمن أدوات الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/resources/ai-use-policy-generator/",
+   "url": "https://brightai.live/resources/ai-use-policy-generator/",
+   "primary_keyword": "مولد سياسة استخدام الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مولد سياسة استخدام الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مولد سياسة استخدام الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "نموذج سياسة استخدام الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "سياسة استخدام ChatGPT في العمل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "تنزيل DOCX",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/resources/ai-use-policy/",
+   "url": "https://brightai.live/resources/ai-use-policy/",
+   "primary_keyword": "قالب سياسة استخدام الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "قالب سياسة استخدام الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "قالب سياسة استخدام الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "تنزيل القالب القابل للتحرير",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "مسودة تعليمية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/resources/responsibility-evidence-matrix/",
+   "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+   "primary_keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مصفوفة المسؤوليات والأدلة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "من ينفذ ومن يعتمد",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الدليل",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  },
+  {
+   "path": "/resources/saudi-ai-regulatory-tracker/",
+   "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+   "primary_keyword": "أنظمة الذكاء الاصطناعي في السعودية",
+   "checks": {
+    "primary_in_title": false,
+    "primary_in_description": true,
+    "primary_in_h1": false,
+    "primary_in_opening_copy": false,
+    "primary_in_body": false
+   },
+   "coverage_ratio": "1/5",
+   "coverage_percent": 20,
+   "primary_body_occurrences": 0,
+   "keyword_rows": [
+    {
+     "keyword": "أنظمة الذكاء الاصطناعي في السعودية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "أنظمة الذكاء الاصطناعي في السعودية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "ضوابط استخدام الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "مرصد التنظيمات",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الإرشادات والمعايير",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/resources/secure-chat-evaluation/",
+   "url": "https://brightai.live/resources/secure-chat-evaluation/",
+   "primary_keyword": "قائمة تقييم المحادثة المؤسسية الآمنة",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": false,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "4/5",
+   "coverage_percent": 80,
+   "primary_body_occurrences": 4,
+   "keyword_rows": [
+    {
+     "keyword": "قائمة تقييم المحادثة المؤسسية الآمنة",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "قائمة تقييم المحادثة المؤسسية الآمنة",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "قائمة تقييم المحادثة المؤسسية",
+     "in_title": true,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "Secure Chat Evaluation Checklist",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "تقييم منصة محادثة ذكاء اصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "قائمة تحقق المحادثة المؤسسية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/services/",
+   "url": "https://brightai.live/services/",
+   "primary_keyword": "استشارات حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 3,
+   "keyword_rows": [
+    {
+     "keyword": "استشارات حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "استشارات حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "ورش وخدمات حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "ورشة عربية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "سياسة استخدام الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "تقييم المخاطر",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 85
+  },
+  {
+   "path": "/solutions/",
+   "url": "https://brightai.live/solutions/",
+   "primary_keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 2,
+   "keyword_rows": [
+    {
+     "keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي حسب القطاع",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "مسارات القطاعات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الجهات الحكومية والمالية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الرعاية الصحية والتصنيع",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 80
+  },
+  {
+   "path": "/solutions/enterprise/",
+   "url": "https://brightai.live/solutions/enterprise/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للشركات",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للشركات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للشركات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "سياسة استخدام الموظفين",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الأدوات المعتمدة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/solutions/finance/",
+   "url": "https://brightai.live/solutions/finance/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 7,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "حوكمة البيانات في المصارف",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "بيانات العملاء",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "المراجعة البشرية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/solutions/government/",
+   "url": "https://brightai.live/solutions/government/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 6,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 6
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في الجهات الحكومية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "استشارات حوكمة الذكاء الاصطناعي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الأمن السيبراني بالذكاء الاصطناعي للحكومات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حلول حوكمة الذكاء الاصطناعي في الجهات الحكومية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الخدمة والبيانات",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "الموافقات والتصعيد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/solutions/healthcare/",
+   "url": "https://brightai.live/solutions/healthcare/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 7,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 7
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في الرعاية الصحية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الذكاء الاصطناعي الصحي",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الذكاء الاصطناعي السريري",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "بيانات المرضى",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "المراجعة المهنية",
+     "in_title": false,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 4
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 100
+  },
+  {
+   "path": "/solutions/manufacturing/",
+   "url": "https://brightai.live/solutions/manufacturing/",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للتصنيع",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للتصنيع",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للتصنيع",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي في التصنيع",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "حوكمة الذكاء الاصطناعي للتصنيع في السعودية",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "بيانات التشغيل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 4
+    },
+    {
+     "keyword": "مسؤولية القرار البشري",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "المراجعة قبل التشغيل",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 95
+  },
+  {
+   "path": "/terms/",
+   "url": "https://brightai.live/terms/",
+   "primary_keyword": "الشروط وحدود الاستخدام",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "الشروط وحدود الاستخدام",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الشروط وحدود الاستخدام",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الشروط",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "حدود الاستخدام",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "العقد",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 80
+  },
+  {
+   "path": "/trust/",
+   "url": "https://brightai.live/trust/",
+   "primary_keyword": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+   "checks": {
+    "primary_in_title": true,
+    "primary_in_description": true,
+    "primary_in_h1": true,
+    "primary_in_opening_copy": true,
+    "primary_in_body": true
+   },
+   "coverage_ratio": "5/5",
+   "coverage_percent": 100,
+   "primary_body_occurrences": 1,
+   "keyword_rows": [
+    {
+     "keyword": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 1
+    },
+    {
+     "keyword": "الثقة",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 3
+    },
+    {
+     "keyword": "الشفافية",
+     "in_title": true,
+     "in_description": true,
+     "in_h1": true,
+     "in_body": true,
+     "body_occurrences": 2
+    },
+    {
+     "keyword": "الأدلة المعلنة",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    },
+    {
+     "keyword": "حدود التحقق",
+     "in_title": false,
+     "in_description": false,
+     "in_h1": false,
+     "in_body": false,
+     "body_occurrences": 0
+    }
+   ],
+   "keyword_stuffing_flag": "NO",
+   "substring_policy": "Normalized Arabic matching collapses hamza/ya/ta variants and whitespace; substring match reported honestly.",
+   "content_readiness_score": 90
+  }
+ ]
+}

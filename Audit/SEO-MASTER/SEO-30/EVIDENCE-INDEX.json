@@ -1,0 +1,811 @@
+{
+ "generated": "2026-12-28",
+ "root": "Audit/SEO-MASTER/SEO-30",
+ "algorithm": "SHA-256",
+ "self_excluded": "EVIDENCE-INDEX.json",
+ "required_deliverable_count": 59,
+ "required_deliverables_present": 59,
+ "self_note": "EVIDENCE-INDEX.json is present and counted but excluded from its own hash list",
+ "validation_log": "final-validate-deliverables.txt",
+ "validation_result": "PASS",
+ "files": [
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/ACCEPTANCE-SPEC.json",
+   "size": 20810,
+   "sha256": "2aa4f259dc1edc7f3fbd827a4100ed49a6d7589a8a102d66c4d52e162dd1ee18",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BASELINE-FREEZE.json",
+   "size": 655,
+   "sha256": "780152b8d785b9a0639c5ff872b1e5bc127cd36d6af5f95de4952487e9e8a207",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BEFORE-AFTER-EVIDENCE.json",
+   "size": 11085,
+   "sha256": "1f61ecf6e0446fcf522ef6828820e42b1ef048c46352bb01e8a38cbf28cdd76a",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BING-INDEXATION-STATUS.csv",
+   "size": 13815,
+   "sha256": "38dac5a1401bad2cfb515e13cb279e432cbb34579cc5aea476e4fd2ff91e2e1d",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BLOGGER-PROPOSED-CHANGESET.json",
+   "size": 5074,
+   "sha256": "c876f03cb90d03d4d031f46fa2e7dab9e4224c89464b8938b822591d50d4f75b",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BLOGGER-READ-RAW.json",
+   "size": 18150,
+   "sha256": "7093983636778f4d308b0133d32d1177df11f903fa4cdd5cb617f35bbbde7741",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/BLOGGER-SPOTCHECK.json",
+   "size": 967,
+   "sha256": "a03b278826454c098479b16f312e9ac8b51e953d8d3628b4887cd35c257b76f8",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/CANNIBALIZATION-PREFLIGHT.csv",
+   "size": 21611,
+   "sha256": "c4b81a7f1f70df523e14291b7ddcc8f10c0493b772fa9c7ba34cf85ab6f64104",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/CHANGED-FILES.md",
+   "size": 2101,
+   "sha256": "2162cea6c6a7b0046448145fab92b424ac5603aff8165a51a27d8ea428512d04",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/COMBINED-PAGE-EVIDENCE.json",
+   "size": 509618,
+   "sha256": "f47f354d8961d787f22a3ff65aaef73da17ccac85094313ced29f10e31880868",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/COMPETITOR-KEYWORD-GAPS.csv",
+   "size": 25941,
+   "sha256": "563eaec49829aa6d2de9166762a510c0984b00ca462caf4c1098891dfbb56d49",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/DOCUMENTATION-ACTIVATION-REPORT.json",
+   "size": 15972,
+   "sha256": "f4b4e1b8f9b253f804cbf8fa00a71c7e8a45d86b6b258e37667a500664aef0f2",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/EXECUTION-SPEC.md",
+   "size": 38259,
+   "sha256": "6e9396bfbe76416e78255824c19be30678576ef7c511f06802b4b53eda8db563",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/EXECUTION-STATE.json",
+   "size": 3501,
+   "sha256": "c5c37a78858a1b32c49a6e6634f9776a89a48fefbc6ae8d048363efd13fe71c3",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/EXTERNAL-BLOCKERS-REGISTER.json",
+   "size": 2761,
+   "sha256": "60c55ebcf3899b2db1351c1a51a55ef4326bd9a0ff13f169a345260852624a14",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GOOGLE-19-URL-RECOVERY.csv",
+   "size": 11059,
+   "sha256": "11295f2b811cb5a455cfbc061ca0b30ec3d7427c9094bd76b938fe993ed533ab",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GOOGLE-INDEX-COVERAGE-RAW.json",
+   "size": 64294,
+   "sha256": "f5e8acc742fe3fcd124b329c0c88bb32302cd045df5b1472e40f47ae816a4b22",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GOOGLE-INDEXATION-STATUS.csv",
+   "size": 33233,
+   "sha256": "92bb84ec36305a80eb0da68eaef9eaa66b2ff50742a01be2aeac30d809eb8c23",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-CANONICAL-RECONCILIATION.json",
+   "size": 106901,
+   "sha256": "f77add130823627d1dbc60cfaee23da5ecc56cf6623c46fd4822e9458af4987a",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-GLOBAL-BASELINE.csv",
+   "size": 1021,
+   "sha256": "9aaff59a27f0d92a55561b9e40774351d7b03ec71bf4478dd321c7c4cc9a4c7b",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-INDEXER-STATUS.json",
+   "size": 1099,
+   "sha256": "279e0306c3e7091787f7bd49398863ceab01c2feb9d470da6d30e5b9fe7d4b6e",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-RAW-PAGES-QUERIES.json",
+   "size": 80799,
+   "sha256": "89a4936b8aa69a759de7c02dd8dea696519cb43e01ea5ecb7571f30fd767dbc2",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-SA-BASELINE.csv",
+   "size": 996,
+   "sha256": "f8163ba636621d5343a39e779105426fafb419c391b8703e235b07f0c87f6c93",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/GSC-WINDOWS-RAW.json",
+   "size": 293954,
+   "sha256": "bc3455a09bc5678dc368b5c71396047ba6e464a312b22978ce37eeb1fc7571f5",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/HISTORICAL-ERROR-RECOVERY.csv",
+   "size": 7034,
+   "sha256": "30e9c8534fb6245cac409e622495be9c8ad194cdacacc42a77a88fabd0126119",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/IMPLEMENTATION-COVERAGE.json",
+   "size": 2909,
+   "sha256": "b46d8d317930c40afc1bb84583ae8dd10b36cf59b8b0f7ecd6c0ebbb1b324d1a",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/INDEXNOW-READINESS.json",
+   "size": 1520,
+   "sha256": "d3e3604df087171a262a82ecb43842be558100c81de4596ffda757776ad4ecc9",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/INTERNAL-AUTHORITY-MATRIX.csv",
+   "size": 77150,
+   "sha256": "43976913ecc9d952334e6ae039493d4ec24a7c18370d7d22f620d097e0992a40",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/KEYWORD-OPPORTUNITY-SCORECARD.csv",
+   "size": 236322,
+   "sha256": "3fe2c265c5e5950a79263efbb41ab58674786c983b9a6d4f7fbb5e3cf2c303ff",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/KEYWORD-PROVENANCE-REGISTER.csv",
+   "size": 314279,
+   "sha256": "be6aa1d4b18b63eb5a0cac4c43fc5c12b303b37706de66bc236eecb3688b67c1",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/KEYWORD-SUGGEST-RAW-A.json",
+   "size": 11753,
+   "sha256": "26c6ce95e33aad9c544fd254baffac28a6df2a6e5ea2d639dbda546b25e2f8e7",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/KEYWORD-SUGGEST-RAW-B.json",
+   "size": 8241,
+   "sha256": "c7c6257f91d807fba1cdb0293ceebb24f62cc6ce926ea37f4de60f6c74daade7",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/KNOWLEDGE-ACTIVATION-REPORT.json",
+   "size": 103193,
+   "sha256": "efcc5c7acf9c1cc70dc1afdca5e83e935a70d826aa8a7177a9b9a58df5486ffa",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/LAB-ACTIVATION-REPORT.json",
+   "size": 40194,
+   "sha256": "c709970c42284384d9180b8751ea1d71e15ed95dd2c1b74c60e9c8675f1184d4",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/LOCAL-BLOCKERS-REGISTER.json",
+   "size": 1663,
+   "sha256": "5b8586adfc34434e68134af9802d3415c0405c128d5676dbf77941d9db05b646",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/MASTER-KEYWORD-UNIVERSE.csv",
+   "size": 389016,
+   "sha256": "31e637e2f57a060bf58e39520cdf8e31c3f2124deb1a3de03965fc6c4f0b3c5f",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/MASTER-URL-INVENTORY.csv",
+   "size": 187194,
+   "sha256": "db66ddb62d26ced399ae34183477a753c0568d6ab5a701a878c1e69f4dd77d23",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/MCP-CAPABILITY-MATRIX.json",
+   "size": 4986,
+   "sha256": "c379cb496acb10dce87be4b44ae25beedd03e4b4a1799ecf8181ed98f73518b9",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/METHODOLOGY-CHANGE-EVIDENCE.json",
+   "size": 4980,
+   "sha256": "19166f19fc8f9128f445d3576d05094a9142dd2d425b4d99d5a14961fa7f0826",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/MUTATION-AUDIT.json",
+   "size": 1361,
+   "sha256": "17a0f50b72596d2f13ea5ca51b1f8e98a1f7404943b31d499a1c432fac0f6b2e",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/OWNER-ACTION-REQUEST.md",
+   "size": 3481,
+   "sha256": "2f88b797436c043312486f43f7118b0ceadbd4e880577089f8cd434fa27a470e",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PAGE-AUDIT-RAW.json",
+   "size": 890009,
+   "sha256": "bb7f8c23b43bd691847854c2c24990e1c42612bc66e41b2da189d4c657b371e0",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PAGE-IMPLEMENTATION-CHANGESET.json",
+   "size": 3165,
+   "sha256": "acdd9d3f3abdbdb38e37ea83ef6670f621334d2f95b0632d90623052d7c8d905",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PAGE-KEYWORD-COVERAGE.json",
+   "size": 156006,
+   "sha256": "54c86b0e31d5fa63544e35c5108e677104f2f6add0050ae588b620bd0713e45d",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PAGE-KEYWORD-OWNERSHIP.csv",
+   "size": 81731,
+   "sha256": "47ecd2e5c8c58cfd70739736137b2d0d4c02c71e3be531dca1ba7b2fae90efa4",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PAGE-ROOT-CAUSE-MATRIX.csv",
+   "size": 100762,
+   "sha256": "cdcfcbbe6e8a1a721dde0da85e155be916fb27f9bdc1fc32c375e0c782ce2afb",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PERFORMANCE-BEFORE-AFTER.json",
+   "size": 1124,
+   "sha256": "7cd7c00d2a534de07262c12bf0dbf65a92a37702ed83c2cf1faf3a4b220060f9",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/POST-DEPLOYMENT-MEASUREMENT-PLAN.md",
+   "size": 5310,
+   "sha256": "e3f9619e026befd2b22fd991c5477c48f4384bd49e78a2b80cb055494e7e2f47",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/PRODUCT-ACTIVATION-REPORT.json",
+   "size": 21985,
+   "sha256": "3794ace42fd9c3cd2181df67e729a4a5e52b2412f72ce5f9f9b7b3037d457b22",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/QUICK-WIN-REGISTER.csv",
+   "size": 29132,
+   "sha256": "4ffd1e975489740f9ffba322015cf272518582d6dc398747c0cfaefcecfb9e34",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RANKING-BASELINE.csv",
+   "size": 118125,
+   "sha256": "4823733b5b5760d9a527aa9d54a8d9f7d2af88ceb6871f8f4525ca9cabefac34",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RANKING-PROTECTION.json",
+   "size": 19494,
+   "sha256": "341aa8620e519bcc735154631104c6cfa573778601b04aeb1fd6b490e785660a",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RANKING-SEGMENTATION.csv",
+   "size": 31063,
+   "sha256": "3ff6c0e563cc61563522d7c83a93ba9e936ac9970f273b8705ca807d98d8659f",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/READINESS-LINK-CHANGE-EVIDENCE.json",
+   "size": 7195,
+   "sha256": "0339c69ca72444045ac1ca5f8ab69f1e5cda62af479163bc9f7b9714fe27dda2",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/REGISTRY-SNAPSHOT.json",
+   "size": 48185,
+   "sha256": "d4dc99549f5360e30e003525bde1adec80992793321ec32d0f02a0e781022682",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/REGRESSION-TEST-RESULTS.json",
+   "size": 2747,
+   "sha256": "a1d131bc1fc03d16b3c9593798b0c69517c2e4afbfb60dffc3aac6826ff75373",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/REGULATORY-CLAIM-VALIDATION.json",
+   "size": 37788,
+   "sha256": "e03968420ad50f251e4a9ce616c4c5dfdd65baa791b994e18bb9d7d8421c40d4",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RESOURCE-ACTIVATION-REPORT.json",
+   "size": 40498,
+   "sha256": "bcc9e4a4f91e58c863183468355de070169065bd63ab9e45abf1bc0918d7d7c3",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RESOURCE-BATCH-01-EVIDENCE.json",
+   "size": 51661,
+   "sha256": "e4f584ae6bcb5992ee1f8a2672e2cb916a966a341bbd6899acbcf542e8ddb570",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RESOURCE-GSC-90D.json",
+   "size": 575,
+   "sha256": "edf6539e6e9c45ebf169c5887e5a7a12169d7c8b759a498f9bce588b979db954",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/RESOURCE-INTERACTION-SMOKE.json",
+   "size": 1448,
+   "sha256": "b666318248e9b5134bcea6cd7b4c11a5e478832826208b475a6b9f504e0b7c23",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SAUDI-SERP-OBSERVATIONS.csv",
+   "size": 43275,
+   "sha256": "e09d0e47673aaa4c679840a92d5190ab94274400771e5326fcf3a98e4e66acec",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEARCH-INTENT-MATRIX.csv",
+   "size": 40537,
+   "sha256": "8b63e327cdb522cd3a0cc4d11cf73794b595094adc54a01f655565c0aec41229",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO-30-ACCEPTANCE.json",
+   "size": 44951,
+   "sha256": "5eba53925eef6172253db1931cf2f33c0dfaab6b4a6d1cc6291a24a2dcc5da18",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO-30-EXECUTIVE-SUMMARY.md",
+   "size": 5613,
+   "sha256": "741cd0eab2d142f17fcd425b5aa8579565826ec287bb6be0b6152ae48d0371f7",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO-30-INTERACTIVE-REPORT.html",
+   "size": 420790,
+   "sha256": "d0a3ce53cc486a575bc06616752a6cff572f4442156136eb821fc6a1c18e8cdb",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO-30-MASTER-REPORT.md",
+   "size": 11819,
+   "sha256": "decff8fef7dd439add3b2bc6d8c58add87ad840a4ba1d33d12ba9c356502bb7e",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO-31-EXECUTION-HANDOFF.md",
+   "size": 5715,
+   "sha256": "505953c4afb35c33002f4f78b942aba55d5a81e5ceb3b38a38b1ad0b765877fe",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO28-RECOVERY-GATE.json",
+   "size": 2338,
+   "sha256": "52c1b70fd88684a2f7a8419ce840cc8926ddfa722eb99be86e9c88c2ba3f46ac",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SEO29-RECOVERY-GATE.json",
+   "size": 2845,
+   "sha256": "1f7414130e91d109f2204aaee9377dc64670421ba0b6a48279f452e721cb5ec2",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SERP-OBSERVATIONS-RAW.json",
+   "size": 86346,
+   "sha256": "8944534f2b0fdc418f279ee4182c0781f26b40ee15279a74660efa5a00d69867",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SOLUTIONS-ACTIVATION-REPORT.json",
+   "size": 17722,
+   "sha256": "77b1472fe44e1989737e616529c3b96d24508eeb2d9d56a541d67023b7133747",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SPEC-INTEGRITY.json",
+   "size": 311,
+   "sha256": "809132f02126927f7d1858a61127b208ac388b9d20dbb035479e7894f95bf89c",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/SUPPORTING-PAGES-REPORT.json",
+   "size": 37745,
+   "sha256": "fe08f7bd6a1ecfe970e26280a61cb70e693a63157fd4667e6f614076a09d267a",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/TOPIC-CLUSTER-MAP.json",
+   "size": 38427,
+   "sha256": "85e676e95882566fbcfc0ec9d670e7dea2945fc800ee6b595c459f7a27ab0805",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/ZERO-VISIBILITY-REGISTER.csv",
+   "size": 40852,
+   "sha256": "6e966e1c8e17c6fe1239719c90fe212456ca086cad77af32976604ea67cf878b",
+   "kind": "required_deliverable"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/accessibility-smoke-output.txt",
+   "size": 127591,
+   "sha256": "22d17e8af63c42bb047fff6b7a1202b4b66245014411aa54171d2a52c7acafc4",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/browser-final.txt",
+   "size": 320,
+   "sha256": "cac26cebec3ff8f3eaa76b694109b46a1f01b5509fed99de12b2334e38d246bb",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/browser-methodology-output.txt",
+   "size": 319,
+   "sha256": "e9c71958b2cd110ed25906c66dd4a25bff4c7828ef0e446d8a0dfb2fba839934",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-final.txt",
+   "size": 7747,
+   "sha256": "763ed719ad6fa65c4a10844da892281bb7c3f12add66f92517069a075e36bff7",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-matrix.txt",
+   "size": 7747,
+   "sha256": "e2a0eaac85bff55fce2ae0a59fd20ef4cfd756a08020e16ef5a3dbb6a66e611b",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-methodology-output.txt",
+   "size": 7746,
+   "sha256": "933bcf8c15aae0086297b014968ead05d8e1aa62df7e67098ca8a923f2de4719",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-mobile.txt",
+   "size": 7749,
+   "sha256": "1e87eb42a074046f099dee0add1bdc7e4d266a3b1807ad8d8943a29886c76b3d",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-output.txt",
+   "size": 7747,
+   "sha256": "53b49e04f60a509a6966552a70b3f09fbed814e792264ad94690b704da27c93e",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-readiness-final.txt",
+   "size": 7747,
+   "sha256": "4049817333cbc928a60f30a5994e8f1b3087b7f283493db2646968bbe36643b1",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/build-readiness.txt",
+   "size": 7747,
+   "sha256": "c84c8fb2f4199a3cce9b472831f17d27307cd1d2b5c284e6d5f6ff811da15f3e",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-accessibility-smoke.txt",
+   "size": 134713,
+   "sha256": "c6c71bf8bd2767b91cf7312ea31c0d2882584f560b8d71a194e5e7baccb36abd",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-build.txt",
+   "size": 7747,
+   "sha256": "c920a67b79046c553f9db9cb4e60e17a64317443a4b5445d54e2a5e0743455e4",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-exit-codes.txt",
+   "size": 164,
+   "sha256": "aa7f720a937aa79887123df876c1a5a571ce42c6adc589be8dfaed00bdd82717",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-indexnow-tests.txt",
+   "size": 4043,
+   "sha256": "a1fbade57f6457ee85bf43d2e90a2f63553f0aa4f6f29bfe9ce35b4163a15fb1",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-link-tests.txt",
+   "size": 4369,
+   "sha256": "3fe3117d6d485ae069b6307506ed2b996435371892bf13794904eefcae92ee0b",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-performance.txt",
+   "size": 134,
+   "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-resource-browser.txt",
+   "size": 8661,
+   "sha256": "41fb859c12c578c1d4fc781d21b687da44cd28599b18da6e4ad8cae163f41f32",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-resource-tests.txt",
+   "size": 2800,
+   "sha256": "9c7b0f9712d2b75aab940d53a5f64d6bf228356924755cae95f37ab97ba974e3",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-security-smoke.txt",
+   "size": 358,
+   "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-seo-tests.txt",
+   "size": 24520,
+   "sha256": "3199b05c90fc0e9902e8a02b859d1061bf81b0b1fc592984113aaf853067df04",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-seo-verify.txt",
+   "size": 8059,
+   "sha256": "955aa2082d2405af1f932c898c05dafb3baf4ca3facac4d37ca4245e2678dd88",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-typecheck.txt",
+   "size": 9422,
+   "sha256": "43b395b136e5da93c0ebfaf388c3233acb01064f5124c32b47e3333d10007d68",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/final-validate-deliverables.txt",
+   "size": 2236,
+   "sha256": "a705794bcd4e97b6ded236b8f91bec4a1b0156577e498de0301a59357b702f47",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/indexnow-test-output.txt",
+   "size": 4049,
+   "sha256": "04c975ee513a9166ea876b1ce02c55afd8281a41e36b27f202f1229ee6a3e564",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/links-test-output.txt",
+   "size": 4375,
+   "sha256": "689951dfe4d2df1cf71a180307b624a561e0713cc2f1cff0800eb8d805cc302c",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/links-test-readiness-final.txt",
+   "size": 4365,
+   "sha256": "c227c79a38c7fbd51de0f7195d8ec3124f8565afb67f704f33703e04fa30a02e",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/links-test-readiness.txt",
+   "size": 4364,
+   "sha256": "79468087cf12e4b9ef60fed2eba906c66c6b231b6f9046b8ca5775ff87e61fae",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/matrix-browser.txt",
+   "size": 320,
+   "sha256": "ac2801518e639f39581fc321a61e7b7fa359ff325fd2c68e0d8ed4c2a00bb0c0",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/methodology-red.txt",
+   "size": 41718,
+   "sha256": "d7b68364f82b01574915a60e87199f05df66310f33bd3bf10d193e2cccf2f0c1",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/mobile-overflow-green.txt",
+   "size": 925,
+   "sha256": "9bd7b0d37d9e462ae1f0fb43a8a931a8414bfbbd075ce3b3cca7c118c039b250",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/mobile-overflow-red.txt",
+   "size": 925,
+   "sha256": "4b82366d8564ea996af5508b7ba52ad53c647cfbabab3be864f0f59d7525916a",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/performance-output.txt",
+   "size": 134,
+   "sha256": "51712aab71195cb714f8993c85d875345feac8bf6245ecdd497177602c44edd7",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/readiness-link-red.txt",
+   "size": 40569,
+   "sha256": "8f68d2dd2a3120e339102f5c290ca0edbcc7ccb9315e9c6be077701fe940583a",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/readiness-second-link-red.txt",
+   "size": 3032,
+   "sha256": "598d9632be179941557498803c57e1ebc74ee3f8b20132dc41a62850ff5094a8",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/resource-browser-output.txt",
+   "size": 8272,
+   "sha256": "3acf3ec57496f76eabe2bf3b4aad70a1fb122e92abfedebfb11f83f9a7e5b21c",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/resources-test-current.txt",
+   "size": 2505,
+   "sha256": "7a4e13f4b3bce73d706f98ebd19d3dfad35e56551e69b5988c40b89dd8cb669d",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/resources-test-final.txt",
+   "size": 2502,
+   "sha256": "d140073e8ed6271ece640db28019420e617833cfc1b6b0a095e48f788b75af92",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/resources-test-readiness-final.txt",
+   "size": 2708,
+   "sha256": "64ace4c1c6ce8edb3acb81a3f19578fcf1c16acb4a333a3d644a9a06645b585e",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/resources-test-readiness.txt",
+   "size": 2715,
+   "sha256": "fcc79794b49ba5b3a5eee8dda876ba424104adffc2938005d2590dfd105ef1e0",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/security-smoke-output.txt",
+   "size": 358,
+   "sha256": "0578a99d9ba4c97419e23180128e761b22c250e4c488b19903a947f45308fe88",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/seo-test-output.txt",
+   "size": 24608,
+   "sha256": "7618dd7d9ca01a09e4ade6a8533af89f1edf67ba347aa8f3c49bb3d8ad6456d9",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/seo-verify-output.txt",
+   "size": 8108,
+   "sha256": "05cc460303c180bf73bb52a49d615b9a5bf30bf963b1c940db355324e822960c",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/build_core.py",
+   "size": 37033,
+   "sha256": "8c4e34bf37b76428bbeb3c7b812f7aa33e620e1d01eae822bd1241beff03e792",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/build_final_docs.py",
+   "size": 63125,
+   "sha256": "d13182ce8fabdef1fe70e61c819407e47c0058f3c6b1a2121f86a8c88bbca4bb",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/build_keywords.py",
+   "size": 31369,
+   "sha256": "f59b6c96eaae55d89e5b80e45eee60f40813fb7ad997303e3081f8c32b776bc2",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/build_reports.py",
+   "size": 57599,
+   "sha256": "f2f0fe3f00e7c6dd2269b63afdd6d03152d8f3e65b963cbe4406dff6a8171c8d",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/common.py",
+   "size": 3291,
+   "sha256": "ef1dd87bfd7163e764e6b630741f98423e2c8edc6ba1048e790eaf676b9dd53d",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/extract_pages.py",
+   "size": 14009,
+   "sha256": "08761668178733e036b276f558b065ad3e69ae9b6a9e0d1977e0df12b870c67c",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/tools/finalize_deliverables.py",
+   "size": 40422,
+   "sha256": "0ad6f24e129460405c6717d78affeb169b0e2237fea46b6c667e9e73906e765e",
+   "kind": "supporting_evidence"
+  },
+  {
+   "path": "Audit/SEO-MASTER/SEO-30/typecheck-output.txt",
+   "size": 9422,
+   "sha256": "597d7885af7344d143f67eafdff6859cc198a95253e92aaa4f569be7815e8515",
+   "kind": "supporting_evidence"
+  }
+ ],
+ "repo_files": [
+  {
+   "path": "src/pages/resources/ai-risk-calculator.astro",
+   "size": 25590,
+   "sha256": "931ba86d71e9067b2aaa620ffdbfbd67fcbe2380cf59419d49a365eb09ce1c84"
+  },
+  {
+   "path": "src/pages/resources/ai-governance-readiness.astro",
+   "size": 23864,
+   "sha256": "d98b9efb5b7775077de7e423dcd595d92bb929d6508e166ed5fab8872f200c89"
+  },
+  {
+   "path": "src/styles/resources.css",
+   "size": 10232,
+   "sha256": "4b29d1d328745977563a81d73d1c8cce264a6ecda30a9268bf1a7f1f79309359"
+  },
+  {
+   "path": "tests/resources-functional.test.mjs",
+   "size": 18328,
+   "sha256": "12599567e143a91fd4f564186360e27c700c66eb4a04ab36d8f38a3b1e8ffa9c"
+  },
+  {
+   "path": "tests/risk-residual-browser.test.mjs",
+   "size": 2874,
+   "sha256": "bc3180934e6f69daf6651cd4bc781970e5c22de821b8e6a72a5f02a593f180bf"
+  },
+  {
+   "path": "tests/resources-browser.test.mjs",
+   "size": 4308,
+   "sha256": "2810cda02c3c8c33fd52681d4256ddb584840919288c826fad9032b9a3532a2c"
+  },
+  {
+   "path": "package.json",
+   "size": 4540,
+   "sha256": "052a9ec400a320f65ae183342bea7c18dfb8c88934f0d62f586c1aa310fa7eb0"
+  },
+  {
+   "path": ".agents/mind/01-mind-latest.md",
+   "size": 23392,
+   "sha256": "3a9ff635181df16ecf35162eb4cece3f4a4296d15f3b83de0a95011e587e0d08"
+  }
+ ]
+}

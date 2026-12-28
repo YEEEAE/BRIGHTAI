@@ -1,0 +1,24 @@
+{
+ "fetched": "2026-12-28T17:38:03.101Z",
+ "method": "blogger.get_post read-only",
+ "posts": [
+  {
+   "id": "161959577124235854",
+   "len": 12893,
+   "demoGovernance": 2,
+   "governanceLab": 0,
+   "deadDomain": 0,
+   "hasSearchDescription": false,
+   "head": "**تجربة أدوات حوكمة وأمن الذكاء الاصطناعي في السعودية قبل الشراء | مختبر AIGAS**\n\nPublished: 2026-12-07T02:26:11+03:00\nUpdated: 2026-12-07T02:28:22+03:00\nStatus: live\nURL: https://brightai-live.blogsp"
+  },
+  {
+   "id": "7006745035096446983",
+   "len": 18649,
+   "demoGovernance": 1,
+   "governanceLab": 0,
+   "deadDomain": 0,
+   "hasSearchDescription": false,
+   "head": "**حوكمة الذكاء الاصطناعي في السعودية: دليل المؤسسات للأمن والامتثال**\n\nPublished: 2026-12-07T02:17:31+03:00\nUpdated: 2026-12-07T02:23:59+03:00\nStatus: live\nURL: https://brightai-live.blogspot.com/2026"
+  }
+ ]
+}

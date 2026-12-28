@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: risk calculator computes residual risk from its selected values
+ok 1 - risk calculator computes residual risk from its selected values
+  ---
+  duration_ms: 4354.763459
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4577.77075

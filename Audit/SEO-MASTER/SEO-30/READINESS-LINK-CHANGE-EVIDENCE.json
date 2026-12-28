@@ -1,0 +1,374 @@
+{
+  "url": "https://brightai.live/resources/ai-governance-readiness/",
+  "before_html_sha256": "da1b438a219993a4d2def1dec90cfd8e3e64ce44224eef8f5d77392bb124838d",
+  "after_html_sha256": "d6573e00dcc0d68070567dfde49e061f9b18a036ab965f0f71e67b496cdc22b8",
+  "before_title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+  "after_title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+  "before_headings": [
+    [
+      "h2",
+      "تعذّر فتح المختبر الآن"
+    ],
+    [
+      "h1",
+      "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+    ],
+    [
+      "h2",
+      "بدء التقييم"
+    ],
+    [
+      "h3",
+      "النتيجة"
+    ],
+    [
+      "h3",
+      "درجة المحاور"
+    ],
+    [
+      "h3",
+      "نقاط القوة"
+    ],
+    [
+      "h3",
+      "الفجوات ذات الأولوية"
+    ],
+    [
+      "h3",
+      "المخاطر الحرجة"
+    ],
+    [
+      "h3",
+      "أهم خمس توصيات"
+    ],
+    [
+      "h3",
+      "خطة تحسين 30 يومًا"
+    ],
+    [
+      "h3",
+      "خطة تحسين 60 يومًا"
+    ],
+    [
+      "h3",
+      "خطة تحسين 90 يومًا"
+    ],
+    [
+      "h3",
+      "الخطوة التالية والموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "المنهجية"
+    ],
+    [
+      "h2",
+      "حدود الاستخدام"
+    ],
+    [
+      "h2",
+      "الأسئلة الشائعة"
+    ],
+    [
+      "h2",
+      "الاستشهاد والترخيص"
+    ],
+    [
+      "h2",
+      "الموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "الخطوة التالية"
+    ],
+    [
+      "h2",
+      "المنصة"
+    ],
+    [
+      "h2",
+      "الحوكمة"
+    ],
+    [
+      "h2",
+      "الشركة"
+    ],
+    [
+      "h2",
+      "قانوني"
+    ]
+  ],
+  "after_headings": [
+    [
+      "h2",
+      "تعذّر فتح المختبر الآن"
+    ],
+    [
+      "h1",
+      "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+    ],
+    [
+      "h2",
+      "بدء التقييم"
+    ],
+    [
+      "h3",
+      "النتيجة"
+    ],
+    [
+      "h3",
+      "درجة المحاور"
+    ],
+    [
+      "h3",
+      "نقاط القوة"
+    ],
+    [
+      "h3",
+      "الفجوات ذات الأولوية"
+    ],
+    [
+      "h3",
+      "المخاطر الحرجة"
+    ],
+    [
+      "h3",
+      "أهم خمس توصيات"
+    ],
+    [
+      "h3",
+      "خطة تحسين 30 يومًا"
+    ],
+    [
+      "h3",
+      "خطة تحسين 60 يومًا"
+    ],
+    [
+      "h3",
+      "خطة تحسين 90 يومًا"
+    ],
+    [
+      "h3",
+      "الخطوة التالية والموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "المنهجية"
+    ],
+    [
+      "h2",
+      "حدود الاستخدام"
+    ],
+    [
+      "h2",
+      "الأسئلة الشائعة"
+    ],
+    [
+      "h2",
+      "الاستشهاد والترخيص"
+    ],
+    [
+      "h2",
+      "الموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "الخطوة التالية"
+    ],
+    [
+      "h2",
+      "المنصة"
+    ],
+    [
+      "h2",
+      "الحوكمة"
+    ],
+    [
+      "h2",
+      "الشركة"
+    ],
+    [
+      "h2",
+      "قانوني"
+    ]
+  ],
+  "before_internal_links": [
+    {
+      "href": "/"
+    },
+    {
+      "href": "/resources/"
+    },
+    {
+      "href": "#tool"
+    },
+    {
+      "href": "#methodology"
+    },
+    {
+      "href": "#limits"
+    },
+    {
+      "href": "#faq"
+    },
+    {
+      "href": "/resources/ai-use-policy/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-security-checklist/"
+    },
+    {
+      "href": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "href": "/governance-lab/"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "href": "https://brightai.live/resources/ai-governance-readiness/"
+    },
+    {
+      "href": "/resources/ai-use-policy/"
+    },
+    {
+      "href": "/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-security-checklist/"
+    },
+    {
+      "href": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "href": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "href": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    },
+    {
+      "href": "/governance-lab/"
+    },
+    {
+      "href": "/products/firewall/"
+    },
+    {
+      "href": "/products/risk-engine/"
+    },
+    {
+      "href": "/products/human-gate/"
+    },
+    {
+      "href": "/products/ledger/"
+    },
+    {
+      "href": "/products/secure-chat/"
+    },
+    {
+      "href": "/resources/ai-use-policy-generator/"
+    }
+  ],
+  "after_internal_links": [
+    {
+      "href": "/"
+    },
+    {
+      "href": "/resources/"
+    },
+    {
+      "href": "#tool"
+    },
+    {
+      "href": "#methodology"
+    },
+    {
+      "href": "#limits"
+    },
+    {
+      "href": "#faq"
+    },
+    {
+      "href": "/resources/ai-use-policy-generator/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-security-checklist/"
+    },
+    {
+      "href": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "href": "/governance-lab/"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "href": "https://brightai.live/resources/ai-governance-readiness/"
+    },
+    {
+      "href": "/resources/ai-use-policy/"
+    },
+    {
+      "href": "/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-security-checklist/"
+    },
+    {
+      "href": "/resources/responsibility-evidence-matrix/"
+    },
+    {
+      "href": "/knowledge/ai-governance-saudi/"
+    },
+    {
+      "href": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    },
+    {
+      "href": "/governance-lab/"
+    },
+    {
+      "href": "/products/firewall/"
+    },
+    {
+      "href": "/products/risk-engine/"
+    },
+    {
+      "href": "/products/human-gate/"
+    },
+    {
+      "href": "/products/ledger/"
+    },
+    {
+      "href": "/products/secure-chat/"
+    },
+    {
+      "href": "/resources/ai-use-policy-generator/"
+    }
+  ],
+  "before_issue": "Result link labelled policy generator pointed to static policy template.",
+  "after_validation": "Generator anchor points to actual generator in built HTML; source regression RED/GREEN, link tests 20/20.",
+  "search_intent": "تقييم ذاتي لجاهزية الحوكمة",
+  "evidence": [
+    "RESOURCE-BATCH-01-EVIDENCE.json",
+    "readiness-link-red.txt",
+    "resources-test-readiness.txt",
+    "links-test-readiness.txt"
+  ],
+  "root_cause": "Incorrect href for stated user-facing destination.",
+  "expected_benefit": "Correct navigation from readiness result to interactive generator.",
+  "risk": "None to calculation; template remains linked in other sections.",
+  "status": "VERIFIED_LOCALLY"
+}

@@ -1,0 +1,2026 @@
+{
+ "source": "google-seo.gsc_index_coverage (URL Inspection API) via authorized MCP",
+ "siteUrl": "https://brightai.live/",
+ "inspected": 90,
+ "summary": {
+  "Submitted and indexed": 71,
+  "Blocked by robots.txt": 2,
+  "URL is unknown to Google": 17
+ },
+ "orphans": 4,
+ "results": [
+  {
+   "url": "https://brightai.live/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-26T15:59:13Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/",
+   "userCanonical": "https://brightai.live/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+    "https://brightai.live/index.html",
+    "https://brightai.live/docs/kernel-changelog-template/",
+    "https://creator.bid/agents/6788e72b5f540c4bc8d2c82d"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/about/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T04:33:53Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/about/",
+   "userCanonical": "https://brightai.live/about/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F",
+    "https://brightai.live/en/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/authors/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-26T08:08:24Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/authors/",
+   "userCanonical": "https://brightai.live/authors/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/authors/brightai-team/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/authors/brightai-team/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-16T05:49:35Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/authors/brightai-team/",
+   "userCanonical": "https://brightai.live/authors/brightai-team/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/pdpl-ai-complete-guide/",
+    "https://brightai.live/demo/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/authors/yazeed-alshareef/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-17T04:06:34Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/authors/yazeed-alshareef/",
+   "userCanonical": "https://brightai.live/authors/yazeed-alshareef/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/pdpl-ai-complete-guide/",
+    "https://brightai.live/docs/kernel-changelog-template/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/compliance/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-20T22:54:31Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/compliance/",
+   "userCanonical": "https://brightai.live/compliance/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/shadow-ai-detection/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+    "https://brightai.live/kernel/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/contact/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-19T18:57:13Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/contact/",
+   "userCanonical": "https://brightai.live/contact/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-contract-clauses/",
+    "https://brightai.live/docs/kernel-datasets/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/data-handling/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-11T19:31:02Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/data-handling/",
+   "userCanonical": "https://brightai.live/data-handling/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/sitemap-0.xml"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/docs/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-21T17:05:44Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/docs/",
+   "userCanonical": "https://brightai.live/docs/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-bias-fairness/?from=%2Fdocs%2F",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/docs/topics/ai-data-security/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-18T01:44:13Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/docs/topics/ai-data-security/",
+   "userCanonical": "https://brightai.live/docs/topics/ai-data-security/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/pdpl-and-ai/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/docs/topics/ai-governance/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-25T00:15:23Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/docs/topics/ai-governance/",
+   "userCanonical": "https://brightai.live/docs/topics/ai-governance/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-use-policy-employees/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/docs/topics/ai-risk/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-21T20:50:55Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/docs/topics/ai-risk/",
+   "userCanonical": "https://brightai.live/docs/topics/ai-risk/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/ai-impact-assessment/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/governance-lab/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/approval-information/",
+   "verdict": "NEUTRAL",
+   "coverageState": "Blocked by robots.txt",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "DISALLOWED",
+   "pageFetchState": "BLOCKED_ROBOTS_TXT",
+   "lastCrawlTime": "2026-12-25T18:52:18Z",
+   "crawledAs": "MOBILE",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/approval-review/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/chat-request-review/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/chat-response-review/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/evidence-export/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-24T20:26:26Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/governance-lab/evidence-export/",
+   "userCanonical": "https://brightai.live/governance-lab/evidence-export/",
+   "canonicalMismatch": false,
+   "orphan": true,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/governance-lab/evidence-verification/",
+   "verdict": "NEUTRAL",
+   "coverageState": "Blocked by robots.txt",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "DISALLOWED",
+   "pageFetchState": "BLOCKED_ROBOTS_TXT",
+   "lastCrawlTime": "2026-12-25T19:51:46Z",
+   "crawledAs": "MOBILE",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/saudi-ai-ethics-principles/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/input-policy/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/output-review/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/policy-versioning/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/risk-matrix/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/risk-treatment/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/governance-lab/workspace-access/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/kernel/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T14:48:25Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/kernel/",
+   "userCanonical": "https://brightai.live/kernel/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/kernel-changelog-template/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-audit-trail/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-26T18:00:40Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-audit-trail/",
+   "userCanonical": "https://brightai.live/knowledge/ai-audit-trail/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/resources/ai-use-policy/",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-bias-fairness/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T01:11:37Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+   "userCanonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-bias-fairness/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-contract-clauses/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-27T11:54:58Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+   "userCanonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-contract-clauses/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-25T02:45:23Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+   "userCanonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-cybersecurity-nca/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-29T18:52:05Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+   "userCanonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-data-residency-saudi/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/pdpl-and-ai/",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-employee-training/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-28T05:04:36Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-employee-training/",
+   "userCanonical": "https://brightai.live/knowledge/ai-employee-training/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-employee-training/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-28T01:44:49Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+   "userCanonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-governance-committee-raci/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-25T17:23:22Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+   "userCanonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-bias-fairness/",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-governance-healthcare/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-27T13:40:14Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+   "userCanonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-governance-healthcare/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-governance-saudi/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T03:18:52Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+   "userCanonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-28T05:18:32Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+   "userCanonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-hallucinations-controls/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-impact-assessment/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-25T17:24:13Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+   "userCanonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-governance-financial-sector/",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-inventory-register/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-30T07:37:46Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-inventory-register/",
+   "userCanonical": "https://brightai.live/knowledge/ai-inventory-register/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-inventory-register/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-risk-assessment/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-18T09:48:27Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+   "userCanonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-risk/",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-use-policy-employees/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-17T05:04:48Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+   "userCanonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/knowledge/shadow-ai-detection/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/ai-vendor-assessment/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-07T09:05:59Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+   "userCanonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-vendor-assessment/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/topics/ai-risk/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-25T22:51:15Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+   "userCanonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/choose-ai-governance-platform/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-24T21:45:22Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+   "userCanonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/data-breach-72-hours-ai/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/data-classification-for-ai/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-29T13:39:36Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+   "userCanonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-29T17:55:50Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+   "userCanonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/data-governance-vs-ai-governance/?from=%2Fdocs%2F",
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-29T18:33:20Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+   "userCanonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/deepfake-policy-organizations/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/iso-42001-saudi/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-26T14:06:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+   "userCanonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+   "canonicalMismatch": false,
+   "orphan": true,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/knowledge/pdpl-and-ai/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T07:03:53Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+   "userCanonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/resources/ai-risk-register/",
+    "https://brightai.live/knowledge/data-classification-for-ai/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/prompt-injection/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-18T01:04:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/prompt-injection/",
+   "userCanonical": "https://brightai.live/knowledge/prompt-injection/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-data-security/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T00:41:41Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+   "userCanonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-data-security/",
+    "https://brightai.live/pillars/privacy/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-22T14:21:45Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+   "userCanonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+   "canonicalMismatch": false,
+   "orphan": true,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-18T01:32:52Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "userCanonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T02:24:37Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+   "userCanonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/saudi-ai-regulators-map/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-24T15:09:07Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+   "userCanonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T23:58:52Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+   "userCanonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+   "canonicalMismatch": false,
+   "orphan": true,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-22T09:49:28Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+   "userCanonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/knowledge/shadow-ai-detection/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-22T18:36:53Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+   "userCanonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/pillars/privacy/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-15T19:01:52Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/pillars/privacy/",
+   "userCanonical": "https://brightai.live/pillars/privacy/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/data-classification-for-ai/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/pillars/safety/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-20T23:44:31Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/pillars/safety/",
+   "userCanonical": "https://brightai.live/pillars/safety/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/shadow-ai-detection/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/ai-governance-financial-sector/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/pillars/transparency/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-17T21:35:45Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/pillars/transparency/",
+   "userCanonical": "https://brightai.live/pillars/transparency/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-governance/",
+    "https://brightai.live/knowledge/sdaia-ai-adoption-framework/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/pricing/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-21T14:35:44Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/pricing/",
+   "userCanonical": "https://brightai.live/pricing/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-risk/",
+    "https://brightai.live/docs/kernel-changelog-template/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/privacy/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-19T08:58:09Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/privacy/",
+   "userCanonical": "https://brightai.live/privacy/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/data-classification-for-ai/?from=%2Fdocs%2F",
+    "https://brightai.live/kernel/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-22T07:19:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/",
+   "userCanonical": "https://brightai.live/products/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-contract-clauses/",
+    "https://brightai.live/knowledge/data-classification-for-ai/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/firewall/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T20:47:37Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/firewall/",
+   "userCanonical": "https://brightai.live/products/firewall/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/products/firewall/?from=%2Fdocs%2F",
+    "https://brightai.live/products/firewall/?from=%2Fdocs%2F&scenario=demo-v1-summary-redact",
+    "https://brightai.live/products/firewall/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/human-gate/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T19:07:31Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/human-gate/",
+   "userCanonical": "https://brightai.live/products/human-gate/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/products/risk-engine/",
+    "https://brightai.live/index.html"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/ledger/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T03:51:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/ledger/",
+   "userCanonical": "https://brightai.live/products/ledger/",
+   "canonicalMismatch": false,
+   "sitemaps": [
+    "https://brightai.live/sitemap-0.xml",
+    "https://brightai.live/sitemap-index.xml",
+    "https://brightai.live/sitemap.xml"
+   ],
+   "referringUrls": [
+    "https://brightai.live/products/ledger/?scenario=demo-v1-summary-redact"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/risk-engine/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-21T23:20:43Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/risk-engine/",
+   "userCanonical": "https://brightai.live/products/risk-engine/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/products/risk-engine/?scenario=demo-v1-summary-redact&from=%2Fdocs%2F",
+    "https://brightai.live/docs/topics/ai-risk/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/products/secure-chat/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T22:55:38Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/products/secure-chat/",
+   "userCanonical": "https://brightai.live/products/secure-chat/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/enterprise/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/resources/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-11-29T05:00:48Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/resources/",
+   "userCanonical": "https://brightai.live/resources/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/resources/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/resources/ai-governance-readiness/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/ai-risk-calculator/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/ai-risk-register/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-26T21:36:41Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/resources/ai-risk-register/",
+   "userCanonical": "https://brightai.live/resources/ai-risk-register/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-impact-assessment/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/ai-governance-financial-sector/",
+    "https://brightai.live/resources/responsibility-evidence-matrix/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/resources/ai-security-checklist/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/ai-use-policy-generator/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/ai-use-policy/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T01:07:35Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/resources/ai-use-policy/",
+   "userCanonical": "https://brightai.live/resources/ai-use-policy/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/prompt-injection/",
+    "https://brightai.live/knowledge/data-classification-for-ai/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-11T03:39:21Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+   "userCanonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-contract-clauses/",
+    "https://brightai.live/knowledge/data-governance-vs-ai-governance/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+   "verdict": "NEUTRAL",
+   "coverageState": "URL is unknown to Google",
+   "indexingState": "INDEXING_STATE_UNSPECIFIED",
+   "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+   "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "canonicalMismatch": false,
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "problem": true
+  },
+  {
+   "url": "https://brightai.live/resources/secure-chat-evaluation/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T01:09:37Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/resources/secure-chat-evaluation/",
+   "userCanonical": "https://brightai.live/resources/secure-chat-evaluation/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/products/secure-chat/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/services/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-19T17:46:06Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/services/",
+   "userCanonical": "https://brightai.live/services/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/topics/ai-risk/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-28T17:18:21Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/",
+   "userCanonical": "https://brightai.live/solutions/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/enterprise/",
+    "https://brightai.live/docs/kernel-changelog-template/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/enterprise/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T06:21:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/enterprise/",
+   "userCanonical": "https://brightai.live/solutions/enterprise/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/enterprise/?from=%2Fdocs%2F",
+    "https://brightai.live/knowledge/shadow-ai-detection/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/finance/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-26T15:21:42Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/finance/",
+   "userCanonical": "https://brightai.live/solutions/finance/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/resources/responsibility-evidence-matrix/",
+    "https://brightai.live/resources/ai-use-policy/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/government/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-16T21:20:04Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/government/",
+   "userCanonical": "https://brightai.live/solutions/government/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/government/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/healthcare/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-27T23:33:53Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/healthcare/",
+   "userCanonical": "https://brightai.live/solutions/healthcare/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/healthcare/?from=%2Fdocs%2F"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/solutions/manufacturing/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-21T20:44:11Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/solutions/manufacturing/",
+   "userCanonical": "https://brightai.live/solutions/manufacturing/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/solutions/manufacturing-ai-governance/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/terms/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-18T00:01:16Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/terms/",
+   "userCanonical": "https://brightai.live/terms/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/knowledge/ai-impact-assessment/",
+    "https://brightai.live/demo/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  },
+  {
+   "url": "https://brightai.live/trust/",
+   "verdict": "PASS",
+   "coverageState": "Submitted and indexed",
+   "indexingState": "INDEXING_ALLOWED",
+   "robotsTxtState": "ALLOWED",
+   "pageFetchState": "SUCCESSFUL",
+   "lastCrawlTime": "2026-12-17T13:04:51Z",
+   "crawledAs": "MOBILE",
+   "googleCanonical": "https://brightai.live/trust/",
+   "userCanonical": "https://brightai.live/trust/",
+   "canonicalMismatch": false,
+   "referringUrls": [
+    "https://brightai.live/docs/ai-evidence-file/",
+    "https://brightai.live/docs/kernel-changelog-template/"
+   ],
+   "mobileUsability": "VERDICT_UNSPECIFIED",
+   "richResults": [
+    {
+     "type": "Breadcrumbs",
+     "items": 1
+    }
+   ],
+   "problem": false
+  }
+ ]
+}

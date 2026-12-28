@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: fingerprints are stable and content-sensitive
+ok 1 - fingerprints are stable and content-sensitive
+  ---
+  duration_ms: 0.527833
+  type: 'test'
+  ...
+# Subtest: private, foreign and noncanonical URLs are rejected
+ok 2 - private, foreign and noncanonical URLs are rejected
+  ---
+  duration_ms: 0.332958
+  type: 'test'
+  ...
+# Subtest: new deployed page is queued in dry run only
+ok 3 - new deployed page is queued in dry run only
+  ---
+  duration_ms: 0.491625
+  type: 'test'
+  ...
+# Subtest: unchanged content does not generate a notification
+ok 4 - unchanged content does not generate a notification
+  ---
+  duration_ms: 0.07275
+  type: 'test'
+  ...
+# Subtest: updated content requires matching live evidence
+ok 5 - updated content requires matching live evidence
+  ---
+  duration_ms: 0.630959
+  type: 'test'
+  ...
+# Subtest: canonical, indexability and scope failures block submission
+ok 6 - canonical, indexability and scope failures block submission
+  ---
+  duration_ms: 0.2505
+  type: 'test'
+  ...
+# Subtest: accepted receipts prevent duplicate notification
+ok 7 - accepted receipts prevent duplicate notification
+  ---
+  duration_ms: 0.119917
+  type: 'test'
+  ...
+# Subtest: removal requires verified public removal, including 410
+ok 8 - removal requires verified public removal, including 410
+  ---
+  duration_ms: 0.124334
+  type: 'test'
+  ...
+# Subtest: private entries cannot enter a removal queue
+ok 9 - private entries cannot enter a removal queue
+  ---
+  duration_ms: 0.231292
+  type: 'test'
+  ...
+# Subtest: permanent redirects require a verified public destination
+ok 10 - permanent redirects require a verified public destination
+  ---
+  duration_ms: 0.325708
+  type: 'test'
+  ...
+# Subtest: dry run never invokes transport and approval is bound to digest
+ok 11 - dry run never invokes transport and approval is bound to digest
+  ---
+  duration_ms: 0.344833
+  type: 'test'
+  ...
+# Subtest: mutating an approved plan cannot change the URLs or unblock rows
+ok 12 - mutating an approved plan cannot change the URLs or unblock rows
+  ---
+  duration_ms: 0.948416
+  type: 'test'
+  ...
+# Subtest: HTTP 202 is pending key validation, not confirmed acceptance or retry
+ok 13 - HTTP 202 is pending key validation, not confirmed acceptance or retry
+  ---
+  duration_ms: 9.846625
+  type: 'test'
+  ...
+# Subtest: protocol response states distinguish failure classes
+ok 14 - protocol response states distinguish failure classes
+  ---
+  duration_ms: 0.072958
+  type: 'test'
+  ...
+# Subtest: concurrent approved submissions sharing a journal cannot send twice
+ok 15 - concurrent approved submissions sharing a journal cannot send twice
+  ---
+  duration_ms: 13.157
+  type: 'test'
+  ...
+# Subtest: interrupted transport leaves an unresolved attempt and blocks later sends
+ok 16 - interrupted transport leaves an unresolved attempt and blocks later sends
+  ---
+  duration_ms: 4.950458
+  type: 'test'
+  ...
+# Subtest: approved batches respect rate limit and stop on failure
+ok 17 - approved batches respect rate limit and stop on failure
+  ---
+  duration_ms: 15.137583
+  type: 'test'
+  ...
+# Subtest: retry is bounded and permanent errors are not retried
+ok 18 - retry is bounded and permanent errors are not retried
+  ---
+  duration_ms: 0.133041
+  type: 'test'
+  ...
+# Subtest: journal preserves unresolved attempts and accepted receipts across runs
+ok 19 - journal preserves unresolved attempts and accepted receipts across runs
+  ---
+  duration_ms: 7.754584
+  type: 'test'
+  ...
+# Subtest: only unique public canonical URLs on the configured origin are eligible
+ok 20 - only unique public canonical URLs on the configured origin are eligible
+  ---
+  duration_ms: 0.723375
+  type: 'test'
+  ...
+# Subtest: local ownership file matches its filename without asserting public ownership
+ok 21 - local ownership file matches its filename without asserting public ownership
+  ---
+  duration_ms: 0.474
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.293459

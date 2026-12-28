@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-28T16:59:15.729Z",
+  "environment": "local static build; 390px; external requests aborted",
+  "limitations": "Synthetic interactions and request-marker inspection only; not comprehensive privacy, accessibility or functionality audit.",
+  "results": [
+    {
+      "path": "/resources/ai-use-policy-generator/",
+      "errors": [],
+      "marker_requests": [],
+      "http": 200,
+      "visible": true,
+      "marker_visible": true,
+      "overflow": false
+    },
+    {
+      "path": "/resources/ai-risk-calculator/",
+      "errors": [],
+      "marker_requests": [],
+      "http": 200,
+      "visible": true,
+      "marker_visible": true,
+      "overflow": true
+    },
+    {
+      "path": "/resources/ai-governance-readiness/",
+      "errors": [],
+      "marker_requests": [],
+      "http": 200,
+      "visible": true,
+      "score": "100",
+      "generator_hrefs": [
+        "/resources/ai-use-policy-generator/",
+        "/resources/ai-use-policy-generator/"
+      ],
+      "overflow": false
+    },
+    {
+      "path": "/resources/ai-security-checklist/",
+      "errors": [],
+      "marker_requests": [],
+      "http": 200,
+      "question_inputs": 210,
+      "visible": false,
+      "overflow": false
+    },
+    {
+      "path": "/resources/responsibility-evidence-matrix/",
+      "errors": [],
+      "marker_requests": [],
+      "http": 200,
+      "selects": 0,
+      "visible": true,
+      "overflow": false
+    }
+  ]
+}

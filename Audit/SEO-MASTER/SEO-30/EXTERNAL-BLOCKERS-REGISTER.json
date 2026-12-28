@@ -1,0 +1,59 @@
+{
+ "generated": "2026-12-28",
+ "items": [
+  {
+   "id": "EB-01",
+   "blocker": "Deployment prohibited in this phase",
+   "impact": "All changes are local only; DEPLOYED/PRODUCTION_VERIFIED false; external impact unknown.",
+   "owner_action": "Review diff, run final tests, commit/push/deploy via owner-controlled process."
+  },
+  {
+   "id": "EB-02",
+   "blocker": "Google indexing request / Indexing API prohibited / not eligible for these pages",
+   "impact": "17 URLs unknown to Google and 2 blocked-at-last-crawl pages cannot be recrawled by this agent.",
+   "owner_action": "After deploy, verify production robots allows paths; request indexing only with owner approval for the two previously blocked pages; monitor GSC inspect."
+  },
+  {
+   "id": "EB-03",
+   "blocker": "Bing Webmaster Tools access not verified",
+   "impact": "Bing indexation UNKNOWN for all 90 URLs; no 0% claimed.",
+   "owner_action": "Provide authorized Bing access or export; verify sitemap/crawl; use IndexNow only after separate approval."
+  },
+  {
+   "id": "EB-04",
+   "blocker": "gsc-indexer OAuth client not configured (setup download HTTP 404)",
+   "impact": "Used authorized google-seo MCP as documented alternative; no OAuth settings modified.",
+   "owner_action": "Configure gsc-indexer OAuth in secure environment if required; do not paste secrets in chat."
+  },
+  {
+   "id": "EB-05",
+   "blocker": "Cloudflare logpull and Render workspace access unavailable",
+   "impact": "Crawl visits, WAF blocks and origin errors UNKNOWN; no changes made to Cloudflare/Render.",
+   "owner_action": "Grant read access if crawl observability is required."
+  },
+  {
+   "id": "EB-06",
+   "blocker": "Paid keyword volume/KD tools unavailable (Ahrefs/Semrush/OpenSEO project)",
+   "impact": "No search volume, KD or CPC reported; opportunity scores use observed GSC demand only and mark unknown rows UNKNOWN.",
+   "owner_action": "Provide tool access in SEO-31 for competitive scoring."
+  },
+  {
+   "id": "EB-07",
+   "blocker": "Google Search Console data through 2026-12-25 only; anonymized queries omitted",
+   "impact": "Zero rows are not proof of no demand; 180d/365d are identical because property data starts 2026-06-29.",
+   "owner_action": "Continue monitoring with same property/windows after deployment."
+  },
+  {
+   "id": "EB-08",
+   "blocker": "Blogger edits prohibited",
+   "impact": "Proposed changeset pending owner approval; no post changed.",
+   "owner_action": "Approve or reject BLOGGER-PROPOSED-CHANGESET.json and apply manually/with separate approval."
+  },
+  {
+   "id": "EB-09",
+   "blocker": "SEO-31 must not start automatically",
+   "impact": "Handoff prepared only; no competitive implementation begun.",
+   "owner_action": "Approve SEO-31 start when ready."
+  }
+ ]
+}

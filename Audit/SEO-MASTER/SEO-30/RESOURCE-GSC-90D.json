@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-28T16:53:14.088306+00:00",
+  "tool": "google-seo.gsc_search_analytics",
+  "property": "https://brightai.live/",
+  "start_date": "2026-09-27",
+  "end_date": "2026-12-25",
+  "country": "sau",
+  "page_filter": "contains /resources/",
+  "dimensions": [
+    "page"
+  ],
+  "data_state": "final",
+  "row_limit": 1000,
+  "returned_rows": 0,
+  "rows": [],
+  "classification": "NO_RETURNED_GSC_ROW",
+  "limitations": "Absence of returned rows does not prove zero impressions, zero demand, or deindexation; only this filtered property query and period."
+}

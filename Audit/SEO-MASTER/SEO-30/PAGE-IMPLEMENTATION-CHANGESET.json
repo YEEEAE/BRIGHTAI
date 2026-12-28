@@ -1,0 +1,98 @@
+{
+ "generated": "2026-12-28",
+ "status": "IMPLEMENTED_LOCALLY_VERIFIED_NOT_DEPLOYED",
+ "deployed": false,
+ "changes": [
+  {
+   "url": "https://brightai.live/resources/ai-risk-calculator/",
+   "path": "/resources/ai-risk-calculator/",
+   "source_file": "src/pages/resources/ai-risk-calculator.astro",
+   "issues": [
+    {
+     "id": "CALC-01",
+     "issue": "Residual likelihood/impact selects were outside the form; FormData returned null and residual calculation threw in Chromium.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-02",
+     "issue": "Risk matrix overflowed horizontally at 320px and 390px viewports.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-03",
+     "issue": "Methodology text omitted inherent-band escalation precedence and explicit senior-management approval/human review for stop cases.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "intent": "commercial",
+   "validated_in_final_build": true,
+   "validation_status": "VERIFIED_LOCALLY",
+   "evidence_references": [
+    "BEFORE-AFTER-EVIDENCE.json",
+    "METHODOLOGY-CHANGE-EVIDENCE.json",
+    "matrix-browser.txt",
+    "resources-test-final.txt",
+    "resources-test-readiness-final.txt",
+    "browser-final.txt",
+    "readiness-second-link-red.txt"
+   ]
+  },
+  {
+   "url": "https://brightai.live/resources/ai-governance-readiness/",
+   "path": "/resources/ai-governance-readiness/",
+   "source_file": "src/pages/resources/ai-governance-readiness.astro",
+   "issues": [
+    {
+     "id": "READY-01",
+     "issue": "Two links labelled as the AI use policy generator pointed to the static policy template instead of the interactive generator.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "intent": "commercial",
+   "validated_in_final_build": true,
+   "validation_status": "VERIFIED_LOCALLY",
+   "evidence_references": [
+    "READINESS-LINK-CHANGE-EVIDENCE.json",
+    "readiness-link-red.txt",
+    "readiness-second-link-red.txt",
+    "resources-test-readiness-final.txt",
+    "links-test-readiness-final.txt",
+    "build-readiness-final.txt"
+   ]
+  },
+  {
+   "asset": "src/styles/resources.css",
+   "issue": "Risk matrix mobile overflow",
+   "change": "scoped table layout rule",
+   "validated_in_final_build": true,
+   "validation_status": "VERIFIED_LOCALLY",
+   "evidence_references": [
+    "mobile-overflow-red.txt",
+    "mobile-overflow-green.txt",
+    "matrix-browser.txt"
+   ]
+  }
+ ],
+ "non_page_file_changes": [
+  {
+   "file": "package.json",
+   "change": "test:resources:browser runs risk-residual-browser.test.mjs and resources-browser.test.mjs after build",
+   "type": "test_command"
+  },
+  {
+   "file": "tests/risk-residual-browser.test.mjs",
+   "change": "Browser regression for residual calculation and risk-matrix layout at 3 viewports",
+   "type": "test"
+  },
+  {
+   "file": "tests/resources-browser.test.mjs",
+   "change": "Browser regression for checklist scoring/validation and RACI interaction/layout",
+   "type": "test"
+  },
+  {
+   "file": "tests/resources-functional.test.mjs",
+   "change": "Methodology escalation precedence tests and readiness generator link tests",
+   "type": "test"
+  }
+ ]
+}

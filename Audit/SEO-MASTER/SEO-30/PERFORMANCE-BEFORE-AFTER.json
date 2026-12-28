@@ -1,0 +1,41 @@
+{
+ "generated": "2026-12-28",
+ "metric_type": "local_build_performance_budget",
+ "not_field_cwv": true,
+ "before": {
+  "run": "pre-final local run",
+  "log": "performance-output.txt",
+  "pages": 90,
+  "failures": 0,
+  "result": "PASS"
+ },
+ "after": {
+  "run": "final local run after all local changes",
+  "log": "final-performance.txt",
+  "pages": 90,
+  "failures": 0,
+  "result": "PASS"
+ },
+ "delta": {
+  "failures": 0,
+  "pages": 90
+ },
+ "changed_pages_sizes": [
+  {
+   "path": "/resources/ai-risk-calculator/",
+   "html_bytes_final": 32269,
+   "before_bytes": "NOT_CAPTURED_SEPARATELY"
+  },
+  {
+   "path": "/resources/ai-governance-readiness/",
+   "html_bytes_final": 124962,
+   "before_bytes": "NOT_CAPTURED_SEPARATELY"
+  }
+ ],
+ "notes": [
+  "Both runs use scripts/seo-performance-verify.mjs on the local built site.",
+  "The only changed page HTML sizes are driven by edited form attributes/links/methodology text; no new client libraries were added.",
+  "Field Core Web Vitals require production CrUX/PageSpeed data and are NOT measured here."
+ ],
+ "limitations": "Local budget is not a field CWV or ranking claim."
+}

@@ -1,0 +1,56 @@
+{
+ "generated": "2026-12-28",
+ "phase_reviewed": "Audit/SEO-MASTER/SEO-28/",
+ "overall": "PARTIAL",
+ "items": [
+  {
+   "item": "crawl_observability",
+   "status": "PARTIAL",
+   "evidence": "Google URL Inspection for all 90 URLs on 2026-12-28 recorded (GOOGLE-INDEX-COVERAGE-RAW.json); Cloudflare logpull earlier returned 401/unverified retention; Render workspace access unavailable.",
+   "limitations": "No server access logs; crawl visits not observable."
+  },
+  {
+   "item": "historical_ERROR_URLs",
+   "status": "PARTIAL",
+   "evidence": "HISTORICAL-ERROR-RECOVERY.csv: 10 URLs current production 404, historical HTTP NOT_CHECKED, historical GSC rows retrieved from SEO-27 baseline; intended lifecycle UNKNOWN so no redirects created.",
+   "limitations": "Historical HTTP/lifecycle not proven."
+  },
+  {
+   "item": "google_19_page_recovery",
+   "status": "PASS_LOCAL",
+   "evidence": "GOOGLE-19-URL-RECOVERY.csv refreshed from 2026-12-28 inspection: 2 Blocked by robots at last crawl (2026-12-25) while current robots allows; 17 unknown to Google; local HTTP/canonical/meta checks pass."
+  },
+  {
+   "item": "bing_access",
+   "status": "BLOCKED",
+   "evidence": "BING-INDEXATION-STATUS.csv all UNKNOWN; no verified Bing Webmaster access.",
+   "limitations": "UNKNOWN is not 0% indexation."
+  },
+  {
+   "item": "cloudflare_logs",
+   "status": "BLOCKED",
+   "evidence": "Previous Cloudflare Logpull returned HTTP 401; retention and visits UNKNOWN; no Cloudflare settings changed."
+  },
+  {
+   "item": "render_workspace",
+   "status": "BLOCKED",
+   "evidence": "Previous Render tool workspace selection unauthorized; origin errors UNKNOWN; no Render changes made."
+  },
+  {
+   "item": "indexnow_ownership",
+   "status": "PARTIAL",
+   "evidence": "INDEXNOW-READINESS.json; local ownership file matches filename locally, public ownership not verified; no submission."
+  },
+  {
+   "item": "missing_acceptance_report",
+   "status": "PASS_LOCAL",
+   "evidence": "SEO-30-ACCEPTANCE.json and interactive report cover SEO-30; SEO-28 own 80-criteria matrix still not reconstructed from original unavailable spec."
+  },
+  {
+   "item": "dual_engine_scorecard",
+   "status": "PARTIAL",
+   "evidence": "Google status known locally; Bing UNKNOWN; no dual-engine score possible without Bing access."
+  }
+ ],
+ "gate_status": "PARTIAL_EXTERNAL_LIMITS"
+}

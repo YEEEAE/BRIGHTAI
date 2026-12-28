@@ -1,0 +1,136 @@
+
+> brightai-monorepo@2.0.0 test:links
+> node --test tests/internal-link-graph.test.mjs tests/internal-link-quality.test.mjs
+
+TAP version 13
+# link graph: 94 pages, 885 unique targets, 146 server routes, 0 broken
+# Subtest: static pages, assets and server routes resolve; a missing target fails
+ok 1 - static pages, assets and server routes resolve; a missing target fails
+  ---
+  duration_ms: 4.699917
+  type: 'test'
+  ...
+# Subtest: server-rendered routes without an HTML file are not broken
+ok 2 - server-rendered routes without an HTML file are not broken
+  ---
+  duration_ms: 0.777542
+  type: 'test'
+  ...
+# Subtest: same-origin fragments are checked while external and non-navigable URLs are ignored
+ok 3 - same-origin fragments are checked while external and non-navigable URLs are ignored
+  ---
+  duration_ms: 1.153917
+  type: 'test'
+  ...
+# Subtest: a fragment must exist on its static destination
+ok 4 - a fragment must exist on its static destination
+  ---
+  duration_ms: 0.856084
+  type: 'test'
+  ...
+# Subtest: anchors inside scripts and HTML comments are not links
+ok 5 - anchors inside scripts and HTML comments are not links
+  ---
+  duration_ms: 1.075291
+  type: 'test'
+  ...
+# Subtest: duplicate " 2" build artifacts are ignored
+ok 6 - duplicate " 2" build artifacts are ignored
+  ---
+  duration_ms: 1.120834
+  type: 'test'
+  ...
+# Subtest: the built site has zero broken targets and zero broken anchors
+ok 7 - the built site has zero broken targets and zero broken anchors
+  ---
+  duration_ms: 284.589792
+  type: 'test'
+  ...
+# Subtest: server route matching is trailing-slash tolerant and pattern aware
+ok 8 - server route matching is trailing-slash tolerant and pattern aware
+  ---
+  duration_ms: 0.427709
+  type: 'test'
+  ...
+# Subtest: public navigation keeps the lab CTA on the direct Google sign-in entry
+ok 9 - public navigation keeps the lab CTA on the direct Google sign-in entry
+  ---
+  duration_ms: 1.345375
+  type: 'test'
+  ...
+# Subtest: reports malformed URL encoding and broken same-origin hrefs across landmarks
+ok 10 - reports malformed URL encoding and broken same-origin hrefs across landmarks
+  ---
+  duration_ms: 1.156625
+  type: 'test'
+  ...
+# internal link quality: 90 pages, 1564 main edges, 0 blocking; max depth 3
+# Subtest: parser reads main anchors, placements and accessible names
+ok 11 - parser reads main anchors, placements and accessible names
+  ---
+  duration_ms: 4.116417
+  type: 'test'
+  ...
+# Subtest: graph computes inbound, outbound and BFS depth from main links only
+ok 12 - graph computes inbound, outbound and BFS depth from main links only
+  ---
+  duration_ms: 8.049167
+  type: 'test'
+  ...
+# Subtest: gate blocks orphan, weak, deep and generic anchors
+ok 13 - gate blocks orphan, weak, deep and generic anchors
+  ---
+  duration_ms: 1.549375
+  type: 'test'
+  ...
+# Subtest: gate blocks redirect-source links and broken targets
+ok 14 - gate blocks redirect-source links and broken targets
+  ---
+  duration_ms: 1.143583
+  type: 'test'
+  ...
+# Subtest: gate fails closed when protected metadata or its baseline is missing
+ok 15 - gate fails closed when protected metadata or its baseline is missing
+  ---
+  duration_ms: 0.872875
+  type: 'test'
+  ...
+# Subtest: built site passes the internal link quality gate with zero blocking issues
+ok 16 - built site passes the internal link quality gate with zero blocking issues
+  ---
+  duration_ms: 466.82575
+  type: 'test'
+  ...
+# Subtest: missing registry HTML fails closed
+ok 17 - missing registry HTML fails closed
+  ---
+  duration_ms: 0.703375
+  type: 'test'
+  ...
+# Subtest: HTML recovery handles unquoted relative URLs, entities, nested names, and hidden links
+ok 18 - HTML recovery handles unquoted relative URLs, entities, nested names, and hidden links
+  ---
+  duration_ms: 0.400042
+  type: 'test'
+  ...
+# Subtest: redirect chain resolves the final canonical path and detects cycles
+ok 19 - redirect chain resolves the final canonical path and detects cycles
+  ---
+  duration_ms: 0.245333
+  type: 'test'
+  ...
+# Subtest: simulated authority conserves mass with dangling pages and deduplicates repeated edges
+ok 20 - simulated authority conserves mass with dangling pages and deduplicates repeated edges
+  ---
+  duration_ms: 0.547542
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 546.054542

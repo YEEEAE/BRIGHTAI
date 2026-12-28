@@ -1,0 +1,40 @@
+{
+ "generated": "2026-12-28",
+ "items": [
+  {
+   "id": "LB-01",
+   "blocker": "Original verbatim SEO-29 specification unavailable in reviewed artifacts",
+   "impact": "Exact SEO-29 criteria comparison cannot be claimed; recovery uses named missing deliverables and SEO-30 own 80 criteria.",
+   "requires": "Owner-provided trusted original spec if exact comparison is required.",
+   "type": "EVIDENCE_GAP"
+  },
+  {
+   "id": "LB-02",
+   "blocker": "Before title/headings/internal links not captured for the first calculator edit",
+   "impact": "Before HTML fingerprint exists; before title/headings/links are documented from source diff as unchanged instead of captured snapshot.",
+   "requires": "None to proceed; documented gap only.",
+   "type": "EVIDENCE_GAP"
+  },
+  {
+   "id": "LB-03",
+   "blocker": "Existing 12 legacy author/lifecycle pages lack verified data",
+   "impact": "Authors pages remain short status notices; adding biographies/credentials would fabricate evidence.",
+   "requires": "Owner-provided verified author/editorial evidence if content is to be expanded.",
+   "type": "MISSING_OWNER_EVIDENCE"
+  },
+  {
+   "id": "LB-04",
+   "blocker": "No independent final subagent recheck",
+   "impact": "Final QA uses project tests, browser assertions and automated extraction; external reviewer quota hit.",
+   "requires": "Optional independent review later.",
+   "type": "RESOURCE_LIMITATION"
+  },
+  {
+   "id": "LB-05",
+   "blocker": "10 historical ERROR URLs lifecycle unknown",
+   "impact": "No redirects created; current 404 preserved; intent decision requires owner.",
+   "requires": "Owner decision per URL.",
+   "type": "OWNER_DECISION"
+  }
+ ]
+}

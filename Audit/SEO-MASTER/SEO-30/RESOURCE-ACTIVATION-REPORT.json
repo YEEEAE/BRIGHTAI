@@ -1,0 +1,892 @@
+{
+ "generated": "2026-12-28",
+ "report": "Resource activation (11 resource pages incl. hub)",
+ "categories": [
+  "resources"
+ ],
+ "method": "Automated extraction from final local dist/client build for every page (metadata, canonicals, headings, schema, word counts, internal/external links, duplicate/overlap checks) + source registry + GSC query/page windows + Google URL Inspection + browser/unit regressions where applicable + targeted manual review of every flagged or changed page. No page is claimed manually read line-by-line unless noted.",
+ "limitations": [
+  "GSC rows omit anonymized queries; absence of a row is not proof of no demand.",
+  "Bing indexation UNKNOWN (no verified access).",
+  "Firecrawl search results are not confirmed Google SERP ranks.",
+  "Local verification is not deployment, indexing or ranking."
+ ],
+ "summary": {
+  "total_pages": 11,
+  "audited_pages": 11,
+  "pages_with_confirmed_local_issue": 2,
+  "pages_locally_repaired": 2,
+  "pages_requiring_external_indexation_action": 6,
+  "pages_with_no_confirmed_local_defect": 9,
+  "status_counts": {
+   "Submitted and indexed": 5,
+   "URL is unknown to Google": 6
+  }
+ },
+ "review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+ "pages": [
+  {
+   "path": "/resources/",
+   "url": "https://brightai.live/resources/",
+   "title": "مركز موارد وأدوات حوكمة الذكاء الاصطناعي | BRIGHTAI",
+   "h1": [
+    "مركز موارد وأدوات حوكمة الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "أصول حوكمة الذكاء الاصطناعي العربية",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-11-29T05:00:48Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 51,
+    "description_present": true,
+    "description_length": 137,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 3,
+    "main_words": 709,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 30,
+    "external_links": 1,
+    "inbound_main_sources": 11,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.011,
+    "closest_same_category_page": "/resources/secure-chat-evaluation/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/ai-governance-readiness/",
+   "url": "https://brightai.live/resources/ai-governance-readiness/",
+   "title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+   "h1": [
+    "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 67,
+    "description_present": true,
+    "description_length": 121,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 6,
+    "h2_count": 7,
+    "main_words": 3602,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 26,
+    "external_links": 1,
+    "inbound_main_sources": 11,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.047,
+    "closest_same_category_page": "/resources/ai-security-checklist/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [
+    {
+     "id": "READY-01",
+     "issue": "Two links labelled as the AI use policy generator pointed to the static policy template instead of the interactive generator.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "VERIFIED_LOCALLY",
+   "external_action_required": true,
+   "decision": "LOCAL_FIX_IMPLEMENTED_VERIFIED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json",
+    "READINESS-LINK-CHANGE-EVIDENCE.json",
+    "readiness-link-red.txt",
+    "readiness-second-link-red.txt",
+    "resources-test-readiness-final.txt",
+    "links-test-readiness-final.txt",
+    "build-readiness-final.txt"
+   ]
+  },
+  {
+   "path": "/resources/ai-governance-solutions-comparison/",
+   "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+   "title": "مقارنة حلول حوكمة الذكاء الاصطناعي — بوابة، جدار حماية، منصة، رقابة بشرية، أدلة | BRIGHTAI",
+   "h1": [
+    "مقارنة حلول حوكمة الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "مقارنة حلول حوكمة الذكاء الاصطناعي",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 90,
+    "description_present": true,
+    "description_length": 132,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 8,
+    "main_words": 866,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 14,
+    "external_links": 1,
+    "inbound_main_sources": 2,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": "2026-12-28",
+    "date_modified": "2026-12-28",
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.047,
+    "closest_same_category_page": "/resources/ai-security-checklist/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": true,
+   "decision": "NO_LOCAL_DEFECT_FOUND_EXTERNAL_INDEXATION_ACTION_REQUIRED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/ai-risk-calculator/",
+   "url": "https://brightai.live/resources/ai-risk-calculator/",
+   "title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+   "h1": [
+    "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حاسبة مخاطر الذكاء الاصطناعي",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 78,
+    "description_present": true,
+    "description_length": 111,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 6,
+    "main_words": 631,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 13,
+    "external_links": 1,
+    "inbound_main_sources": 6,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.047,
+    "closest_same_category_page": "/resources/ai-security-checklist/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [
+    {
+     "id": "CALC-01",
+     "issue": "Residual likelihood/impact selects were outside the form; FormData returned null and residual calculation threw in Chromium.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-02",
+     "issue": "Risk matrix overflowed horizontally at 320px and 390px viewports.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-03",
+     "issue": "Methodology text omitted inherent-band escalation precedence and explicit senior-management approval/human review for stop cases.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "VERIFIED_LOCALLY",
+   "external_action_required": true,
+   "decision": "LOCAL_FIX_IMPLEMENTED_VERIFIED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json",
+    "BEFORE-AFTER-EVIDENCE.json",
+    "METHODOLOGY-CHANGE-EVIDENCE.json",
+    "matrix-browser.txt",
+    "resources-test-final.txt",
+    "resources-test-readiness-final.txt",
+    "browser-final.txt",
+    "readiness-second-link-red.txt"
+   ]
+  },
+  {
+   "path": "/resources/ai-risk-register/",
+   "url": "https://brightai.live/resources/ai-risk-register/",
+   "title": "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي بمعادلات حقيقية | BRIGHTAI",
+   "h1": [
+    "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "سجل مخاطر الذكاء الاصطناعي Excel",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-26T21:36:41Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 3,
+   "zero_visibility_status": "NO_DIRECT_IMPRESSIONS_365D_HISTORICAL_REDIRECT_SIGNAL_OBSERVED",
+   "checks": {
+    "title_present": true,
+    "title_length": 71,
+    "description_present": true,
+    "description_length": 129,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 8,
+    "main_words": 610,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 18,
+    "external_links": 1,
+    "inbound_main_sources": 22,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.015,
+    "closest_same_category_page": "/resources/responsibility-evidence-matrix/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/ai-security-checklist/",
+   "url": "https://brightai.live/resources/ai-security-checklist/",
+   "title": "قائمة فحص أمن الذكاء الاصطناعي — 42 بندًا عمليًا للتحقق | BRIGHTAI",
+   "h1": [
+    "قائمة فحص أمن الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "قائمة تحقق أمن الذكاء الاصطناعي",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 66,
+    "description_present": true,
+    "description_length": 117,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 6,
+    "main_words": 346,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 14,
+    "external_links": 1,
+    "inbound_main_sources": 5,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.047,
+    "closest_same_category_page": "/resources/ai-governance-readiness/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": true,
+   "decision": "NO_LOCAL_DEFECT_FOUND_EXTERNAL_INDEXATION_ACTION_REQUIRED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/ai-use-policy-generator/",
+   "url": "https://brightai.live/resources/ai-use-policy-generator/",
+   "title": "مولد سياسة استخدام الذكاء الاصطناعي — قالب عربي قابل للتخصيص | BRIGHTAI",
+   "h1": [
+    "مولد سياسة استخدام الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "مولد سياسة استخدام الذكاء الاصطناعي",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 71,
+    "description_present": true,
+    "description_length": 129,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 6,
+    "main_words": 521,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 13,
+    "external_links": 1,
+    "inbound_main_sources": 4,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.047,
+    "closest_same_category_page": "/resources/ai-security-checklist/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": true,
+   "decision": "NO_LOCAL_DEFECT_FOUND_EXTERNAL_INDEXATION_ACTION_REQUIRED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/ai-use-policy/",
+   "url": "https://brightai.live/resources/ai-use-policy/",
+   "title": "قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI",
+   "h1": [
+    "قالب سياسة استخدام الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "قالب سياسة استخدام الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-28T01:07:35Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 46,
+    "description_present": true,
+    "description_length": 138,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 6,
+    "main_words": 627,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 17,
+    "external_links": 1,
+    "inbound_main_sources": 15,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.082,
+    "closest_same_category_page": "/resources/secure-chat-evaluation/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/responsibility-evidence-matrix/",
+   "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+   "title": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي (RACI) | BRIGHTAI",
+   "h1": [
+    "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-11T03:39:21Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 67,
+    "description_present": true,
+    "description_length": 128,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 6,
+    "main_words": 400,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 12,
+    "external_links": 1,
+    "inbound_main_sources": 25,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.015,
+    "closest_same_category_page": "/resources/ai-risk-register/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "TITLE_LENGTH_GT_65",
+     "assessment": "REVIEWED_NOT_CONFIRMED_DEFECT",
+     "note": "Title contains primary keyword plus descriptive qualifier and brand suffix; Arabic pixel truncation not measured; no GSC CTR evidence for this URL. Kept unchanged to avoid unproven change; monitor in SEO-31."
+    },
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "UNVERIFIED_HYPOTHESIS",
+   "root_cause": "Page is indexed, technically healthy locally, and has no returned Saudi page row in GSC 365d. Absence of a row is not proof of no demand; demand, authority and competition cannot be confirmed with available tools.",
+   "required_action": "Monitor after deployment; gather keyword/SERP evidence in SEO-31; no fabricated demand claims.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/saudi-ai-regulatory-tracker/",
+   "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+   "title": "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية | BRIGHTAI",
+   "h1": [
+    "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية"
+   ],
+   "intent": "informational",
+   "primary_keyword": "أنظمة الذكاء الاصطناعي في السعودية",
+   "google_index_status": "URL is unknown to Google",
+   "last_crawl": null,
+   "segment": "B",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "INDEXATION_UNKNOWN_UNKNOWN_TO_GOOGLE",
+   "checks": {
+    "title_present": true,
+    "title_length": 65,
+    "description_present": true,
+    "description_length": 137,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 7,
+    "main_words": 1150,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 13,
+    "external_links": 8,
+    "inbound_main_sources": 5,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.035,
+    "closest_same_category_page": "/resources/ai-security-checklist/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "SUPPORTED_HYPOTHESIS",
+   "root_cause": "URL is unknown to Google despite self-canonical, indexable meta, sitemap membership and local internal links. Discovery/indexing gap; exact crawl cause is not observable locally.",
+   "required_action": "Verify deployment freshness; request indexing only with owner approval; maintain internal links.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": true,
+   "decision": "NO_LOCAL_DEFECT_FOUND_EXTERNAL_INDEXATION_ACTION_REQUIRED",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/resources/secure-chat-evaluation/",
+   "url": "https://brightai.live/resources/secure-chat-evaluation/",
+   "title": "قائمة تقييم المحادثة المؤسسية الآمنة | BRIGHTAI",
+   "h1": [
+    "قائمة تقييم المحادثة المؤسسية الآمنة"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "قائمة تقييم المحادثة المؤسسية الآمنة",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-28T01:09:37Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 47,
+    "description_present": true,
+    "description_length": 149,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 7,
+    "main_words": 1131,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 18,
+    "external_links": 1,
+    "inbound_main_sources": 4,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": "2026-12-27",
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.082,
+    "closest_same_category_page": "/resources/ai-use-policy/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "UNVERIFIED_HYPOTHESIS",
+   "root_cause": "Page is indexed, technically healthy locally, and has no returned Saudi page row in GSC 365d. Absence of a row is not proof of no demand; demand, authority and competition cannot be confirmed with available tools.",
+   "required_action": "Monitor after deployment; gather keyword/SERP evidence in SEO-31; no fabricated demand claims.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "All resource hubs/tools/templates reviewed for tool-seeking intent, SSR explanation, methodology, input/output explanation, examples, downloads, limitations, privacy, accessibility basics, related links and inbound contextual links from built pages. Confirmed local fixes: calculator residual controls, risk matrix mobile overflow, calculator methodology text, readiness generator links. Checklist/RACI earlier probe anomalies resolved as expected behavior (empty submit validation; RACI uses clickable cells not selects).",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  }
+ ],
+ "reviewed_fixes": [
+  {
+   "confirmed_issues": [
+    {
+     "id": "CALC-01",
+     "issue": "Residual likelihood/impact selects were outside the form; FormData returned null and residual calculation threw in Chromium.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-02",
+     "issue": "Risk matrix overflowed horizontally at 320px and 390px viewports.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    },
+    {
+     "id": "CALC-03",
+     "issue": "Methodology text omitted inherent-band escalation precedence and explicit senior-management approval/human review for stop cases.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "evidence": [
+    "BEFORE-AFTER-EVIDENCE.json",
+    "METHODOLOGY-CHANGE-EVIDENCE.json",
+    "matrix-browser.txt",
+    "resources-test-final.txt",
+    "resources-test-readiness-final.txt",
+    "browser-final.txt",
+    "readiness-second-link-red.txt"
+   ]
+  },
+  {
+   "confirmed_issues": [
+    {
+     "id": "READY-01",
+     "issue": "Two links labelled as the AI use policy generator pointed to the static policy template instead of the interactive generator.",
+     "status": "FIXED_LOCALLY_VERIFIED"
+    }
+   ],
+   "evidence": [
+    "READINESS-LINK-CHANGE-EVIDENCE.json",
+    "readiness-link-red.txt",
+    "readiness-second-link-red.txt",
+    "resources-test-readiness-final.txt",
+    "links-test-readiness-final.txt",
+    "build-readiness-final.txt"
+   ]
+  }
+ ],
+ "privacy": {
+  "client_side_only_tools": true,
+  "local_storage_usage": "Only /resources/ai-governance-readiness/ stores its own answers in localStorage under brightai.resource.* on the user device; no network send, no cookies set by tool code.",
+  "network_calls_found_in_tool_source": [],
+  "analytics": "Site loads approved GA tag (googletagmanager.com); tool inputs are not passed to it by tool code; synthetic marker test found no marker in analytics requests.",
+  "downloads_checked": "10 static download files validated for UTF-8/ZIP/OOXML integrity in earlier local checks (see EXECUTION-STATE completed tasks); no uploads."
+ },
+ "browser_verified_tools": [
+  "ai-risk-calculator (residual calculation + matrix at 320/390/1440)",
+  "ai-governance-readiness (score 100 + generator links)",
+  "ai-use-policy-generator (loads 200, no page error, marker not leaked)",
+  "ai-security-checklist (42 items, empty submit validation, full submit = 42/42 and 100%)",
+  "responsibility-evidence-matrix (cell cycling, validation result, no overflow at 320/390/1440)"
+ ]
+}

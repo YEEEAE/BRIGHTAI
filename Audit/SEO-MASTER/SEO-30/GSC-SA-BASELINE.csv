@@ -1,0 +1,7 @@
+scope,window,start,end,clicks,impressions,ctr,average_position,data_state,source,aggregation,limitation
+SA,7d,2026-12-19,2026-12-25,2,158,0.0127,17.03,final,google-seo.gsc_search_analytics,dimensions=[],No comparison across differing windows
+SA,28d,2026-11-28,2026-12-25,4,638,0.0063,15.95,final,google-seo.gsc_search_analytics,dimensions=[],No comparison across differing windows
+SA,90d,2026-09-27,2026-12-25,15,1849,0.0081,17.38,final,google-seo.gsc_search_analytics,dimensions=[],No comparison across differing windows
+SA,180d,2026-06-29,2026-12-25,15,1877,0.008,17.66,final,google-seo.gsc_search_analytics,dimensions=[],No comparison across differing windows
+SA,365d,2025-12-26,2026-12-25,15,1877,0.008,17.66,final,google-seo.gsc_search_analytics,dimensions=[],No comparison across differing windows
+SA,max_requested,2025-08-26,2026-12-25,15,1877,0.008,17.66,final,google-seo.gsc_search_analytics,dimensions=[],"max_requested is an API request, not proof of maximum data availability"

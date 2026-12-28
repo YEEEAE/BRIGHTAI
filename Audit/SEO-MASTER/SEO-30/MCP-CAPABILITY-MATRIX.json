@@ -1,0 +1,152 @@
+{
+ "generated": "2026-12-28",
+ "principle": "Tools are execution capabilities, not authorization. No write/deploy/submission action performed. Only read-only public/own-property calls used.",
+ "tools": [
+  {
+   "name": "google-seo MCP",
+   "status": "CONNECTED_AUTHORIZED_SITE_OWNER",
+   "used": true,
+   "calls": [
+    "gsc_list_sites (prior verified in session)",
+    "gsc_search_analytics (property totals + query/page/device/country windows 7/28/90/180/365d)",
+    "gsc_index_coverage URL Inspection (90 eligible URLs on 2026-12-28)",
+    "keyword_suggest (Google Autocomplete gl=sa hl=ar/en, 30+ seeds)"
+   ],
+   "permissions": "Google Search Console read (siteOwner verified earlier in session)",
+   "data_sent": "Public URLs and query keywords only; no secrets or private user data",
+   "limitations": "GSC data through 2026-12-25 final; rows omit anonymized queries; URL Inspection is point-in-time.",
+   "evidence": [
+    "GSC-WINDOWS-RAW.json",
+    "GSC-RAW-PAGES-QUERIES.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json",
+    "KEYWORD-SUGGEST-RAW-A.json",
+    "KEYWORD-SUGGEST-RAW-B.json"
+   ]
+  },
+  {
+   "name": "gsc-indexer MCP",
+   "status": "NOT_CONFIGURED",
+   "used": false,
+   "calls": [],
+   "permissions": "No OAuth client configured; setup bundle earlier returned HTTP 404; no OAuth settings changed",
+   "limitations": "Replaced by authorized google-seo MCP as allowed.",
+   "evidence": [
+    "GSC-INDEXER-STATUS.json"
+   ]
+  },
+  {
+   "name": "firecrawl_search",
+   "status": "CONNECTED",
+   "used": true,
+   "calls": [
+    "30 priority Saudi queries, lane=instant, location=Saudi Arabia, sources=web, limit=10; 60 credits used"
+   ],
+   "permissions": "Public web search only",
+   "limitations": "Firecrawl web-search observations are not confirmed Google SERP positions; search features not captured.",
+   "evidence": [
+    "SERP-OBSERVATIONS-RAW.json",
+    "SAUDI-SERP-OBSERVATIONS.csv"
+   ]
+  },
+  {
+   "name": "blogger MCP",
+   "status": "CONNECTED_READ_ONLY_USED",
+   "used": true,
+   "calls": [
+    "list_posts maxResults=100 (blogId 2729694145689950763) -> 60 live posts",
+    "get_post read-only for 2 posts with legacy links"
+   ],
+   "permissions": "Read-only calls made; write tools (update_post/create_post/delete_post) NOT invoked",
+   "limitations": "No Blogger edits/publish; Blogger-owned links are not independent editorial links.",
+   "evidence": [
+    "BLOGGER-READ-RAW.json",
+    "BLOGGER-SPOTCHECK.json",
+    "BLOGGER-PROPOSED-CHANGESET.json"
+   ]
+  },
+  {
+   "name": "playwright local Chromium",
+   "status": "AVAILABLE_USED",
+   "used": true,
+   "calls": [
+    "risk-residual-browser.test.mjs",
+    "resources-browser.test.mjs",
+    "security-headers-smoke.mjs",
+    "accessibility-performance-smoke.mjs"
+   ],
+   "permissions": "Local static build only at 127.0.0.1; external analytics allowed in page but synthetic inputs not sent",
+   "limitations": "Synthetic local browser checks, not production E2E or field CWV.",
+   "evidence": [
+    "final-resource-browser.txt"
+   ]
+  },
+  {
+   "name": "Bing Webmaster Tools",
+   "status": "NOT_AVAILABLE_UNVERIFIED",
+   "used": false,
+   "calls": [],
+   "permissions": "No verified access",
+   "limitations": "Bing indexation reported UNKNOWN, not 0%.",
+   "evidence": [
+    "BING-INDEXATION-STATUS.csv"
+   ]
+  },
+  {
+   "name": "Google Indexing API",
+   "status": "NOT_ELIGIBLE_NOT_USED",
+   "used": false,
+   "calls": [],
+   "permissions": "Not used; regular content pages are not eligible and indexing requests require owner approval",
+   "limitations": "No indexing request made.",
+   "evidence": [
+    "GOOGLE-19-URL-RECOVERY.csv"
+   ]
+  },
+  {
+   "name": "Ahrefs / Semrush / OpenSEO / keyword volume tools",
+   "status": "NOT_CONNECTED_OR_NO_PROJECT",
+   "used": false,
+   "calls": [],
+   "permissions": "No paid access; purchasing prohibited",
+   "limitations": "No search volume/KD/CPC invented; fields marked NOT_VERIFIED_NO_TOOL.",
+   "evidence": [
+    "MASTER-KEYWORD-UNIVERSE.csv"
+   ]
+  },
+  {
+   "name": "Cloudflare MCP / Render MCP",
+   "status": "LIMITED_OR_UNAVAILABLE_PRIOR",
+   "used": false,
+   "calls": [],
+   "permissions": "Prior logpull 401/workspace unauthorized recorded; no settings changed",
+   "limitations": "Crawl visits and origin errors UNKNOWN; deployment prohibited this phase.",
+   "evidence": [
+    "SEO28-RECOVERY-GATE.json"
+   ]
+  },
+  {
+   "name": "IndexNow tools",
+   "status": "LOCAL_TEST_ONLY_NO_SUBMISSION",
+   "used": false,
+   "calls": [
+    "local node tests with synthetic transport; no indexnow_submit"
+   ],
+   "permissions": "Submission prohibited without owner approval; none requested",
+   "limitations": "Readiness only.",
+   "evidence": [
+    "INDEXNOW-READINESS.json",
+    "final-indexnow-tests.txt"
+   ]
+  }
+ ],
+ "calls_not_made": [
+  "git commit/push/merge",
+  "deployment or DNS changes",
+  "IndexNow submission",
+  "Google indexing request",
+  "Blogger update",
+  "production DB access",
+  "OAuth settings changes",
+  "paid purchases"
+ ]
+}

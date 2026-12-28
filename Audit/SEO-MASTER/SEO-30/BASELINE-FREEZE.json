@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-28T16:24:55.195529+00:00",
+  "property": "https://brightai.live/",
+  "source": "google-seo.gsc_search_analytics",
+  "start_date": "2026-11-28",
+  "end_date": "2026-12-25",
+  "data_state": "final",
+  "dimensions": [],
+  "saudi": {
+    "country": "sau",
+    "impressions": 638,
+    "clicks": 4,
+    "ctr": 0.0063,
+    "average_position": 15.95
+  },
+  "global": {
+    "impressions": 1124,
+    "clicks": 18,
+    "ctr": 0.016,
+    "average_position": 14.29
+  },
+  "limitations": "Totals query, not sum of query-page rows; cannot compare directly with historical windows; data and positions subject to Search Console semantics."
+}

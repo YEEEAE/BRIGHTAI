@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: readiness results link the policy generator to its interactive route
+not ok 1 - readiness results link the policy generator to its interactive route
+  ---
+  duration_ms: 2.527459
+  type: 'test'
+  location: '/Users/yzydalshmry/Desktop/BRIGHTAI/tests/resources-functional.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /href="\/resources\/ai-use-policy-generator\/">مولد سياسة استخدام الذكاء الاصطناعي/. Input:
+    
+    '\n' +
+      '<h2>الموارد المرتبطة</h2>\n' +
+      '<ul>\n' +
+      '  <li><a href="/resources/ai-use-policy/">مولد سياسة استخدام الذكاء الاصطناعي</a></li>\n' +
+      '  <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>\n' +
+      '  <li><a href="/resources/ai-security-checklist/">قائمة فحص أمن الذكاء الاصطناعي</a></li>\n' +
+      '  <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة (RACI)</a></li>\n' +
+      '  <li><a href="/knowledge/ai-governance-saudi/">دليل حوكمة الذكاء الاصطناعي في السعودية</a></li>\n' +
+      '  <li><a href="/knowledge/sdaia-ai-ethics-self-assessment/">التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا</a></li>\n' +
+      '  <li><a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a></li>\n' +
+      '</ul>\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    
+    <h2>الموارد المرتبطة</h2>
+    <ul>
+      <li><a href="/resources/ai-use-policy/">مولد سياسة استخدام الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/ai-risk-calculator/">حاسبة تقييم مخاطر الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/ai-security-checklist/">قائمة فحص أمن الذكاء الاصطناعي</a></li>
+      <li><a href="/resources/responsibility-evidence-matrix/">مصفوفة المسؤوليات والأدلة (RACI)</a></li>
+      <li><a href="/knowledge/ai-governance-saudi/">دليل حوكمة الذكاء الاصطناعي في السعودية</a></li>
+      <li><a href="/knowledge/sdaia-ai-ethics-self-assessment/">التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا</a></li>
+      <li><a href="/governance-lab/">مختبر حوكمة الذكاء الاصطناعي</a></li>
+    </ul>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/resources-functional.test.mjs:55:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.551833

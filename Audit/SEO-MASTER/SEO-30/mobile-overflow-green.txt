@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: risk calculator computes residual risk from its selected values
+not ok 1 - risk calculator computes residual risk from its selected values
+  ---
+  duration_ms: 3211.732417
+  type: 'test'
+  location: '/Users/yzydalshmry/Desktop/BRIGHTAI/tests/risk-residual-browser.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    result must not create horizontal page overflow on mobile
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/yzydalshmry/Desktop/BRIGHTAI/tests/risk-residual-browser.test.mjs:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3467.670834

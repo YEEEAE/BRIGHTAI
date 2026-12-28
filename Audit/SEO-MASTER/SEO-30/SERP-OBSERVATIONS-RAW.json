@@ -1,0 +1,1928 @@
+{
+ "source": "firecrawl_search lane=instant location=Saudi Arabia sources=web limit=10",
+ "collected": "2026-12-28T17:36:59.329Z",
+ "disclaimer": "These are Firecrawl web-search observations, not confirmed Google SERP positions or rankings; search features not captured.",
+ "conversationId": "713ff4a7-2dbd-4405-8439-7b92374ba34a",
+ "queries": [
+  {
+   "query": "حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:31.264Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 2,
+     "title": "حوكمة الذكاء الاصطناعي",
+     "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258"
+    },
+    {
+     "position": 3,
+     "title": "عن الجمعية",
+     "url": "https://aiga.org.sa/?page_id=786"
+    },
+    {
+     "position": 4,
+     "title": "جمعية حوكمة الذكاء الاصطناعي (@AIGA_KSA) / ...",
+     "url": "https://x.com/AIGA_KSA?lang=ar"
+    },
+    {
+     "position": 5,
+     "title": "ما المقصود بحوكمة الذكاء الاصطناعي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/ai-governance"
+    },
+    {
+     "position": 6,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية | بناء استراتيجية ذكاء ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/"
+    },
+    {
+     "position": 7,
+     "title": "الذكاء الاصطناعي في الحوكمة AI in Governance",
+     "url": "https://www.youtube.com/watch?v=DKXjgdmodrs"
+    },
+    {
+     "position": 8,
+     "title": "حوكمة الذكاء الاصطناعي - المدراء | The Managers",
+     "url": "https://managers.sa/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/"
+    },
+    {
+     "position": 9,
+     "title": "Global Dialogue on AI Governance",
+     "url": "https://www.un.org/global-dialogue-ai-governance/ar"
+    },
+    {
+     "position": 10,
+     "title": "ما هو حوكمة الذكاء الاصطناعي؟ التعريف والأمثلة",
+     "url": "https://www.mavenagi.com/ar/glossary/ai-governance"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة الذكاء الاصطناعي في السعودية",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:32.518Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 2,
+     "title": "عن الجمعية",
+     "url": "https://aiga.org.sa/?page_id=786"
+    },
+    {
+     "position": 3,
+     "title": "جمعية حوكمة الذكاء الاصطناعي (@AIGA_KSA) / ...",
+     "url": "https://x.com/AIGA_KSA?lang=ar"
+    },
+    {
+     "position": 4,
+     "title": "حوكمة الذكاء الاصطناعي",
+     "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258"
+    },
+    {
+     "position": 5,
+     "title": "منصة حوكمة البيانات الوطنية",
+     "url": "https://dgp.sdaia.gov.sa/"
+    },
+    {
+     "position": 6,
+     "title": "دور حوكمة الذكاء الاصطناعي في تعزيز الخصوصية وبناء الثقة ...",
+     "url": "https://vsrp.co.uk/index.php/ijfaes/ar/article/view/507"
+    },
+    {
+     "position": 7,
+     "title": "حوكمة الذكاء الاصطناعي والامتثال لمتطلبات سدايا (SDAIA)",
+     "url": "https://esi.edu.sa/courses/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84-%D9%84%D9%85%D8%AA/"
+    },
+    {
+     "position": 8,
+     "title": "البنك الدولي: تجربة السعودية في حوكمة الذكاء الاصطناعي مرجع ...",
+     "url": "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%85%D8%B1%D8%AC%D8%B9-%D8%B9%D8%A7%D9%84%D9%85%D9%8A-1770862"
+    },
+    {
+     "position": 9,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية | بناء استراتيجية ذكاء ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/"
+    },
+    {
+     "position": 10,
+     "title": "حوكمة الذكاء الاصطناعي - المدراء | The Managers",
+     "url": "https://managers.sa/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة الذكاء الاصطناعي للحكومات",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:33.616Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ما المقصود بحوكمة الذكاء الاصطناعي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/ai-governance"
+    },
+    {
+     "position": 2,
+     "title": "جمعية حوكمة الذكاء الاصطناعي (@AIGA_KSA) / ...",
+     "url": "https://x.com/AIGA_KSA?lang=ar"
+    },
+    {
+     "position": 3,
+     "title": "الأسئلة الشائعة | حوار عالمي حول حوكمة الذكاء الاصطناعي",
+     "url": "https://www.un.org/global-dialogue-ai-governance/ar/faq"
+    },
+    {
+     "position": 4,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 5,
+     "title": "حوكمة الذكاء الاصطناعي: دليل للحكومات والصحة والمصارف",
+     "url": "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/"
+    },
+    {
+     "position": 6,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية | بناء استراتيجية ذكاء ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/"
+    },
+    {
+     "position": 7,
+     "title": "عن الجمعية",
+     "url": "https://aiga.org.sa/?page_id=786"
+    },
+    {
+     "position": 8,
+     "title": "تأثير حوكمة الذكاء الاصطناعي على القطاع الحكومي",
+     "url": "https://www.worldgovernmentssummit.org/ar/observer/reports/%D8%AA%D8%A3%D8%AB%D9%8A%D8%B1-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A"
+    },
+    {
+     "position": 9,
+     "title": "حوكمة الذكاء الاصطناعي",
+     "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258"
+    },
+    {
+     "position": 10,
+     "title": "حوكمة شراء حلول الذكاء الاصطناعي في القطاع الحكومي: قائمة ...",
+     "url": "https://www.gentextraining.com/ar/articles/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%B4%D8%B1%D8%A7%D8%A1-%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A-%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%AA%D8%AD%D9%82%D9%82-%D9%84%D8%B6%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A1%D9%84%D8%A9-%D9%88%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة الذكاء الاصطناعي في المصارف",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:34.539Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "من البيانات إلى الاستدلال: أسباب أهمية حوكمة الذكاء الاصطناعي ...",
+     "url": "https://blogs.worldbank.org/ar/voices/from-data-to-inference--why-ai-governance-matters-for-central-ba"
+    },
+    {
+     "position": 2,
+     "title": "حوكمة الذكاء الاصطناعي في البنوك: كيفية بناء دورة حياة آمنة ...",
+     "url": "https://ae.linkedin.com/pulse/ai-governance-banking-how-build-secure-development-isodf?tl=ar"
+    },
+    {
+     "position": 3,
+     "title": "حوكمة الذكاء الاصطناعي: دليل للحكومات والصحة والمصارف",
+     "url": "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/"
+    },
+    {
+     "position": 4,
+     "title": "الوصف: نحو حوكمة قانونية للذكاء الاصطناعي في القطاع المصرفي",
+     "url": "https://search.mandumah.com/Record/1578193"
+    },
+    {
+     "position": 5,
+     "title": "حوكمة الذكاء الاصطناعي للبنوك في السعودية والإمارات",
+     "url": "https://eurisko.net/ar/ai-governance-for-banks-in-saudi-arabia-and-the-uae-what-to-put-in-place/"
+    },
+    {
+     "position": 6,
+     "title": "مجموعة QNB بيان بشأن حوكمة الذكاء االصطناعي والبيانات",
+     "url": "https://qnb.com/sites/qnb/qnbqatar/document/ar/DataAIGovernanceStatement"
+    },
+    {
+     "position": 7,
+     "title": "حالات استخدام الذكاء الاصطناعي في القطاع المصرفي ومزاياه",
+     "url": "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-in-banking"
+    },
+    {
+     "position": 8,
+     "title": "تأثير الذكاء الاصطناعي على إدارة المخاطر في البنوك السعودية",
+     "url": "https://jeahs.com/index.php/jeahs/article/view/609"
+    },
+    {
+     "position": 9,
+     "title": "ما المقصود بحوكمة البيانات في القطاع المصرفي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/data-governance-in-banking"
+    },
+    {
+     "position": 10,
+     "title": "دور حوكمة الذكاء الاصطناعي في تعزيز الخصوصية وبناء الثقة ...",
+     "url": "https://vsrp.co.uk/index.php/ijfaes/ar/article/view/507"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:35.635Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "حوكمة الذكاء الاصطناعي: تعظيم الفوائد وتقليل الضرر ...",
+     "url": "https://www.ihi.org/ar/library/blog/ai-governance-maximizing-benefit-and-minimizing-harm-patients-providers-and-health"
+    },
+    {
+     "position": 2,
+     "title": "جانب من الجلسة النقاشية بعنوان \"حوكمة الذكاء الاصطناعي في ...",
+     "url": "https://www.instagram.com/reel/Dd1R5EKKUIB/"
+    },
+    {
+     "position": 3,
+     "title": "دورة الذكاء الاصطناعي في الرعاية الصحية",
+     "url": "https://ar.aztechtraining.com/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA-%D9%88%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89"
+    },
+    {
+     "position": 4,
+     "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية: النهج الحقيقي ...",
+     "url": "https://www.hbku.edu.qa/ar/news/governing-healthcare-ai"
+    },
+    {
+     "position": 5,
+     "title": "حوكمة الذكاء الاصطناعي القائمة على الأدلة في الرعاية الصحية",
+     "url": "https://rb.iu.edu.sa/Research/Details/128037"
+    },
+    {
+     "position": 6,
+     "title": "كيف تضبط فرق الرعاية الصحية مسارات العلاج بالذكاء الاصطناعي؟",
+     "url": "https://agilefortraining.com/blog/%D9%83%D9%8A%D9%81-%D8%AA%D8%B6%D8%A8%D8%B7-%D9%81%D8%B1%D9%82-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
+    },
+    {
+     "position": 7,
+     "title": "منظمة الصحة العالمية تُسلّط الضوء على الحوكمة المسؤولة للذكاء ...",
+     "url": "https://www.emro.who.int/ar/media/news/who-highlights-responsible-ai-governance-as-a-public-health-priority-at-rc73.html"
+    },
+    {
+     "position": 8,
+     "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية: نحو تطبيق آمن",
+     "url": "https://ae.linkedin.com/pulse/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%86%D8%AD%D9%88-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A2%D9%85%D9%86-darwish-md-jpcac"
+    },
+    {
+     "position": 9,
+     "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية ودعم القرار السريري",
+     "url": "https://coreconcept.sa/course/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D9%88%D8%AA%D8%AF%D9%81%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89"
+    },
+    {
+     "position": 10,
+     "title": "الذكاء الاصطناعي + الرعاية الصحية — تقرير تنفيذي",
+     "url": "https://waiu.org/ar/reports/healthcare"
+    }
+   ]
+  },
+  {
+   "query": "استشارات حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:36.629Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشارات حوكمة الذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/consulting/ai-governance"
+    },
+    {
+     "position": 2,
+     "title": "عن الجمعية",
+     "url": "https://aiga.org.sa/?page_id=786"
+    },
+    {
+     "position": 3,
+     "title": "استشارات حوكمة الذكاء الاصطناعي في السعودية - سوسام (SWSAM)",
+     "url": "https://swsam.sa/ai-governance/"
+    },
+    {
+     "position": 4,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 5,
+     "title": "استشارات حوكمة الذكاء الاصطناعي للقيادات التنفيذية بالسعودية",
+     "url": "https://nexelbylogic.ai/ar/saudi-arabia/ai-governance"
+    },
+    {
+     "position": 6,
+     "title": "حلول الذكاء الاصطناعي للشركات في السعودية - واثب LEAP RD&O",
+     "url": "https://leap.sa/services/enterprise-ai"
+    },
+    {
+     "position": 7,
+     "title": "حوِّل أعمالك باستخدام الذكاء الاصطناعي اليوم",
+     "url": "https://kaizen.sa/artificial-intelligence-sector-at-kaizen-consulting/"
+    },
+    {
+     "position": 8,
+     "title": "استشارات حوكمة تقنية المعلومات والذكاء الاصطناعي",
+     "url": "https://kxp.biz/ar/services/it-ai-governance"
+    },
+    {
+     "position": 9,
+     "title": "برامج وحلول حوكمة الذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/solutions/ai-governance"
+    },
+    {
+     "position": 10,
+     "title": "GRC",
+     "url": "https://raqmanh.sa/governancesphere"
+    }
+   ]
+  },
+  {
+   "query": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:37.593Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 2,
+     "title": "حوكمة الذكاء الاصطناعي",
+     "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258"
+    },
+    {
+     "position": 3,
+     "title": "عن الجمعية",
+     "url": "https://aiga.org.sa/?page_id=786"
+    },
+    {
+     "position": 4,
+     "title": "ما المقصود بحوكمة الذكاء الاصطناعي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/ai-governance"
+    },
+    {
+     "position": 5,
+     "title": "دور حوكمة الذكاء الاصطناعي في تعزيز الخصوصية وبناء الثقة ...",
+     "url": "https://vsrp.co.uk/index.php/ijfaes/ar/article/view/507"
+    },
+    {
+     "position": 6,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية | بناء استراتيجية ذكاء ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%85%D8%A7/"
+    },
+    {
+     "position": 7,
+     "title": "جهود الأمم المتحدة لحوكمة الذكاء الاصطناعي",
+     "url": "https://futureuae.com/ar-AE/Mainpage/Item/10616/%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D9%90%D8%AD%D8%A9-%D8%AC%D9%87%D9%88%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
+    },
+    {
+     "position": 8,
+     "title": "حوكمة الذكاء الاصطناعي - المدراء | The Managers",
+     "url": "https://managers.sa/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/"
+    },
+    {
+     "position": 9,
+     "title": "استشارات حوكمة الذكاء الاصطناعي للقيادات التنفيذية بالسعودية",
+     "url": "https://nexelbylogic.ai/ar/saudi-arabia/ai-governance"
+    },
+    {
+     "position": 10,
+     "title": "حوكمة الذكاء الاصطناعي والامتثال لمتطلبات سدايا (SDAIA)",
+     "url": "https://esi.edu.sa/courses/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84-%D9%84%D9%85%D8%AA/"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة البيانات في المصارف",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:38.687Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "أثر حوكمة المصارف علي تحسين الأداء المالي – دراسة تطبيقية على ...",
+     "url": "https://journals.ajsrp.com/index.php/jeals/ar/article/view/1589"
+    },
+    {
+     "position": 2,
+     "title": "ما المقصود بحوكمة البيانات في القطاع المصرفي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/data-governance-in-banking"
+    },
+    {
+     "position": 3,
+     "title": "الحوكمة - SAMA Rulebook - البنك المركزي السعودي",
+     "url": "https://rulebook.sama.gov.sa/ar/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9-0"
+    },
+    {
+     "position": 4,
+     "title": "من البيانات إلى الاستدلال: أسباب أهمية حوكمة الذكاء الاصطناعي ...",
+     "url": "https://blogs.worldbank.org/ar/voices/from-data-to-inference--why-ai-governance-matters-for-central-ba"
+    },
+    {
+     "position": 5,
+     "title": "منصة حوكمة البيانات الوطنية",
+     "url": "https://dgp.sdaia.gov.sa/"
+    },
+    {
+     "position": 6,
+     "title": "حوكمة البيانات في قطاع البنوك: فهم أهميتها",
+     "url": "https://ae.linkedin.com/pulse/data-governance-banking-industry-understanding-its-importance-6w8cf?tl=ar"
+    },
+    {
+     "position": 7,
+     "title": "ما هي حوكمة البيانات؟ | نظام امتثال إدارة البيانات للمؤسسات",
+     "url": "https://nozomtechs.com/ar/blogs/what-is-data-governance-enterprise-data-management-and-compliance-systems"
+    },
+    {
+     "position": 8,
+     "title": "تطبيق ضوابط إدارة البيانات وحوكمتها في المؤسسات المالية",
+     "url": "https://www.rmg-sa.com/%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%88%D8%AD%D9%88%D9%83%D9%85%D8%AA%D9%87%D8%A7-%D9%81/"
+    },
+    {
+     "position": 9,
+     "title": "سياسة حوكمة البيانات بجامعة الملك عبدالعزيز",
+     "url": "https://kau.edu.sa/ar/internal-regulations/regulation/9addb931-fb5a-4d52-8508-2e2a802a640f"
+    },
+    {
+     "position": 10,
+     "title": "استشارات حوكمة البيانات وضوابط NDMO في السعودية - Bilytica",
+     "url": "https://www.bilytica.sa/solutions/data-governance/"
+    }
+   ]
+  },
+  {
+   "query": "نموذج نضج حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:39.644Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "الركيزة 3: حوكمة الذكاء الاصطناعي وأمنه",
+     "url": "https://learn.microsoft.com/ar-sa/agents/adoption-maturity-model/maturity-model-security-governance"
+    },
+    {
+     "position": 2,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 3,
+     "title": "نماذج نضج حوكمة الذكاء الاصطناعي: من العشوائية إلى التميز ...",
+     "url": "https://ae.linkedin.com/pulse/ai-governance-maturity-models-from-ad-hoc-continuous-excellence-foeoc?tl=ar"
+    },
+    {
+     "position": 4,
+     "title": "حوكمة الذكاء الاصطناعي في المؤسسات: كيف تبني نموذجًا ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D9%83%D9%8A/"
+    },
+    {
+     "position": 5,
+     "title": "نموذج IBM Maturity Model لتبنّي الذكاء الاصطناعي التوليدي",
+     "url": "https://www.ibm.com/ae-ar/think/architectures/patterns/genai-adoption-maturity-model"
+    },
+    {
+     "position": 6,
+     "title": "دور الذكاء الاصطناعي في تعزيز الحوكمة الرقمية بالقطاع ...",
+     "url": "https://journals.ajsrp.com/index.php/jeals/ar/article/view/10185"
+    },
+    {
+     "position": 7,
+     "title": "نضج الذكاء الاصطناعي: ما يعنيه لمؤسستك",
+     "url": "https://www.perplexity.ai/ar-SA/hub/blog/ai-maturity"
+    },
+    {
+     "position": 8,
+     "title": "استشارات حوكمة الذكاء الاصطناعي في السعودية - سوسام (SWSAM)",
+     "url": "https://swsam.sa/ai-governance/"
+    },
+    {
+     "position": 9,
+     "title": "دليل نموذج نضج الذكاء الاصطناعي للجهات - IDM",
+     "url": "https://www.idm.sa/ar/articles/ai-maturity-model-guide-article-info"
+    },
+    {
+     "position": 10,
+     "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي - BRIGHTAI",
+     "url": "https://brightai.live/docs/topics/ai-governance/"
+    }
+   ]
+  },
+  {
+   "query": "الامتثال التنظيمي للذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:40.691Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ما المقصود بالامتثال التنظيمي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/regulatory-compliance"
+    },
+    {
+     "position": 2,
+     "title": "الامتثال للذكاء الاصطناعي: ما هو وكيف يساعد الذكاء ...",
+     "url": "https://securiti.ai/ar/ai-compliance/"
+    },
+    {
+     "position": 3,
+     "title": "دقة الذكاء الاصطناعي في الامتثال التنظيمي: ما هي فعلا",
+     "url": "https://ae.linkedin.com/pulse/ai-accuracy-regulatory-compliance-what-actually-why-lbkhe?tl=ar"
+    },
+    {
+     "position": 4,
+     "title": "تسريع الامتثال للوائح التنظيمية المتعلقة بالذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/new/announcements/accelerate-ai-compliance-with-regulatory-horizon-scanning"
+    },
+    {
+     "position": 5,
+     "title": "امتثال الوكلاء المعتمدين على الذكاء الاصطناعي: كيف تعمل آليات ...",
+     "url": "https://www.archerirm.com/ar/post/ai-agent-compliance-how-guardrails-enforce-policy-in-real-time"
+    },
+    {
+     "position": 6,
+     "title": "تبسيط الامتثال التنظيمي",
+     "url": "https://moltazim.com/solutions/regulatory-compliance"
+    },
+    {
+     "position": 7,
+     "title": "الامتثال التنظيمي لتطبيقات الويب | Solutions ...",
+     "url": "https://developers.google.com/solutions/content-driven/data-storage/regulatory-compliance?hl=ar"
+    },
+    {
+     "position": 8,
+     "title": "إﻃـــــــﺎر ﺗﺒﻨﻲ اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf"
+    },
+    {
+     "position": 9,
+     "title": "الامتثال الرقمي وحوكمة أنظمة الذكاء الاصطناعي - IBS Consulting",
+     "url": "https://ibscorporates.com/consulting/digital-compliance-AI-related-regulations-advisory.html"
+    },
+    {
+     "position": 10,
+     "title": "الذكاء الاصطناعي المسؤول",
+     "url": "https://www.sap.com/mena-ar/products/artificial-intelligence/ai-ethics.html"
+    }
+   ]
+  },
+  {
+   "query": "حوكمة الذكاء الاصطناعي والتعلم الآلي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:45.127Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ما المقصود بحوكمة الذكاء الاصطناعي؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/ai-governance"
+    },
+    {
+     "position": 2,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 3,
+     "title": "جمعية حوكمة الذكاء الاصطناعي (@AIGA_KSA) / ...",
+     "url": "https://x.com/AIGA_KSA?lang=ar"
+    },
+    {
+     "position": 4,
+     "title": "حوكمة الذكاء الاصطناعي في إدارة الموارد البشرية بالمؤسسات",
+     "url": "https://www.ajrsp.com/vol/issue51/13/"
+    },
+    {
+     "position": 5,
+     "title": "حوكمة الذكاء الاصطناعي كآلية لتعزيز التعليم الإلكتروني - ASJP",
+     "url": "https://asjp.cerist.dz/en/article/239437"
+    },
+    {
+     "position": 6,
+     "title": "الأسئلة الشائعة | حوار عالمي حول حوكمة الذكاء الاصطناعي",
+     "url": "https://www.un.org/global-dialogue-ai-governance/ar/faq"
+    },
+    {
+     "position": 7,
+     "title": "كيف يستخدم البنك الدولي الذكاء الاصطناعي والتعلم الآلي ...",
+     "url": "https://blogs.worldbank.org/ar/voices/how-world-bank-using-ai-and-machine-learning-better-governance"
+    },
+    {
+     "position": 8,
+     "title": "حوكمة الذكاء الاصطناعي: دليل للحكومات والصحة والمصارف",
+     "url": "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/"
+    },
+    {
+     "position": 9,
+     "title": "حقيبة تدريبية حوكمة الذكاء الاصطناعي وإدارة المخاطر المؤسسية",
+     "url": "https://www.dawliatraining.com/training-packages-single/2244"
+    },
+    {
+     "position": 10,
+     "title": "لقاء حوكمة الذكاء الاصطناعي: من المبادئ إلى التشغيل",
+     "url": "https://tuwaiq.edu.sa/bootcamp/6grZ5qAn/view"
+    }
+   ]
+  },
+  {
+   "query": "تحول الذكاء الاصطناعي مشكلة حوكمة",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:49.196Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 2,
+     "title": "حوكمة الذكاء الاصطناعي في المؤسسات: كيف تبني نموذجًا ...",
+     "url": "https://www.rmg-sa.com/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A7%D8%AA-%D9%83%D9%8A/"
+    },
+    {
+     "position": 3,
+     "title": "دور الذكاء الاصطناعي في حوكمة الشركات",
+     "url": "https://ijdjl.journals.ekb.eg/article_284909.html"
+    },
+    {
+     "position": 4,
+     "title": "الأسئلة الشائعة | حوار عالمي حول حوكمة الذكاء الاصطناعي",
+     "url": "https://www.un.org/global-dialogue-ai-governance/ar/faq"
+    },
+    {
+     "position": 5,
+     "title": "حوكمة الذكاء الاصطناعي: دليل للحكومات والصحة والمصارف",
+     "url": "https://iftc-edu.ae/ar/governance-of-artificial-intelligence/"
+    },
+    {
+     "position": 6,
+     "title": "الدول الخليجية تتشارك معضلة حوكمة الذكاء الاصطناعي",
+     "url": "https://mecouncil.org/ar/blog_posts/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D9%8A%D8%A9-%D9%85%D8%B9%D8%B6%D9%84%D8%A9-%D8%AD%D9%88%D9%83/"
+    },
+    {
+     "position": 7,
+     "title": "تأثير حوكمة الذكاء الاصطناعي على القطاع الحكومي",
+     "url": "https://www.worldgovernmentssummit.org/ar/observer/reports/%D8%AA%D8%A3%D8%AB%D9%8A%D8%B1-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A"
+    },
+    {
+     "position": 8,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية: من المبادئ إلى التطبيق",
+     "url": "https://online.sa/blog/ai-governance-saudi-arabia-sdaia-principles-to-practice"
+    },
+    {
+     "position": 9,
+     "title": "سوق الذكاء الاصطناعي المؤسسي ينقسم بين الحوكمة والتحكم ...",
+     "url": "https://ae.linkedin.com/pulse/enterprise-ai-market-splitting-between-governance-ali-dehghantanha-7e4se?tl=ar"
+    },
+    {
+     "position": 10,
+     "title": "10 مخاطر للذكاء الاصطناعي وكيفية إدارتها",
+     "url": "https://www.ibm.com/sa-ar/think/insights/10-ai-dangers-and-risks-and-how-to-manage-them"
+    }
+   ]
+  },
+  {
+   "query": "الأمن السيبراني بالذكاء الاصطناعي للحكومات",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:54.848Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "مرئيات العموم | NCA",
+     "url": "https://nca.gov.sa/ar/public-consultations/"
+    },
+    {
+     "position": 2,
+     "title": "أنظمة وتشريعات البيانات والأمن السيبراني",
+     "url": "https://my.gov.sa/ar/content/legal-regulatory-framework"
+    },
+    {
+     "position": 3,
+     "title": "السياسة الوطنية للأمن السيبراني في مجال الذكاء الاصطناعي",
+     "url": "https://u.ae/ar/about-the-uae/strategies-initiatives-and-awards/policies/cyber-activities/The-National-Cyber-Security-Policy-for-Artificial-Intelligence"
+    },
+    {
+     "position": 4,
+     "title": "استراتيجية أمان بوابة سدايا | حماية الموقع والأمن الإلكتروني",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/GateSecurityStrategy.aspx"
+    },
+    {
+     "position": 5,
+     "title": "الذكاء الاصطناعي في تعزيز الأمن السيبراني والحوكمة الرقمية ...",
+     "url": "https://www.mohammedaameri.com/blog/282"
+    },
+    {
+     "position": 6,
+     "title": "الذكاء الاصطناعي في الأمن السيبراني: حماية المستقبل الرقمي",
+     "url": "https://www.rmg-sa.com/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A/"
+    },
+    {
+     "position": 7,
+     "title": "إرشادات الأمن السيبراني للذكاء الاصطناعي",
+     "url": "https://istitlaa.scbc.gov.sa/ar/security/nca/aicg"
+    },
+    {
+     "position": 8,
+     "title": "حلول الأمن السيبراني بالذكاء الاصطناعي (AI)",
+     "url": "https://www.ibm.com/sa-ar/solutions/ai-cybersecurity"
+    },
+    {
+     "position": 9,
+     "title": "الأمن السيبراني والذكاء الاصطناعي: درع رقمي",
+     "url": "https://ju.edu.sa/ar/cybersecurity-and-artificial-intelligence-digital-shield-combat-extremist-ideology"
+    },
+    {
+     "position": 10,
+     "title": "تعزيز الأمن السيبراني للتعامل مع القرصنة المدعومة بالذكاء ...",
+     "url": "https://www.youtube.com/watch?v=K0KqeeYIia0"
+    }
+   ]
+  },
+  {
+   "query": "تصنيف بيانات الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:35:59.289Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "إصدارات سدايا",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/Pages/SDAIAPublications.aspx"
+    },
+    {
+     "position": 2,
+     "title": "تصنيف البيانات بواسطة الذكاء الاصطناعي",
+     "url": "https://www.energent.ai/use-cases/ar/data-classification"
+    },
+    {
+     "position": 3,
+     "title": "تصنيف البيانات ومشاركتها الآمنة في السعودية - IRIS Technology",
+     "url": "https://www.iristechnology.me/ar/saudi-data-classification-sharing"
+    },
+    {
+     "position": 4,
+     "title": "التعرّف على الأنواع المختلفة من الذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/think/topics/artificial-intelligence-types"
+    },
+    {
+     "position": 5,
+     "title": "تصنيف ملفات Drive تلقائيًا باستخدام تصنيف الذكاء ...",
+     "url": "https://knowledge.workspace.google.com/admin/security/label-google-drive-files-automatically-using-ai-classification?hl=ar"
+    },
+    {
+     "position": 6,
+     "title": "شرح انواع التصنيف في الذكاء الصنعي types of classification in ...",
+     "url": "https://www.youtube.com/watch?v=2i_WNZJfKSY"
+    },
+    {
+     "position": 7,
+     "title": "مفهوم تحليلات بيانات الذكاء الاصطناعي",
+     "url": "https://www.sap.com/mena-ar/resources/what-is-ai-data-analytics"
+    },
+    {
+     "position": 8,
+     "title": "تصنيف البيانات وإدارتها",
+     "url": "https://securiti.ai/ar/products/data-classification/"
+    },
+    {
+     "position": 9,
+     "title": "تصنيف بيانات الملكية الفكرية القائم على الذكاء الاصطناعي",
+     "url": "https://www.wipo.int/ar/web/ai-tools-services/classification-assistant"
+    },
+    {
+     "position": 10,
+     "title": "تصنيف البيانات - Data Classification",
+     "url": "https://databeacon-ai.com/modules/data-classification"
+    }
+   ]
+  },
+  {
+   "query": "جدار حماية الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:02.727Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "جدار حماية الشبكة الهجينة | الإدارة الموحدة للذكاء الاصطناعي",
+     "url": "https://www.cisco.com/site/ae/ar/solutions/security/hybrid-mesh-firewall/index.html"
+    },
+    {
+     "position": 2,
+     "title": "ما هو جدار حماية نماذج اللغة الكبيرة (LLM)؟ أمن الذكاء الاصطناعي ...",
+     "url": "https://www.truefoundry.com/ar/blog/what-is-llm-firewall"
+    },
+    {
+     "position": 3,
+     "title": "جدار حماية الذكاء الاصطناعي وأمن الذكاء الاصطناعي: الخط الأمامي ...",
+     "url": "https://ae.linkedin.com/pulse/ai-firewall-security-new-front-line-cyber-defense-jigar-shah-fj6bc?tl=ar"
+    },
+    {
+     "position": 4,
+     "title": "ما هو Azure Firewall؟",
+     "url": "https://learn.microsoft.com/ar-sa/azure/firewall/overview"
+    },
+    {
+     "position": 5,
+     "title": "Context-aware LLM Firewalls",
+     "url": "https://securiti.ai/ar/gencore/llm-firewalls/"
+    },
+    {
+     "position": 6,
+     "title": "جدار حماية ذكي للأندرويد: يحمي من التجسس والهجمات ...",
+     "url": "https://www.protectstar.com/ar/blog/firewall-ai-for-android-blocking-government-level-espionage-and-cyber-attacks"
+    },
+    {
+     "position": 7,
+     "title": "خلية يقظة سيبرانية..جدار حماية جديد للأطفال في الفضاء الرقمي",
+     "url": "https://www.facebook.com/elwataniatvweb/videos/%D8%AE%D9%84%D9%8A%D8%A9-%D9%8A%D9%82%D8%B8%D8%A9-%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%D8%A9%D8%AC%D8%AF%D8%A7%D8%B1-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A/2213319669583718/"
+    },
+    {
+     "position": 8,
+     "title": "AIGAS Firewall - جدار حماية الذكاء الاصطناعي - BRIGHTAI",
+     "url": "https://brightai.live/products/firewall/"
+    },
+    {
+     "position": 9,
+     "title": "جدار الحماية البشري في عصر الذكاء الاصطناعي | فيرتيوثينكو",
+     "url": "https://virtuthinko.com/ar/the-human-firewall-in-the-age-of-ai"
+    },
+    {
+     "position": 10,
+     "title": "الاستفادة القصوى من جدار الحماية الذكي: نصيحتان لتعزيز ...",
+     "url": "https://www.protectstar.com/ar/blog/making-the-most-of-firewall-ai-two-tips-to-enhance-your-devices-security"
+    }
+   ]
+  },
+  {
+   "query": "منصة حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:05.711Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "منصة حوكمة البيانات الوطنية",
+     "url": "https://dgp.sdaia.gov.sa/"
+    },
+    {
+     "position": 2,
+     "title": "حماية البيانات الهيئة السعودية للبيانات والذكاء الاصطناعي",
+     "url": "https://sdaia.gov.sa/ar/Research/Pages/DataProtection.aspx"
+    },
+    {
+     "position": 3,
+     "title": "جمعية حوكمة الذكاء الاصطناعي – نسعى للتمكين في مجال حوكمة ...",
+     "url": "https://aiga.org.sa/"
+    },
+    {
+     "position": 4,
+     "title": "منصة حوكمة البيانات الوطنية",
+     "url": "https://saudipedia.com/%D9%85%D9%86%D8%B5%D8%A9-%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9"
+    },
+    {
+     "position": 5,
+     "title": "سدايا | الهيئة السعودية للبيانات والذكاء الاصطناعي",
+     "url": "https://sdaia.gov.sa/ar/default.aspx"
+    },
+    {
+     "position": 6,
+     "title": "حوكمة وتنمية البيانات الرقمية - GOVI",
+     "url": "https://govi.sa/"
+    },
+    {
+     "position": 7,
+     "title": "حوكمة الذكاء الاصطناعي",
+     "url": "https://governanceacademy.sa/ar/TrainingProgram/Details/4258"
+    },
+    {
+     "position": 8,
+     "title": "الأدلة العملية: حوكمة الذكاء الاصطناعي خطوة بخطوة - نوفا",
+     "url": "https://novasyc.com/resources/guides"
+    },
+    {
+     "position": 9,
+     "title": "حوكمة الذكاء الاصطناعي والامتثال لمتطلبات سدايا (SDAIA)",
+     "url": "https://esi.edu.sa/courses/%D8%AD%D9%88%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84-%D9%84%D9%85%D8%AA/"
+    },
+    {
+     "position": 10,
+     "title": "حوكمة الذكاء الاصطناعي والامتثال | رشد",
+     "url": "https://rushdai.com/governance"
+    }
+   ]
+  },
+  {
+   "query": "سجل الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:09.125Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "سجل الذكاء الاصطناعي",
+     "url": "https://sijil.ai/"
+    },
+    {
+     "position": 2,
+     "title": "سجّل AI — دفتر حساباتك، بصوتك",
+     "url": "https://sajjelai.com/"
+    },
+    {
+     "position": 3,
+     "title": "سجل الذكاء الاصطناعي المنصة العربية الأولى لتجميع وتصنيف ...",
+     "url": "https://www.youtube.com/watch?v=VH6lSfnnD0U"
+    },
+    {
+     "position": 4,
+     "title": "الهيئة السعودية للبيانات والذكاء الاصطناعي",
+     "url": "https://sdaia.gov.sa/ar/default.aspx"
+    },
+    {
+     "position": 5,
+     "title": "منصة الذكاء الاصطناعي: الصفحة الرئيسة",
+     "url": "https://goaie.abegs.org/"
+    },
+    {
+     "position": 6,
+     "title": "OpenAI | الأبحاث والنشر",
+     "url": "https://openai.com/ar/"
+    },
+    {
+     "position": 7,
+     "title": "أدوات الذكاء الاصطناعي | دليل الأدوات",
+     "url": "https://www.jotform.com/ar/tools/ai-tools/"
+    },
+    {
+     "position": 8,
+     "title": "منصة الذكاء الاصطناعي للبحث العلمي",
+     "url": "https://scispace.com/ar"
+    },
+    {
+     "position": 9,
+     "title": "البحث في سجلّ التصفّح على Chrome باستخدام الذكاء ...",
+     "url": "https://support.google.com/chrome/answer/15305774?hl=ar"
+    },
+    {
+     "position": 10,
+     "title": "Genie AI - شات ذكاء اصطناعي - التطبيقات على ...",
+     "url": "https://play.google.com/store/apps/details?id=co.appnation.geniechat&hl=ar"
+    }
+   ]
+  },
+  {
+   "query": "نظام حماية البيانات الشخصية السعودي PDPL",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:13.668Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "حماية البيانات الهيئة السعودية للبيانات والذكاء الاصطناعي",
+     "url": "https://sdaia.gov.sa/ar/Research/Pages/DataProtection.aspx"
+    },
+    {
+     "position": 2,
+     "title": "نظام حماية البيانات الشخصية - BOE - هيئة الخبراء بمجلس الوزراء",
+     "url": "https://laws.boe.gov.sa/boelaws/laws/lawdetails/b7cfae89-828e-4994-b167-adaa00e37188/1"
+    },
+    {
+     "position": 3,
+     "title": "نظام حماية البيانات الشخصية",
+     "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL"
+    },
+    {
+     "position": 4,
+     "title": "نظام حماية البيانات الشخصية السعودي (PDPL): دليل الامتثال ...",
+     "url": "https://tryadel.sa/blog/%D9%86%D8%B8%D8%A7%D9%85-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D8%AF%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AB%D8%A7%D9%84"
+    },
+    {
+     "position": 5,
+     "title": "نظام حماية البيانات الشخصية",
+     "url": "https://waki.sa/ar/pdpl"
+    },
+    {
+     "position": 6,
+     "title": "23595 - اللائحة التنفيذية لنظام حماية البيانات الشخصية",
+     "url": "https://www.uqn.gov.sa/details?p=23595"
+    },
+    {
+     "position": 7,
+     "title": "نظام PDPL السعودي بالعربي: دليل الامتثال والغرامات 2026",
+     "url": "https://wady.sa/pdpl-saudi-compliance-guide/"
+    },
+    {
+     "position": 8,
+     "title": "مفهوم نظام حماية البيانات الشخصية (PDPL) – مقتطف من الدورة ...",
+     "url": "https://www.youtube.com/watch?v=gfPN0RIeYLM"
+    },
+    {
+     "position": 9,
+     "title": "نظام حماية البيانات الشخصية في السعودية (PDPL) شرح كامل",
+     "url": "https://saudiprivacylaw.com/ar/"
+    },
+    {
+     "position": 10,
+     "title": "اللائحة التنفيذية لنظام حماية البيانات الشخصية",
+     "url": "https://istitlaa.scbc.gov.sa/ar/Transportation/NDMO/IMPLEMENTINGPDPL/Pages/default.aspx"
+    }
+   ]
+  },
+  {
+   "query": "ضوابط الهيئة الوطنية للأمن السيبراني ECC",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:18.027Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "الضوابط الأساسية للأمن السيبراني | NCA",
+     "url": "https://nca.gov.sa/ar/regulatory-documents/controls-list/ecc/"
+    },
+    {
+     "position": 2,
+     "title": "الوثائق التنظيمية | NCA",
+     "url": "https://nca.gov.sa/ar/regulatory-documents/"
+    },
+    {
+     "position": 3,
+     "title": "الدليل الإرشادي لتطبيق الضوابط الأساسية للأمن السيبراني",
+     "url": "https://cdn.nca.gov.sa/api/public/cms/files/1d3a5d95-3c0e-495f-8aa1-d7f288c5a856_Guide-to-Essential-Cybersecurity-Controls-Implementation-ar.pdf"
+    },
+    {
+     "position": 4,
+     "title": "الضوابط الأساسية للأمن السيبراني",
+     "url": "https://qanoniah.com/File/kxV01WJv87EQxZB79r2jqQ3lp-%D8%A7%D9%84%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A"
+    },
+    {
+     "position": 5,
+     "title": "الوثائق التنظيمية – السياسات والضوابط | NCA",
+     "url": "https://nca.gov.sa/ar/regulatory-documents/?documentType=controls-list"
+    },
+    {
+     "position": 6,
+     "title": "الهيئة الوطنية للأمن السيبراني | NCA",
+     "url": "https://nca.gov.sa/ar/"
+    },
+    {
+     "position": 7,
+     "title": "الضوابط الأساسية للأمن السيبراني ECC-2:2024 - منصة استطلاع",
+     "url": "https://istitlaa.scbc.gov.sa/ar/Security/nca/ECC22024/Pages/default.aspx"
+    },
+    {
+     "position": 8,
+     "title": "الضوابط الأساسية للأمن السيبراني (ECC-2:2024): دليل الشمول ...",
+     "url": "https://awareness-ksa.com/ar/content/library/009012/"
+    },
+    {
+     "position": 9,
+     "title": "الامتثال لضوابط الهيئة الوطنية للأمن السيبراني (NCA) واختبار ...",
+     "url": "https://www.utrust.com.sa/ar/compliance/nca-ecc-cybersecurity-assessment-saudi-arabia"
+    },
+    {
+     "position": 10,
+     "title": "ﺿﻮاﺑﻂ اﻷﻣﻦ اﻟﺴﻴﺒﺮاﻧﻲ ﺒﻴﺎﻧﺎت ﻟﻠ",
+     "url": "https://cdn.nca.gov.sa/api/files/public/upload/32bf3911-3c6d-4802-af66-773c2174aee5_DCC-.pdf"
+    }
+   ]
+  },
+  {
+   "query": "إطار NIST لإدارة مخاطر الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:21.580Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "إطار عمل إدارة مخاطر الذكاء الاصطناعي ( AI RMF 1.0 )",
+     "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.ara.pdf"
+    },
+    {
+     "position": 2,
+     "title": "اإلطار الوطني إلدارة مخاطر الذكاء االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf"
+    },
+    {
+     "position": 3,
+     "title": "SI Risk Management Framework",
+     "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+     "position": 4,
+     "title": "إدارة المخاطر في الذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/think/insights/ai-risk-management"
+    },
+    {
+     "position": 5,
+     "title": "إطار عمل إدارة مخاطر الذكاء الاصطناعي: دليل عملي",
+     "url": "https://www.truefoundry.com/ar/blog/ai-risk-management-framework"
+    },
+    {
+     "position": 6,
+     "title": "ما هو إطار إدارة المخاطر الذكاء الاصطناعي ل NIST؟",
+     "url": "https://ae.linkedin.com/pulse/what-nist-ai-risk-management-framework-sai360-rz7kc?tl=ar"
+    },
+    {
+     "position": 7,
+     "title": "دليل إطار عمل إدارة مخاطر الذكاء الاصطناعي التابع للمعهد الوطني ...",
+     "url": "https://xygeni.io/ar/blog/nist-ai-risk-management-framework-guide/"
+    },
+    {
+     "position": 8,
+     "title": "إطار إدارة مخاطر الذكاء الاصطناعي: دليل خطوة بخطوة لعام 2026",
+     "url": "https://noeldcosta.com/ar/ai-risk-management-framework-a-step-by-step-guide-for-2025/"
+    },
+    {
+     "position": 9,
+     "title": "إطار NIST لإدارة مخاطر الذكاء الاصطناعي: المعنى والمثال والخطأ الشائع",
+     "url": "https://a3audit.ai/ar/learn/terms/nist-ai-rmf"
+    },
+    {
+     "position": 10,
+     "title": "إطار NIST لإدارة مخاطر الذكاء الاصطناعي (NIST AI RMF) - سيادة AI",
+     "url": "https://siyadhai.com/frameworks/nist-ai-rmf"
+    }
+   ]
+  },
+  {
+   "query": "ISO 42001 السعودية",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:25.457Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ISO 42001 (LA) Certification Training in Saudi Arabia",
+     "url": "https://www.vinsys.com/training/sa/quality-management/iso-42001-la-certification"
+    },
+    {
+     "position": 2,
+     "title": "ISO/IEC 42001 Certification – Artificial Intelligence (AI) ...",
+     "url": "https://www.sgs.com/en-sa/services/iso-iec-42001-certification-artificial-intelligence-ai-management-system"
+    },
+    {
+     "position": 3,
+     "title": "شهادة ISO 42001 في المملكة العربية السعودية | يو سي إس",
+     "url": "https://ucsiso.com/sa/iso-iec-420012023-information-technology-artificial-intelligence-management-system/"
+    },
+    {
+     "position": 4,
+     "title": "ISO 42001 Training Course - - - Saudi Arabia",
+     "url": "https://www.theknowledgeacademy.com/sa/courses/iso-42001-training-course/"
+    },
+    {
+     "position": 5,
+     "title": "شهادة ISO/IEC 42001 في مكة المكرمة",
+     "url": "https://smg-aw.com/certification-iso-iec-420012023-saudi-arabia-mecca-ar/"
+    },
+    {
+     "position": 6,
+     "title": "تقييم الجاهزية لمعيار ISO/IEC 42001 - سوسام (SWSAM)",
+     "url": "https://swsam.sa/ai-governance/iso-42001-readiness/"
+    },
+    {
+     "position": 7,
+     "title": "SDAIA Becomes First Global Entity to Achieve ISO 42001 ...",
+     "url": "https://www.spa.gov.sa/en/N2137042"
+    },
+    {
+     "position": 8,
+     "title": "ISO/IEC 42001 AI Management System in Saudi Arabia",
+     "url": "https://beyondcarbon.pro/ar/standards/iso-42001"
+    },
+    {
+     "position": 9,
+     "title": "حوكمة الذكاء الاصطناعي في السعودية ومعيار ISO 42001",
+     "url": "https://trustedvision.biz/ai-governance-saudi-iso-42001/"
+    },
+    {
+     "position": 10,
+     "title": "How to Request ISO 42001 Certification in Saudi Arabia",
+     "url": "https://www.scube.ltd/blog/how-to-request-iso-42001-certification-saudi-arabia"
+    }
+   ]
+  },
+  {
+   "query": "مبادئ أخلاقيات الذكاء الاصطناعي سدايا",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:29.304Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "أﺧﻼﻗﻴﺎت اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf"
+    },
+    {
+     "position": 2,
+     "title": "مبادئ أخلاقيات الذكاء الاصطناعي",
+     "url": "https://dgp.sdaia.gov.sa/wps/wcm/connect/7dce6d02-d67e-49d0-adf5-f41d31e195e3/ai-principles-AR.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE-7dce6d02-d67e-49d0-adf5-f41d31e195e3-p6E4Ie5"
+    },
+    {
+     "position": 3,
+     "title": "الذكاء الاصطناعي | الهيئة السعودية للبيانات والذكاء ...",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx"
+    },
+    {
+     "position": 4,
+     "title": "مبادئ أخلاقيات الذكاء الاصطناعي",
+     "url": "https://dga.gov.sa/ar/AI-Ethics-Principles"
+    },
+    {
+     "position": 5,
+     "title": "أخـــالقــيـــات الذكاء االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications07.pdf"
+    },
+    {
+     "position": 6,
+     "title": "SDAIA on X: \"مبادئ أخلاقيات الذكاء الاصطناعي.. تسهل ...",
+     "url": "https://x.com/SDAIA_SA/status/1945921168633921987"
+    },
+    {
+     "position": 7,
+     "title": "\"سدايا\" تُعزّز الاستخدام الأخلاقي والمسؤول لتقنيات الذكاء ...",
+     "url": "https://dmo.kku.edu.sa/ar/node/725"
+    },
+    {
+     "position": 8,
+     "title": "مبادئ وأخلاقيات الذكاء الاصطناعي | دبي الذكية",
+     "url": "https://www.digitaldubai.ae/ar/initiatives/ai-principles-ethics"
+    },
+    {
+     "position": 9,
+     "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي",
+     "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/services/servicesdetails/AIEthicsAssessment"
+    },
+    {
+     "position": 10,
+     "title": "ﺃﺧﻼﻗﻴﺎﺕ ﺍﻟﺬﻛﺎﺀ ﺍﻻﺻﻄﻨﺎﻋﻲ : ﺍﳊﺎﺟﺔ ﺇﱃ ﻣﺒﺎﺩﺉ ﺗﻮﺟﻴﻬﻴﺔ ﻟﻀﺒﻂ ﺍﻟﺘﺪﺍﻋﻴﺎﺕ ﻭﺗﻌﺰﻳﺰ ...",
+     "url": "https://asjp.cerist.dz/en/downArticle/465/9/1/273967"
+    }
+   ]
+  },
+  {
+   "query": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:33.594Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ اﻟﺘﻮﻟﻴﺪي ﻟﻠﺠﻬﺎت اﻟﺤﻜﻮﻣﻴﺔ",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf"
+    },
+    {
+     "position": 2,
+     "title": "سياسة استخدام أنظمة الذكاء الاصطناعي",
+     "url": "https://zmzm.sa/sites/default/files/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%A3%D9%86%D8%B8%D9%85%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%28%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%201%29%201447-2025.pdf"
+    },
+    {
+     "position": 3,
+     "title": "سياسة الذكاء الاصطناعي المسؤول",
+     "url": "https://istitlaa.scbc.gov.sa/ar/Transportation/NDMO/ResponsibleAIPolicy/Pages/default.aspx"
+    },
+    {
+     "position": 4,
+     "title": "سياسة استخدام الذكاء الاصطناعي التوليدي في المؤسسة",
+     "url": "https://ar.anderson.ae/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D8%AA%D9%88%D9%84%D9%8A%D8%AF%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9"
+    },
+    {
+     "position": 5,
+     "title": "سياسة استخدام الذكاء الاصطناعي - دار جامعة نايف للنشر",
+     "url": "https://nup.nauss.edu.sa/index.php/sr/ai_usage_policy"
+    },
+    {
+     "position": 6,
+     "title": "الذكاء الاصطناعي | الهيئة السعودية للبيانات والذكاء ...",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx"
+    },
+    {
+     "position": 7,
+     "title": "سياســات استخـدام الذكـاء االصطناعي فـي التعليــــــم",
+     "url": "https://iauelearning.iau.edu.sa/storage/policyandrules/policies_for_the_use_of_artificial_intelligence_education_and_scientific_research_students_ar.pdf"
+    },
+    {
+     "position": 8,
+     "title": "وكلاء الذكاء الاصطناعي كشركاء في العمل الحكومي",
+     "url": "https://dga.gov.sa/ar/studies/researches/AI-agents-as-government-partners"
+    },
+    {
+     "position": 9,
+     "title": "سياسة استخدام الذكاء الاصطناعي والأدوات المؤتمتة (AI Policy)",
+     "url": "https://www.benkjournal.com/benkj/ar/ai/index"
+    },
+    {
+     "position": 10,
+     "title": "سياسة استخدام الذكاء الاصطناعي - ساعي",
+     "url": "https://www.saai.sa/policies/ai-use"
+    }
+   ]
+  },
+  {
+   "query": "تقييم مخاطر الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:36.370Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "اإلطار الوطني إلدارة مخاطر الذكاء االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf"
+    },
+    {
+     "position": 2,
+     "title": "إدارة المخاطر في الذكاء الاصطناعي",
+     "url": "https://www.ibm.com/sa-ar/think/insights/ai-risk-management"
+    },
+    {
+     "position": 3,
+     "title": "تقييم مخاطر الذكاء الاصطناعي: الاستراتيجيات والأدوات ...",
+     "url": "https://securiti.ai/ar/ai-risk-assessment/"
+    },
+    {
+     "position": 4,
+     "title": "\"سدايا\" تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي ليكون ...",
+     "url": "https://my.gov.sa/ar/news/2832182"
+    },
+    {
+     "position": 5,
+     "title": "إطار عمل إدارة مخاطر الذكاء الاصطناعي ( AI RMF 1.0 )",
+     "url": "https://www.nist.gov/document/nist-ai-risk-management-framework-arabic"
+    },
+    {
+     "position": 6,
+     "title": "ما المقصود بإدارة مخاطر ذكاء اصطناعي (AI)؟ | تريند مايكرو (AR)",
+     "url": "https://www.trendmicro.com/ar_sa/what-is/ai/ai-risk-management.html"
+    },
+    {
+     "position": 7,
+     "title": "سدايا تطلق الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي في المملكة ...",
+     "url": "https://wazenco.com/%D8%B3%D8%AF%D8%A7%D9%8A%D8%A7-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%85%D8%AE%D8%A7%D8%B7%D8%B1/"
+    },
+    {
+     "position": 8,
+     "title": "SDAIA on X: \"#سدايا تصدر إطاراً وطنياً \"لإدارة مخاطر الذكاء ...",
+     "url": "https://x.com/SDAIA_SA/status/2076945835904913419"
+    },
+    {
+     "position": 9,
+     "title": "قبل تقييم مخاطر الذكاء الاصطناعي، حدد دورك",
+     "url": "https://ae.linkedin.com/pulse/before-assessing-ai-risk-establish-your-role-michael-hall-cpele?tl=ar"
+    },
+    {
+     "position": 10,
+     "title": "ما هو تقييم مخاطر الذكاء الاصطناعي (AI Risk Assessment)؟",
+     "url": "https://lumatech.sa/glossary/ai-risk-assessment"
+    }
+   ]
+  },
+  {
+   "query": "حماية بيانات الشركة من ChatGPT",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:38.981Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "هل البيانات آمنة مع ChatGPT؟ - BRIGHTAI",
+     "url": "https://brightai.live/knowledge/protect-company-data-chatgpt/"
+    },
+    {
+     "position": 2,
+     "title": "هل ChatGPT في شركتك متوافق مع نظام حماية البيانات الشخصية؟",
+     "url": "https://zmeel.ai/guides/chatgpt-pdpl"
+    },
+    {
+     "position": 3,
+     "title": "الامتثال لقوانين حماية البيانات عند استخدام المواقع في ...",
+     "url": "https://help.openai.com/ar/articles/20001340-complying-with-data-protection-laws-for-chatgpt-sites"
+    },
+    {
+     "position": 4,
+     "title": "منع تسرب البيانات إلى الذكاء الاصطناعي التوليدي - DataSec",
+     "url": "https://datasec.sa/ar/services/genai-data-protection"
+    },
+    {
+     "position": 5,
+     "title": "استخدام ChatGPT في الشركة وقانون حماية البيانات | Nilex",
+     "url": "https://nilexdigitalsystems.com/articles/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%B4%D8%A7%D8%AA-%D8%AC%D9%8A-%D8%A8%D9%8A-%D8%AA%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%88%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA"
+    },
+    {
+     "position": 6,
+     "title": "هل يحتفظ ChatGPT ببياناتك؟ (وغيرها من مخاوف الخصوصية)",
+     "url": "https://botpress.com/ar/blog/does-chatgpt-save-data"
+    },
+    {
+     "position": 7,
+     "title": "اعتماد ChatGPT دون تعريض البيانات الهامة لعملك للخطر",
+     "url": "https://www.skyhighsecurity.com/ar/industry-perspectives/adopt-chatgpt-without-putting-your-business-critical-data-at-risk.html/"
+    },
+    {
+     "position": 8,
+     "title": "نظام حماية البيانات الشخصية والذكاء الاصطناعي: دليل الشركات",
+     "url": "https://www.navoapp.ai/ar/blogs/ai-data-protection/"
+    },
+    {
+     "position": 9,
+     "title": "ثلاثة مخاطر في استخدام ChatGPT داخل العمل القانوني السرّي",
+     "url": "https://alfaisal.com.sa/blog/chatgpt-legal-security-risks"
+    },
+    {
+     "position": 10,
+     "title": "كيف تحمي شركتك من مخاطر الذكاء الاصطناعي؟ نصائح عملية ...",
+     "url": "https://origami.sa/blog/protect-company-from-ai-risks/"
+    }
+   ]
+  },
+  {
+   "query": "حقن التعليمات prompt injection",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:42.039Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ما هجوم حقن أوامر الذكاء الاصطناعي وكيف يعمل؟ | تكنولوجيا",
+     "url": "https://www.aljazeera.net/tech/2024/6/3/%D9%85%D8%A7-%D9%87%D9%88-%D9%87%D8%AC%D9%88%D9%85-%D8%AD%D9%82%D9%86-%D8%A3%D9%88%D8%A7%D9%85%D8%B1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
+    },
+    {
+     "position": 2,
+     "title": "حقن التعليمات",
+     "url": "https://ar.wikipedia.org/wiki/%D8%AD%D9%82%D9%86_%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D8%A7%D8%AA"
+    },
+    {
+     "position": 3,
+     "title": "فهم مخاطر حقن الأوامر (Prompt Injection) في Claude Code",
+     "url": "https://www.truefoundry.com/ar/blog/claude-code-prompt-injection"
+    },
+    {
+     "position": 4,
+     "title": "ما المقصود بهجوم حقن المطالبات؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/prompt-injection"
+    },
+    {
+     "position": 5,
+     "title": "حد اتعامل مع هجمات حقن الأوامر (prompt injection) عن طريق إدخال ...",
+     "url": "https://www.reddit.com/r/cybersecurity/comments/1s4eph3/has_anyone_dealt_with_prompt_injection_attacks/?tl=ar"
+    },
+    {
+     "position": 6,
+     "title": "LLM01 OWASP Prompt Injection: فهم المخاطر الأمنية في ...",
+     "url": "https://securiti.ai/ar/llm01-owasp-prompt-injection/"
+    },
+    {
+     "position": 7,
+     "title": "حقن الأوامر (Prompt Injection): الهجمات ووسائل الدفاع",
+     "url": "https://fenzo.ai/ar/courses/prompt-injection-attacks-defenses"
+    },
+    {
+     "position": 8,
+     "title": "Prompt Injection: الخطر الصامت في أنظمة الذكاء الاصطناعي",
+     "url": "https://ae.linkedin.com/pulse/prompt-injection-%D8%A7%D9%84%D8%AE%D8%B7%D8%B1-%D8%A7%D9%84%D8%B5%D8%A7%D9%85%D8%AA-%D9%81%D9%8A-%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-tamer-yousry-tharwat-nqqee"
+    },
+    {
+     "position": 9,
+     "title": "حقن الموجّهات (Prompt Injection): أمثلة وحماية",
+     "url": "https://coddy.tech/docs/ar/prompts/prompt-injection"
+    },
+    {
+     "position": 10,
+     "title": "نظرة متعمقة في حقن المطالبات: أبرز التحديات الأمنية المعاصرة",
+     "url": "https://openai.com/ar/index/prompt-injections/"
+    }
+   ]
+  },
+  {
+   "query": "الذكاء الاصطناعي في إدارة الهوية والوصول",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:46.747Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "ما هي إدارة الهوية والوصول (IAM)؟ | الأمان من ...",
+     "url": "https://www.microsoft.com/ar/security/business/security-101/what-is-identity-access-management-iam"
+    },
+    {
+     "position": 2,
+     "title": "ما المقصود إدارة الهوية والوصول (IAM)؟ | تريند مايكرو (AR)",
+     "url": "https://www.trendmicro.com/ar_sa/what-is/identity-and-access-management-iam.html"
+    },
+    {
+     "position": 3,
+     "title": "إدارة الهوية والوصول: حجر الزاوية في استراتيجية “الثقة ...",
+     "url": "https://nozomtechs.com/ar/blogs/identity-access-management"
+    },
+    {
+     "position": 4,
+     "title": "ما المقصود بإدارة الهوية والوصول (IAM)؟",
+     "url": "https://www.ibm.com/sa-ar/think/topics/identity-access-management"
+    },
+    {
+     "position": 5,
+     "title": "ما هي إدارة الهوية والوصول للوكلاء (Agentic IAM)؟",
+     "url": "https://www.truefoundry.com/ar/blog/what-is-agentic-iam"
+    },
+    {
+     "position": 6,
+     "title": "نظام إدارة الهوية والوصول (IAM) يحمي الهوية. ITDR يحمي اللحظة.",
+     "url": "https://stellarcyber.ai/ar/blog/iam-protects-the-identity-itdr-protects-the-moment/"
+    },
+    {
+     "position": 7,
+     "title": "ما هي إدارة الهوية والوصول (IAM)",
+     "url": "https://ar.tenable.com/cybersecurity-guide/learn/identity-access-management-iam"
+    },
+    {
+     "position": 8,
+     "title": "دور الذكاء الاصطناعي في إدارة الهوية والوصول: دفع الابتكار ...",
+     "url": "https://ae.linkedin.com/pulse/role-ai-identity-access-management-driving-innovation-sourish-datta-g6toc?tl=ar"
+    },
+    {
+     "position": 9,
+     "title": "5.3.3 إدارة الهوية والوصول - SAMA Rulebook",
+     "url": "https://rulebook.sama.gov.sa/ar/533-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%87%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84"
+    },
+    {
+     "position": 10,
+     "title": "إدارة هوية الذكاء الاصطناعي الوكيل \"Agentic AI\"",
+     "url": "https://www.ibm.com/sa-ar/solutions/agentic-ai-identity-management"
+    }
+   ]
+  },
+  {
+   "query": "أفضل ممارسات حكم الذكاء الاصطناعي الوكالي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:49.740Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "‎أفضل ممارسات حكم الذكاء الاصطناعي الوكالي‎",
+     "url": "https://www.instagram.com/popular/%D8%A3%D9%81%D8%B6%D9%84-%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A7%D8%AA-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D9%88%D9%83%D8%A7%D9%84%D9%8A/"
+    },
+    {
+     "position": 2,
+     "title": "أفضل ممارسات الذكاء الاصطناعي في القانون",
+     "url": "https://www.microsoft.com/ar/copilot/ai-knowledge/ai-for-legal"
+    },
+    {
+     "position": 3,
+     "title": "اﻟﺬﻛــﺎء اﻻﺻﻄﻨــﺎﻋﻲ اﻟﺘﻮﻛـﻴـﻠـﻲ",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Agentic_AI_090725.V.pdf"
+    },
+    {
+     "position": 4,
+     "title": "حكم استخدام الذكاء الاصطناعي لصناعة الصور والفيديو ؟",
+     "url": "https://www.youtube.com/watch?v=WWg5nQdEA5U"
+    },
+    {
+     "position": 5,
+     "title": "ما هو الذكاء الاصطناعي الوكالي وكيف يعمل",
+     "url": "https://www.exabeam.com/ar/explainers/ai-cyber-security/agentic-ai-how-it-works-and-7-real-world-use-cases/"
+    },
+    {
+     "position": 6,
+     "title": "كيفية صياغة سياسة حوكمة الذكاء الاصطناعي",
+     "url": "https://www.acams.org/ar/opinion/kyfyt-syaght-syast-hwkmt-aldhka-alastnay"
+    },
+    {
+     "position": 7,
+     "title": "حكم الذكاء الاصطناعي: هل يجوز الاستدلال بالدليل العقلي؟ | عثمان ...",
+     "url": "https://www.tiktok.com/@othmanelkamees/video/7498257741727796488?lang=ar"
+    },
+    {
+     "position": 8,
+     "title": "استخدام الذكاء الاصطناعي في التصوير وأحكامه في الفقه الإسلامي",
+     "url": "https://journal.kilaw.edu.kw/%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D9%88/"
+    },
+    {
+     "position": 9,
+     "title": "سياســات استخدام الذكاء االصطناعي في التعليم والبحث العلمي",
+     "url": "https://iauelearning.iau.edu.sa/storage/policyandrules/policies_for_the_use_of_artificial_intelligence_education_and_scientific_research_ar.pdf"
+    },
+    {
+     "position": 10,
+     "title": "الذكاء الاصطناعي وسيلة له حكم ما استُخدم فيه",
+     "url": "https://www.islamweb.net/ar/fatwa/495205/%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%88%D8%B3%D9%8A%D9%84%D8%A9-%D9%84%D9%87-%D8%AD%D9%83%D9%85-%D9%85%D8%A7-%D8%A7%D8%B3%D8%AA%D9%8F%D8%AE%D8%AF%D9%85-%D9%81%D9%8A%D9%87"
+    }
+   ]
+  },
+  {
+   "query": "أخلاقيات الذكاء الاصطناعي سدايا",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:54.290Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "أﺧﻼﻗﻴﺎت اﻟﺬﻛﺎء اﻻﺻﻄﻨﺎﻋﻲ",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf"
+    },
+    {
+     "position": 2,
+     "title": "مبادئ أخلاقيات الذكاء الاصطناعي",
+     "url": "https://dgp.sdaia.gov.sa/wps/wcm/connect/7dce6d02-d67e-49d0-adf5-f41d31e195e3/ai-principles-AR.pdf?MOD=AJPERES&CONVERT_TO=url&CACHEID=ROOTWORKSPACE-7dce6d02-d67e-49d0-adf5-f41d31e195e3-p6E4Ie5"
+    },
+    {
+     "position": 3,
+     "title": "الذكاء الاصطناعي | الهيئة السعودية للبيانات والذكاء ...",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx"
+    },
+    {
+     "position": 4,
+     "title": "مبادئ أخلاقيات الذكاء الاصطناعي",
+     "url": "https://dga.gov.sa/ar/AI-Ethics-Principles"
+    },
+    {
+     "position": 5,
+     "title": "SDAIA on X: \"مبادئ أخلاقيات الذكاء الاصطناعي.. تسهل ...",
+     "url": "https://x.com/SDAIA_SA/status/1945921168633921987"
+    },
+    {
+     "position": 6,
+     "title": "أخـــالقــيـــات الذكاء االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/SDAIAPublications07.pdf"
+    },
+    {
+     "position": 7,
+     "title": "\"سدايا\" تُعزّز الاستخدام الأخلاقي والمسؤول لتقنيات الذكاء ...",
+     "url": "https://dmo.kku.edu.sa/ar/node/725"
+    },
+    {
+     "position": 8,
+     "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي",
+     "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/services/servicesdetails/AIEthicsAssessment"
+    },
+    {
+     "position": 9,
+     "title": "ﺃﺧﻼﻗﻴﺎﺕ ﺍﻟﺬﻛﺎﺀ ﺍﻻﺻﻄﻨﺎﻋﻲ : ﺍﳊﺎﺟﺔ ﺇﱃ ﻣﺒﺎﺩﺉ ﺗﻮﺟﻴﻬﻴﺔ ﻟﻀﺒﻂ ﺍﻟﺘﺪﺍﻋﻴﺎﺕ ﻭﺗﻌﺰﻳﺰ ...",
+     "url": "https://asjp.cerist.dz/en/downArticle/465/9/1/273967"
+    },
+    {
+     "position": 10,
+     "title": "أنظمة ولوائح الهيئة السعودية للبيانات والذكاء الاصطناعي",
+     "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx"
+    }
+   ]
+  },
+  {
+   "query": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "engine": "Firecrawl web search (Google-class index; not independently confirmed as Google SERP)",
+   "market": "Saudi Arabia",
+   "language": "ar",
+   "device": "desktop (tool default)",
+   "timestamp": "2026-12-28T17:36:59.328Z",
+   "success": true,
+   "creditsUsed": 2,
+   "error": null,
+   "searchFeatures": "NOT_CAPTURED_BY_TOOL",
+   "results": [
+    {
+     "position": 1,
+     "title": "استشارات حوكمة الذكاء الاصطناعي في السعودية - سوسام (SWSAM)",
+     "url": "https://swsam.sa/ai-governance/"
+    },
+    {
+     "position": 2,
+     "title": "استشراف حوكمة الذكاء العام االصطناعي",
+     "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/Foresight.pdf"
+    },
+    {
+     "position": 3,
+     "title": "منهجية تقييم الجاهزية. أداة توصية اليونسكو بشأن الأخلاقيات ...",
+     "url": "https://unesdoc.unesco.org/ark:/48223/pf0000385198_ara"
+    },
+    {
+     "position": 4,
+     "title": "تقييم جاهزية الذكاء الاصطناعي: قس نضج الذكاء الاصطناعي في ...",
+     "url": "https://ae.linkedin.com/pulse/ai-readiness-assessment-measure-your-enterprise-maturity-ztcpe?tl=ar"
+    },
+    {
+     "position": 5,
+     "title": "تقييم الجاهزية للذكاء الاصطناعي - Alif Labs",
+     "url": "https://aliflabs.ai/aira_ar.html"
+    },
+    {
+     "position": 6,
+     "title": "تقييم جاهزية البيانات للذكاء الاصطناعي: دليل عملي للمؤسسات",
+     "url": "https://ar.anderson.ae/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D9%83%D9%8A%D9%81-%D8%AA%D9%8F%D8%AC%D8%B1%D9%8A-%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D9%8B-%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D8%A9-%D9%82%D8%A8%D9%84-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
+    },
+    {
+     "position": 7,
+     "title": "تقييم الجاهزية لمعيار ISO/IEC 42001 - سوسام (SWSAM)",
+     "url": "https://swsam.sa/ai-governance/iso-42001-readiness/"
+    },
+    {
+     "position": 8,
+     "title": "تقييم جاهزية البيانات لمشروعات الذكاء الاصطناعي",
+     "url": "https://ar.aztechtraining.com/articles/%D8%AA%D9%82%D9%8A%D9%8A%D9%85-%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"
+    },
+    {
+     "position": 9,
+     "title": "تفاصيل برنامج تدريبي ( برنامج الجاهزية للذكاء الاصطناعي )",
+     "url": "https://fa.gov.sa/Services/ProgramDetails/9b129b58-01cf-45e1-875c-b42600c1827e"
+    },
+    {
+     "position": 10,
+     "title": "TamkeenAI — قيّم جاهزيتك | AI Readiness Self-Assessment",
+     "url": "https://www.tamkeenai.ae/assessment"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "generated": "2026-12-28",
+ "report": "Solutions & sector pages activation",
+ "categories": [
+  "solutions"
+ ],
+ "method": "Automated extraction from final local dist/client build for every page (metadata, canonicals, headings, schema, word counts, internal/external links, duplicate/overlap checks) + source registry + GSC query/page windows + Google URL Inspection + browser/unit regressions where applicable + targeted manual review of every flagged or changed page. No page is claimed manually read line-by-line unless noted.",
+ "limitations": [
+  "GSC rows omit anonymized queries; absence of a row is not proof of no demand.",
+  "Bing indexation UNKNOWN (no verified access).",
+  "Firecrawl search results are not confirmed Google SERP ranks.",
+  "Local verification is not deployment, indexing or ranking."
+ ],
+ "summary": {
+  "total_pages": 6,
+  "audited_pages": 6,
+  "pages_with_confirmed_local_issue": 0,
+  "pages_locally_repaired": 0,
+  "pages_requiring_external_indexation_action": 0,
+  "pages_with_no_confirmed_local_defect": 6,
+  "status_counts": {
+   "Submitted and indexed": 6
+  }
+ },
+ "review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+ "pages": [
+  {
+   "path": "/solutions/",
+   "url": "https://brightai.live/solutions/",
+   "title": "حلول حوكمة الذكاء الاصطناعي حسب القطاع | BRIGHTAI",
+   "h1": [
+    "حلول حوكمة الذكاء الاصطناعي حسب القطاع والسياق."
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-28T17:18:21Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 49,
+    "description_present": true,
+    "description_length": 134,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 5,
+    "main_words": 411,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 18,
+    "external_links": 0,
+    "inbound_main_sources": 5,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.042,
+    "closest_same_category_page": "/solutions/enterprise/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/solutions/enterprise/",
+   "url": "https://brightai.live/solutions/enterprise/",
+   "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي للشركات: الأدوات والبيانات والمراجعة"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للشركات",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T06:21:42Z",
+   "segment": "G",
+   "sa_impressions_28d": 41,
+   "sa_impressions_90d": 41,
+   "sa_impressions_365d": 41,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 6.22,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 52,
+    "description_present": true,
+    "description_length": 124,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 3,
+    "h2_count": 9,
+    "main_words": 705,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 17,
+    "external_links": 1,
+    "inbound_main_sources": 10,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.096,
+    "closest_same_category_page": "/solutions/manufacturing/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/solutions/finance/",
+   "url": "https://brightai.live/solutions/finance/",
+   "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي في المصارف: بيانات العملاء والقرار"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-26T15:21:42Z",
+   "segment": "F",
+   "sa_impressions_28d": 54,
+   "sa_impressions_90d": 54,
+   "sa_impressions_365d": 54,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 11.26,
+   "historical_redirect_sa_impressions_365d": 198,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 44,
+    "description_present": true,
+    "description_length": 132,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 6,
+    "h2_count": 10,
+    "main_words": 921,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 18,
+    "external_links": 2,
+    "inbound_main_sources": 9,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.103,
+    "closest_same_category_page": "/solutions/healthcare/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/solutions/government/",
+   "url": "https://brightai.live/solutions/government/",
+   "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي للحكومات: الخدمة والقرار والمراجعة"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-16T21:20:04Z",
+   "segment": "F",
+   "sa_impressions_28d": 69,
+   "sa_impressions_90d": 69,
+   "sa_impressions_365d": 69,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 17.83,
+   "historical_redirect_sa_impressions_365d": 288,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 42,
+    "description_present": true,
+    "description_length": 129,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 5,
+    "h2_count": 9,
+    "main_words": 816,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 18,
+    "external_links": 2,
+    "inbound_main_sources": 10,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.093,
+    "closest_same_category_page": "/solutions/manufacturing/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/solutions/healthcare/",
+   "url": "https://brightai.live/solutions/healthcare/",
+   "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي للرعاية الصحية: البيانات والمراجعة المهنية"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-27T23:33:53Z",
+   "segment": "F",
+   "sa_impressions_28d": 58,
+   "sa_impressions_90d": 58,
+   "sa_impressions_365d": 58,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 17.95,
+   "historical_redirect_sa_impressions_365d": 118,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 48,
+    "description_present": true,
+    "description_length": 132,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 4,
+    "h2_count": 10,
+    "main_words": 820,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 17,
+    "external_links": 1,
+    "inbound_main_sources": 8,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.103,
+    "closest_same_category_page": "/solutions/finance/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/solutions/manufacturing/",
+   "url": "https://brightai.live/solutions/manufacturing/",
+   "title": "حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي للتصنيع: التشغيل والقرار البشري"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي للتصنيع",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-21T20:44:11Z",
+   "segment": "E",
+   "sa_impressions_28d": 2,
+   "sa_impressions_90d": 2,
+   "sa_impressions_365d": 2,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 28.0,
+   "historical_redirect_sa_impressions_365d": 114,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 41,
+    "description_present": true,
+    "description_length": 127,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 3,
+    "h2_count": 9,
+    "main_words": 708,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 16,
+    "external_links": 2,
+    "inbound_main_sources": 6,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.096,
+    "closest_same_category_page": "/solutions/enterprise/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Each sector page reviewed for distinct sector, buyer problem, intent fit, regulatory context mentions, product links, workflow/answer unit, differentiation (8-gram overlap test vs same category) and evidence. No doorway/city pages found. Sector overlap with finance/banking history tracked in cannibalization preflight and SEO-31 handoff.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  }
+ ]
+}

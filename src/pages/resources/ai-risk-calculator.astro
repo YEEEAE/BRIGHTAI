@@ -35,7 +35,7 @@ const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 
 
 <section id="tool" aria-labelledby="calc-heading">
 <h2 id="calc-heading">إدخال حالة الاستخدام</h2>
-<form class="resource-tool" data-risk-form novalidate>
+<form id="risk-form" class="resource-tool" data-risk-form novalidate>
   <fieldset class="tool-fieldset-plain">
     <legend>وصف حالة الاستخدام <span class="tool-note">(نص اختياري يبقى في متصفحك)</span></legend>
     <label for="risk-usecase">اسم أو وصف موجز</label>
@@ -99,8 +99,8 @@ const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 
       <h4>المخاطر المتبقية بعد الضوابط <span class="tool-note">(تقدير مستقل)</span></h4>
       <p class="tool-note">قدّر الاحتمالية والأثر بعد تنفيذ الضوابط بفعالية مثبتة. لا يُخفّض الخطر تلقائيًا بمجرد اختيار «ضوابط».</p>
       <div class="tool-inline">
-        <div><label for="res-likelihood">الاحتمالية بعد الضوابط</label><select id="res-likelihood" name="residualLikelihood"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-        <div><label for="res-impact">الأثر بعد الضوابط</label><select id="res-impact" name="residualImpact"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div><label for="res-likelihood">الاحتمالية بعد الضوابط</label><select id="res-likelihood" name="residualLikelihood" form="risk-form"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div><label for="res-impact">الأثر بعد الضوابط</label><select id="res-impact" name="residualImpact" form="risk-form"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
         <button type="button" class="secondary" data-risk-residual>احسب المخاطر المتبقية</button>
       </div>
       <p data-risk-residual-result class="tool-status"></p>
@@ -116,7 +116,7 @@ const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(item => ({ '@type': 
   <li>الدرجة الأولى = الاحتمالية × الأثر على مصفوفة 5×5، بين 1 و25.</li>
   <li>التصنيف: 1–4 منخفض، 5–9 متوسط، 10–16 مرتفع، 17–25 حرج.</li>
   <li>تُضاف إشارات السياق (حساسية البيانات، الاستقلالية، المراجعة البشرية، الضوابط، المراقبة، الاكتشاف، الأثر على الأفراد) كنقاط خطر لا تخفض الدرجة الأولى تلقائيًا.</li>
-  <li>تُجمع الإشارات لاقتراح التصعيد: ≤5 لا تصعيد، 6–11 المالك وحده، 12–17 لجنة الحوكمة، ≥18 إيقاف ومراجعة إدارة عليا.</li>
+  <li>يُحدد التصعيد بحسب تصنيف الدرجة الأولى ومجموع إشارات الخطر، أيهما أشد. فالدرجة الحرجة أو مجموع إشارات 18 فأكثر يقترح الإيقاف أو التعليق حتى اعتماد الإدارة العليا والمراجعة البشرية؛ والدرجة المرتفعة أو مجموع 12 فأكثر يقترح الرفع للجنة الحوكمة؛ والدرجة المتوسطة أو مجموع 6 فأكثر يقترح معالجة المالك.</li>
   <li>تُقيَّم المخاطر المتبقية مستقلة بعد الضوابط بتقدير جديد للاحتمالية والأثر.</li>
 </ol>
 </section>

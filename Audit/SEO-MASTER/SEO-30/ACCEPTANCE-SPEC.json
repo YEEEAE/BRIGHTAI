@@ -1,0 +1,725 @@
+{
+  "source": "EXECUTION-SPEC.md §43",
+  "criteria": [
+    {
+      "id": "S30-01",
+      "expected": "حفظ المواصفات حرفيًا.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-02",
+      "expected": "حفظ معايير القبول الثمانين.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-03",
+      "expected": "التحقق من SHA-256.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-04",
+      "expected": "إنشاء سجل تقدم دائم.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-05",
+      "expected": "تثبيت Git baseline.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-06",
+      "expected": "مراجعة SEO-29.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-07",
+      "expected": "استكمال نواقص SEO-29 المحلية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-08",
+      "expected": "مراجعة SEO-28.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-09",
+      "expected": "استكمال نواقص SEO-28 المحلية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-10",
+      "expected": "اكتشاف أدوات MCP.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-11",
+      "expected": "توثيق الاستدعاءات والصلاحيات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-12",
+      "expected": "تشخيص gsc-indexer.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-13",
+      "expected": "استخدام بديل GSC موثق.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-14",
+      "expected": "منع Google Indexing API غير المؤهل.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-15",
+      "expected": "تحديث مخزون الروابط.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-16",
+      "expected": "تصنيف جميع الروابط.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-17",
+      "expected": "تشخيص الروابط العشرة الخاطئة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-18",
+      "expected": "حماية المسارات الخاصة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-19",
+      "expected": "تحديث بيانات السعودية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-20",
+      "expected": "فصل البيانات العالمية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-21",
+      "expected": "فصل branded وnon-branded.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-22",
+      "expected": "مصالحة بيانات GSC.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-23",
+      "expected": "مصالحة الروابط التاريخية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-24",
+      "expected": "إنشاء سجل الصفحات عديمة الظهور.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-25",
+      "expected": "تصنيف جميع الصفحات حسب حالة الترتيب.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-26",
+      "expected": "مراجعة صفحات Google التسع عشرة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-27",
+      "expected": "تشخيص الصفحتين المحجوبتين.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-28",
+      "expected": "التحقق من robots الحالي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-29",
+      "expected": "التحقق من canonical.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-30",
+      "expected": "التحقق من Sitemap.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-31",
+      "expected": "التحقق من SSR.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-32",
+      "expected": "استكمال البحث عن الكلمات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-33",
+      "expected": "توثيق مصادر الكلمات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-34",
+      "expected": "إزالة التكرار الدلالي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-35",
+      "expected": "منع اختلاق أحجام البحث.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-36",
+      "expected": "تحديد ملكية الكلمات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-37",
+      "expected": "تحديد نية البحث لكل صفحة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-38",
+      "expected": "استكمال تقييم فرص الكلمات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-39",
+      "expected": "تحديد الأسباب الجذرية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-40",
+      "expected": "فصل الأسباب المثبتة عن الفرضيات.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-41",
+      "expected": "تنفيذ الإصلاحات المحلية المثبتة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-42",
+      "expected": "تحسين AI Firewall عند الحاجة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-43",
+      "expected": "تحسين AI Risk Engine عند الحاجة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-44",
+      "expected": "تحسين Human Gate عند الحاجة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-45",
+      "expected": "تحسين Ledger عند الحاجة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-46",
+      "expected": "تحسين Secure Chat عند الحاجة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-47",
+      "expected": "مراجعة AIGAS Kernel.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-48",
+      "expected": "مراجعة جميع صفحات الحلول.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-49",
+      "expected": "مراجعة جميع المقالات المعرفية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-50",
+      "expected": "مراجعة جميع الموارد.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-51",
+      "expected": "مراجعة صفحات المختبر العامة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-52",
+      "expected": "مراجعة جميع الوثائق.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-53",
+      "expected": "مراجعة الصفحات المساندة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-54",
+      "expected": "تحليل شبكة الروابط الداخلية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-55",
+      "expected": "إصلاح مشاكل الاكتشاف الداخلي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-56",
+      "expected": "بناء Topic Cluster Map.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-57",
+      "expected": "تحديد Quick Wins.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-58",
+      "expected": "تنفيذ Quick Wins المثبتة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-59",
+      "expected": "حماية الكلمات الـ29.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-60",
+      "expected": "حماية مقال ChatGPT المرجعي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-61",
+      "expected": "رصد SERP فعلي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-62",
+      "expected": "توثيق السوق السعودي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-63",
+      "expected": "التحقق من الادعاءات التنظيمية.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-64",
+      "expected": "متابعة Bing.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-65",
+      "expected": "التحقق من جاهزية IndexNow.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-66",
+      "expected": "منع الإرسال دون موافقة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-67",
+      "expected": "مراجعة Blogger دون تعديل.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-68",
+      "expected": "نجاح Production Build.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-69",
+      "expected": "نجاح Typecheck.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-70",
+      "expected": "نجاح اختبارات SEO.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-71",
+      "expected": "نجاح اختبارات الروابط والموارد.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-72",
+      "expected": "نجاح اختبارات IndexNow.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-73",
+      "expected": "سلامة الأمان والأداء والوصول.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-74",
+      "expected": "توثيق Before/After.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-75",
+      "expected": "تغطية جميع الصفحات العامة المؤهلة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-76",
+      "expected": "اكتمال الإصلاحات المحلية المثبتة.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-77",
+      "expected": "سلامة الأدلة ومعايير القبول.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-78",
+      "expected": "اكتمال التقرير التفاعلي.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-79",
+      "expected": "إعداد خطة القياس بعد النشر.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "S30-80",
+      "expected": "إعداد تسليم SEO-31.",
+      "actual": null,
+      "evidence": [],
+      "status": "NOT_RUN",
+      "limitations": "Not yet evaluated",
+      "next_action": "Evaluate against evidence"
+    }
+  ]
+}

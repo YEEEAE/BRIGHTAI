@@ -1,0 +1,213 @@
+{
+  "url": "https://brightai.live/resources/ai-risk-calculator/",
+  "before_html_sha256": "89e5f2ef8b6dace718737295a94cc4ddb537ef9acc473e854975dd12c87cb0c1",
+  "before_html_evidence": "RESOURCE-BATCH-01-EVIDENCE.json pre-methodology change",
+  "after_html_sha256": "93f3fbdca61a446a7ec08827877c8e5fe7046850b5f808a2a2c91de67b5e1986",
+  "before_title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+  "after_title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+  "before_headings": [
+    [
+      "h2",
+      "تعذّر فتح المختبر الآن"
+    ],
+    [
+      "h1",
+      "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+    ],
+    [
+      "h2",
+      "إدخال حالة الاستخدام"
+    ],
+    [
+      "h3",
+      "النتيجة"
+    ],
+    [
+      "h2",
+      "المنهجية"
+    ],
+    [
+      "h2",
+      "حدود الاستخدام"
+    ],
+    [
+      "h2",
+      "الأسئلة الشائعة"
+    ],
+    [
+      "h2",
+      "الاستشهاد والترخيص"
+    ],
+    [
+      "h2",
+      "الموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "المنصة"
+    ],
+    [
+      "h2",
+      "الحوكمة"
+    ],
+    [
+      "h2",
+      "الشركة"
+    ],
+    [
+      "h2",
+      "قانوني"
+    ]
+  ],
+  "after_headings": [
+    [
+      "h2",
+      "تعذّر فتح المختبر الآن"
+    ],
+    [
+      "h1",
+      "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+    ],
+    [
+      "h2",
+      "إدخال حالة الاستخدام"
+    ],
+    [
+      "h3",
+      "النتيجة"
+    ],
+    [
+      "h2",
+      "المنهجية"
+    ],
+    [
+      "h2",
+      "حدود الاستخدام"
+    ],
+    [
+      "h2",
+      "الأسئلة الشائعة"
+    ],
+    [
+      "h2",
+      "الاستشهاد والترخيص"
+    ],
+    [
+      "h2",
+      "الموارد المرتبطة"
+    ],
+    [
+      "h2",
+      "المنصة"
+    ],
+    [
+      "h2",
+      "الحوكمة"
+    ],
+    [
+      "h2",
+      "الشركة"
+    ],
+    [
+      "h2",
+      "قانوني"
+    ]
+  ],
+  "before_internal_links": [
+    {
+      "href": "/"
+    },
+    {
+      "href": "/resources/"
+    },
+    {
+      "href": "#tool"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "#methodology"
+    },
+    {
+      "href": "#faq"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "href": "https://brightai.live/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "/resources/ai-governance-readiness/"
+    },
+    {
+      "href": "/knowledge/ai-risk-assessment/"
+    },
+    {
+      "href": "/knowledge/ai-impact-assessment/"
+    },
+    {
+      "href": "/products/risk-engine/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    }
+  ],
+  "after_internal_links": [
+    {
+      "href": "/"
+    },
+    {
+      "href": "/resources/"
+    },
+    {
+      "href": "#tool"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "#methodology"
+    },
+    {
+      "href": "#faq"
+    },
+    {
+      "href": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "href": "https://brightai.live/resources/ai-risk-calculator/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    },
+    {
+      "href": "/resources/ai-governance-readiness/"
+    },
+    {
+      "href": "/knowledge/ai-risk-assessment/"
+    },
+    {
+      "href": "/knowledge/ai-impact-assessment/"
+    },
+    {
+      "href": "/products/risk-engine/"
+    },
+    {
+      "href": "/resources/ai-risk-register/"
+    }
+  ],
+  "before": "تُجمع الإشارات لاقتراح التصعيد: ≤5 لا تصعيد، 6–11 المالك وحده، 12–17 لجنة الحوكمة، ≥18 إيقاف ومراجعة إدارة عليا.",
+  "after": "يُحدد التصعيد بحسب تصنيف الدرجة الأولى ومجموع إشارات الخطر، أيهما أشد، مع شروط المراجعة والتصعيد.",
+  "confirmed_root_cause": "التوثيق أغفل أثر تصنيف الدرجة الأولى في التصعيد رغم وجوده في scoreRisk.",
+  "expected_benefit": "مطابقة شرح المنهجية لسلوك الأداة وتجنب تفسير غير صحيح للنتائج.",
+  "risk": "لم تُعدّل معادلات التقييم أو سلوك التصعيد.",
+  "validation": "RED/GREEN regression; all 10 resource tests PASS; final build PASS; browser residual-risk regression PASS; reviewer feedback applied",
+  "search_intent": "حساب وتوثيق مخاطر حالة استخدام",
+  "status": "VERIFIED_LOCALLY",
+  "limitations": "Local verification only; no external ranking or indexation result."
+}

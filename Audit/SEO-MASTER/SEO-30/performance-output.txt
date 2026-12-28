@@ -1,0 +1,5 @@
+
+> brightai-monorepo@2.0.0 seo:performance:verify
+> node scripts/seo-performance-verify.mjs
+
+Performance budget: 90 pages, 0 failures

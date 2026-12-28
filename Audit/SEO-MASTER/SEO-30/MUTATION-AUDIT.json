@@ -1,0 +1,39 @@
+{
+ "generated": "2026-12-28",
+ "baseline_head": "3300a21541d369875a915af961a48a546247f629",
+ "head_now": "3300a21541d369875a915af961a48a546247f629",
+ "commits_created": false,
+ "head_unchanged": true,
+ "pushed_or_merged": false,
+ "deployed": false,
+ "indexnow_submission_made": false,
+ "google_indexing_request_made": false,
+ "blogger_edits_made": false,
+ "cloudflare_or_render_or_dns_changes_made": false,
+ "production_database_accessed": false,
+ "oauth_settings_modified": false,
+ "secrets_exposed_in_outputs": false,
+ "private_routes_opened_or_made_indexable": false,
+ "csp_or_auth_weakened": false,
+ "robots_txt_modified": false,
+ "redirects_modified": false,
+ "protected_source_pages_modified": false,
+ "working_tree_tracked_modifications": [
+  ".agents/mind/01-mind-latest.md",
+  "package.json",
+  "src/pages/resources/ai-governance-readiness.astro",
+  "src/pages/resources/ai-risk-calculator.astro",
+  "src/styles/resources.css",
+  "tests/resources-functional.test.mjs"
+ ],
+ "untracked_directories_or_files": [
+  "Audit/SEO-MASTER/SEO-30/",
+  "tests/resources-browser.test.mjs",
+  "tests/risk-residual-browser.test.mjs"
+ ],
+ "allowed_scope_confirmed": true,
+ "notes": [
+  "Only local source files for resource tools/tests/mind and Audit/SEO-MASTER/SEO-30/ were changed.",
+  "Blogger list_posts/get_post were read-only calls; no write tool invoked."
+ ]
+}

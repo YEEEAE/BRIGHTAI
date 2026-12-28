@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-28",
+ "run_after_final_source_and_test_changes": true,
+ "source_state": "working tree with local SEO-30 fixes and tests; no commit/push/deploy",
+ "exit_codes": {
+  "build": 0,
+  "typecheck": 0,
+  "seo-verify": 0,
+  "performance": 0,
+  "seo-tests": 0,
+  "link-tests": 0,
+  "resource-tests": 0,
+  "resource-browser": 0,
+  "indexnow-tests": 0,
+  "security-smoke": 0,
+  "accessibility-smoke": 0
+ },
+ "build": {
+  "status": "PASS",
+  "exit_code": 0,
+  "evidence": "final-build.txt",
+  "detail": "90 public pages in sitemap and llms.txt"
+ },
+ "typecheck": {
+  "status": "PASS",
+  "exit_code": 0,
+  "detail": "0 errors, 0 warnings, 28 hints",
+  "evidence": "final-typecheck.txt"
+ },
+ "seo_tests": {
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 74,
+  "passed": 74,
+  "failed": 0,
+  "evidence": "final-seo-tests.txt"
+ },
+ "link_tests": {
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 20,
+  "passed": 20,
+  "failed": 0,
+  "evidence": "final-link-tests.txt"
+ },
+ "resource_tests": {
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "evidence": "final-resource-tests.txt"
+ },
+ "resource_browser_tests": {
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "evidence": "final-resource-browser.txt",
+  "scope": "Chromium local static build: residual calc+matrix 320/390/1440, checklist 42-item submit=100%, RACI cycle/validate/layout"
+ },
+ "seo_verify": {
+  "status": "PASS",
+  "exit_code": 0,
+  "routes": 90,
+  "served200": 90,
+  "sitemap": 90,
+  "robots": 12,
+  "links": 1297,
+  "redirects": 524,
+  "gone": 7,
+  "rendered": 90,
+  "products": 5,
+  "blocking": 0,
+  "evidence": "final-seo-verify.txt"
+ },
+ "performance_verify": {
+  "status": "PASS",
+  "exit_code": 0,
+  "pages": 90,
+  "failures": 0,
+  "evidence": "final-performance.txt",
+  "limitations": "Local build performance budget, not field CWV"
+ },
+ "security_smoke": {
+  "status": "PASS",
+  "exit_code": 0,
+  "detail": "94 built documents + auth + app + secure chat + API GET/POST/OPTIONS + GA4 fixture + Astro assets + CSP reporting",
+  "evidence": "final-security-smoke.txt",
+  "limitations": "Local simulated runtime smoke, not penetration test or certification"
+ },
+ "accessibility_smoke": {
+  "status": "PASS",
+  "exit_code": 0,
+  "failures": 0,
+  "evidence": "final-accessibility-smoke.txt",
+  "limitations": "Smoke scope only, not full WCAG audit"
+ },
+ "indexnow_tests": {
+  "status": "PASS",
+  "exit_code": 0,
+  "tests": 21,
+  "passed": 21,
+  "failed": 0,
+  "evidence": "final-indexnow-tests.txt",
+  "scope": "local discovery/readiness with synthetic transport; no real submission"
+ },
+ "scope": "Local verification only; does not establish deployment, Google/Bing indexation or ranking."
+}

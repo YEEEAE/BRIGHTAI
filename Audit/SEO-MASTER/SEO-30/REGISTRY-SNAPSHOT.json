@@ -1,0 +1,1545 @@
+{
+ "publicPages": [
+  {
+   "path": "/",
+   "type": "home",
+   "cluster": "brand",
+   "intent": "navigational",
+   "primary": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+   "keywords": [
+    "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية",
+    "حوكمة وأمان الذكاء الاصطناعي",
+    "BRIGHTAI",
+    "bright ai",
+    "brightai official website",
+    "حوكمة الذكاء الاصطناعي في السعودية",
+    "أمن الذكاء الاصطناعي",
+    "سلامة الذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي"
+   ],
+   "goal": "product_exploration",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/about/",
+   "type": "about",
+   "cluster": "brand",
+   "intent": "navigational",
+   "primary": "عن BRIGHTAI",
+   "keywords": [
+    "عن BRIGHTAI",
+    "حوكمة وأمان الذكاء الاصطناعي",
+    "مؤسسة"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/authors/",
+   "type": "editorial",
+   "cluster": "brand",
+   "intent": "navigational",
+   "primary": "الناشر والمساهمون",
+   "keywords": [
+    "الناشر والمساهمون",
+    "فريق التحرير",
+    "المراجعة التخصصية"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/authors/brightai-team/",
+   "type": "editorial",
+   "cluster": "brand",
+   "intent": "navigational",
+   "primary": "فريق التحرير القديم",
+   "keywords": [
+    "فريق التحرير القديم",
+    "فريق التحرير",
+    "نسبة التأليف",
+    "حدود الأدلة"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/authors/yazeed-alshareef/",
+   "type": "editorial",
+   "cluster": "brand",
+   "intent": "navigational",
+   "primary": "ملف المؤلف الشخصي",
+   "keywords": [
+    "ملف المؤلف الشخصي",
+    "المؤلف",
+    "التأليف",
+    "المراجعة"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/trust/",
+   "type": "trust",
+   "cluster": "brand",
+   "intent": "informational",
+   "primary": "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "الثقة والشفافية في حوكمة الذكاء الاصطناعي",
+    "الثقة",
+    "الشفافية",
+    "الأدلة المعلنة",
+    "حدود التحقق"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/data-handling/",
+   "type": "trust",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "معالجة بيانات التجربة",
+   "keywords": [
+    "معالجة بيانات التجربة",
+    "الاحتفاظ",
+    "المعالجون الفرعيون"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/docs/",
+   "type": "docs-hub",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+    "أدلة حوكمة الذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي",
+    "دليل عملي"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/docs/topics/ai-governance/",
+   "type": "topic",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي",
+    "الرقابة البشرية",
+    "نموذج نضج حوكمة الذكاء الاصطناعي",
+    "الامتثال التنظيمي للذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي الوكالي",
+    "وتحويل الذكاء الاصطناعي إلى مشكلة حوكمة",
+    "حوكمة الذكاء الاصطناعي والتعلم الآلي",
+    "قائمة مراجعة حكم وأمن ذكاء اصطناعي LLM",
+    "مسؤوليات المراجعة"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/docs/topics/ai-risk/",
+   "type": "topic",
+   "cluster": "risk",
+   "intent": "informational",
+   "primary": "مسار تقييم مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "مسار تقييم مخاطر الذكاء الاصطناعي",
+    "تقييم المخاطر",
+    "مخاطر المورد"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/docs/topics/ai-data-security/",
+   "type": "topic",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+   "keywords": [
+    "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+    "أمان الذكاء الاصطناعي",
+    "تصنيف البيانات",
+    "حقن التعليمات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-governance-saudi/",
+   "type": "article",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "تنفيذ حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "تنفيذ حوكمة الذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي في السعودية",
+    "دليل التنفيذ",
+    "الجهات والشركات",
+    "حوكمة الذكاء الاصطناعي في تجارب المؤسسات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/choose-ai-governance-platform/",
+   "type": "article",
+   "cluster": "commercial",
+   "intent": "commercial",
+   "primary": "كيف تختار منصة حوكمة ذكاء اصطناعي",
+   "keywords": [
+    "كيف تختار منصة حوكمة ذكاء اصطناعي",
+    "منصة حوكمة ذكاء اصطناعي",
+    "مقارنة منصات حوكمة AI",
+    "نطاق التكامل",
+    "إنفاذ السياسات"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-audit-trail/",
+   "type": "article",
+   "cluster": "audit",
+   "intent": "informational",
+   "primary": "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+   "keywords": [
+    "سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل",
+    "سجل تدقيق الذكاء الاصطناعي",
+    "تقليل البيانات",
+    "ضبط الوصول",
+    "سلامة السجل"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-impact-assessment/",
+   "type": "article",
+   "cluster": "risk",
+   "intent": "informational",
+   "primary": "تقييم أثر الذكاء الاصطناعي",
+   "keywords": [
+    "تقييم أثر الذكاء الاصطناعي",
+    "الأشخاص والقرارات",
+    "بدائل الاستخدام"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-risk-assessment/",
+   "type": "article",
+   "cluster": "risk",
+   "intent": "informational",
+   "primary": "تقييم مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "تقييم مخاطر الذكاء الاصطناعي",
+    "ورقة عمل المخاطر",
+    "الضابط والمالك"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-inventory-register/",
+   "type": "article",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "سجل جرد استخدامات الذكاء الاصطناعي",
+   "keywords": [
+    "سجل جرد استخدامات الذكاء الاصطناعي",
+    "حصر الاستخدامات",
+    "المالك والبيانات"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-use-policy-employees/",
+   "type": "article",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+   "keywords": [
+    "سياسة استخدام الذكاء الاصطناعي للموظفين",
+    "سياسة استخدام الذكاء الاصطناعي",
+    "الموظفون",
+    "الاستخدام المسموح"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-governance-committee-raci/",
+   "type": "article",
+   "cluster": "oversight",
+   "intent": "informational",
+   "primary": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+   "keywords": [
+    "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI",
+    "لجنة حوكمة الذكاء الاصطناعي",
+    "مصفوفة RACI",
+    "المسؤوليات"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-employee-training/",
+   "type": "article",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "تدريب الموظفين على الذكاء الاصطناعي",
+   "keywords": [
+    "تدريب الموظفين على الذكاء الاصطناعي",
+    "السياسة إلى السلوك",
+    "التصعيد والإبلاغ"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-hallucinations-controls/",
+   "type": "article",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "هلوسة الذكاء الاصطناعي",
+   "keywords": [
+    "هلوسة الذكاء الاصطناعي",
+    "التحقق من الإجابات",
+    "المراجعة البشرية"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-bias-fairness/",
+   "type": "article",
+   "cluster": "oversight",
+   "intent": "informational",
+   "primary": "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+   "keywords": [
+    "العدالة والتحيز في أنظمة الذكاء الاصطناعي",
+    "التحيز في الذكاء الاصطناعي",
+    "الإنصاف",
+    "أخطاء القرار"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-cybersecurity-nca/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي وضوابط NCA ECC",
+    "ضوابط NCA ECC",
+    "الأمن السيبراني",
+    "المواءمة والأدلة"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-contract-clauses/",
+   "type": "article",
+   "cluster": "commercial",
+   "intent": "commercial",
+   "primary": "بنود عقود الذكاء الاصطناعي",
+   "keywords": [
+    "بنود عقود الذكاء الاصطناعي",
+    "قائمة مراجعة العقد",
+    "المعالجون الفرعيون"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-vendor-assessment/",
+   "type": "article",
+   "cluster": "commercial",
+   "intent": "commercial",
+   "primary": "تقييم موردي الذكاء الاصطناعي",
+   "keywords": [
+    "تقييم موردي الذكاء الاصطناعي",
+    "أسئلة المورد",
+    "المناطق والمعالجون"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-data-residency-saudi/",
+   "type": "article",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "إقامة بيانات الذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "إقامة بيانات الذكاء الاصطناعي في السعودية",
+    "إقامة بيانات الذكاء الاصطناعي",
+    "منطقة المعالجة",
+    "نقل البيانات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/data-breach-72-hours-ai/",
+   "type": "article",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "تسرب بيانات عبر AI",
+   "keywords": [
+    "تسرب بيانات عبر AI",
+    "تسرب البيانات",
+    "مهلة 72 ساعة",
+    "الإشعار النظامي"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/data-classification-for-ai/",
+   "type": "article",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+   "keywords": [
+    "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي",
+    "تصنيف البيانات",
+    "البيانات الشخصية",
+    "القناة والصلاحيات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/data-governance-vs-ai-governance/",
+   "type": "article",
+   "cluster": "governance",
+   "intent": "informational",
+   "primary": "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "حوكمة البيانات وحوكمة الذكاء الاصطناعي",
+    "حوكمة البيانات",
+    "حوكمة الذكاء الاصطناعي",
+    "الفرق والتكامل"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/deepfake-policy-organizations/",
+   "type": "article",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "سياسة التزييف العميق للمنشآت",
+   "keywords": [
+    "سياسة التزييف العميق للمنشآت",
+    "التزييف العميق",
+    "الصوت والصورة المولدة",
+    "التحقق من الطلبات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/pdpl-and-ai/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+   "keywords": [
+    "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي",
+    "PDPL",
+    "حماية البيانات الشخصية",
+    "المتحكم والمعالج"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/iso-42001-saudi/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "ISO/IEC 42001 للمنشآت السعودية",
+   "keywords": [
+    "ISO/IEC 42001 للمنشآت السعودية",
+    "ISO 42001",
+    "نظام إدارة الذكاء الاصطناعي",
+    "AIMS"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/nist-ai-rmf-saudi/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي",
+    "NIST AI RMF",
+    "إطار إدارة مخاطر الذكاء الاصطناعي",
+    "وظائف GOVERN وMAP وMEASURE وMANAGE",
+    "الفرق بين NIST AI RMF وISO 42001"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/saudi-ai-ethics-principles/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية",
+    "أخلاقيات الذكاء الاصطناعي",
+    "سدايا",
+    "المبادئ السبعة"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/sdaia-ai-ethics-self-assessment/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+   "keywords": [
+    "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا",
+    "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي",
+    "سدايا",
+    "معالجة الفجوات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/sdaia-generative-ai-guidelines/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+   "keywords": [
+    "مبادئ الذكاء الاصطناعي التوليدي من سدايا",
+    "الذكاء الاصطناعي التوليدي",
+    "سدايا",
+    "نسخة الجهات الحكومية"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/sdaia-ai-adoption-framework/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "إطار تبني الذكاء الاصطناعي من سدايا",
+   "keywords": [
+    "إطار تبني الذكاء الاصطناعي من سدايا",
+    "إطار تبني الذكاء الاصطناعي",
+    "سدايا",
+    "مستويات النضج"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "قانون الذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "قانون الذكاء الاصطناعي في السعودية",
+    "قانون الذكاء الاصطناعي",
+    "الملزم والإرشادي",
+    "سدايا"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/saudi-ai-regulators-map/",
+   "type": "article",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+    "الجهات التنظيمية",
+    "المتطلبات المنطبقة",
+    "سجل الجهات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/protect-company-data-chatgpt/",
+   "type": "article",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "حماية بيانات المنشأة عند استخدام ChatGPT",
+   "keywords": [
+    "حماية بيانات المنشأة عند استخدام ChatGPT",
+    "حماية بيانات المنشأة",
+    "الإدخال الآمن",
+    "هل البيانات آمنة مع ChatGPT",
+    "هل البيانات آمنة مع chatgpt",
+    "بيانات المنشأة"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/prompt-injection/",
+   "type": "article",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "Prompt Injection",
+   "keywords": [
+    "Prompt Injection",
+    "حقن التعليمات",
+    "طبقات الحماية"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/shadow-ai-detection/",
+   "type": "article",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "اكتشاف Shadow AI",
+   "keywords": [
+    "اكتشاف Shadow AI",
+    "Shadow AI",
+    "الاستخدامات غير المعتمدة",
+    "حصر الأدوات"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-governance-financial-sector/",
+   "type": "article",
+   "cluster": "sector",
+   "intent": "informational",
+   "primary": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+    "حوكمة الذكاء الاصطناعي في القطاع المالي",
+    "المخاطر والتوصيات",
+    "مسؤولية القرار"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/knowledge/ai-governance-healthcare/",
+   "type": "article",
+   "cluster": "sector",
+   "intent": "informational",
+   "primary": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية",
+    "حوكمة الذكاء الاصطناعي في الرعاية الصحية",
+    "القرار السريري",
+    "المراجعة المهنية"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/pillars/privacy/",
+   "type": "pillar",
+   "cluster": "privacy",
+   "intent": "informational",
+   "primary": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي",
+    "الخصوصية وحماية البيانات",
+    "الغرض والقناة",
+    "المستلمون"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/pillars/safety/",
+   "type": "pillar",
+   "cluster": "security",
+   "intent": "informational",
+   "primary": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "السلامة والموثوقية في حوكمة الذكاء الاصطناعي",
+    "السلامة والموثوقية",
+    "حدود النظام",
+    "التحقق والإيقاف"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/pillars/transparency/",
+   "type": "pillar",
+   "cluster": "audit",
+   "intent": "informational",
+   "primary": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي",
+    "الشفافية والمساءلة",
+    "توثيق القرار",
+    "الملكية"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/",
+   "type": "product-index",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "منصة حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "منصة حوكمة الذكاء الاصطناعي",
+    "منتجات حوكمة الذكاء الاصطناعي",
+    "AIGAS",
+    "منتجات حوكمة وأمان الذكاء الاصطناعي",
+    "منتجات أمان الذكاء الاصطناعي"
+   ],
+   "goal": "product_exploration",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/firewall/",
+   "type": "product",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "جدار حماية الذكاء الاصطناعي",
+   "keywords": [
+    "جدار حماية الذكاء الاصطناعي",
+    "حماية الذكاء الاصطناعي",
+    "أمن الذكاء الاصطناعي",
+    "فحص الطلبات",
+    "سياسة الحماية"
+   ],
+   "goal": "enterprise_trial",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/risk-engine/",
+   "type": "product",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "إدارة مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "إدارة مخاطر الذكاء الاصطناعي",
+    "Risk Engine",
+    "تقييم مخاطر الذكاء الاصطناعي",
+    "مخاطر الذكاء الاصطناعي"
+   ],
+   "goal": "enterprise_trial",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/human-gate/",
+   "type": "product",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "الرقابة البشرية",
+   "keywords": [
+    "الرقابة البشرية",
+    "الإشراف البشري",
+    "Human Gate",
+    "الموافقات البشرية على قرارات الذكاء الاصطناعي"
+   ],
+   "goal": "enterprise_trial",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/ledger/",
+   "type": "product",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "سجل تدقيق الذكاء الاصطناعي",
+   "keywords": [
+    "سجل تدقيق الذكاء الاصطناعي",
+    "سجل AI",
+    "Ledger",
+    "تدقيق الذكاء الاصطناعي",
+    "توثيق قرارات الذكاء الاصطناعي"
+   ],
+   "goal": "enterprise_trial",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/products/secure-chat/",
+   "type": "product",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "محادثة ذكاء اصطناعي مؤسسية",
+   "keywords": [
+    "محادثة ذكاء اصطناعي مؤسسية",
+    "Secure Chat",
+    "محادثات الذكاء الاصطناعي المؤسسية",
+    "ذكاء اصطناعي مؤسسي"
+   ],
+   "goal": "enterprise_trial",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/",
+   "type": "sector-index",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+   "keywords": [
+    "حلول حوكمة الذكاء الاصطناعي حسب القطاع",
+    "حوكمة الذكاء الاصطناعي حسب القطاع",
+    "مسارات القطاعات",
+    "الجهات الحكومية والمالية",
+    "الرعاية الصحية والتصنيع"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/government/",
+   "type": "sector",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي للحكومات",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي للحكومات",
+    "حوكمة الذكاء الاصطناعي في الجهات الحكومية",
+    "استشارات حوكمة الذكاء الاصطناعي",
+    "الأمن السيبراني بالذكاء الاصطناعي للحكومات",
+    "حلول حوكمة الذكاء الاصطناعي في الجهات الحكومية",
+    "الخدمة والبيانات",
+    "الموافقات والتصعيد"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/finance/",
+   "type": "sector",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي في المصارف",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي في المصارف",
+    "حوكمة الذكاء الاصطناعي في القطاع المالي",
+    "حوكمة البيانات في المصارف",
+    "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي",
+    "هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟",
+    "بيانات العملاء",
+    "المراجعة البشرية"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/healthcare/",
+   "type": "sector",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+    "حوكمة الذكاء الاصطناعي في الرعاية الصحية",
+    "الذكاء الاصطناعي الصحي",
+    "الذكاء الاصطناعي السريري",
+    "بيانات المرضى",
+    "المراجعة المهنية"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/enterprise/",
+   "type": "sector",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي للشركات",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي للشركات",
+    "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+    "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+    "الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي",
+    "سياسة استخدام الموظفين",
+    "الأدوات المعتمدة"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/solutions/manufacturing/",
+   "type": "sector",
+   "cluster": "sector",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي للتصنيع",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي للتصنيع",
+    "حوكمة الذكاء الاصطناعي في التصنيع",
+    "حوكمة الذكاء الاصطناعي للتصنيع في السعودية",
+    "بيانات التشغيل",
+    "مسؤولية القرار البشري",
+    "المراجعة قبل التشغيل"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/pricing/",
+   "type": "pricing",
+   "cluster": "commercial",
+   "intent": "commercial",
+   "primary": "أسعار حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "أسعار حوكمة الذكاء الاصطناعي",
+    "كم تبدأ أسعار منظومة AIGAS المتكاملة؟",
+    "تكلفة منصة الحوكمة",
+    "عرض سعر"
+   ],
+   "goal": "pricing_inquiry",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/compliance/",
+   "type": "compliance",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "حوكمة ومتطلبات الذكاء الاصطناعي",
+   "keywords": [
+    "حوكمة ومتطلبات الذكاء الاصطناعي",
+    "متطلبات الذكاء الاصطناعي",
+    "حوكمة",
+    "الالتزامات حسب القطاع"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/services/",
+   "type": "services",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "استشارات حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "استشارات حوكمة الذكاء الاصطناعي",
+    "ورش وخدمات حوكمة الذكاء الاصطناعي",
+    "ورشة عربية",
+    "سياسة استخدام الذكاء الاصطناعي",
+    "تقييم المخاطر"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/contact/",
+   "type": "contact",
+   "cluster": "commercial",
+   "intent": "transactional",
+   "primary": "تواصل مع BRIGHTAI",
+   "keywords": [
+    "تواصل مع BRIGHTAI",
+    "تواصل",
+    "استفسار",
+    "طلب عرض سعر"
+   ],
+   "goal": "contact",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/",
+   "type": "resource-index",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "أصول حوكمة الذكاء الاصطناعي العربية",
+   "keywords": [
+    "أصول حوكمة الذكاء الاصطناعي العربية",
+    "أصول حوكمة الذكاء الاصطناعي",
+    "قوالب عربية",
+    "أدوات العمل"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-use-policy/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "قالب سياسة استخدام الذكاء الاصطناعي",
+   "keywords": [
+    "قالب سياسة استخدام الذكاء الاصطناعي",
+    "تنزيل القالب القابل للتحرير",
+    "مسودة تعليمية"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-use-policy-generator/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "مولد سياسة استخدام الذكاء الاصطناعي",
+   "keywords": [
+    "مولد سياسة استخدام الذكاء الاصطناعي",
+    "نموذج سياسة استخدام الذكاء الاصطناعي",
+    "سياسة استخدام ChatGPT في العمل",
+    "تنزيل DOCX"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-risk-register/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "سجل مخاطر الذكاء الاصطناعي Excel",
+   "keywords": [
+    "سجل مخاطر الذكاء الاصطناعي Excel",
+    "قالب سجل مخاطر الذكاء الاصطناعي",
+    "نموذج سجل مخاطر الذكاء الاصطناعي",
+    "XLSX"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-governance-readiness/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "تقييم جاهزية حوكمة الذكاء الاصطناعي",
+    "اختبار جاهزية الذكاء الاصطناعي للشركات",
+    "تقييم جاهزية الذكاء الاصطناعي",
+    "أداة تفاعلية"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-risk-calculator/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "حاسبة مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "حاسبة مخاطر الذكاء الاصطناعي",
+    "تقييم مخاطر الذكاء الاصطناعي",
+    "حاسبة تقييم مخاطر الذكاء الاصطناعي",
+    "مصفوفة المخاطر"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-security-checklist/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "قائمة تحقق أمن الذكاء الاصطناعي",
+   "keywords": [
+    "قائمة تحقق أمن الذكاء الاصطناعي",
+    "قائمة فحص أمن الذكاء الاصطناعي",
+    "ضوابط استخدام الذكاء الاصطناعي",
+    "تقييم أمن أدوات الذكاء الاصطناعي"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/saudi-ai-regulatory-tracker/",
+   "type": "resource",
+   "cluster": "standards",
+   "intent": "informational",
+   "primary": "أنظمة الذكاء الاصطناعي في السعودية",
+   "keywords": [
+    "أنظمة الذكاء الاصطناعي في السعودية",
+    "ضوابط استخدام الذكاء الاصطناعي",
+    "مرصد التنظيمات",
+    "الإرشادات والمعايير"
+   ],
+   "goal": "guide_read",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/ai-governance-solutions-comparison/",
+   "type": "resource",
+   "cluster": "commercial",
+   "intent": "commercial",
+   "primary": "مقارنة حلول حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "مقارنة حلول حوكمة الذكاء الاصطناعي",
+    "مقارنة أدوات حوكمة الذكاء الاصطناعي",
+    "AI Gateway",
+    "AI Firewall"
+   ],
+   "goal": "product_exploration",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/responsibility-evidence-matrix/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي",
+    "مصفوفة المسؤوليات والأدلة",
+    "من ينفذ ومن يعتمد",
+    "الدليل"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/resources/secure-chat-evaluation/",
+   "type": "resource",
+   "cluster": "editorial",
+   "intent": "commercial",
+   "primary": "قائمة تقييم المحادثة المؤسسية الآمنة",
+   "keywords": [
+    "قائمة تقييم المحادثة المؤسسية الآمنة",
+    "قائمة تقييم المحادثة المؤسسية",
+    "Secure Chat Evaluation Checklist",
+    "تقييم منصة محادثة ذكاء اصطناعي",
+    "قائمة تحقق المحادثة المؤسسية"
+   ],
+   "goal": "template_download",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/kernel/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "commercial",
+   "primary": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+   "keywords": [
+    "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+    "AIGAS Kernel",
+    "مختبر حوكمة الذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي",
+    "من السياسة إلى الدليل"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "transactional",
+   "primary": "مختبر حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "مختبر حوكمة الذكاء الاصطناعي",
+    "AIGAS Governance Lab",
+    "أدلة تجربة حوكمة الذكاء الاصطناعي"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/input-policy/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "اختبار سياسة مدخلات الذكاء الاصطناعي",
+   "keywords": [
+    "اختبار سياسة مدخلات الذكاء الاصطناعي",
+    "تنقيح البيانات الحساسة",
+    "حجب الطلب"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/output-review/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "تنقيح مخرجات الذكاء الاصطناعي",
+   "keywords": [
+    "تنقيح مخرجات الذكاء الاصطناعي",
+    "فحص مخرج النموذج",
+    "ضوابط مشاركة الإجابات"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/risk-matrix/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "مصفوفة مخاطر الذكاء الاصطناعي",
+   "keywords": [
+    "مصفوفة مخاطر الذكاء الاصطناعي",
+    "مصفوفة الاحتمال والأثر",
+    "درجة مخاطر أصل ذكاء اصطناعي"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/risk-treatment/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "تقييم الخطر المتبقي للذكاء الاصطناعي",
+   "keywords": [
+    "تقييم الخطر المتبقي للذكاء الاصطناعي",
+    "إجراء معالجة",
+    "فعالية الضوابط"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/approval-review/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "فصل المهام في الموافقة على الذكاء الاصطناعي",
+   "keywords": [
+    "فصل المهام في الموافقة على الذكاء الاصطناعي",
+    "طلب قرار اصطناعي",
+    "فصل الطالب عن المعتمد"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/approval-information/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+   "keywords": [
+    "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي",
+    "طلب الاستكمال",
+    "معلومات داعمة للمعتمد"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/evidence-verification/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "التحقق من سجل قرارات الذكاء الاصطناعي",
+   "keywords": [
+    "التحقق من سجل قرارات الذكاء الاصطناعي",
+    "التحقق من السجل",
+    "تتبّع دليل قرار AI"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/evidence-export/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "تصدير أدلة تدقيق الذكاء الاصطناعي",
+   "keywords": [
+    "تصدير أدلة تدقيق الذكاء الاصطناعي",
+    "تصدير دليل حدث",
+    "حزمة أدلة قرار AI"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/chat-request-review/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+   "keywords": [
+    "مراجعة طلب المحادثة قبل الإرسال للنموذج",
+    "قرار السياسة",
+    "حماية البيانات قبل الاستدلال"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/chat-response-review/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "مراجعة إجابة النموذج في المحادثة المؤسسية",
+   "keywords": [
+    "مراجعة إجابة النموذج في المحادثة المؤسسية",
+    "قبول إجابات الذكاء الاصطناعي",
+    "صحة المخرجات"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/workspace-access/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+   "keywords": [
+    "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي",
+    "التحكم بالوصول حسب الدور",
+    "العضوية والأدوار"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/governance-lab/policy-versioning/",
+   "type": "lab",
+   "cluster": "product",
+   "intent": "informational",
+   "primary": "إدارة إصدارات سياسات الذكاء الاصطناعي",
+   "keywords": [
+    "إدارة إصدارات سياسات الذكاء الاصطناعي",
+    "مرجع السياسة وإصدارها",
+    "حالة سياسة الحوكمة"
+   ],
+   "goal": "lab_open",
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/privacy/",
+   "type": "legal",
+   "cluster": "legal",
+   "intent": "navigational",
+   "primary": "الخصوصية",
+   "keywords": [
+    "الخصوصية",
+    "Google Analytics",
+    "ملفات الارتباط"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  },
+  {
+   "path": "/terms/",
+   "type": "legal",
+   "cluster": "legal",
+   "intent": "navigational",
+   "primary": "الشروط وحدود الاستخدام",
+   "keywords": [
+    "الشروط وحدود الاستخدام",
+    "الشروط",
+    "حدود الاستخدام",
+    "العقد"
+   ],
+   "goal": null,
+   "index": true,
+   "sitemap": true
+  }
+ ],
+ "gatedSurfaces": [
+  {
+   "path": "/app/",
+   "reason": "تطبيق AIGAS الخاص — كل ما تحت /app/ محمي بالمصادقة",
+   "protection": "server auth guard + private no-store + X-Robots-Tag"
+  },
+  {
+   "path": "/auth/",
+   "reason": "المصادقة وcallbacks — قد تحمل رموزًا",
+   "protection": "noindex layout + route-level no-store"
+  },
+  {
+   "path": "/app/api/",
+   "reason": "واجهات API داخلية",
+   "protection": "api-boundary"
+  },
+  {
+   "path": "/api/",
+   "reason": "واجهات API عامة غير قابلة للفهرسة",
+   "protection": "api-boundary"
+  },
+  {
+   "path": "/demo/",
+   "reason": "أُلغيت المحاكاة القديمة كتجربة مستقلة؛ كل روابطها تُحوَّل 301 إلى /app/lab/*",
+   "protection": "301 redirect table"
+  },
+  {
+   "path": "/demo/workshop-preview/",
+   "reason": "معاينة تطوير أُزيلت نهائيًا دون بديل",
+   "protection": "410 Gone + X-Robots-Tag"
+  },
+  {
+   "path": "/status/",
+   "reason": "حالة تشغيلية متغيرة — لا قيمة بحثية",
+   "protection": "noindex, follow",
+   "robots": "noindex, follow"
+  },
+  {
+   "path": "/request-access/",
+   "reason": "صفحة إجراء وحالة query متغيرة — القيمة التجارية في /contact/ و/pricing/",
+   "protection": "noindex, follow",
+   "robots": "noindex, follow"
+  },
+  {
+   "path": "/docs/design-system/",
+   "reason": "مرجع داخلي للتصميم",
+   "protection": "noindex, follow",
+   "robots": "noindex, follow"
+  },
+  {
+   "path": "/docs/api-contract/",
+   "reason": "مرجع تقني داخلي مولّد",
+   "protection": "noindex, follow",
+   "robots": "noindex, follow"
+  },
+  {
+   "path": "/404/",
+   "reason": "استجابة خطأ — لا تمثل صفحة بحث",
+   "protection": "HTTP 404 + noindex",
+   "robots": "noindex, follow"
+  },
+  {
+   "path": "/products/:product/complaint/",
+   "reason": "أُلغيت رحلة الشكوى المحاكاة محلياً؛ كل مساراتها تُحوَّل 301 إلى صفحة المنتج",
+   "protection": "301 redirect table"
+  },
+  {
+   "path": "/healthz/",
+   "reason": "فحص صحة الخدمة — واجهة تشغيلية غير عامة",
+   "protection": "API contract"
+  },
+  {
+   "path": "/readyz/",
+   "reason": "فحص جاهزية الخدمة — واجهة تشغيلية غير عامة",
+   "protection": "API contract"
+  }
+ ],
+ "clusters": {
+  "brand": "الكيان والهوية",
+  "governance": "حوكمة الذكاء الاصطناعي",
+  "security": "أمن وسلامة الذكاء الاصطناعي",
+  "risk": "إدارة المخاطر",
+  "oversight": "الرقابة البشرية",
+  "audit": "التدقيق والمساءلة",
+  "privacy": "الخصوصية والبيانات",
+  "standards": "المعايير والأنظمة",
+  "sector": "القطاعات",
+  "product": "المنتجات",
+  "commercial": "النية التجارية",
+  "editorial": "الأصول والورش",
+  "legal": "البيانات القانونية"
+ }
+}

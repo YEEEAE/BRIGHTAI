@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: readiness results link the policy generator to its interactive route
+ok 1 - readiness results link the policy generator to its interactive route
+  ---
+  duration_ms: 3.16525
+  type: 'test'
+  ...
+# Subtest: readiness bank has 36 unique questions across the required weighted axes
+ok 2 - readiness bank has 36 unique questions across the required weighted axes
+  ---
+  duration_ms: 0.392208
+  type: 'test'
+  ...
+# Subtest: readiness distinguishes zero, unknown, N/A, missing, invalid, and critical gaps
+ok 3 - readiness distinguishes zero, unknown, N/A, missing, invalid, and critical gaps
+  ---
+  duration_ms: 1.088417
+  type: 'test'
+  ...
+# Subtest: all 25 risk cells use the stated ranges and invalid values fail closed
+ok 4 - all 25 risk cells use the stated ranges and invalid values fail closed
+  ---
+  duration_ms: 0.564375
+  type: 'test'
+  ...
+# Subtest: risk signals never silently change inherent score and residual risk is independently checked
+ok 5 - risk signals never silently change inherent score and residual risk is independently checked
+  ---
+  duration_ms: 0.151625
+  type: 'test'
+  ...
+# Subtest: risk calculator methodology describes escalation by inherent band as well as hazard signals
+ok 6 - risk calculator methodology describes escalation by inherent band as well as hazard signals
+  ---
+  duration_ms: 9.752708
+  type: 'test'
+  ...
+# Subtest: security checklist and default RACI have usable coverage and catch missing assignments
+ok 7 - security checklist and default RACI have usable coverage and catch missing assignments
+  ---
+  duration_ms: 0.596291
+  type: 'test'
+  ...
+# Subtest: Arabic shaping preserves logical text and lam-alef is only formed for lam plus alef
+ok 8 - Arabic shaping preserves logical text and lam-alef is only formed for lam plus alef
+  ---
+  duration_ms: 96.81
+  type: 'test'
+  ...
+# Subtest: DOCX and XLSX exports are valid stored ZIP packages with Arabic RTL and working workbook features
+ok 9 - DOCX and XLSX exports are valid stored ZIP packages with Arabic RTL and working workbook features
+  ---
+  duration_ms: 2.362542
+  type: 'test'
+  ...
+# Subtest: CSV cells stay quoted and spreadsheet formula prefixes are neutralized
+ok 10 - CSV cells stay quoted and spreadsheet formula prefixes are neutralized
+  ---
+  duration_ms: 0.412375
+  type: 'test'
+  ...
+# Subtest: PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout
+ok 11 - PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout
+  ---
+  duration_ms: 301.369958
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 552.10525

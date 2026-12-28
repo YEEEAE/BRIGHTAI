@@ -1,0 +1,1681 @@
+{
+  "batch": "RESOURCE-01",
+  "created_utc": "2026-12-28T16:42:46.419065+00:00",
+  "status": "PARTIAL",
+  "pages": [
+    {
+      "url": "https://brightai.live/resources/",
+      "html_sha256": "7c51a98470dc6d15752df6a4c19f5699aa86aeb33849c0ae6aaa6059af790dc5",
+      "title": "مركز موارد وأدوات حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "description": [
+        "نزّل أصول حوكمة الذكاء الاصطناعي العربية القابلة للتحرير. اختر قالب السياسة أو سجل المخاطر أو مصفوفة المسؤوليات والأدلة مع عينات تعليمية."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "مركز موارد وأدوات حوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "الموارد والأدوات"
+        ],
+        [
+          "h3",
+          "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "مولد سياسة استخدام الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "سجل مخاطر الذكاء الاصطناعي (Excel)"
+        ],
+        [
+          "h3",
+          "قائمة فحص أمن الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "مصفوفة المسؤوليات والأدلة (RACI)"
+        ],
+        [
+          "h3",
+          "قالب سياسة استخدام الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "قائمة تقييم المحادثة المؤسسية الآمنة"
+        ],
+        [
+          "h3",
+          "مقارنة حلول حوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية"
+        ],
+        [
+          "h2",
+          "كيف تتصل الموارد ببعضها؟"
+        ],
+        [
+          "h2",
+          "الخصوصية والترخيص"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 4359,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "#catalog"
+        },
+        {
+          "href": "/governance-lab/"
+        },
+        {
+          "href": "/knowledge/ai-governance-saudi/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/secure-chat-evaluation/"
+        },
+        {
+          "href": "/resources/secure-chat-evaluation/"
+        },
+        {
+          "href": "/resources/ai-governance-solutions-comparison/"
+        },
+        {
+          "href": "/resources/ai-governance-solutions-comparison/"
+        },
+        {
+          "href": "/resources/saudi-ai-regulatory-tracker/"
+        },
+        {
+          "href": "/resources/saudi-ai-regulatory-tracker/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "/governance-lab/policy-versioning/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "دليل تصفح الموارد العملية",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: دليل تصفح الموارد العملية",
+      "canonical_owner": "https://brightai.live/resources/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/docs/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-governance-solutions-comparison/",
+        "/resources/ai-risk-calculator/",
+        "/resources/ai-risk-register/",
+        "/resources/ai-security-checklist/",
+        "/resources/ai-use-policy-generator/",
+        "/resources/ai-use-policy/",
+        "/resources/responsibility-evidence-matrix/",
+        "/resources/saudi-ai-regulatory-tracker/",
+        "/resources/secure-chat-evaluation/"
+      ],
+      "local_main_inbound_count": 11,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-readiness/",
+      "html_sha256": "da1b438a219993a4d2def1dec90cfd8e3e64ce44224eef8f5d77392bb124838d",
+      "title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+      "description": [
+        "اختبار جاهزية الذكاء الاصطناعي للشركات: 36 سؤالًا عبر ستة محاور، نتيجة لكل محور، فجوات، وخطة تحسين 30/60/90 يومًا مع PDF."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-governance-readiness/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "بدء التقييم"
+        ],
+        [
+          "h3",
+          "النتيجة"
+        ],
+        [
+          "h3",
+          "درجة المحاور"
+        ],
+        [
+          "h3",
+          "نقاط القوة"
+        ],
+        [
+          "h3",
+          "الفجوات ذات الأولوية"
+        ],
+        [
+          "h3",
+          "المخاطر الحرجة"
+        ],
+        [
+          "h3",
+          "أهم خمس توصيات"
+        ],
+        [
+          "h3",
+          "خطة تحسين 30 يومًا"
+        ],
+        [
+          "h3",
+          "خطة تحسين 60 يومًا"
+        ],
+        [
+          "h3",
+          "خطة تحسين 90 يومًا"
+        ],
+        [
+          "h3",
+          "الخطوة التالية والموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنهجية"
+        ],
+        [
+          "h2",
+          "حدود الاستخدام"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "الخطوة التالية"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 39518,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "#tool"
+        },
+        {
+          "href": "#methodology"
+        },
+        {
+          "href": "#limits"
+        },
+        {
+          "href": "#faq"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/governance-lab/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/knowledge/ai-governance-saudi/"
+        },
+        {
+          "href": "/knowledge/sdaia-ai-ethics-self-assessment/"
+        },
+        {
+          "href": "/governance-lab/"
+        },
+        {
+          "href": "/products/firewall/"
+        },
+        {
+          "href": "/products/risk-engine/"
+        },
+        {
+          "href": "/products/human-gate/"
+        },
+        {
+          "href": "/products/ledger/"
+        },
+        {
+          "href": "/products/secure-chat/"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "تقييم ذاتي لجاهزية الحوكمة",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: تقييم ذاتي لجاهزية الحوكمة",
+      "canonical_owner": "https://brightai.live/resources/ai-governance-readiness/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/ai-risk-assessment/",
+        "/knowledge/protect-company-data-chatgpt/",
+        "/resources/",
+        "/resources/ai-governance-solutions-comparison/",
+        "/resources/ai-risk-calculator/",
+        "/resources/ai-risk-register/",
+        "/resources/ai-use-policy-generator/",
+        "/resources/ai-use-policy/",
+        "/resources/responsibility-evidence-matrix/",
+        "/resources/saudi-ai-regulatory-tracker/"
+      ],
+      "local_main_inbound_count": 11,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "html_sha256": "39314e8a9f4db59ca16fc2b5d8b7819bcb8c6a43438d8650adcf2d7a3ae1ede8",
+      "title": "مقارنة حلول حوكمة الذكاء الاصطناعي — بوابة، جدار حماية، منصة، رقابة بشرية، أدلة | BRIGHTAI",
+      "description": [
+        "قارن أنواع حلول حوكمة الذكاء الاصطناعي: AI Gateway وAI Firewall ومنصة الحوكمة والرقابة البشرية والمخاطر والأدلة والمحادثات المؤسسية."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-governance-solutions-comparison/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "مقارنة حلول حوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "الفئات السبعة في سطر واحد"
+        ],
+        [
+          "h2",
+          "الجدول المقارن"
+        ],
+        [
+          "h2",
+          "أين تقع BRIGHT AI؟"
+        ],
+        [
+          "h2",
+          "كيف تستخدم الجدول؟"
+        ],
+        [
+          "h2",
+          "حدود المقارنة"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 5464,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "/products/firewall/"
+        },
+        {
+          "href": "/products/risk-engine/"
+        },
+        {
+          "href": "/products/human-gate/"
+        },
+        {
+          "href": "/products/ledger/"
+        },
+        {
+          "href": "/products/secure-chat/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-governance-solutions-comparison/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/knowledge/choose-ai-governance-platform/"
+        },
+        {
+          "href": "/products/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "مقارنة فئات حلول الحوكمة",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: مقارنة فئات حلول الحوكمة",
+      "canonical_owner": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-governance-saudi/",
+        "/resources/"
+      ],
+      "local_main_inbound_count": 2,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-calculator/",
+      "html_sha256": "89e5f2ef8b6dace718737295a94cc4ddb537ef9acc473e854975dd12c87cb0c1",
+      "title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+      "description": [
+        "حاسبة مخاطر الذكاء الاصطناعي بمصفوفة 5×5: احتمالية وأثر، إشارات سياق، مخاطر متبقية، وضوابط مقترحة مع تقرير PDF."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-risk-calculator/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "إدخال حالة الاستخدام"
+        ],
+        [
+          "h3",
+          "النتيجة"
+        ],
+        [
+          "h2",
+          "المنهجية"
+        ],
+        [
+          "h2",
+          "حدود الاستخدام"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 3776,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "#tool"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "#methodology"
+        },
+        {
+          "href": "#faq"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/knowledge/ai-risk-assessment/"
+        },
+        {
+          "href": "/knowledge/ai-impact-assessment/"
+        },
+        {
+          "href": "/products/risk-engine/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "حساب وتوثيق مخاطر حالة استخدام",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: حساب وتوثيق مخاطر حالة استخدام",
+      "canonical_owner": "https://brightai.live/resources/ai-risk-calculator/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-risk-assessment/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-governance-solutions-comparison/",
+        "/resources/ai-risk-register/",
+        "/resources/ai-security-checklist/"
+      ],
+      "local_main_inbound_count": 6,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-risk-register/",
+      "html_sha256": "013f218060cb8ca192617523fa87008072a1e24a178df7dd70fd8d5030770b95",
+      "title": "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي بمعادلات حقيقية | BRIGHTAI",
+      "description": [
+        "نزّل سجل مخاطر الذكاء الاصطناعي Excel عربي بمعادلات حقيقية: الدرجة الأولى والمخاطر المتبقية، مصفوفة 5×5، وإجراءات معالجة ومراجعة."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-risk-register/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي"
+        ],
+        [
+          "h2",
+          "بناء نسخة من صفوفك (اختياري)"
+        ],
+        [
+          "h2",
+          "أوراق الملف"
+        ],
+        [
+          "h2",
+          "حقول السجل"
+        ],
+        [
+          "h2",
+          "المنهجية والحدود"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الأدلة والقطاعات المرتبطة"
+        ],
+        [
+          "h2",
+          "النسخة والترخيص والاستشهاد"
+        ],
+        [
+          "h2",
+          "الخطوة التالية"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 3896,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "/resources/v1.1-2026-12-28/ai-risk-register-xlsx-template.xlsx"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/ai-risk-register-template.csv"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/ai-risk-register-example.csv"
+        },
+        {
+          "href": "#builder"
+        },
+        {
+          "href": "#columns"
+        },
+        {
+          "href": "/knowledge/ai-risk-assessment/"
+        },
+        {
+          "href": "/knowledge/ai-inventory-register/"
+        },
+        {
+          "href": "/knowledge/pdpl-and-ai/"
+        },
+        {
+          "href": "/knowledge/ai-audit-trail/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/products/risk-engine/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "تنزيل سجل مخاطر قابل للتعديل",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: تنزيل سجل مخاطر قابل للتعديل",
+      "canonical_owner": "https://brightai.live/resources/ai-risk-register/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [
+        {
+          "path": "/resources/v1.1-2026-12-28/ai-risk-register-xlsx-template.xlsx",
+          "present_in_build": true,
+          "bytes": 86161,
+          "integrity": "PASS_ZIP_INTEGRITY"
+        },
+        {
+          "path": "/resources/v1.0-2026-11-17/ai-risk-register-template.csv",
+          "present_in_build": true,
+          "bytes": 862,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        },
+        {
+          "path": "/resources/v1.0-2026-11-17/ai-risk-register-example.csv",
+          "present_in_build": true,
+          "bytes": 1170,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        }
+      ],
+      "local_main_inbound_sources": [
+        "/docs/",
+        "/governance-lab/risk-treatment/",
+        "/knowledge/ai-bias-fairness/",
+        "/knowledge/ai-data-residency-saudi/",
+        "/knowledge/ai-governance-financial-sector/",
+        "/knowledge/ai-governance-healthcare/",
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/ai-impact-assessment/",
+        "/knowledge/ai-risk-assessment/",
+        "/knowledge/ai-vendor-assessment/",
+        "/knowledge/nist-ai-rmf-saudi/",
+        "/knowledge/sdaia-ai-ethics-self-assessment/",
+        "/products/risk-engine/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-risk-calculator/",
+        "/resources/ai-security-checklist/",
+        "/resources/ai-use-policy/",
+        "/resources/responsibility-evidence-matrix/",
+        "/solutions/finance/",
+        "/solutions/healthcare/",
+        "/solutions/manufacturing/"
+      ],
+      "local_main_inbound_count": 22,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-security-checklist/",
+      "html_sha256": "0daf8a09f3721efa7b48f9769673d0e2de0a559fe4dc238d079c544e5b4d2dda",
+      "title": "قائمة فحص أمن الذكاء الاصطناعي — 42 بندًا عمليًا للتحقق | BRIGHTAI",
+      "description": [
+        "قائمة تحقق أمن الذكاء الاصطناعي من 42 بندًا عمليًا عبر 12 محورًا، مع التغطية والبنود الحرجة وقائمة إجراءات وCSV وPDF."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-security-checklist/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "قائمة فحص أمن الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "الفحص"
+        ],
+        [
+          "h3",
+          "النتيجة"
+        ],
+        [
+          "h3",
+          "البنود الحرجة المفتوحة"
+        ],
+        [
+          "h3",
+          "قائمة الإجراءات"
+        ],
+        [
+          "h3",
+          "التغطية حسب المحور"
+        ],
+        [
+          "h2",
+          "محاور الفحص"
+        ],
+        [
+          "h2",
+          "المنهجية والحدود"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 2192,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "#tool"
+        },
+        {
+          "href": "#areas"
+        },
+        {
+          "href": "#faq"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-security-checklist/"
+        },
+        {
+          "href": "/resources/ai-risk-calculator/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/knowledge/prompt-injection/"
+        },
+        {
+          "href": "/knowledge/data-classification-for-ai/"
+        },
+        {
+          "href": "/knowledge/ai-vendor-assessment/"
+        },
+        {
+          "href": "/products/firewall/"
+        },
+        {
+          "href": "/products/ledger/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "فحص ضوابط أمن الذكاء الاصطناعي",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: فحص ضوابط أمن الذكاء الاصطناعي",
+      "canonical_owner": "https://brightai.live/resources/ai-security-checklist/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/knowledge/prompt-injection/",
+        "/knowledge/protect-company-data-chatgpt/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-governance-solutions-comparison/"
+      ],
+      "local_main_inbound_count": 5,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy-generator/",
+      "html_sha256": "41f9f26e82b29bf1ae79f21baff19ac95fdafcc0f866e8aee13942c4cf08b24a",
+      "title": "مولد سياسة استخدام الذكاء الاصطناعي — قالب عربي قابل للتخصيص | BRIGHTAI",
+      "description": [
+        "أنشئ مسودة سياسة استخدام الذكاء الاصطناعي لمنشأتك بالعربية خلال دقائق: استمارة قصيرة، معاينة مباشرة، وتنزيل DOCX وPDF وقالب فارغ."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-use-policy-generator/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "مولد سياسة استخدام الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "الاستمارة"
+        ],
+        [
+          "h2",
+          "محتوى السياسة"
+        ],
+        [
+          "h2",
+          "حدود الاستخدام"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 3377,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.md"
+        },
+        {
+          "href": "/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.docx"
+        },
+        {
+          "href": "#tool"
+        },
+        {
+          "href": "#methodology"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/knowledge/ai-use-policy-employees/"
+        },
+        {
+          "href": "/knowledge/ai-employee-training/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "إنشاء مسودة سياسة استخدام",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: إنشاء مسودة سياسة استخدام",
+      "canonical_owner": "https://brightai.live/resources/ai-use-policy-generator/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [
+        {
+          "path": "/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.md",
+          "present_in_build": true,
+          "bytes": 10693,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        },
+        {
+          "path": "/resources/v1.0-2026-12-28/ai-use-policy-generator-blank-template.docx",
+          "present_in_build": true,
+          "bytes": 25843,
+          "integrity": "PASS_ZIP_INTEGRITY"
+        }
+      ],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-use-policy-employees/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-use-policy/"
+      ],
+      "local_main_inbound_count": 4,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/ai-use-policy/",
+      "html_sha256": "7f9c4a87b2174ff0f92c34a7d64d2596fe6730d7a9b5e971541133fb25e85198",
+      "title": "قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI",
+      "description": [
+        "نزّل قالب سياسة استخدام الذكاء الاصطناعي بالعربية. املأ قواعد الأدوات والبيانات والموافقات والاستثناءات، وحدّد قناة الإبلاغ ومسؤول النسخة."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/ai-use-policy/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "قالب سياسة استخدام الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "طريقة الاستخدام"
+        ],
+        [
+          "h2",
+          "القالب — نسخة HTML للقراءة"
+        ],
+        [
+          "h2",
+          "مثال اصطناعي مكتمل للتوضيح"
+        ],
+        [
+          "h2",
+          "الحدود وما يحتاج مراجعة"
+        ],
+        [
+          "h2",
+          "الأدلة والموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "النسخة والترخيص والاستشهاد"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 4100,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/ai-use-policy-template.md"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/ai-use-policy-example.md"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/ai-use-policy-README.txt"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "#template"
+        },
+        {
+          "href": "/resources/ai-use-policy-generator/"
+        },
+        {
+          "href": "/knowledge/ai-use-policy-employees/"
+        },
+        {
+          "href": "/knowledge/pdpl-and-ai/"
+        },
+        {
+          "href": "/knowledge/ai-audit-trail/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/products/secure-chat/"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/ai-use-policy/"
+        },
+        {
+          "href": "/governance-lab/policy-versioning/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "تنزيل قالب سياسة استخدام",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: تنزيل قالب سياسة استخدام",
+      "canonical_owner": "https://brightai.live/resources/ai-use-policy/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [
+        {
+          "path": "/resources/v1.0-2026-11-17/ai-use-policy-template.md",
+          "present_in_build": true,
+          "bytes": 3027,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        },
+        {
+          "path": "/resources/v1.0-2026-11-17/ai-use-policy-example.md",
+          "present_in_build": true,
+          "bytes": 1124,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        },
+        {
+          "path": "/resources/v1.0-2026-11-17/ai-use-policy-README.txt",
+          "present_in_build": true,
+          "bytes": 1360,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        }
+      ],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-cybersecurity-nca/",
+        "/knowledge/ai-employee-training/",
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/ai-use-policy-employees/",
+        "/knowledge/data-breach-72-hours-ai/",
+        "/knowledge/data-classification-for-ai/",
+        "/knowledge/pdpl-and-ai/",
+        "/knowledge/prompt-injection/",
+        "/knowledge/protect-company-data-chatgpt/",
+        "/knowledge/sdaia-generative-ai-guidelines/",
+        "/knowledge/shadow-ai-detection/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-use-policy-generator/",
+        "/resources/responsibility-evidence-matrix/",
+        "/solutions/enterprise/"
+      ],
+      "local_main_inbound_count": 16,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "html_sha256": "74148c1a2a2ff76c0ab995b365f750710c3c541c5125fa7cf0d3b9d7f7c0ed00",
+      "title": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي (RACI) | BRIGHTAI",
+      "description": [
+        "نزّل مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي، وعيّن من ينفذ ومن يعتمد، وحدّد الدليل اللازم لإغلاق كل ضابط ومتى يُراجع."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/responsibility-evidence-matrix/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي"
+        ],
+        [
+          "h2",
+          "تخصيص المصفوفة"
+        ],
+        [
+          "h2",
+          "المنهجية"
+        ],
+        [
+          "h2",
+          "حدود الاستخدام"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 2558,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv"
+        },
+        {
+          "href": "/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv"
+        },
+        {
+          "href": "#tool"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/responsibility-evidence-matrix/"
+        },
+        {
+          "href": "/resources/ai-use-policy/"
+        },
+        {
+          "href": "/resources/ai-risk-register/"
+        },
+        {
+          "href": "/knowledge/ai-governance-committee-raci/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/governance-lab/"
+        },
+        {
+          "href": "/governance-lab/approval-review/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "توزيع مسؤوليات الحوكمة وأدلتها",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: توزيع مسؤوليات الحوكمة وأدلتها",
+      "canonical_owner": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [
+        {
+          "path": "/resources/v1.0-2026-11-17/responsibility-evidence-matrix-template.csv",
+          "present_in_build": true,
+          "bytes": 1557,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        },
+        {
+          "path": "/resources/v1.0-2026-11-17/responsibility-evidence-matrix-example.csv",
+          "present_in_build": true,
+          "bytes": 958,
+          "integrity": "PASS_UTF8_NONEMPTY"
+        }
+      ],
+      "local_main_inbound_sources": [
+        "/docs/topics/ai-governance/",
+        "/governance-lab/approval-information/",
+        "/governance-lab/evidence-export/",
+        "/governance-lab/workspace-access/",
+        "/knowledge/ai-audit-trail/",
+        "/knowledge/ai-contract-clauses/",
+        "/knowledge/ai-governance-committee-raci/",
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/ai-hallucinations-controls/",
+        "/knowledge/ai-inventory-register/",
+        "/knowledge/choose-ai-governance-platform/",
+        "/knowledge/data-governance-vs-ai-governance/",
+        "/knowledge/deepfake-policy-organizations/",
+        "/knowledge/iso-42001-saudi/",
+        "/knowledge/saudi-ai-ethics-principles/",
+        "/knowledge/saudi-ai-law-binding-vs-guidance/",
+        "/knowledge/saudi-ai-regulators-map/",
+        "/knowledge/sdaia-ai-adoption-framework/",
+        "/products/ledger/",
+        "/resources/",
+        "/resources/ai-governance-readiness/",
+        "/resources/ai-risk-register/",
+        "/resources/ai-use-policy/",
+        "/resources/secure-chat-evaluation/",
+        "/solutions/government/"
+      ],
+      "local_main_inbound_count": 25,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    },
+    {
+      "url": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "html_sha256": "59006c8f5a98564d8ac1fea8239af3506b16f12433e114bbc6b617f810e1789d",
+      "title": "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "description": [
+        "مرصد أنظمة الذكاء الاصطناعي في السعودية: PDPL وسدايا وNCA وNDMO وISO 42001 وNIST AI RMF مع فصل الملزم عن الإرشادي وروابط المصادر الرسمية."
+      ],
+      "canonical": [
+        "https://brightai.live/resources/saudi-ai-regulatory-tracker/"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "headings": [
+        [
+          "h2",
+          "تعذّر فتح المختبر الآن"
+        ],
+        [
+          "h1",
+          "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية"
+        ],
+        [
+          "h2",
+          "المراجع"
+        ],
+        [
+          "h3",
+          "نظام حماية البيانات الشخصية (PDPL)"
+        ],
+        [
+          "h3",
+          "إرشادات الذكاء الاصطناعي التوليدي"
+        ],
+        [
+          "h3",
+          "مبادئ أخلاقيات الذكاء الاصطناعي"
+        ],
+        [
+          "h3",
+          "الضوابط الأساسية للأمن السيبراني (ECC)"
+        ],
+        [
+          "h3",
+          "ضوابط ومعايير إدارة البيانات الوطنية"
+        ],
+        [
+          "h3",
+          "ISO/IEC 42001 — نظام إدارة الذكاء الاصطناعي (AIMS)"
+        ],
+        [
+          "h3",
+          "NIST AI Risk Management Framework (AI RMF 1.0)"
+        ],
+        [
+          "h2",
+          "آلية التحديث"
+        ],
+        [
+          "h2",
+          "سجل التحديثات"
+        ],
+        [
+          "h2",
+          "حدود الاستخدام"
+        ],
+        [
+          "h2",
+          "الأسئلة الشائعة"
+        ],
+        [
+          "h2",
+          "الاستشهاد والترخيص"
+        ],
+        [
+          "h2",
+          "الموارد المرتبطة"
+        ],
+        [
+          "h2",
+          "المنصة"
+        ],
+        [
+          "h2",
+          "الحوكمة"
+        ],
+        [
+          "h2",
+          "الشركة"
+        ],
+        [
+          "h2",
+          "قانوني"
+        ]
+      ],
+      "main_text_characters": 7438,
+      "main_links": [
+        {
+          "href": "/"
+        },
+        {
+          "href": "/resources/"
+        },
+        {
+          "href": "#tracker"
+        },
+        {
+          "href": "#changelog"
+        },
+        {
+          "href": "#methodology"
+        },
+        {
+          "href": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+        },
+        {
+          "href": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/Generative%20AI%20Guidlines%20-%20Arabic.pdf"
+        },
+        {
+          "href": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf"
+        },
+        {
+          "href": "https://nca.gov.sa/ar/legislation/Pages/essential-cybersecurity-controls.aspx"
+        },
+        {
+          "href": "https://ndmo.gov.sa/"
+        },
+        {
+          "href": "https://www.iso.org/standard/42001"
+        },
+        {
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "href": "https://brightai.live/resources/saudi-ai-regulatory-tracker/"
+        },
+        {
+          "href": "/knowledge/saudi-ai-law-binding-vs-guidance/"
+        },
+        {
+          "href": "/knowledge/sdaia-generative-ai-guidelines/"
+        },
+        {
+          "href": "/knowledge/pdpl-and-ai/"
+        },
+        {
+          "href": "/knowledge/saudi-ai-regulators-map/"
+        },
+        {
+          "href": "/knowledge/iso-42001-saudi/"
+        },
+        {
+          "href": "/resources/ai-governance-readiness/"
+        },
+        {
+          "href": "/knowledge/saudi-ai-law-binding-vs-guidance/"
+        }
+      ],
+      "technical_observation": "canonical present and self-referential",
+      "content_and_functional_status": "NOT_FULLY_AUDITED",
+      "search_intent": "تتبع مصادر التنظيم والإرشادات السعودية",
+      "evidence_limitations": "Extracted static build HTML only; no conclusion about usability, actual demand, indexation, quality, or all required resource checks.",
+      "keyword_cluster": "مرشح وصفي غير مثبت الطلب: تتبع مصادر التنظيم والإرشادات السعودية",
+      "canonical_owner": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "confidence": "MEDIUM for page purpose; UNKNOWN for keyword demand",
+      "action": "Complete methodology, privacy, functional and link validation before declaring healthy",
+      "local_resource_downloads": [],
+      "local_main_inbound_sources": [
+        "/knowledge/ai-governance-saudi/",
+        "/knowledge/saudi-ai-law-binding-vs-guidance/",
+        "/knowledge/sdaia-generative-ai-guidelines/",
+        "/resources/",
+        "/solutions/government/"
+      ],
+      "local_main_inbound_count": 5,
+      "inbound_limitations": "Unique source pages linking in main; not independent quality assessment or PageRank."
+    }
+  ],
+  "remaining": "Review purpose, methodology, interactions, privacy and links individually; this extraction is not full audit.",
+  "inbound_method": "Distinct source pages in static build main links across sitemap; build pages processed 90"
+}

@@ -1,0 +1,483 @@
+[
+ {
+  "url": "https://brightai.live/resources/ai-risk-calculator/",
+  "source_file": "src/pages/resources/ai-risk-calculator.astro",
+  "before_html_sha256": "bb926a751e8d43b7ce96db60a5eb2318df351b624e9055fa19accc14ae394134",
+  "after_html_sha256": "33562f7201406169f53ad3d17c47d1e75a89b9439b430bc3feb075f3046b8b15",
+  "before_title": "NOT_CAPTURED_AT_FIRST_EDIT; git diff shows title unchanged",
+  "after_title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+  "before_headings": "NOT_CAPTURED_AT_FIRST_EDIT; source diff shows heading structure unchanged (only one methodology list item text changed)",
+  "after_headings": [
+   [
+    "h2",
+    "تعذّر فتح المختبر الآن"
+   ],
+   [
+    "h1",
+    "حاسبة تقييم مخاطر الذكاء الاصطناعي"
+   ],
+   [
+    "h2",
+    "إدخال حالة الاستخدام"
+   ],
+   [
+    "h3",
+    "النتيجة"
+   ],
+   [
+    "h4",
+    "شرح التصنيف"
+   ],
+   [
+    "h4",
+    "عوامل الخطر والإشارات"
+   ],
+   [
+    "h4",
+    "المصفوفة 5×5"
+   ],
+   [
+    "h4",
+    "الضوابط المقترحة وأولويات المعالجة"
+   ],
+   [
+    "h4",
+    "قرار التصعيد الاسترشادي"
+   ],
+   [
+    "h4",
+    "المخاطر المتبقية بعد الضوابط (تقدير مستقل)"
+   ],
+   [
+    "h2",
+    "المنهجية"
+   ],
+   [
+    "h2",
+    "حدود الاستخدام"
+   ],
+   [
+    "h2",
+    "الأسئلة الشائعة"
+   ],
+   [
+    "h2",
+    "الاستشهاد والترخيص"
+   ],
+   [
+    "h2",
+    "الموارد المرتبطة"
+   ],
+   [
+    "h2",
+    "المنصة"
+   ],
+   [
+    "h2",
+    "الحوكمة"
+   ],
+   [
+    "h2",
+    "الشركة"
+   ],
+   [
+    "h2",
+    "قانوني"
+   ]
+  ],
+  "before_internal_links": "NOT_CAPTURED_AT_FIRST_EDIT; source diff shows no internal-link change",
+  "after_internal_links": [
+   {
+    "href": "/"
+   },
+   {
+    "href": "/knowledge/ai-impact-assessment/"
+   },
+   {
+    "href": "/knowledge/ai-risk-assessment/"
+   },
+   {
+    "href": "/products/risk-engine/"
+   },
+   {
+    "href": "/resources/"
+   },
+   {
+    "href": "/resources/ai-governance-readiness/"
+   },
+   {
+    "href": "/resources/ai-risk-register/"
+   }
+  ],
+  "before_content_issue": "Residual likelihood/impact selects outside form (calculation failed); risk matrix overflow at mobile widths; methodology text did not state escalation precedence (inherent band vs signal points, and senior management approval/human review for stop cases).",
+  "after_validation": "VERIFIED_LOCALLY: Chromium residual 2x3 = 6/25; matrix fits and aligns at 320/390/1440px; resource tests 11/11; browser tests 3/3 after final build.",
+  "search_intent": "Interactive AI risk assessment tool (residual risk + escalation guidance)",
+  "root_cause": "Selects placed outside the form element; table min-width/display in resources.css; methodology summary drifted from scoreRisk logic.",
+  "expected_benefit": "Working residual calculator, mobile-usable risk matrix, accurate governance escalation guidance.",
+  "risk": "LOW: form association and layout rule; methodology text aligned to existing logic with no scoring change.",
+  "status": "VERIFIED_LOCALLY",
+  "evidence_references": [
+   "BEFORE-AFTER-EVIDENCE.json (initial capture)",
+   "METHODOLOGY-CHANGE-EVIDENCE.json",
+   "matrix-browser.txt",
+   "resources-test-final.txt",
+   "browser-final.txt"
+  ],
+  "limitations": "Before title/headings/internal links were not separately captured for the first calculator edit; they are shown from the source diff as unchanged. HTML fingerprints before/after are recorded."
+ },
+ {
+  "url": "https://brightai.live/resources/ai-governance-readiness/",
+  "source_file": "src/pages/resources/ai-governance-readiness.astro",
+  "before_html_sha256": "da1b438a219993a4d2def1dec90cfd8e3e64ce44224eef8f5d77392bb124838d",
+  "after_html_sha256": "4d5cd44a127f47409512b5aba70f4c455d8de3bec28361fab5881cb17052aa0b",
+  "before_title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+  "after_title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+  "before_headings": [
+   [
+    "h2",
+    "تعذّر فتح المختبر الآن"
+   ],
+   [
+    "h1",
+    "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+   ],
+   [
+    "h2",
+    "بدء التقييم"
+   ],
+   [
+    "h3",
+    "النتيجة"
+   ],
+   [
+    "h3",
+    "درجة المحاور"
+   ],
+   [
+    "h3",
+    "نقاط القوة"
+   ],
+   [
+    "h3",
+    "الفجوات ذات الأولوية"
+   ],
+   [
+    "h3",
+    "المخاطر الحرجة"
+   ],
+   [
+    "h3",
+    "أهم خمس توصيات"
+   ],
+   [
+    "h3",
+    "خطة تحسين 30 يومًا"
+   ],
+   [
+    "h3",
+    "خطة تحسين 60 يومًا"
+   ],
+   [
+    "h3",
+    "خطة تحسين 90 يومًا"
+   ],
+   [
+    "h3",
+    "الخطوة التالية والموارد المرتبطة"
+   ],
+   [
+    "h2",
+    "المنهجية"
+   ],
+   [
+    "h2",
+    "حدود الاستخدام"
+   ],
+   [
+    "h2",
+    "الأسئلة الشائعة"
+   ],
+   [
+    "h2",
+    "الاستشهاد والترخيص"
+   ],
+   [
+    "h2",
+    "الموارد المرتبطة"
+   ],
+   [
+    "h2",
+    "الخطوة التالية"
+   ],
+   [
+    "h2",
+    "المنصة"
+   ],
+   [
+    "h2",
+    "الحوكمة"
+   ],
+   [
+    "h2",
+    "الشركة"
+   ],
+   [
+    "h2",
+    "قانوني"
+   ]
+  ],
+  "after_headings": [
+   [
+    "h2",
+    "تعذّر فتح المختبر الآن"
+   ],
+   [
+    "h1",
+    "تقييم جاهزية حوكمة الذكاء الاصطناعي"
+   ],
+   [
+    "h2",
+    "بدء التقييم"
+   ],
+   [
+    "h3",
+    "النتيجة"
+   ],
+   [
+    "h3",
+    "درجة المحاور"
+   ],
+   [
+    "h3",
+    "نقاط القوة"
+   ],
+   [
+    "h3",
+    "الفجوات ذات الأولوية"
+   ],
+   [
+    "h3",
+    "المخاطر الحرجة"
+   ],
+   [
+    "h3",
+    "أهم خمس توصيات"
+   ],
+   [
+    "h3",
+    "خطة تحسين 30 يومًا"
+   ],
+   [
+    "h3",
+    "خطة تحسين 60 يومًا"
+   ],
+   [
+    "h3",
+    "خطة تحسين 90 يومًا"
+   ],
+   [
+    "h3",
+    "الخطوة التالية والموارد المرتبطة"
+   ],
+   [
+    "h2",
+    "المنهجية"
+   ],
+   [
+    "h2",
+    "حدود الاستخدام"
+   ],
+   [
+    "h2",
+    "الأسئلة الشائعة"
+   ],
+   [
+    "h2",
+    "الاستشهاد والترخيص"
+   ],
+   [
+    "h2",
+    "الموارد المرتبطة"
+   ],
+   [
+    "h2",
+    "الخطوة التالية"
+   ],
+   [
+    "h2",
+    "المنصة"
+   ],
+   [
+    "h2",
+    "الحوكمة"
+   ],
+   [
+    "h2",
+    "الشركة"
+   ],
+   [
+    "h2",
+    "قانوني"
+   ]
+  ],
+  "before_internal_links": [
+   {
+    "href": "/"
+   },
+   {
+    "href": "/resources/"
+   },
+   {
+    "href": "#tool"
+   },
+   {
+    "href": "#methodology"
+   },
+   {
+    "href": "#limits"
+   },
+   {
+    "href": "#faq"
+   },
+   {
+    "href": "/resources/ai-use-policy/"
+   },
+   {
+    "href": "/resources/ai-risk-register/"
+   },
+   {
+    "href": "/resources/ai-risk-calculator/"
+   },
+   {
+    "href": "/resources/ai-security-checklist/"
+   },
+   {
+    "href": "/resources/responsibility-evidence-matrix/"
+   },
+   {
+    "href": "/governance-lab/"
+   },
+   {
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "href": "https://brightai.live/resources/ai-governance-readiness/"
+   },
+   {
+    "href": "/resources/ai-use-policy/"
+   },
+   {
+    "href": "/resources/ai-risk-calculator/"
+   },
+   {
+    "href": "/resources/ai-security-checklist/"
+   },
+   {
+    "href": "/resources/responsibility-evidence-matrix/"
+   },
+   {
+    "href": "/knowledge/ai-governance-saudi/"
+   },
+   {
+    "href": "/knowledge/sdaia-ai-ethics-self-assessment/"
+   },
+   {
+    "href": "/governance-lab/"
+   },
+   {
+    "href": "/products/firewall/"
+   },
+   {
+    "href": "/products/risk-engine/"
+   },
+   {
+    "href": "/products/human-gate/"
+   },
+   {
+    "href": "/products/ledger/"
+   },
+   {
+    "href": "/products/secure-chat/"
+   },
+   {
+    "href": "/resources/ai-use-policy-generator/"
+   }
+  ],
+  "after_internal_links": [
+   {
+    "href": "/"
+   },
+   {
+    "href": "/governance-lab/"
+   },
+   {
+    "href": "/knowledge/ai-governance-saudi/"
+   },
+   {
+    "href": "/knowledge/sdaia-ai-ethics-self-assessment/"
+   },
+   {
+    "href": "/products/firewall/"
+   },
+   {
+    "href": "/products/human-gate/"
+   },
+   {
+    "href": "/products/ledger/"
+   },
+   {
+    "href": "/products/risk-engine/"
+   },
+   {
+    "href": "/products/secure-chat/"
+   },
+   {
+    "href": "/resources/"
+   },
+   {
+    "href": "/resources/ai-risk-calculator/"
+   },
+   {
+    "href": "/resources/ai-risk-register/"
+   },
+   {
+    "href": "/resources/ai-security-checklist/"
+   },
+   {
+    "href": "/resources/ai-use-policy-generator/"
+   },
+   {
+    "href": "/resources/responsibility-evidence-matrix/"
+   }
+  ],
+  "before_content_issue": "Result link labelled policy generator pointed to static policy template.",
+  "after_validation": "Generator anchor points to actual generator in built HTML; source regression RED/GREEN, link tests 20/20.; final browser test: score 100 and both generator links resolve to /resources/ai-use-policy-generator/.",
+  "search_intent": "تقييم ذاتي لجاهزية الحوكمة",
+  "root_cause": "Incorrect href for stated user-facing destination.",
+  "expected_benefit": "Correct navigation from readiness result to interactive generator.",
+  "risk": "None to calculation; template remains linked in other sections.",
+  "status": "VERIFIED_LOCALLY",
+  "evidence_references": [
+   "RESOURCE-BATCH-01-EVIDENCE.json",
+   "readiness-link-red.txt",
+   "resources-test-readiness.txt",
+   "links-test-readiness.txt",
+   "browser-final.txt"
+  ],
+  "limitations": "After HTML hash updated to final build including shared resources.css hash change; before metadata preserved from captured pre-change evidence."
+ },
+ {
+  "asset": "src/styles/resources.css",
+  "affected_url_scope": "resource pages using resources.css; .risk-matrix used by /resources/ai-risk-calculator/",
+  "change": "Added scoped rule .resource-library .risk-matrix{display:table;min-width:0;table-layout:fixed}",
+  "before_issue": "Risk matrix overflowed horizontally on 320/390px mobile viewport (matrix grid constrained poorly).",
+  "after_validation": "Browser test asserts computed display=table, no horizontal overflow, and 6 header/row cell alignment at 320, 390, 1440px: PASS. RED/GREEN logs mobile-overflow-red.txt and mobile-overflow-green.txt.",
+  "risk": "LOW: scoped to resource-library context; no impact on product/solution risk matrix outside .resource-library.",
+  "status": "VERIFIED_LOCALLY",
+  "evidence_references": [
+   "mobile-overflow-red.txt",
+   "mobile-overflow-green.txt",
+   "matrix-browser.txt"
+  ]
+ }
+]

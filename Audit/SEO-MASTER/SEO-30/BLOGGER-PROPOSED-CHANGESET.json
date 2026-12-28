@@ -1,0 +1,102 @@
+{
+ "generated": "2026-12-28",
+ "status": "PROPOSED_AWAITING_OWNER_APPROVAL",
+ "edits_performed": false,
+ "read_only_review": {
+  "live_posts_read": 60,
+  "method": "blogger.list_posts (read-only) + blogger.get_post read-only for 2 affected posts",
+  "posts_sample": [
+   {
+    "id": "9188057279558940041",
+    "title": "حماية بيانات شركتك من ChatGPT وأدوات الذكاء الاصطناعي في السعودية",
+    "url": "https://brightai-live.blogspot.com/2026/12/protect-company-data-chatgpt-saudi.html",
+    "published": "2026-12-16T01:08:21+03:00",
+    "labels": "الذكاء الاصطناعي في السعودية, أمن الذكاء الاصطناعي, حماية البيانات الشخصية, Shadow AI"
+   },
+   {
+    "id": "7840134616908526238",
+    "title": "إدارة مخاطر الذكاء الاصطناعي في الشركات السعودية: سجل مخاطر يشتغل فعلياً",
+    "url": "https://brightai-live.blogspot.com/2026/12/ai-risk-register-saudi-companies.html",
+    "published": "2026-12-16T01:04:58+03:00",
+    "labels": "إدارة المخاطر, الذكاء الاصطناعي في السعودية, أمن الذكاء الاصطناعي, حوكمة الذكاء الاصطناعي"
+   },
+   {
+    "id": "3346089780538106774",
+    "title": "سيادة البيانات والذكاء الاصطناعي المحلي في السعودية: متى تحتاجه شركتك؟",
+    "url": "https://brightai-live.blogspot.com/2026/12/data-sovereignty-local-ai-saudi.html",
+    "published": "2026-12-16T00:02:18+03:00",
+    "labels": "الذكاء الاصطناعي المحلي, الذكاء الاصطناعي في السعودية, حماية البيانات الشخصية, سيادة البيانات"
+   },
+   {
+    "id": "7457767496401940706",
+    "title": "أمن وكلاء الذكاء الاصطناعي AI Agents في الشركات السعودية: الصلاحيات أولاً",
+    "url": "https://brightai-live.blogspot.com/2026/12/ai-agents-security-saudi-companies.html",
+    "published": "2026-12-16T00:01:11+03:00",
+    "labels": "الأمن السيبراني, الذكاء الاصطناعي في السعودية, أمن الذكاء الاصطناعي, وكلاء الذكاء الاصطناعي"
+   },
+   {
+    "id": "8207509877801101435",
+    "title": "مبادئ سدايا لأخلاقيات الذكاء الاصطناعي: كيف تطبقها شركتك فعلياً؟",
+    "url": "https://brightai-live.blogspot.com/2026/12/sdaia-ai-ethics-principles-companies.html",
+    "published": "2026-12-16T00:00:04+03:00",
+    "labels": "أخلاقيات الذكاء الاصطناعي, الذكاء الاصطناعي في السعودية, حوكمة الذكاء الاصطناعي, سدايا"
+   }
+  ]
+ },
+ "verified_current_findings": [
+  {
+   "finding": "2 live posts still link to /demo/governance/ (private /app/lab redirect)",
+   "posts": [
+    {
+     "postId": "161959577124235854",
+     "demo_governance_occurrences": 2
+    },
+    {
+     "postId": "7006745035096446983",
+     "demo_governance_occurrences": 1
+    }
+   ],
+   "evidence": "BLOGGER-SPOTCHECK.json for current get_post content; backup scan found same 2 posts and 1/2 occurrences"
+  },
+  {
+   "finding": "Backup scan (SEO-17) found 323 references to dead domain brightaii.com across 29 of 60 posts",
+   "current_verification": "Only 2 posts spot-checked live in SEO-30; older posts not re-fetched individually. Treat as historical backup finding pending verification.",
+   "evidence": "Audit/SEO-MASTER/SEO-17/BLOGGER-BACKUP/raw/*.html scan by SEO-30"
+  },
+  {
+   "finding": "Modern posts lack Search Description; legacy posts unlabeled",
+   "current_verification": "Spot-checked get_post output shows no search description metadata; label fields present in listing for 60 posts but completeness not fully re-audited in SEO-30.",
+   "evidence": "BLOGGER-READ-RAW.json"
+  }
+ ],
+ "proposed_changes": [
+  {
+   "postIds": [
+    "161959577124235854",
+    "7006745035096446983"
+   ],
+   "change": "Replace https://brightai.live/demo/governance/ with https://brightai.live/governance-lab/",
+   "risk": "LOW",
+   "requires_owner_approval": true,
+   "reason": "Current destination is private login surface; public /governance-lab/ is indexed-eligible and public."
+  },
+  {
+   "scope": "29 legacy posts if owner confirms",
+   "change": "Replace dead brightaii.com references with verified brightai.live equivalents where semantically valid, or remove",
+   "risk": "MEDIUM",
+   "requires_owner_approval": true,
+   "reason": "Must verify each reference context; do not mass replace blindly."
+  },
+  {
+   "scope": "Blogger posts",
+   "change": "Add unique search descriptions / relevant labels",
+   "risk": "LOW",
+   "requires_owner_approval": true,
+   "reason": "Improves snippet relevance; Blogger-owned posts are not independent editorial links."
+  }
+ ],
+ "constraints": [
+  "No Blogger post was modified, published or deleted.",
+  "Blogger-owned links are not counted as independent editorial backlinks."
+ ]
+}

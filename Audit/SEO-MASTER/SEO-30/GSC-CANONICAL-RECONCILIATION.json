@@ -1,0 +1,5559 @@
+{
+ "generated": "2026-12-28",
+ "property_totals_source": "GSC property totals via google-seo.gsc_search_analytics dimensions=[] (independent of row sums)",
+ "windows": [
+  {
+   "window": "7d",
+   "start": "2026-12-19",
+   "end": "2026-12-25"
+  },
+  {
+   "window": "28d",
+   "start": "2026-11-28",
+   "end": "2026-12-25"
+  },
+  {
+   "window": "90d",
+   "start": "2026-09-27",
+   "end": "2026-12-25"
+  },
+  {
+   "window": "180d",
+   "start": "2026-06-29",
+   "end": "2026-12-25"
+  },
+  {
+   "window": "365d",
+   "start": "2025-12-26",
+   "end": "2026-12-25"
+  }
+ ],
+ "limitations": [
+  "GSC query/page rows omit anonymized queries; row sums are not property totals.",
+  "Historical URL impressions are attributed to a current canonical ONLY when redirects.json or the path itself proves the relation; they are reported separately from direct canonical impressions.",
+  "No attribution is made for unresolved historical URLs currently returning 404.",
+  "Parameter duplicates on the same path (e.g. ?from=%2Fdocs%2F) are aggregated to that path when the canonical is self-referencing."
+ ],
+ "totals_property": {
+  "SA": {
+   "7d": {
+    "clicks": 2,
+    "impressions": 158
+   },
+   "28d": {
+    "clicks": 4,
+    "impressions": 638
+   },
+   "90d": {
+    "clicks": 15,
+    "impressions": 1849
+   },
+   "180d": {
+    "clicks": 15,
+    "impressions": 1877
+   },
+   "365d": {
+    "clicks": 15,
+    "impressions": 1877
+   }
+  },
+  "GLOBAL": {
+   "7d": {
+    "clicks": 2,
+    "impressions": 278
+   },
+   "28d": {
+    "clicks": 18,
+    "impressions": 1124
+   },
+   "90d": {
+    "clicks": 42,
+    "impressions": 3115
+   },
+   "180d": {
+    "clicks": 42,
+    "impressions": 3226
+   },
+   "365d": {
+    "clicks": 42,
+    "impressions": 3226
+   }
+  }
+ },
+ "totals_source": "GSC-SA-BASELINE.csv / GSC-GLOBAL-BASELINE.csv (final data through 2026-12-25)",
+ "returned_row_totals": {
+  "7d_SA_pages": {
+   "rowCount": 17,
+   "totalsOfReturnedRows": {
+    "clicks": 0,
+    "impressions": 91
+   }
+  },
+  "7d_SA_queries": {
+   "rowCount": 20,
+   "totalsOfReturnedRows": {
+    "clicks": 0,
+    "impressions": 86
+   }
+  },
+  "28d_SA_pages": {
+   "rowCount": 48,
+   "totalsOfReturnedRows": {
+    "clicks": 0,
+    "impressions": 465
+   }
+  },
+  "28d_SA_queries": {
+   "rowCount": 43,
+   "totalsOfReturnedRows": {
+    "clicks": 0,
+    "impressions": 438
+   }
+  },
+  "90d_SA_pages": {
+   "rowCount": 69,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1412
+   }
+  },
+  "90d_SA_queries": {
+   "rowCount": 73,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1276
+   }
+  },
+  "180d_SA_pages": {
+   "rowCount": 75,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1423
+   }
+  },
+  "180d_SA_queries": {
+   "rowCount": 79,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1286
+   }
+  },
+  "365d_SA_pages": {
+   "rowCount": 75,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1423
+   }
+  },
+  "365d_SA_queries": {
+   "rowCount": 79,
+   "totalsOfReturnedRows": {
+    "clicks": 1,
+    "impressions": 1286
+   }
+  },
+  "7d_G_pages": {
+   "rowCount": 75,
+   "totalsOfReturnedRows": {
+    "clicks": 2,
+    "impressions": 347
+   }
+  },
+  "7d_G_queries": {
+   "rowCount": 22,
+   "totalsOfReturnedRows": {
+    "clicks": 0,
+    "impressions": 106
+   }
+  },
+  "28d_G_pages": {
+   "rowCount": 145,
+   "totalsOfReturnedRows": {
+    "clicks": 18,
+    "impressions": 1230
+   }
+  },
+  "28d_G_queries": {
+   "rowCount": 53,
+   "totalsOfReturnedRows": {
+    "clicks": 5,
+    "impressions": 554
+   }
+  },
+  "90d_G_pages": {
+   "rowCount": 211,
+   "totalsOfReturnedRows": {
+    "clicks": 42,
+    "impressions": 3480
+   }
+  },
+  "90d_G_queries": {
+   "rowCount": 95,
+   "totalsOfReturnedRows": {
+    "clicks": 7,
+    "impressions": 1505
+   }
+  },
+  "180d_G_pages": {
+   "rowCount": 234,
+   "totalsOfReturnedRows": {
+    "clicks": 42,
+    "impressions": 3774
+   }
+  },
+  "180d_G_queries": {
+   "rowCount": 101,
+   "totalsOfReturnedRows": {
+    "clicks": 7,
+    "impressions": 1518
+   }
+  },
+  "365d_G_pages": {
+   "rowCount": 234,
+   "totalsOfReturnedRows": {
+    "clicks": 42,
+    "impressions": 3774
+   }
+  },
+  "365d_G_queries": {
+   "rowCount": 101,
+   "totalsOfReturnedRows": {
+    "clicks": 7,
+    "impressions": 1518
+   }
+  }
+ },
+ "historical_page_rows": [],
+ "trailing_and_parameter": {
+  "parameter_duplicates_observed": [
+   "same path + ?from=%2Fdocs%2F"
+  ],
+  "note": "Parameterized GSC rows observed for ?from=%2Fdocs%2F on current canonical pages; aggregated to the same canonical path; canonical URL stays self-referencing and query-clean."
+ },
+ "historical_redirect_attribution": [
+  {
+   "url": "https://brightai.live/solutions/ai-risk-classification/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/risk-engine/",
+   "chain": [
+    {
+     "from": "/solutions/ai-risk-classification/",
+     "to": "/products/risk-engine/"
+    }
+   ],
+   "windows": {
+    "7d_SA": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "28d_SA": {
+     "impressions": 19,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 24,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 24,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 24,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 32,
+     "clicks": 3
+    },
+    "90d_G": {
+     "impressions": 54,
+     "clicks": 5
+    },
+    "180d_G": {
+     "impressions": 65,
+     "clicks": 5
+    },
+    "365d_G": {
+     "impressions": 65,
+     "clicks": 5
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/healthcare-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/healthcare/",
+   "chain": [
+    {
+     "from": "/solutions/healthcare-ai-governance/",
+     "to": "/solutions/healthcare/"
+    }
+   ],
+   "windows": {
+    "7d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_SA": {
+     "impressions": 20,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 108,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 108,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 108,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 34,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 140,
+     "clicks": 3
+    },
+    "180d_G": {
+     "impressions": 145,
+     "clicks": 3
+    },
+    "365d_G": {
+     "impressions": 145,
+     "clicks": 3
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-firewall-saudi-ar/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/firewall/",
+   "chain": [
+    {
+     "from": "/answer/ai-firewall-saudi-ar/",
+     "to": "/products/firewall/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-vision-2030-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-ai-adoption-framework/",
+   "chain": [
+    {
+     "from": "/blog/ai-vision-2030-saudi/",
+     "to": "/knowledge/sdaia-ai-adoption-framework/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 31,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 36,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 36,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 36,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-audit-checklist-preparedness/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-ai-ethics-self-assessment/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-audit-checklist-preparedness/",
+     "to": "/knowledge/sdaia-ai-ethics-self-assessment/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 16,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/",
+   "chain": [
+    {
+     "from": "/en/",
+     "to": "/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 51,
+     "clicks": 1
+    },
+    "90d_G": {
+     "impressions": 143,
+     "clicks": 2
+    },
+    "180d_G": {
+     "impressions": 143,
+     "clicks": 2
+    },
+    "365d_G": {
+     "impressions": 143,
+     "clicks": 2
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/compliance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/compliance/",
+   "chain": [
+    {
+     "from": "/kernel/compliance/",
+     "to": "/compliance/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 16,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/ai-audit-trail/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/solutions/ai-audit-trail/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 87,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 93,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 93,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/ai-firewall/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/firewall/",
+   "chain": [
+    {
+     "from": "/solutions/ai-firewall/",
+     "to": "/products/firewall/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 48,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 49,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 49,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/ai-governance-platform/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/",
+   "chain": [
+    {
+     "from": "/solutions/ai-governance-platform/",
+     "to": "/products/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 25,
+     "clicks": 1
+    },
+    "180d_SA": {
+     "impressions": 26,
+     "clicks": 1
+    },
+    "365d_SA": {
+     "impressions": 26,
+     "clicks": 1
+    },
+    "28d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 53,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 64,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 64,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/banking-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/solutions/banking-ai-governance/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 33,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 35,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 35,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 35,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 39,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 41,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 41,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 41,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/banking-ai-governance/riyadh/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/solutions/banking-ai-governance/riyadh/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 27,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 163,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 163,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 163,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 33,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 188,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 191,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 191,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/continuous-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/risk-engine/",
+   "chain": [
+    {
+     "from": "/solutions/continuous-ai-governance/",
+     "to": "/products/risk-engine/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 22,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 26,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 26,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/government-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/government/",
+   "chain": [
+    {
+     "from": "/solutions/government-ai-governance/",
+     "to": "/solutions/government/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 284,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 284,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 284,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 371,
+     "clicks": 2
+    },
+    "180d_G": {
+     "impressions": 375,
+     "clicks": 2
+    },
+    "365d_G": {
+     "impressions": 375,
+     "clicks": 2
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/manufacturing-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/manufacturing/",
+   "chain": [
+    {
+     "from": "/solutions/manufacturing-ai-governance/",
+     "to": "/solutions/manufacturing/"
+    }
+   ],
+   "windows": {
+    "28d_SA": {
+     "impressions": 50,
+     "clicks": 0
+    },
+    "90d_SA": {
+     "impressions": 114,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 114,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 114,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 56,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 129,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 133,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 133,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/pdpl-ai-compliance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/answer/pdpl-ai-compliance/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-governance-framework-saudi-model/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/blog/ai-governance-framework-saudi-model/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-healthcare-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-healthcare/",
+   "chain": [
+    {
+     "from": "/blog/ai-healthcare-saudi/",
+     "to": "/knowledge/ai-governance-healthcare/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-audit/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-audit/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 15,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 16,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-data/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-data/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 12,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 14,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 14,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-90-day-implementation-plan/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-ai-adoption-framework/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-90-day-implementation-plan/",
+     "to": "/knowledge/sdaia-ai-adoption-framework/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/ai-governance-saudi-arabia/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/docs/ai-governance-saudi-arabia",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 48,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 48,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 48,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 53,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 53,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 53,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/ai-risk-management/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-risk-assessment/",
+   "chain": [
+    {
+     "from": "/docs/ai-risk-management/",
+     "to": "/knowledge/ai-risk-assessment/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 12,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 15,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 15,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/pdpl-ai-complete-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/docs/pdpl-ai-complete-guide",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 24,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 24,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 24,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/sdaia-ai-risk-management-framework/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-ai-adoption-framework/",
+   "chain": [
+    {
+     "from": "/docs/sdaia-ai-risk-management-framework/",
+     "to": "/knowledge/sdaia-ai-adoption-framework/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 18,
+     "clicks": 2
+    },
+    "180d_G": {
+     "impressions": 18,
+     "clicks": 2
+    },
+    "365d_G": {
+     "impressions": 18,
+     "clicks": 2
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/sales-deck/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/",
+   "chain": [
+    {
+     "from": "/en/sales-deck/",
+     "to": "/products/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 14,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-governance/",
+   "chain": [
+    {
+     "from": "/hub/ai-governance",
+     "to": "/docs/topics/ai-governance/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 201,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 202,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 202,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 281,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 284,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 284,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/connectors/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/connectors/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 8,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/pdpl-statement/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/pdpl-statement/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 42,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 127,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 134,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 134,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/sitemap/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/",
+   "chain": [
+    {
+     "from": "/sitemap/",
+     "to": "/docs/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 25,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 25,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/government-ai-governance/madinah/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/government/",
+   "chain": [
+    {
+     "from": "/solutions/government-ai-governance/madinah/",
+     "to": "/solutions/government/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 15,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 15,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/healthcare-ai-governance/jeddah/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/healthcare/",
+   "chain": [
+    {
+     "from": "/solutions/healthcare-ai-governance/jeddah/",
+     "to": "/solutions/healthcare/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 11,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/healthcare-ai-governance/mecca/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/healthcare/",
+   "chain": [
+    {
+     "from": "/solutions/healthcare-ai-governance/mecca/",
+     "to": "/solutions/healthcare/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/tools/ai-risk-register/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/resources/ai-risk-register/",
+   "chain": [
+    {
+     "from": "/tools/ai-risk-register/",
+     "to": "/resources/ai-risk-register/"
+    }
+   ],
+   "windows": {
+    "90d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-safety-platform-enterprise/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/",
+   "chain": [
+    {
+     "from": "/answer/ai-safety-platform-enterprise/",
+     "to": "/products/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/blog/ai-governance/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/cloud-cybersecurity-controls-ccc-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/cloud-cybersecurity-controls-ccc-saudi/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/nca-cybersecurity-requirements-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/nca-cybersecurity-requirements-saudi/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "7d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 15,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 27,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 30,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 30,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-allam-model-enterprise/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-generative-ai-guidelines/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-allam-model-enterprise/",
+     "to": "/knowledge/sdaia-generative-ai-guidelines/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 11,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/lp/ecc/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/lp/ecc/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-nca-pdpl-regulatory-map/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-regulators-map/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-nca-pdpl-regulatory-map/",
+     "to": "/knowledge/saudi-ai-regulators-map/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 1
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 1
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/nca-compliance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/answer/nca-compliance/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/sdaia-generative-ai/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-generative-ai-guidelines/",
+   "chain": [
+    {
+     "from": "/answer/sdaia-generative-ai/",
+     "to": "/knowledge/sdaia-generative-ai-guidelines/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-audit-trail-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-audit-trail/",
+   "chain": [
+    {
+     "from": "/blog/ai-audit-trail-saudi/",
+     "to": "/knowledge/ai-audit-trail/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 11,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-banking-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/ai-banking-saudi/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-firewall-why-you-need-it/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/firewall/",
+   "chain": [
+    {
+     "from": "/blog/ai-firewall-why-you-need-it/",
+     "to": "/products/firewall/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/arabic-chatbot-customer-service-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/secure-chat/",
+   "chain": [
+    {
+     "from": "/blog/arabic-chatbot-customer-service-saudi/",
+     "to": "/products/secure-chat/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/banking-ai-governance-sama-requirements/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/banking-ai-governance-sama-requirements/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-vs-cscc-cybersecurity-controls/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-vs-cscc-cybersecurity-controls/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 19,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 19,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 19,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-27001-vs-iso-42001-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-27001-vs-iso-42001-ai-governance/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-certification-cost-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-certification-cost-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 15,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 17,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-sdaia-alignment-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-sdaia-alignment-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/nca-ecc-ai-controls-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/nca-ecc-ai-controls-guide/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ndmo-roles-requirements-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-regulators-map/",
+   "chain": [
+    {
+     "from": "/blog/ndmo-roles-requirements-guide/",
+     "to": "/knowledge/saudi-ai-regulators-map/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 41,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 41,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 41,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-and-ai-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-and-ai-saudi/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-compliance-guide-saudi-companies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-compliance-guide-saudi-companies/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-employee-data-rights-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-employee-data-rights-saudi/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 2
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 2
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 2
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-executive-regulations-explained/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-executive-regulations-explained/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-thirdparty/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-thirdparty/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-generative-ai-guidelines-practical-compliance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-generative-ai-guidelines/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-generative-ai-guidelines-practical-compliance/",
+     "to": "/knowledge/sdaia-generative-ai-guidelines/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/what-is-ai-governance-saudi-companies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/blog/what-is-ai-governance-saudi-companies/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/pdpl-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/docs/pdpl-ai-governance/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/agentic-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-governance/",
+   "chain": [
+    {
+     "from": "/hub/agentic-ai-governance/",
+     "to": "/docs/topics/ai-governance/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/approvals/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/human-gate/",
+   "chain": [
+    {
+     "from": "/kernel/approvals/",
+     "to": "/products/human-gate/"
+    }
+   ],
+   "windows": {
+    "7d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 8,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-seven-principles-practical-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-ethics-principles/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-seven-principles-practical-guide/",
+     "to": "/knowledge/saudi-ai-ethics-principles/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 27,
+     "clicks": 1
+    },
+    "90d_G": {
+     "impressions": 41,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 41,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 41,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/data-processing-agreement/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/data-processing-agreement/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 8,
+     "clicks": 1
+    },
+    "90d_G": {
+     "impressions": 23,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 24,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 24,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/assessment/ai-governance-readiness/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-governance/",
+   "chain": [
+    {
+     "from": "/assessment/ai-governance-readiness/",
+     "to": "/docs/topics/ai-governance/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/",
+   "chain": [
+    {
+     "from": "/blog/",
+     "to": "/docs/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 17,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-neom-smart-city/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/government/",
+   "chain": [
+    {
+     "from": "/blog/ai-neom-smart-city/",
+     "to": "/solutions/government/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-red-teaming-security-testing/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/prompt-injection/",
+   "chain": [
+    {
+     "from": "/blog/ai-red-teaming-security-testing/",
+     "to": "/knowledge/prompt-injection/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 14,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-vs-machine-learning-explained/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/blog/ai-vs-machine-learning-explained/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/best-ai-companies-saudi-2026/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/choose-ai-governance-platform/",
+   "chain": [
+    {
+     "from": "/blog/best-ai-companies-saudi-2026/",
+     "to": "/knowledge/choose-ai-governance-platform/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/category/data-security/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-data-security/",
+   "chain": [
+    {
+     "from": "/blog/category/data-security/",
+     "to": "/docs/topics/ai-data-security/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-audit/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-audit/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 16,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 16,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ndmo-data-governance-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/data-governance-vs-ai-governance/",
+   "chain": [
+    {
+     "from": "/blog/ndmo-data-governance-saudi/",
+     "to": "/knowledge/data-governance-vs-ai-governance/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 12,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-ai-compliance-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-ai-compliance-guide/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-impact/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-impact/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sama-ai-implementation/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/sama-ai-implementation/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sama-ai-risk/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/sama-ai-risk/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sama-ai/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/sama-ai/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/saudi-ai-landscape-sdaia-humain-allam-scai/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-regulators-map/",
+   "chain": [
+    {
+     "from": "/blog/saudi-ai-landscape-sdaia-humain-allam-scai/",
+     "to": "/knowledge/saudi-ai-regulators-map/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/shadow-ai-discovery-saudi-company/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/shadow-ai-detection/",
+   "chain": [
+    {
+     "from": "/blog/shadow-ai-discovery-saudi-company/",
+     "to": "/knowledge/shadow-ai-detection/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-playground/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/docs/kernel-playground/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-redteam/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/prompt-injection/",
+   "chain": [
+    {
+     "from": "/docs/kernel-redteam/",
+     "to": "/knowledge/prompt-injection/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/nca-ecc-ai-controls/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/docs/nca-ecc-ai-controls/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/nca-ecc-ai-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/docs/nca-ecc-ai-guide/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/sdaia-generative-ai-guidelines/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-generative-ai-guidelines/",
+   "chain": [
+    {
+     "from": "/docs/sdaia-generative-ai-guidelines/",
+     "to": "/knowledge/sdaia-generative-ai-guidelines/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 17,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/cookie-policy/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/privacy/",
+   "chain": [
+    {
+     "from": "/en/cookie-policy/",
+     "to": "/privacy/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/",
+   "chain": [
+    {
+     "from": "/hub/",
+     "to": "/docs/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/sdaia-ai-risk-management/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-risk/",
+   "chain": [
+    {
+     "from": "/hub/sdaia-ai-risk-management/",
+     "to": "/docs/topics/ai-risk/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 25,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 25,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/chat/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/secure-chat/",
+   "chain": [
+    {
+     "from": "/kernel/chat/",
+     "to": "/products/secure-chat/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/datasets/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/datasets/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/eval/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/eval/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/stats/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/stats/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/privacy-cookies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/privacy/",
+   "chain": [
+    {
+     "from": "/privacy-cookies/",
+     "to": "/privacy/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/ai-evidence-file/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/solutions/ai-evidence-file/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/ai-use-case-discovery/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/",
+   "chain": [
+    {
+     "from": "/solutions/ai-use-case-discovery/",
+     "to": "/products/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/human-approval-layer/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/human-gate/",
+   "chain": [
+    {
+     "from": "/solutions/human-approval-layer/",
+     "to": "/products/human-gate/"
+    }
+   ],
+   "windows": {
+    "28d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 14,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 17,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/scenarios/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/scenarios/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-firewall-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/firewall/",
+   "chain": [
+    {
+     "from": "/answer/ai-firewall-saudi/",
+     "to": "/products/firewall/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/sama-ai/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/answer/sama-ai/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/authors/compliance-officer/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/authors/",
+   "chain": [
+    {
+     "from": "/authors/compliance-officer/",
+     "to": "/authors/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 12,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 13,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 13,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-ecommerce-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/enterprise/",
+   "chain": [
+    {
+     "from": "/blog/ai-ecommerce-saudi/",
+     "to": "/solutions/enterprise/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-implementation-cost-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/pricing/",
+   "chain": [
+    {
+     "from": "/blog/ai-implementation-cost-saudi/",
+     "to": "/pricing/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-real-estate-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/enterprise/",
+   "chain": [
+    {
+     "from": "/blog/ai-real-estate-saudi/",
+     "to": "/solutions/enterprise/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/appointing-dpo-saudi-data-protection/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/appointing-dpo-saudi-data-protection/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 17,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 17,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/big-data-analytics-saudi-companies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/enterprise/",
+   "chain": [
+    {
+     "from": "/blog/big-data-analytics-saudi-companies/",
+     "to": "/solutions/enterprise/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/computer-vision-saudi-factories/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/manufacturing/",
+   "chain": [
+    {
+     "from": "/blog/computer-vision-saudi-factories/",
+     "to": "/solutions/manufacturing/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-2-2024/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-2-2024/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-ai-mapping/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-ai-mapping/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-vs-iso27001/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-vs-iso27001/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/enhance-privacy-pdpl-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/enhance-privacy-pdpl-saudi/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/generative-ai-education-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/sdaia-generative-ai-guidelines/",
+   "chain": [
+    {
+     "from": "/blog/generative-ai-education-saudi/",
+     "to": "/knowledge/sdaia-generative-ai-guidelines/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/hidden-ai-risks-saudi-organizations/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-risk-assessment/",
+   "chain": [
+    {
+     "from": "/blog/hidden-ai-risks-saudi-organizations/",
+     "to": "/knowledge/ai-risk-assessment/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-pdpl-data-protection-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-pdpl-data-protection-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-policy-framework-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-policy-framework-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-ai-safety/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-ai-safety/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-breach/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/data-breach-72-hours-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-breach/",
+     "to": "/knowledge/data-breach-72-hours-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-cross-border-data-transfer-ai/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-data-residency-saudi/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-cross-border-data-transfer-ai/",
+     "to": "/knowledge/ai-data-residency-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/pdpl-penalties-saudi-fines/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/blog/pdpl-penalties-saudi-fines/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/rpa-automation-saudi-savings/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/enterprise/",
+   "chain": [
+    {
+     "from": "/blog/rpa-automation-saudi-savings/",
+     "to": "/solutions/enterprise/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 5,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sama-banking/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/sama-banking/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sama-cyber/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/blog/sama-cyber/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/saudi-ai-regulators-guide/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-regulators-map/",
+   "chain": [
+    {
+     "from": "/blog/saudi-ai-regulators-guide/",
+     "to": "/knowledge/saudi-ai-regulators-map/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 8,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/sdaia-international-standards-unesco-oecd/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/saudi-ai-ethics-principles/",
+   "chain": [
+    {
+     "from": "/blog/sdaia-international-standards-unesco-oecd/",
+     "to": "/knowledge/saudi-ai-ethics-principles/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/cookie-policy/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/privacy/",
+   "chain": [
+    {
+     "from": "/cookie-policy/",
+     "to": "/privacy/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/customers/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/",
+   "chain": [
+    {
+     "from": "/customers/",
+     "to": "/solutions/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/ai-audit-readiness/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-audit-trail/",
+   "chain": [
+    {
+     "from": "/docs/ai-audit-readiness/",
+     "to": "/knowledge/ai-audit-trail/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 10,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 10,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/governance-application/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/docs/governance-application/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-audit-trail/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/docs/kernel-audit-trail/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-datasets/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/docs/kernel-datasets/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-evidence/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/docs/kernel-evidence/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-nvidia-proxy/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/docs/kernel-nvidia-proxy/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/kernel-policies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-governance/",
+   "chain": [
+    {
+     "from": "/docs/kernel-policies/",
+     "to": "/docs/topics/ai-governance/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/nca-ecc-ai-governance/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/docs/nca-ecc-ai-governance/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/pdpl-chatgpt-data-protection/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/protect-company-data-chatgpt/",
+   "chain": [
+    {
+     "from": "/docs/pdpl-chatgpt-data-protection/",
+     "to": "/knowledge/protect-company-data-chatgpt/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/pdpl-statement/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/pdpl-and-ai/",
+   "chain": [
+    {
+     "from": "/en/pdpl-statement/",
+     "to": "/knowledge/pdpl-and-ai/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 7,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/privacy-policy/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/privacy/",
+   "chain": [
+    {
+     "from": "/en/privacy-policy/",
+     "to": "/privacy/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/terms/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/terms/",
+   "chain": [
+    {
+     "from": "/en/terms/",
+     "to": "/terms/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/audit/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/kernel/audit/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 11,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 11,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/evidence/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/kernel/evidence/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 5,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/policies/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/docs/topics/ai-governance/",
+   "chain": [
+    {
+     "from": "/kernel/policies/",
+     "to": "/docs/topics/ai-governance/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 8,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/reports/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/reports/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/solutions/government-ai-governance/dammam/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/government/",
+   "chain": [
+    {
+     "from": "/solutions/government-ai-governance/dammam/",
+     "to": "/solutions/government/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 7,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/tools/ai-governance-controls/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/resources/responsibility-evidence-matrix/",
+   "chain": [
+    {
+     "from": "/tools/ai-governance-controls/",
+     "to": "/resources/responsibility-evidence-matrix/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 6,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 6,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-banking/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/solutions/finance/",
+   "chain": [
+    {
+     "from": "/answer/ai-banking/",
+     "to": "/solutions/finance/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-governance-framework/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/answer/ai-governance-framework/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/answer/ai-governance-saudi-arabia-ar/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/answer/ai-governance-saudi-arabia-ar/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-customer-data-protection-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/protect-company-data-chatgpt/",
+   "chain": [
+    {
+     "from": "/blog/ai-customer-data-protection-saudi/",
+     "to": "/knowledge/protect-company-data-chatgpt/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-governance-saudi-arabia/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-governance-saudi/",
+   "chain": [
+    {
+     "from": "/blog/ai-governance-saudi-arabia/",
+     "to": "/knowledge/ai-governance-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ai-usage-policy-template-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/resources/ai-use-policy/",
+   "chain": [
+    {
+     "from": "/blog/ai-usage-policy-template-saudi/",
+     "to": "/resources/ai-use-policy/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/choose-ai-company-riyadh/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/choose-ai-governance-platform/",
+   "chain": [
+    {
+     "from": "/blog/choose-ai-company-riyadh/",
+     "to": "/knowledge/choose-ai-governance-platform/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/ecc-assess/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/ai-cybersecurity-nca/",
+   "chain": [
+    {
+     "from": "/blog/ecc-assess/",
+     "to": "/knowledge/ai-cybersecurity-nca/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-ai-lifecycle-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-ai-lifecycle-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/iso-42001-risk-assessment-saudi/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/iso-42001-saudi/",
+   "chain": [
+    {
+     "from": "/blog/iso-42001-risk-assessment-saudi/",
+     "to": "/knowledge/iso-42001-saudi/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/ai-evidence-file/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/products/ledger/",
+   "chain": [
+    {
+     "from": "/docs/ai-evidence-file/",
+     "to": "/products/ledger/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/ai-governance-platform/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/knowledge/choose-ai-governance-platform/",
+   "chain": [
+    {
+     "from": "/docs/ai-governance-platform/",
+     "to": "/knowledge/choose-ai-governance-platform/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 3,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 3,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/docs/superpowers/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/docs/superpowers/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/en/data-processing-agreement/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/data-handling/",
+   "chain": [
+    {
+     "from": "/en/data-processing-agreement/",
+     "to": "/data-handling/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 4,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 4,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/kernel/replay/",
+   "resolution": "HISTORICAL_REDIRECT_301",
+   "current_canonical": "/kernel/",
+   "chain": [
+    {
+     "from": "/kernel/replay/",
+     "to": "/kernel/"
+    }
+   ],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  }
+ ],
+ "unresolved_historical_urls": [
+  {
+   "url": "https://brightai.live/404/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "90d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_SA": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/blog/category/%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/referral/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "28d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "90d_G": {
+     "impressions": 8,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/demo/",
+   "resolution": "REDIRECT_LOOP",
+   "current_canonical": null,
+   "chain": [
+    {
+     "from": "/demo/",
+     "to": "/app/lab/"
+    },
+    {
+     "from": "/app/lab",
+     "to": "/app/lab/"
+    }
+   ],
+   "windows": {
+    "90d_G": {
+     "impressions": 9,
+     "clicks": 1
+    },
+    "180d_G": {
+     "impressions": 9,
+     "clicks": 1
+    },
+    "365d_G": {
+     "impressions": 9,
+     "clicks": 1
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/authors/nasser-alabdullah/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/go/whatsapp/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/solutions/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "90d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/events/ai-governance-day/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/hub/compliance/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/lp/government/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "180d_G": {
+     "impressions": 1,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 1,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  },
+  {
+   "url": "https://brightai.live/newsletter/",
+   "resolution": "UNRESOLVED_HISTORICAL",
+   "current_canonical": null,
+   "chain": [],
+   "windows": {
+    "180d_G": {
+     "impressions": 2,
+     "clicks": 0
+    },
+    "365d_G": {
+     "impressions": 2,
+     "clicks": 0
+    }
+   },
+   "parameterized": false
+  }
+ ],
+ "historical_redirect_attribution_count": 160,
+ "unresolved_historical_urls_count": 11
+}

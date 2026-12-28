@@ -42,6 +42,7 @@
 .axis-row .axis-bar span{display:block;block-size:100%;inline-size:calc(var(--v) * 1%);background:#9fca28}
 .axis-row output{font-variant-numeric:tabular-nums;color:#e7f0cd}
 .risk-matrix{border-collapse:collapse;margin-block:14px;inline-size:100%;max-inline-size:560px}
+.resource-library .risk-matrix{display:table;min-width:0;table-layout:fixed}
 .risk-matrix th,.risk-matrix td{border:1px solid #3d452b;padding:8px 10px;text-align:center;font-variant-numeric:tabular-nums}
 .risk-matrix th{background:#171d0d;color:#fff}
 .risk-matrix td[data-band="low"]{background:#12261a}

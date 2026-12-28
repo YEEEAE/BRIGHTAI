@@ -1,0 +1,365 @@
+{
+ "generated": "2026-12-28",
+ "report": "Documentation & Kernel activation (4 docs pages + /kernel/)",
+ "categories": [
+  "kernel",
+  "documentation"
+ ],
+ "method": "Automated extraction from final local dist/client build for every page (metadata, canonicals, headings, schema, word counts, internal/external links, duplicate/overlap checks) + source registry + GSC query/page windows + Google URL Inspection + browser/unit regressions where applicable + targeted manual review of every flagged or changed page. No page is claimed manually read line-by-line unless noted.",
+ "limitations": [
+  "GSC rows omit anonymized queries; absence of a row is not proof of no demand.",
+  "Bing indexation UNKNOWN (no verified access).",
+  "Firecrawl search results are not confirmed Google SERP ranks.",
+  "Local verification is not deployment, indexing or ranking."
+ ],
+ "summary": {
+  "total_pages": 5,
+  "audited_pages": 5,
+  "pages_with_confirmed_local_issue": 0,
+  "pages_locally_repaired": 0,
+  "pages_requiring_external_indexation_action": 0,
+  "pages_with_no_confirmed_local_defect": 5,
+  "status_counts": {
+   "Submitted and indexed": 5
+  }
+ },
+ "review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+ "pages": [
+  {
+   "path": "/docs/",
+   "url": "https://brightai.live/docs/",
+   "title": "أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+   "h1": [
+    "أدلة حوكمة الذكاء الاصطناعي في السعودية."
+   ],
+   "intent": "informational",
+   "primary_keyword": "أدلة حوكمة الذكاء الاصطناعي في السعودية",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-21T17:05:44Z",
+   "segment": "D",
+   "sa_impressions_28d": 2,
+   "sa_impressions_90d": 2,
+   "sa_impressions_365d": 2,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 78.0,
+   "historical_redirect_sa_impressions_365d": 4,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 50,
+    "description_present": true,
+    "description_length": 132,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 39,
+    "main_words": 1924,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 85,
+    "external_links": 0,
+    "inbound_main_sources": 47,
+    "inbound_nav_sources": 49,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.002,
+    "closest_same_category_page": "/docs/topics/ai-governance/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/docs/topics/ai-data-security/",
+   "url": "https://brightai.live/docs/topics/ai-data-security/",
+   "title": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI",
+   "h1": [
+    "أمان الذكاء الاصطناعي وحماية بيانات المنشأة"
+   ],
+   "intent": "informational",
+   "primary_keyword": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-18T01:44:13Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "NO_OBSERVED_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 54,
+    "description_present": true,
+    "description_length": 129,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 7,
+    "main_words": 568,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 27,
+    "external_links": 1,
+    "inbound_main_sources": 10,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.159,
+    "closest_same_category_page": "/docs/topics/ai-risk/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "UNVERIFIED_HYPOTHESIS",
+   "root_cause": "Page is indexed, technically healthy locally, and has no returned Saudi page row in GSC 365d. Absence of a row is not proof of no demand; demand, authority and competition cannot be confirmed with available tools.",
+   "required_action": "Monitor after deployment; gather keyword/SERP evidence in SEO-31; no fabricated demand claims.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/docs/topics/ai-governance/",
+   "url": "https://brightai.live/docs/topics/ai-governance/",
+   "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي والرقابة البشرية"
+   ],
+   "intent": "informational",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-25T00:15:23Z",
+   "segment": "E",
+   "sa_impressions_28d": 5,
+   "sa_impressions_90d": 5,
+   "sa_impressions_365d": 5,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 36.0,
+   "historical_redirect_sa_impressions_365d": 202,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 52,
+    "description_present": true,
+    "description_length": 128,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 3,
+    "h2_count": 10,
+    "main_words": 922,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 38,
+    "external_links": 1,
+    "inbound_main_sources": 15,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.146,
+    "closest_same_category_page": "/docs/topics/ai-risk/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/docs/topics/ai-risk/",
+   "url": "https://brightai.live/docs/topics/ai-risk/",
+   "title": "مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI",
+   "h1": [
+    "مسار تقييم مخاطر الذكاء الاصطناعي"
+   ],
+   "intent": "informational",
+   "primary_keyword": "مسار تقييم مخاطر الذكاء الاصطناعي",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-21T20:50:55Z",
+   "segment": "F",
+   "sa_impressions_28d": 1,
+   "sa_impressions_90d": 1,
+   "sa_impressions_365d": 1,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": 12.0,
+   "historical_redirect_sa_impressions_365d": 0,
+   "zero_visibility_status": "OBSERVED_SAUDI_IMPRESSIONS_365d",
+   "checks": {
+    "title_present": true,
+    "title_length": 44,
+    "description_present": true,
+    "description_length": 130,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 0,
+    "h2_count": 5,
+    "main_words": 263,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 17,
+    "external_links": 1,
+    "inbound_main_sources": 6,
+    "inbound_nav_sources": 0,
+    "click_depth": 2,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.159,
+    "closest_same_category_page": "/docs/topics/ai-data-security/"
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed Saudi impressions in GSC 365d; page is crawlable and indexed where inspected. No confirmed technical root cause.",
+   "required_action": "Protect current intent; evaluate quick wins separately.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  },
+  {
+   "path": "/kernel/",
+   "url": "https://brightai.live/kernel/",
+   "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+   "h1": [
+    "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل"
+   ],
+   "intent": "commercial",
+   "primary_keyword": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل",
+   "google_index_status": "Submitted and indexed",
+   "last_crawl": "2026-12-28T14:48:25Z",
+   "segment": "C",
+   "sa_impressions_28d": 0,
+   "sa_impressions_90d": 0,
+   "sa_impressions_365d": 0,
+   "sa_clicks_365d": 0,
+   "sa_avg_position_365d": null,
+   "historical_redirect_sa_impressions_365d": 1,
+   "zero_visibility_status": "NO_DIRECT_IMPRESSIONS_365D_HISTORICAL_REDIRECT_SIGNAL_OBSERVED",
+   "checks": {
+    "title_present": true,
+    "title_length": 59,
+    "description_present": true,
+    "description_length": 131,
+    "canonical_self": true,
+    "h1_count": 1,
+    "robots": "index, follow",
+    "lang": "ar-SA",
+    "dir": "rtl",
+    "jsonld_present": true,
+    "faq_schema_items": 1,
+    "h2_count": 5,
+    "main_words": 516,
+    "breadcrumb": true,
+    "skip_link": true,
+    "main_internal_links": 12,
+    "external_links": 0,
+    "inbound_main_sources": 5,
+    "inbound_nav_sources": 0,
+    "click_depth": 1,
+    "date_published": null,
+    "date_modified": null,
+    "images_missing_alt": 0,
+    "max_8gram_overlap_with_same_category": 0.0,
+    "closest_same_category_page": null
+   },
+   "heuristic_flags": [
+    {
+     "flag": "NO_DATE_MODIFIED",
+     "assessment": "NOT_A_CONFIRMED_DEFECT_NO_FABRICATION",
+     "note": "No verified modification date in source; dateModified not fabricated."
+    }
+   ],
+   "confirmed_issues": [],
+   "root_cause_class": "NO_ISSUE_FOUND",
+   "root_cause": "Observed global impressions only; no Saudi impressions in 365d. No confirmed technical defect.",
+   "required_action": "Review Saudi relevance in SEO-31.",
+   "local_repair_status": "NOT_REQUIRED_NO_LOCAL_DEFECT_FOUND",
+   "external_action_required": false,
+   "decision": "AUDITED_NO_LOCAL_DEFECT_FOUND_MONITOR_AFTER_DEPLOYMENT",
+   "category_review_notes": "Docs and Kernel pages checked for technical intent, task guidance, product/knowledge relationships, official references, schema, internal links and absence of private endpoints/secrets. No code/API endpoint examples found in page HTML (0 code blocks); Kernel is presented as shared governance layer with a public explanation and login CTA to the private lab, not as a sixth product. /docs/topics/ai-risk/ is short (265 words) but delivers a direct task path; no filler added.",
+   "evidence": [
+    "PAGE-AUDIT-RAW.json",
+    "COMBINED-PAGE-EVIDENCE.json",
+    "GOOGLE-INDEX-COVERAGE-RAW.json"
+   ]
+  }
+ ],
+ "kernel_reviewed": "/kernel/ word_count=516"
+}

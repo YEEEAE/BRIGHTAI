@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-28",
+ "mode": "readiness_only_no_submission",
+ "submission_performed": false,
+ "owner_approval_required": true,
+ "key_ownership": {
+  "local_key_file_present": false,
+  "local_key_files": [],
+  "public_ownership_verified": "NOT_VERIFIED_EXTERNAL",
+  "note": "No network ownership check performed; do not submit unpubished local URLs."
+ },
+ "changed_pages_local_list": [
+  {
+   "url": "https://brightai.live/resources/ai-risk-calculator/",
+   "local_change": true,
+   "deployment_verified": false,
+   "ownership_verified": false,
+   "approval_pending": true,
+   "submission_accepted": false,
+   "indexation_confirmed": false
+  },
+  {
+   "url": "https://brightai.live/resources/ai-governance-readiness/",
+   "local_change": true,
+   "deployment_verified": false,
+   "ownership_verified": false,
+   "approval_pending": true,
+   "submission_accepted": false,
+   "indexation_confirmed": false
+  }
+ ],
+ "state_separation": [
+  "LOCAL_CHANGE",
+  "DEPLOYMENT_VERIFIED (false)",
+  "OWNERSHIP_VERIFIED (not verified)",
+  "APPROVAL_PENDING (true)",
+  "SUBMISSION_ACCEPTED (not performed)",
+  "KEY_VALIDATION_PENDING",
+  "INDEXATION_CONFIRMED (false)"
+ ],
+ "tests": {
+  "discovery_and_readiness_tests": "21 PASS (local/synthetic transport); to be rerun in final regression",
+  "evidence": [
+   "indexnow-test-output.txt"
+  ]
+ },
+ "limitations": [
+  "Local URLs are not deployed; submitting them is prohibited. No indexnow_submit call was made. Acceptance of a notification would not prove indexation."
+ ]
+}
