@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import test from 'node:test';
 import { loadTsModule } from '../scripts/load-ts-module.mjs';
 
@@ -58,24 +60,44 @@ test('readiness distinguishes zero, unknown, N/A, missing, invalid, and critical
   const allZero = Object.fromEntries(readiness.QUESTIONS.map(question => [question.id, 0]));
   assert.equal(readiness.scoreReadiness(allZero).overall, 0);
   assert.equal(readiness.scoreReadiness(allZero).criticalRisks.length > 0, true);
+  assert.equal(readiness.scoreReadiness(allZero).resultValidity, 'valid');
 
   const allFour = Object.fromEntries(readiness.QUESTIONS.map(question => [question.id, 4]));
   assert.equal(readiness.scoreReadiness(allFour).overall, 100);
+  assert.equal(readiness.scoreReadiness(allFour).validAnswerCount, 36);
+  assert.equal(readiness.scoreReadiness(allFour).resultValidity, 'valid');
 
   const unknown = Object.fromEntries(readiness.QUESTIONS.map(question => [question.id, 'unknown']));
   const unknownResult = readiness.scoreReadiness(unknown);
   assert.equal(unknownResult.overall, null);
   assert.equal(unknownResult.axes.every(axis => axis.answered === 0), true);
+  assert.equal(unknownResult.unknownAnswerCount, 36);
+  assert.equal(unknownResult.missingAnswerCount, 0);
+  assert.equal(unknownResult.resultValidity, 'invalid');
 
   const allNa = Object.fromEntries(readiness.QUESTIONS.map(question => [question.id, 'na']));
   assert.equal(readiness.scoreReadiness(allNa).overall, null);
   assert.equal(readiness.scoreReadiness({}).overall, null);
+  assert.equal(readiness.scoreReadiness(allNa).notApplicableCount, 36);
+  assert.equal(readiness.scoreReadiness(allNa).resultValidity, 'invalid');
+  assert.equal(readiness.scoreReadiness({}).missingAnswerCount, 36);
 
   const invalid = { ...allFour, 'GOV-01': Number.NaN, 'DATA-01': Infinity, 'SEC-01': -1, 'RISK-01': 5 };
   const invalidResult = readiness.scoreReadiness(invalid);
-  assert.equal(invalidResult.overall, 100);
+  assert.equal(invalidResult.overall, null);
+  assert.equal(invalidResult.calculatedScore, 100);
+  assert.equal(invalidResult.invalidAnswerCount, 4);
+  assert.equal(invalidResult.resultValidity, 'partial');
   assert.match(invalidResult.warnings.join(' '), /غير صالحة/);
   assert.equal(invalidResult.gaps.some(gap => gap.id === 'SEC-01'), false);
+
+  const criticalUnknown = { ...allFour, 'GOV-01': 'unknown' };
+  const criticalUnknownResult = readiness.scoreReadiness(criticalUnknown);
+  assert.equal(criticalUnknownResult.overall, null);
+  assert.equal(criticalUnknownResult.calculatedScore, 100);
+  assert.equal(criticalUnknownResult.criticalUnanswered.includes('GOV-01'), true);
+  assert.equal(criticalUnknownResult.resultValidity, 'partial');
+  assert.equal(criticalUnknownResult.incomplete, true);
 });
 
 test('all 25 risk cells use the stated ranges and invalid values fail closed', () => {
@@ -130,6 +152,32 @@ test('Arabic shaping preserves logical text and lam-alef is only formed for lam 
   assert.equal(shaped.logical.some(item => item.source === 'كا'), false);
   assert.equal(shaping.shapeToVisual('AI Firewall — جدار حماية الذكاء الاصطناعي').includes('AI Firewall'), true);
   assert.equal(shaping.shapeToVisual('لا').length, 1);
+
+  const cases = [
+    'الذكاء الاصطناعي',
+    'السعودية 2026',
+    'AIGAS (حوكمة)',
+    'A (outer (عربي) end) Z',
+    'مُرَاجَعَة',
+    'لا إله',
+  ];
+  const script = [
+    'import json, sys, arabic_reshaper',
+    'from bidi.algorithm import get_display',
+    'reshaper = arabic_reshaper.ArabicReshaper(configuration={"delete_harakat": False, "support_ligatures": True, "shift_harakat_position": True})',
+    'for text in json.load(sys.stdin):',
+    ' print(json.dumps(get_display(reshaper.reshape(text)), ensure_ascii=False))',
+  ].join('\n');
+  const child = spawnSync('python3', ['-c', script], {
+    input: JSON.stringify(cases),
+    encoding: 'utf8',
+  });
+  assert.equal(child.status, 0, child.stderr);
+  const oracle = child.stdout.trim().split('\n').map(value => JSON.parse(value));
+  for (const [index, text] of cases.entries()) {
+    const actual = shaping.shapeToVisual(text);
+    assert.equal(actual, oracle[index], `Arabic visual order differs for: ${text}; got ${[...actual].map(c => c.codePointAt(0).toString(16)).join(',')}; expected ${[...oracle[index]].map(c => c.codePointAt(0).toString(16)).join(',')}`);
+  }
 });
 
 test('DOCX and XLSX exports are valid stored ZIP packages with Arabic RTL and working workbook features', () => {
@@ -191,7 +239,7 @@ test('CSV cells stay quoted and spreadsheet formula prefixes are neutralized', (
   assert.equal(csv.safeCsvCell(12), '12');
 });
 
-test('PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout', async () => {
+test('PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText and multi-page layout', async t => {
   globalThis.fetch = async url => new Response(await readFile(
     String(url).includes('600') ? resolve(root, 'public/fonts/plex-arabic-600.ttf') : resolve(root, 'public/fonts/plex-arabic-400.ttf'),
   ));
@@ -208,6 +256,10 @@ test('PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText 
   };
   const bytes = await pdf.buildPdf(document);
   const source = decodePdfText(bytes);
+  const outputDirectory = await mkdtemp(join(tmpdir(), 'brightai-resource-pdf-'));
+  t.after(() => rm(outputDirectory, { recursive: true, force: true }));
+  const outputPath = join(outputDirectory, 'seo19-synthetic-validation.pdf');
+  await (await import('node:fs/promises')).writeFile(outputPath, bytes);
   assert.equal(source.startsWith('%PDF-1.7'), true);
   assert.match(source, /\/Subtype \/Type0/);
   assert.match(source, /\/Encoding \/Identity-H/);
@@ -218,4 +270,22 @@ test('PDF is structurally emitted with embedded TrueType, ToUnicode, ActualText 
   assert.match(source, /startxref\n\d+\n%%EOF/);
   assert.ok((source.match(/\/Type \/Page\b/g) ?? []).length > 10);
   assert.match(source, /00490053004F002F004900450043002000340032003000300031003A0032003000320033/);
+
+  const extraction = spawnSync('python3', ['-c', [
+    'import fitz, json, sys',
+    'doc = fitz.open(sys.argv[1])',
+    'text = "\\\\n".join(page.get_text() for page in doc)',
+    'pix = doc[0].get_pixmap(matrix=fitz.Matrix(1, 1), alpha=False)',
+    'pix.save(sys.argv[2])',
+    'print(json.dumps({"pages": len(doc), "text": text}, ensure_ascii=False))',
+  ].join('\n'), outputPath, `${outputPath}.png`], { encoding: 'utf8' });
+  assert.equal(extraction.status, 0, extraction.stderr);
+  const extracted = JSON.parse(extraction.stdout);
+  assert.ok(extracted.pages > 10);
+  const normalizedExtracted = extracted.text.replace(/\s+/gu, '');
+  for (const text of [paragraph, 'المخاطر المتبقية', 'حماية البيانات الشخصية وإدارة المخاطر', 'ISO/IEC 42001:2023', '85%']) {
+    const normalizedText = text.replace(/\s+/gu, '');
+    assert.ok(normalizedExtracted.includes(normalizedText), `PDF text extraction lost or corrupted: ${text}`);
+  }
+  assert.ok((await readFile(`${outputPath}.png`)).byteLength > 10_000, 'rendered PDF page should contain visible content');
 });

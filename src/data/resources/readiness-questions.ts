@@ -383,8 +383,17 @@ export interface AxisScore {
 
 export interface ReadinessResult {
   overall: number | null;
+  /** Weighted score from valid answers, even when the assessment is incomplete. */
+  calculatedScore: number | null;
   coverage: number; // answered / total questions (0–1)
   applicableCoverage: number; // answered applicable / applicable
+  validAnswerCount: number;
+  invalidAnswerCount: number;
+  unknownAnswerCount: number;
+  notApplicableCount: number;
+  missingAnswerCount: number;
+  criticalUnanswered: string[];
+  resultValidity: 'valid' | 'partial' | 'invalid';
   level: { title: string; range: string; key: string } | null;
   axes: AxisScore[];
   strengths: string[];
@@ -415,11 +424,17 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   const warnings: string[] = [];
   const validAnswers: AnswerMap = {};
   let invalidCount = 0;
+  let unknownCount = 0;
+  let notApplicableCount = 0;
   for (const question of QUESTIONS) {
     const value = answers?.[question.id];
     if (value === 'unknown' || value === 'na' ||
       (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 4)) {
-      if (value !== undefined) validAnswers[question.id] = value;
+      if (value !== undefined) {
+        validAnswers[question.id] = value;
+        if (value === 'unknown') unknownCount++;
+        if (value === 'na') notApplicableCount++;
+      }
     } else if (value !== undefined) invalidCount++;
   }
   if (invalidCount) warnings.push(`تم استبعاد ${invalidCount} إجابة غير صالحة؛ استخدم قيمة من 0 إلى 4 أو «لا أعرف» أو «غير منطبق».`);
@@ -465,8 +480,21 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   const coverage = Math.round((totalAnswered / QUESTIONS.length) * 100) / 100;
   const applicableCoverage = totalApplicable ? Math.round((totalAnswered / totalApplicable) * 100) / 100 : 0;
 
-  const incomplete = overall === null || scored.length < 4 || totalAnswered < 18;
-  if (incomplete) warnings.push('التغطية غير كافية لحساب نتيجة إجمالية مضللة: أجب عن 18 سؤالًا على الأقل على الأقل وفي أربعة محاور على الأقل.');
+  const criticalUnanswered = QUESTIONS.filter(q => q.priority === 'critical')
+    .filter(q => validAnswers[q.id] === undefined || validAnswers[q.id] === 'unknown')
+    .map(q => q.id);
+  const missingCount = QUESTIONS.filter(q => validAnswers[q.id] === undefined).length;
+  const incomplete = overall === null || scored.length < 4 || totalAnswered < 18 ||
+    invalidCount > 0 || criticalUnanswered.length > 0;
+  const resultValidity: ReadinessResult['resultValidity'] = overall === null
+    ? 'invalid'
+    : incomplete ? 'partial' : 'valid';
+  if (criticalUnanswered.length > 0) {
+    warnings.push(`توجد ${criticalUnanswered.length} ضوابط حرجة بلا إجابة صالحة؛ لا تُعامل النتيجة كاعتماد مكتمل.`);
+  }
+  if (overall === null || scored.length < 4 || totalAnswered < 18) {
+    warnings.push('التغطية غير كافية لحساب نتيجة إجمالية مضللة: أجب عن 18 سؤالًا على الأقل وفي أربعة محاور على الأقل.');
+  }
 
   const gapList = QUESTIONS.filter(q => {
     const value = validAnswers[q.id];
@@ -513,8 +541,13 @@ export function scoreReadiness(answers: AnswerMap): ReadinessResult {
   ];
 
   return {
-    overall: incomplete ? null : overall,
-    coverage, applicableCoverage, level: !incomplete && overall !== null ? levelFor(overall) : null,
+    overall: resultValidity === 'valid' ? overall : null,
+    calculatedScore: overall,
+    coverage, applicableCoverage,
+    validAnswerCount: totalAnswered,
+    invalidAnswerCount: invalidCount, unknownAnswerCount: unknownCount, notApplicableCount,
+    missingAnswerCount: missingCount, criticalUnanswered, resultValidity,
+    level: resultValidity === 'valid' && overall !== null ? levelFor(overall) : null,
     axes, strengths, gaps: sortedGaps, criticalRisks, recommendations, plan30, plan60, plan90,
     incomplete, warnings,
   };

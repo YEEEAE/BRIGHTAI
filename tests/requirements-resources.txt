@@ -1,0 +1,6 @@
+# Test-only tooling required by the independent Arabic/PDF resource checks.
+# Install with: python3 -m pip install -r tests/requirements-resources.txt
+# PyMuPDF is test-only and is available under AGPL-3.0 or a commercial license.
+arabic-reshaper==3.0.0
+python-bidi==0.6.6
+PyMuPDF==1.28.0

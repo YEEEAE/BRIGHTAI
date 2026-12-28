@@ -108,7 +108,7 @@ const MIRROR: Record<number, number> = {
   0x3c: 0x3e, 0x3e: 0x3c, 0xab: 0xbb, 0xbb: 0xab, 0x2039: 0x203a, 0x203a: 0x2039,
 };
 
-interface Unit { cp: number; source: string; index: number; drop: boolean }
+interface Unit { cp: number; originalCp: number; source: string; index: number; drop: boolean }
 
 export interface ShapedText {
   /** Glyph codepoints in logical extraction order. */
@@ -120,22 +120,25 @@ export interface ShapedText {
 
 /** Shape Arabic letters while retaining a mapping to their original text. */
 export function shapeText(text: string): ShapedText {
-  const units: Unit[] = Array.from(text).map((ch, index) => ({ cp: ch.codePointAt(0)!, source: ch, index, drop: false }));
+  const units: Unit[] = Array.from(text).map((ch, index) => {
+    const cp = ch.codePointAt(0)!;
+    return { cp, originalCp: cp, source: ch, index, drop: false };
+  });
 
   // 1) Contextual forms in logical order.
   for (let i = 0; i < units.length; i++) {
     const unit = units[i];
-    const baseCp = unit.cp;
-    if (TRANSPARENT.has(unit.cp) || !FORMS[unit.cp]) continue;
+    const baseCp = unit.originalCp;
+    if (TRANSPARENT.has(unit.originalCp) || !FORMS[unit.originalCp]) continue;
     let p = i - 1;
-    while (p >= 0 && (TRANSPARENT.has(units[p].cp) || units[p].drop)) p--;
+    while (p >= 0 && TRANSPARENT.has(units[p].originalCp)) p--;
     let n = i + 1;
-    while (n < units.length && (TRANSPARENT.has(units[n].cp) || units[n].drop)) n++;
-    const prevCp = p >= 0 ? units[p].cp : 0;
-    const nextCp = n < units.length ? units[n].cp : 0;
-    const joinPrev = Boolean(prevCp && JOINS_NEXT.has(prevCp) && JOINS_PREV.has(unit.cp));
-    const joinNext = Boolean(nextCp && JOINS_NEXT.has(unit.cp) && JOINS_PREV.has(nextCp));
-    const form = FORMS[unit.cp];
+    while (n < units.length && TRANSPARENT.has(units[n].originalCp)) n++;
+    const prevCp = p >= 0 ? units[p].originalCp : 0;
+    const nextCp = n < units.length ? units[n].originalCp : 0;
+    const joinPrev = Boolean(prevCp && JOINS_NEXT.has(prevCp) && JOINS_PREV.has(baseCp));
+    const joinNext = Boolean(nextCp && JOINS_NEXT.has(baseCp) && JOINS_PREV.has(nextCp));
+    const form = FORMS[baseCp];
     unit.cp = form[joinPrev && joinNext ? 3 : joinPrev ? 1 : joinNext ? 2 : 0];
     // Lam-alef ligature: consume the following alef variant.
     if (baseCp === 0x0644 && joinNext && nextCp && LAM_ALEF[nextCp]) {
@@ -152,13 +155,47 @@ export function shapeText(text: string): ShapedText {
   // neutral characters attach to the current run's direction.
   const runs: { kind: 'r' | 'l'; items: Unit[] }[] = [];
   let current: { kind: 'r' | 'l'; items: Unit[] } | null = null;
-  const firstStrong = glyphs.find(u => isStrongRTL(u.cp) || isLatin(u.cp));
-  const baseRTL = !firstStrong || isStrongRTL(firstStrong.cp);
+  const firstStrong = glyphs.find(u => isStrongRTL(u.originalCp) || isLatin(u.originalCp));
+  const baseRTL = !firstStrong || isStrongRTL(firstStrong.originalCp);
+  const pairedRtlBrackets = new Set<number>();
+  if (!baseRTL) {
+    const openingBrackets = new Set([0x28, 0x5b, 0x7b, 0xab, 0x2039]);
+    const stack: { index: number; closing: number }[] = [];
+    for (const [position, glyph] of glyphs.entries()) {
+      const cp = glyph.originalCp;
+      if (openingBrackets.has(cp)) {
+        stack.push({ index: position, closing: MIRROR[cp] });
+        continue;
+      }
+      const opening = stack.at(-1);
+      if (!opening || opening.closing !== cp) continue;
+      stack.pop();
+      const firstInsideStrong = glyphs
+        .slice(opening.index + 1, position)
+        .find(item => isStrongRTL(item.originalCp) || isLatin(item.originalCp));
+      if (firstInsideStrong && isStrongRTL(firstInsideStrong.originalCp)) {
+        pairedRtlBrackets.add(glyphs[opening.index].index);
+        pairedRtlBrackets.add(glyph.index);
+      }
+    }
+  }
   for (const unit of glyphs) {
     let dir: 'r' | 'l';
-    if (isStrongRTL(unit.cp)) dir = 'r';
-    else if (isLatin(unit.cp)) dir = 'l';
-    else dir = current ? current.kind : (baseRTL ? 'r' : 'l');
+    if (isStrongRTL(unit.originalCp) || pairedRtlBrackets.has(unit.index)) dir = 'r';
+    else if (isLatin(unit.originalCp)) dir = 'l';
+    else {
+      const strongDirection = (candidate: Unit): 'r' | 'l' | undefined => {
+        if (isStrongRTL(candidate.originalCp) || pairedRtlBrackets.has(candidate.index)) return 'r';
+        if (isLatin(candidate.originalCp)) return 'l';
+        return undefined;
+      };
+      const position = glyphs.indexOf(unit);
+      let before: 'r' | 'l' | undefined;
+      let after: 'r' | 'l' | undefined;
+      for (let i = position - 1; i >= 0 && !before; i--) before = strongDirection(glyphs[i]);
+      for (let i = position + 1; i < glyphs.length && !after; i++) after = strongDirection(glyphs[i]);
+      dir = before && before === after ? before : (baseRTL ? 'r' : 'l');
+    }
     if (!current || current.kind !== dir) {
       current = { kind: dir, items: [] };
       runs.push(current);
@@ -171,7 +208,17 @@ export function shapeText(text: string): ShapedText {
   const visual: Unit[] = [];
   const ordered = baseRTL ? [...runs].reverse() : runs;
   for (const run of ordered) {
-    const items = run.kind === 'r' ? [...run.items].reverse() : run.items;
+    const items = [...run.items];
+    if (run.kind === 'r') {
+      // Harakat follow their base letter in logical order. Move them before
+      // that letter first, so reversing the RTL run leaves each mark after
+      // the glyph it belongs to in visual order.
+      for (let i = 1; i < items.length; i++) {
+        if (!TRANSPARENT.has(items[i].originalCp) || !isArabic(items[i - 1].originalCp)) continue;
+        items.splice(i - 1, 0, items.splice(i, 1)[0]);
+      }
+      items.reverse();
+    }
     for (const item of items) {
       let cp = item.cp;
       if (run.kind === 'r' && MIRROR[cp]) cp = MIRROR[cp];
