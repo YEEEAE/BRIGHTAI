@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-20",
+  "collectedAt": "2026-12-28",
+  "property": "sc-domain:brightai.live",
+  "period": {
+    "startDate": "2026-09-27",
+    "endDate": "2026-12-25"
+  },
+  "searchType": "web",
+  "tool": "gsc_question_queries",
+  "parameters": {
+    "minImpressions": 1,
+    "checkPages": 5,
+    "top": 100
+  },
+  "global": {
+    "questionQueries": 13,
+    "pagesWithQuestions": 10,
+    "truncated": false,
+    "unansweredQuestionInstances": [
+      {
+        "page": "/knowledge/protect-company-data-chatgpt/",
+        "query": "هل البيانات آمنة مع chatgpt",
+        "impressions": 16,
+        "clicks": 4,
+        "position": 16.13,
+        "headingAnswersBeforeChange": false,
+        "faqSchemaBeforeChange": false
+      },
+      {
+        "page": "/knowledge/ai-governance-healthcare/",
+        "query": "كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 11,
+        "headingAnswers": false
+      },
+      {
+        "page": "/knowledge/ai-governance-financial-sector/",
+        "query": "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+        "impressions": 4,
+        "clicks": 0,
+        "position": 9,
+        "headingAnswers": false
+      },
+      {
+        "page": "/knowledge/ai-governance-financial-sector/",
+        "query": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+        "impressions": 3,
+        "clicks": 0,
+        "position": 2,
+        "headingAnswers": false
+      }
+    ],
+    "overlapOwnedElsewhere": [
+      {
+        "query": "كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+        "existingOwner": "/solutions/enterprise/",
+        "reason": "already matched to a heading on the existing owner; no duplicate owner added"
+      },
+      {
+        "query": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+        "existingOwner": "/solutions/enterprise/",
+        "reason": "already matched on the enterprise page; no duplicate owner added"
+      }
+    ]
+  },
+  "saudiArabia": {
+    "country": "sau",
+    "questionQueries": 8,
+    "pagesWithQuestions": 6,
+    "truncated": false,
+    "unansweredQuestionInstances": [
+      {
+        "page": "/knowledge/ai-governance-healthcare/",
+        "query": "كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 11,
+        "headingAnswers": false
+      },
+      {
+        "page": "/solutions/government-ai-governance/",
+        "query": "كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟",
+        "impressions": 1,
+        "clicks": 0,
+        "position": 6,
+        "headingAnswers": false
+      }
+    ],
+    "notes": [
+      "The exact ChatGPT query did not appear in returned Saudi question-query rows; this is not proof of zero Saudi demand.",
+      "The GSC query API returns privacy-filtered rows; returned totals must not be treated as full query-level site totals."
+    ]
+  },
+  "implementation": {
+    "targetPage": "/knowledge/protect-company-data-chatgpt/",
+    "change": "Visible H2 phrased to match the observed query, direct answer, and citations to OpenAI privacy policy and Saudi PDPL source.",
+    "verification": "Production build output contains the H2, answer and both source links; local production preview returned HTTP 200 with zero console errors; no engine citation claim."
+  },
+  "note": "Question-query report uses the same inclusive 90-day date interval as SEO-20-GSC-BASELINE.json."
+}

@@ -4,7 +4,14 @@ import assets from '../../data/resources.json';
 import { organization } from '../../data/organization';
 import '../../styles/resources.css';
 export const prerender = true;
-export function getStaticPaths(){return assets.map(asset=>({params:{slug:asset.slug},props:{asset}}));}
+// Explicit resource pages own their route; the generic renderer must not emit
+// a second Astro page for the same pathname.
+export function getStaticPaths() {
+  const dedicatedResourceSlugs = new Set(['responsibility-evidence-matrix']);
+  return assets
+    .filter(asset => !dedicatedResourceSlugs.has(asset.slug))
+    .map(asset => ({ params: { slug: asset.slug }, props: { asset } }));
+}
 const {asset:a}=Astro.props;
 const base=`/resources/v${a.version}-${a.date}/`;
 const url=`https://brightai.live/resources/${a.slug}/`;

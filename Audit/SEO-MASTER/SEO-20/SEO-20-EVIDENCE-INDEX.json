@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-20",
+  "asOf": "2026-12-28",
+  "indexScope": "Deliverables only; not a substitute for the unavailable original 60-criterion specification.",
+  "files": [
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-ACCEPTANCE.json",
+      "sha256": "b76e335bbb614205bf7524dbfd154c652daae3369e630c3c196f783f1cffde76",
+      "bytes": 4320
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-EXECUTION-HANDOFF.md",
+      "sha256": "259a1f94013ccaea37e01f3ea75314d9341693dea1cb7e3cf2b7829d04639026",
+      "bytes": 2056
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-EXECUTIVE-SUMMARY.md",
+      "sha256": "7db6b2d9c31171e7f6c0c5b97026a25be4089eea05ff4c8255f84c74f72f3cac",
+      "bytes": 3391
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-GSC-AEO-QUERIES.json",
+      "sha256": "50b4d30d87e8637ac8d1623bfc9a52f8d7205f184eac833596b42a3183d0ae0f",
+      "bytes": 4065
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-GSC-BASELINE.json",
+      "sha256": "d5919c97479565ecc4001a51c8b1af66a264ccd7bb468775a99031560a1255bc",
+      "bytes": 2385
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-MASTER-AEO-QUESTION-BANK-300.csv",
+      "sha256": "b40de0513ad126137ff3bbfb2d7727ea060f5e6f8ab7b95a5dce654f1f510530",
+      "bytes": 217310
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-QUESTION-OWNERSHIP-MAP.csv",
+      "sha256": "f0c7ef707c5febfaf7a5586b77ed3a30d1aa898b5dd2c6c4193ade811caad9f0",
+      "bytes": 99660
+    },
+    {
+      "path": "Audit/SEO-MASTER/SEO-20/SEO-20-SITEWIDE-BASELINE.json",
+      "sha256": "4b9f10784d2bf5c5f850addcd27d3cd91df729a0fcb77ae5716e35cd5da83dd8",
+      "bytes": 33829
+    }
+  ]
+}

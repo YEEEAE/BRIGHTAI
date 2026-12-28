@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-20",
+  "asOf": "2026-12-28",
+  "scope": "Local source, build, Search Console read-only evidence and local production preview only; no deployment, external engine probing, outreach or third-party writes.",
+  "status": "PARTIAL",
+  "criteriaReevaluation": {
+    "requestedCount": 60,
+    "availableSourceCount": 0,
+    "status": "BLOCKED",
+    "reason": "The original SEO-20 specification containing its 50 sections and 60 criterion definitions was not found in project files. SEO-18 criteria are for a different phase and were not reused or relabeled.",
+    "decision": "No invented 60-row checklist or fabricated pass rates."
+  },
+  "criteria": [
+    {
+      "id": "S20-L01",
+      "criterion": "Dedicated responsibility-evidence matrix emits one unique route and no duplicate-route warning",
+      "status": "PASS",
+      "evidence": "npm run build; dist/client/resources/responsibility-evidence-matrix/index.html; duplicate-route warning absent."
+    },
+    {
+      "id": "S20-L02",
+      "criterion": "Public indexable route/sitemap coverage remains consistent after build",
+      "status": "PASS",
+      "evidence": "npm run seo:verify: 90 routes, 90 served200, 90 sitemap entries, 0 blocking."
+    },
+    {
+      "id": "S20-L03",
+      "criterion": "Protected ChatGPT data question is answered in initial HTML with source references",
+      "status": "PASS_LOCAL",
+      "evidence": "tests/seo-aeo-extractability.test.mjs; local production preview HTTP 200; visible H2 and two cited sources."
+    },
+    {
+      "id": "S20-L04",
+      "criterion": "AEO question bank contains 300 distinct questions with target paths and provenance",
+      "status": "PASS_INVENTORY",
+      "evidence": "300 normalized-unique rows: 153 answer records retained from the SEO-15 answer bank; 147 candidates retain IDs from AEO-QUESTION-MAP.csv and are explicitly NOT RUN/NOT VALIDATED."
+    },
+    {
+      "id": "S20-L05",
+      "criterion": "GSC site and Saudi baselines are represented over requested periods",
+      "status": "PASS_WITH_CAVEATS",
+      "evidence": "SEO-20-GSC-BASELINE.json, data through 2026-12-25; 7d/28d/90d/180d/365d/maximum-returned."
+    },
+    {
+      "id": "S20-L06",
+      "criterion": "90-day question-query evidence records global and Saudi coverage and gaps",
+      "status": "PASS_WITH_CAVEATS",
+      "evidence": "SEO-20-GSC-AEO-QUERIES.json; global 13 queries/10 pages, Saudi 8/6; privacy filtering applies."
+    },
+    {
+      "id": "S20-L07",
+      "criterion": "Production-build CSP and page assets are checked locally without weakening CSP",
+      "status": "PASS_LOCAL",
+      "evidence": "npm run test:security:smoke: 94 built documents and critical portal routes; target page local production preview HTTP 200 with zero console errors."
+    },
+    {
+      "id": "S20-L08",
+      "criterion": "Build, typecheck, SEO, resource, link, security and accessibility checks pass for changed work",
+      "status": "PASS",
+      "evidence": "test:seo 70/70; typecheck 0 errors; test:resources 9/9; test:links 20/20; security smoke 94 built documents; accessibility smoke failures=[]"
+    },
+    {
+      "id": "S20-L09",
+      "criterion": "Independent AEO engine observations are measured across named answer engines",
+      "status": "NOT_RUN",
+      "evidence": "No AI Overviews/AI Mode/ChatGPT Search/Perplexity/Gemini/Copilot probe executed; no visibility or citation claim."
+    },
+    {
+      "id": "S20-L10",
+      "criterion": "Original 60-criterion source checklist is re-evaluated faithfully",
+      "status": "BLOCKED",
+      "evidence": "Original specification unavailable; the requested definitions cannot be reconstructed from project artifacts."
+    }
+  ],
+  "externalDependencies": [
+    {
+      "item": "Original SEO-20 prompt/50 sections and 60 criteria",
+      "status": "BLOCKED",
+      "owner": "request/context source"
+    },
+    {
+      "item": "Independent answer-engine benchmark",
+      "status": "NOT_RUN",
+      "owner": "future authorized benchmark"
+    },
+    {
+      "item": "Production deployment and post-deployment crawl",
+      "status": "NOT_RUN",
+      "owner": "owner; deployment not authorized"
+    }
+  ],
+  "protectedChanges": [
+    "No commit, push, deployment, Blogger write, external outreach, or paid research."
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-20",
+  "collectedAt": "2026-12-28",
+  "environment": "local production build (dist/client), not deployed production",
+  "buildRouteFiles": 93,
+  "routePages": 93,
+  "indexablePages": 90,
+  "noindexPages": [
+    {
+      "route": "/docs/api-contract/",
+      "robots": "noindex, follow"
+    },
+    {
+      "route": "/docs/design-system/",
+      "robots": "noindex, follow"
+    },
+    {
+      "route": "/request-access/",
+      "robots": "noindex, follow"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/about/",
+      "title": "عن BRIGHTAI | حوكمة وأمان الذكاء الاصطناعي",
+      "canonical": "https://brightai.live/about/",
+      "robots": "index, follow",
+      "htmlSha256": "a9cdf34f94ec05c48a718c2eafcd39142a95a78ce214201a8f592c274d2f4d10"
+    },
+    {
+      "route": "/authors/brightai-team/",
+      "title": "حالة ملف فريق التحرير القديم | BRIGHTAI",
+      "canonical": "https://brightai.live/authors/brightai-team/",
+      "robots": "index, follow",
+      "htmlSha256": "56e0c6c50d56487100025b1b3c1776e82eb1d9f8f67f40a8eb37b42738ec134d"
+    },
+    {
+      "route": "/authors/",
+      "title": "الناشر والمساهمون والمراجعة التخصصية | BRIGHTAI",
+      "canonical": "https://brightai.live/authors/",
+      "robots": "index, follow",
+      "htmlSha256": "1a72a312aa3e7864bff74f7026204badce1859856f2298b343719fa188de723b"
+    },
+    {
+      "route": "/authors/yazeed-alshareef/",
+      "title": "حالة ملف المؤلف الشخصي القديم | BRIGHTAI",
+      "canonical": "https://brightai.live/authors/yazeed-alshareef/",
+      "robots": "index, follow",
+      "htmlSha256": "88cffa92f79c6e35aa5922293728c1da4eb6df839fa0b7587729c4ef1759d0da"
+    },
+    {
+      "route": "/compliance/",
+      "title": "حوكمة ومتطلبات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/compliance/",
+      "robots": "index, follow",
+      "htmlSha256": "659b0a3e5cdc5c4434e1491aefd607ccc6ac1608d6f2c4ffd1582e8ca361ea2d"
+    },
+    {
+      "route": "/contact/",
+      "title": "تواصل مع BRIGHTAI | استفسار عن حوكمة الذكاء الاصطناعي",
+      "canonical": "https://brightai.live/contact/",
+      "robots": "index, follow",
+      "htmlSha256": "ee0eb81497b6b68a1ceee2bb4f120e333fc23bd3ce5d22fedc0e7e3f4f9edb19"
+    },
+    {
+      "route": "/data-handling/",
+      "title": "معالجة بيانات التجربة | BRIGHTAI",
+      "canonical": "https://brightai.live/data-handling/",
+      "robots": "index, follow",
+      "htmlSha256": "facb60d2f172755b5d246b9cdc2e01d51d64a33b04e780afca6446c9474d3813"
+    },
+    {
+      "route": "/docs/api-contract/",
+      "title": "عقد API القابل للتحقق | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/api-contract/",
+      "robots": "noindex, follow",
+      "htmlSha256": "6634a5980021c4bfcc658d7ccd9a2182ee9a2808ec124ab53fb44cfaac1614ee"
+    },
+    {
+      "route": "/docs/design-system/",
+      "title": "نظام التصميم | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/design-system/",
+      "robots": "noindex, follow",
+      "htmlSha256": "3a4f483b37fe6d4b2bce815271699554571e5bb66e0733086d5fd5d20c422508"
+    },
+    {
+      "route": "/docs/",
+      "title": "أدلة حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/",
+      "robots": "index, follow",
+      "htmlSha256": "da34174e9419da91584ad06fdaa3393e92957975f23ae47c296f1b4dbbc1afb5"
+    },
+    {
+      "route": "/docs/topics/ai-data-security/",
+      "title": "أمان الذكاء الاصطناعي وحماية بيانات المنشأة | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/topics/ai-data-security/",
+      "robots": "index, follow",
+      "htmlSha256": "64ffbd4c711ff195d36fb17e15d6ffb714c1d4685bf8f688923a5606f2d79c60"
+    },
+    {
+      "route": "/docs/topics/ai-governance/",
+      "title": "حوكمة الذكاء الاصطناعي والامتثال التنظيمي | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/topics/ai-governance/",
+      "robots": "index, follow",
+      "htmlSha256": "e29b653491c26db593a9ea2b99828499a1de79d64ed873073c36943ac86d40e5"
+    },
+    {
+      "route": "/docs/topics/ai-risk/",
+      "title": "مسار تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/docs/topics/ai-risk/",
+      "robots": "index, follow",
+      "htmlSha256": "141d58c167b819828705a24c0a6154d3b1eb0ff81c12f0ca83788158ddf38dd0"
+    },
+    {
+      "route": "/governance-lab/approval-information/",
+      "title": "طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/approval-information/",
+      "robots": "index, follow",
+      "htmlSha256": "414e4b22daea32bdf5c4c2abba1e0f20b7c48aedf02404ccbc7ed6b940994d7d"
+    },
+    {
+      "route": "/governance-lab/approval-review/",
+      "title": "فصل المهام في الموافقة على الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/approval-review/",
+      "robots": "index, follow",
+      "htmlSha256": "27303f3c6f78681615a05781ebb43cdd61f8517df313d0fb15978b47cec5be97"
+    },
+    {
+      "route": "/governance-lab/chat-request-review/",
+      "title": "مراجعة طلب المحادثة قبل الإرسال للنموذج | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/chat-request-review/",
+      "robots": "index, follow",
+      "htmlSha256": "5bae713787d7eadedfca46cb31214206368b3af8117b53fed0c2aea05085ce1a"
+    },
+    {
+      "route": "/governance-lab/chat-response-review/",
+      "title": "مراجعة إجابة النموذج في المحادثة المؤسسية | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/chat-response-review/",
+      "robots": "index, follow",
+      "htmlSha256": "d18c2ee1acd3fc08c8d617b9e8117dfb034e74fa7069f4905e0650c92c378392"
+    },
+    {
+      "route": "/governance-lab/evidence-export/",
+      "title": "تصدير أدلة تدقيق الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/evidence-export/",
+      "robots": "index, follow",
+      "htmlSha256": "89f92cfa837b2e2cb8dd56e112d12f37e58b2dcec384e2ba0d80f79edf4092ac"
+    },
+    {
+      "route": "/governance-lab/evidence-verification/",
+      "title": "التحقق من سجل قرارات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/evidence-verification/",
+      "robots": "index, follow",
+      "htmlSha256": "a3e6511ef18dec84a51be100a072a9aed88f94a7ba6d005b43949f0c49907341"
+    },
+    {
+      "route": "/governance-lab/",
+      "title": "مختبر حوكمة الذكاء الاصطناعي | أدلة تجربة AIGAS — BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/",
+      "robots": "index, follow",
+      "htmlSha256": "79a92734df164493d8035ca69635c4ee2b907741e86bb80e3fda01b8d78b35ad"
+    },
+    {
+      "route": "/governance-lab/input-policy/",
+      "title": "اختبار سياسة مدخلات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/input-policy/",
+      "robots": "index, follow",
+      "htmlSha256": "4c08326d28706668518390b0328a7c35a27cc81178291353f404cd606fec76eb"
+    },
+    {
+      "route": "/governance-lab/output-review/",
+      "title": "تنقيح مخرجات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/output-review/",
+      "robots": "index, follow",
+      "htmlSha256": "388077dffb87140a5eeec364a3d529d621305fe95110aa0e5c0bfa7e51f455e7"
+    },
+    {
+      "route": "/governance-lab/policy-versioning/",
+      "title": "إدارة إصدارات سياسات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/policy-versioning/",
+      "robots": "index, follow",
+      "htmlSha256": "694eb4311d43f83d2c7b59f00e522e39d233768f247598904c42aa8b7e2d9736"
+    },
+    {
+      "route": "/governance-lab/risk-matrix/",
+      "title": "مصفوفة مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/risk-matrix/",
+      "robots": "index, follow",
+      "htmlSha256": "c3353ef8297f831831d4909b24b6569cd25d67ba149dc630fbbff9f7bb1641fa"
+    },
+    {
+      "route": "/governance-lab/risk-treatment/",
+      "title": "تقييم الخطر المتبقي للذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/risk-treatment/",
+      "robots": "index, follow",
+      "htmlSha256": "6c8d8e28ffeadf0e5c02aaa7dbe2e763951581c4dcbfb5cbf54c119e27bfe985"
+    },
+    {
+      "route": "/governance-lab/workspace-access/",
+      "title": "صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/governance-lab/workspace-access/",
+      "robots": "index, follow",
+      "htmlSha256": "70ed68a4e8248fb3e37b8e46f883d348d7c42b7e0707a6fdc4bd94c8bf7c103f"
+    },
+    {
+      "route": "//",
+      "title": "حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/",
+      "robots": "index, follow",
+      "htmlSha256": "0adda74ca507848d40a228f2134aaa805b121186c9f420f9c1969c9fd132f616"
+    },
+    {
+      "route": "/kernel/",
+      "title": "حوكمة الذكاء الاصطناعي من السياسة إلى الدليل | AIGAS Kernel",
+      "canonical": "https://brightai.live/kernel/",
+      "robots": "index, follow",
+      "htmlSha256": "c151c10dbc876951ec07a6e2088610bc814f85851cb23d473d277f52925933a7"
+    },
+    {
+      "route": "/knowledge/ai-audit-trail/",
+      "title": "سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟ | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-audit-trail/",
+      "robots": "index, follow",
+      "htmlSha256": "d11d7c8565fd812cc42bee0941c5e08bf4c84afc5e512b790c63b1891cc3e061"
+    },
+    {
+      "route": "/knowledge/ai-bias-fairness/",
+      "title": "العدالة والتحيز في أنظمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-bias-fairness/",
+      "robots": "index, follow",
+      "htmlSha256": "c052aac3c1832f009c0940e06a411f431344840029b971aef9924f2c7ef633c1"
+    },
+    {
+      "route": "/knowledge/ai-contract-clauses/",
+      "title": "بنود عقود الذكاء الاصطناعي: قائمة مراجعة | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-contract-clauses/",
+      "robots": "index, follow",
+      "htmlSha256": "fc7393eaf2b9796b38128c52b0f5b04484737b5f479ecf84267a6042e32ed806"
+    },
+    {
+      "route": "/knowledge/ai-cybersecurity-nca/",
+      "title": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-cybersecurity-nca/",
+      "robots": "index, follow",
+      "htmlSha256": "52b9c37604d5d200fb248e87fb1b21702ab6209ad7563202a7469cc02ec16f02"
+    },
+    {
+      "route": "/knowledge/ai-data-residency-saudi/",
+      "title": "إقامة بيانات الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-data-residency-saudi/",
+      "robots": "index, follow",
+      "htmlSha256": "9f4ef6ec7a29ba27894e263e6c83cc65fbabe09ef60a5ce844e070e8403cb3a5"
+    },
+    {
+      "route": "/knowledge/ai-employee-training/",
+      "title": "تدريب الموظفين على الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-employee-training/",
+      "robots": "index, follow",
+      "htmlSha256": "45af9debaec27d58116b9d8f8ed17d735fc6612afade57ff3721bf7ad05d47f0"
+    },
+    {
+      "route": "/knowledge/ai-governance-committee-raci/",
+      "title": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-governance-committee-raci/",
+      "robots": "index, follow",
+      "htmlSha256": "09e75c1cff381ce14bd9f6bd4fcb423247530dd103bb53d6de31cc00e7c7b9ea"
+    },
+    {
+      "route": "/knowledge/ai-governance-financial-sector/",
+      "title": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-governance-financial-sector/",
+      "robots": "index, follow",
+      "htmlSha256": "fcbd37be85e20bdc74becfa89d3ea28ce3cbf03ecedd6176f3b7faa2ba03b0cf"
+    },
+    {
+      "route": "/knowledge/ai-governance-healthcare/",
+      "title": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-governance-healthcare/",
+      "robots": "index, follow",
+      "htmlSha256": "6e025e8ca16f90ab7dc5a7ba6c09a0b8704c8429fd2d25c8f8fad13d8af0a32e"
+    },
+    {
+      "route": "/knowledge/ai-governance-saudi/",
+      "title": "تنفيذ حوكمة الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "robots": "index, follow",
+      "htmlSha256": "1cc125b130086391cb731d7d8b68871c57a048707cc12f759d8d1a9e570fa883"
+    },
+    {
+      "route": "/knowledge/ai-hallucinations-controls/",
+      "title": "هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-hallucinations-controls/",
+      "robots": "index, follow",
+      "htmlSha256": "20015f3ec0e96408ffd2bb5b808a0de91d442320c751a6cd57fb1a6eb15b7e3a"
+    },
+    {
+      "route": "/knowledge/ai-impact-assessment/",
+      "title": "تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-impact-assessment/",
+      "robots": "index, follow",
+      "htmlSha256": "a4b4983c9e50416816b9f66d32e8bb9d8b87a2e89dbb4b1042d4a2c8be41f9ad"
+    },
+    {
+      "route": "/knowledge/ai-inventory-register/",
+      "title": "سجل جرد استخدامات الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-inventory-register/",
+      "robots": "index, follow",
+      "htmlSha256": "92583c8137056898f5ef5315536fa0d21abe148af42240ed29ae96be49ec2911"
+    },
+    {
+      "route": "/knowledge/ai-risk-assessment/",
+      "title": "تقييم مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-risk-assessment/",
+      "robots": "index, follow",
+      "htmlSha256": "c190606d274f747d80a21ed6c4bb3e1c6320b41a7aa4ae685c32b4aaee0ea695"
+    },
+    {
+      "route": "/knowledge/ai-use-policy-employees/",
+      "title": "سياسة استخدام الذكاء الاصطناعي للموظفين | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-use-policy-employees/",
+      "robots": "index, follow",
+      "htmlSha256": "5189d2099c2871e8a012d6adb63eedf63037b46c3d173db26ccf7c5c70166dd3"
+    },
+    {
+      "route": "/knowledge/ai-vendor-assessment/",
+      "title": "تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/ai-vendor-assessment/",
+      "robots": "index, follow",
+      "htmlSha256": "55c21128571d8d6182bf0130a02a7f2846af057cb43076ec68106ffd90146d57"
+    },
+    {
+      "route": "/knowledge/choose-ai-governance-platform/",
+      "title": "كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟ | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/choose-ai-governance-platform/",
+      "robots": "index, follow",
+      "htmlSha256": "a77d22c73c00eb2305de4363daca94e0222009a3eb12d1c8dcdb41403b4d8299"
+    },
+    {
+      "route": "/knowledge/data-breach-72-hours-ai/",
+      "title": "تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟ | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/data-breach-72-hours-ai/",
+      "robots": "index, follow",
+      "htmlSha256": "ed999761eaa150bc9689c6f552a798f11776d26f4af5e13eb216ef4fb242677e"
+    },
+    {
+      "route": "/knowledge/data-classification-for-ai/",
+      "title": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/data-classification-for-ai/",
+      "robots": "index, follow",
+      "htmlSha256": "21c92a6a98b9a4b011a2e85db596020ae56c2d364a4b6bc879ddbc5fef197cc2"
+    },
+    {
+      "route": "/knowledge/data-governance-vs-ai-governance/",
+      "title": "حوكمة البيانات وحوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/data-governance-vs-ai-governance/",
+      "robots": "index, follow",
+      "htmlSha256": "0e0908cec7aabb197139ec03e6538ed3f57da1cb28a0bda3033001e4168a4f7d"
+    },
+    {
+      "route": "/knowledge/deepfake-policy-organizations/",
+      "title": "سياسة التزييف العميق للمنشآت | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/deepfake-policy-organizations/",
+      "robots": "index, follow",
+      "htmlSha256": "8894c6ffb6373d84bbbbb05c91a17ee355cb878804509cf8397702a0a5d40452"
+    },
+    {
+      "route": "/knowledge/iso-42001-saudi/",
+      "title": "ISO/IEC 42001 للمنشآت السعودية: دليل AIMS | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/iso-42001-saudi/",
+      "robots": "index, follow",
+      "htmlSha256": "428f4fc80d5b557bb9e3466b78569b27218b2148f7ed5d7b3ded524f52a21a1e"
+    },
+    {
+      "route": "/knowledge/nist-ai-rmf-saudi/",
+      "title": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/nist-ai-rmf-saudi/",
+      "robots": "index, follow",
+      "htmlSha256": "b330415daef30437f0e4953c3b43adbf5b6f3e88445648a84b9cd63bd89acee6"
+    },
+    {
+      "route": "/knowledge/pdpl-and-ai/",
+      "title": "نظام حماية البيانات الشخصية PDPL والذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/pdpl-and-ai/",
+      "robots": "index, follow",
+      "htmlSha256": "1d9ea69384c403b894d7611fb10c577514cc46a088ecf09f3abf36d91d24bda9"
+    },
+    {
+      "route": "/knowledge/prompt-injection/",
+      "title": "Prompt Injection وطبقات الحماية | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/prompt-injection/",
+      "robots": "index, follow",
+      "htmlSha256": "7e92731cccf8eb459589f938988a86d973fdc9389e7d2a4644297753ebaef6b1"
+    },
+    {
+      "route": "/knowledge/protect-company-data-chatgpt/",
+      "title": "حماية بيانات المنشأة عند استخدام ChatGPT | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/protect-company-data-chatgpt/",
+      "robots": "index, follow",
+      "htmlSha256": "63b29d940dfd2d0d7c73142e56b0c8605f9defcb6e0aa2fb7bb4e11e8f58a152"
+    },
+    {
+      "route": "/knowledge/saudi-ai-ethics-principles/",
+      "title": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/saudi-ai-ethics-principles/",
+      "robots": "index, follow",
+      "htmlSha256": "d17ecb7e70bfa73e56441d8765d46dc7fd25c1fcf6b4f3177a664b07eafdd62d"
+    },
+    {
+      "route": "/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "title": "قانون الذكاء الاصطناعي في السعودية: الملزم والإرشادي",
+      "canonical": "https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/",
+      "robots": "index, follow",
+      "htmlSha256": "697c6de0cfc2a043b95ac44ab50f196c9a55eacf6c410ec997dd8a533d6545a9"
+    },
+    {
+      "route": "/knowledge/saudi-ai-regulators-map/",
+      "title": "الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية",
+      "canonical": "https://brightai.live/knowledge/saudi-ai-regulators-map/",
+      "robots": "index, follow",
+      "htmlSha256": "30edcd29d8769edecf93c476b0d79f89244817f62caa8aa378efa9d8173d0171"
+    },
+    {
+      "route": "/knowledge/sdaia-ai-adoption-framework/",
+      "title": "إطار تبني الذكاء الاصطناعي من سدايا | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/sdaia-ai-adoption-framework/",
+      "robots": "index, follow",
+      "htmlSha256": "0f3465efd0e1fff32c181c1411e769a7f0a5e1731465cb97f5271efa7e4d5cbd"
+    },
+    {
+      "route": "/knowledge/sdaia-ai-ethics-self-assessment/",
+      "title": "التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/",
+      "robots": "index, follow",
+      "htmlSha256": "e724c65cb2d495ba7cac23119a25984478e3ff95ac97d1c78409d71c6019f6ac"
+    },
+    {
+      "route": "/knowledge/sdaia-generative-ai-guidelines/",
+      "title": "مبادئ الذكاء الاصطناعي التوليدي من سدايا | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/sdaia-generative-ai-guidelines/",
+      "robots": "index, follow",
+      "htmlSha256": "42760bfaed3fb14ae5ff3927b988fe820bad27e8dc9c50987d78cce94511b43f"
+    },
+    {
+      "route": "/knowledge/shadow-ai-detection/",
+      "title": "اكتشاف Shadow AI: الاستخدامات غير المعتمدة | BRIGHTAI",
+      "canonical": "https://brightai.live/knowledge/shadow-ai-detection/",
+      "robots": "index, follow",
+      "htmlSha256": "8e8bb2c89ae54a51f2405202a77bac8307b143cc472c67493f7fcf3a4faac4c9"
+    },
+    {
+      "route": "/pillars/privacy/",
+      "title": "الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/pillars/privacy/",
+      "robots": "index, follow",
+      "htmlSha256": "2987fa20de68f1429055c32e6d71f7cb978b106251838309e1c2914189276c98"
+    },
+    {
+      "route": "/pillars/safety/",
+      "title": "السلامة والموثوقية في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/pillars/safety/",
+      "robots": "index, follow",
+      "htmlSha256": "d21fa5bb2c1657bbf22a08171e18cd3a29dd27913f3783d8e7abc521a1d4abe3"
+    },
+    {
+      "route": "/pillars/transparency/",
+      "title": "الشفافية والمساءلة في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/pillars/transparency/",
+      "robots": "index, follow",
+      "htmlSha256": "2c8aa4ccc42970178c8274171dfd997d6ae896a7df6ef94fa03325a3bda9653e"
+    },
+    {
+      "route": "/pricing/",
+      "title": "أسعار حوكمة الذكاء الاصطناعي وطلب عرض سعر | BRIGHTAI",
+      "canonical": "https://brightai.live/pricing/",
+      "robots": "index, follow",
+      "htmlSha256": "2c500401fa99b99319d6db947fbef4cc16ec31754e3408c62af8cd8dca7e7632"
+    },
+    {
+      "route": "/privacy/",
+      "title": "الخصوصية وحدود معالجة البيانات | BRIGHTAI",
+      "canonical": "https://brightai.live/privacy/",
+      "robots": "index, follow",
+      "htmlSha256": "bc3cbd60d031973f7a2b09960d8c1d3c73a8c57d20aba5e1e4283e899efb4f25"
+    },
+    {
+      "route": "/products/firewall/",
+      "title": "جدار حماية الذكاء الاصطناعي | AIGAS Firewall",
+      "canonical": "https://brightai.live/products/firewall/",
+      "robots": "index, follow",
+      "htmlSha256": "f73268572fb749b73a7942543171f7cba53aad3404aaf55a1a24d692e243dcac"
+    },
+    {
+      "route": "/products/human-gate/",
+      "title": "الرقابة البشرية على قرارات الذكاء الاصطناعي | AIGAS Human Gate",
+      "canonical": "https://brightai.live/products/human-gate/",
+      "robots": "index, follow",
+      "htmlSha256": "a85b5012b758c77494d1654c5730b473cc39f17605f4f79f4729931264b3a4dd"
+    },
+    {
+      "route": "/products/",
+      "title": "منصة حوكمة الذكاء الاصطناعي AIGAS | BRIGHTAI",
+      "canonical": "https://brightai.live/products/",
+      "robots": "index, follow",
+      "htmlSha256": "01df96b3b61175731a45d7025dee39c0346903781c0d52ef654afbc6bb31820b"
+    },
+    {
+      "route": "/products/ledger/",
+      "title": "سجل تدقيق الذكاء الاصطناعي للمنشآت السعودية | AIGAS Ledger",
+      "canonical": "https://brightai.live/products/ledger/",
+      "robots": "index, follow",
+      "htmlSha256": "1bc765b3dab2e01fe3520dc65ecfd3d3a4a40356380f25abc3a4a2e7938b156a"
+    },
+    {
+      "route": "/products/risk-engine/",
+      "title": "إدارة مخاطر الذكاء الاصطناعي في السعودية | AIGAS Risk Engine",
+      "canonical": "https://brightai.live/products/risk-engine/",
+      "robots": "index, follow",
+      "htmlSha256": "1d2bf89635ce15c40e203b486167dd3c9f8ecf607e9027adf3e89dd7bbe70e3e"
+    },
+    {
+      "route": "/products/secure-chat/",
+      "title": "محادثة ذكاء اصطناعي مؤسسية | AIGAS Secure Chat",
+      "canonical": "https://brightai.live/products/secure-chat/",
+      "robots": "index, follow",
+      "htmlSha256": "d0658bf275fa485f9adbd475bfd139197b52eeafa060f749eee965b13cb580fd"
+    },
+    {
+      "route": "/request-access/",
+      "title": "طلب تجربة مؤسسية | BRIGHTAI",
+      "canonical": "https://brightai.live/request-access/",
+      "robots": "noindex, follow",
+      "htmlSha256": "f0b3676bf38ff77cf55bf8c9e195367282f7b75812ca175809bf0d4a54ebc1a5"
+    },
+    {
+      "route": "/resources/ai-governance-readiness/",
+      "title": "تقييم جاهزية حوكمة الذكاء الاصطناعي — أداة عربية تفاعلية | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-governance-readiness/",
+      "robots": "index, follow",
+      "htmlSha256": "da1b438a219993a4d2def1dec90cfd8e3e64ce44224eef8f5d77392bb124838d"
+    },
+    {
+      "route": "/resources/ai-governance-solutions-comparison/",
+      "title": "مقارنة حلول حوكمة الذكاء الاصطناعي — بوابة، جدار حماية، منصة، رقابة بشرية، أدلة | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "robots": "index, follow",
+      "htmlSha256": "39314e8a9f4db59ca16fc2b5d8b7819bcb8c6a43438d8650adcf2d7a3ae1ede8"
+    },
+    {
+      "route": "/resources/ai-risk-calculator/",
+      "title": "حاسبة تقييم مخاطر الذكاء الاصطناعي — مصفوفة 5×5 وتقرير قابل للطباعة | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-risk-calculator/",
+      "robots": "index, follow",
+      "htmlSha256": "bb926a751e8d43b7ce96db60a5eb2318df351b624e9055fa19accc14ae394134"
+    },
+    {
+      "route": "/resources/ai-risk-register/",
+      "title": "سجل مخاطر الذكاء الاصطناعي — قالب Excel عربي بمعادلات حقيقية | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-risk-register/",
+      "robots": "index, follow",
+      "htmlSha256": "013f218060cb8ca192617523fa87008072a1e24a178df7dd70fd8d5030770b95"
+    },
+    {
+      "route": "/resources/ai-security-checklist/",
+      "title": "قائمة فحص أمن الذكاء الاصطناعي — 42 بندًا عمليًا للتحقق | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-security-checklist/",
+      "robots": "index, follow",
+      "htmlSha256": "0daf8a09f3721efa7b48f9769673d0e2de0a559fe4dc238d079c544e5b4d2dda"
+    },
+    {
+      "route": "/resources/ai-use-policy/",
+      "title": "قالب سياسة استخدام الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-use-policy/",
+      "robots": "index, follow",
+      "htmlSha256": "7f9c4a87b2174ff0f92c34a7d64d2596fe6730d7a9b5e971541133fb25e85198"
+    },
+    {
+      "route": "/resources/ai-use-policy-generator/",
+      "title": "مولد سياسة استخدام الذكاء الاصطناعي — قالب عربي قابل للتخصيص | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/ai-use-policy-generator/",
+      "robots": "index, follow",
+      "htmlSha256": "41f9f26e82b29bf1ae79f21baff19ac95fdafcc0f866e8aee13942c4cf08b24a"
+    },
+    {
+      "route": "/resources/",
+      "title": "مركز موارد وأدوات حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/",
+      "robots": "index, follow",
+      "htmlSha256": "7c51a98470dc6d15752df6a4c19f5699aa86aeb33849c0ae6aaa6059af790dc5"
+    },
+    {
+      "route": "/resources/responsibility-evidence-matrix/",
+      "title": "مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي (RACI) | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/responsibility-evidence-matrix/",
+      "robots": "index, follow",
+      "htmlSha256": "74148c1a2a2ff76c0ab995b365f750710c3c541c5125fa7cf0d3b9d7f7c0ed00"
+    },
+    {
+      "route": "/resources/saudi-ai-regulatory-tracker/",
+      "title": "مرصد التنظيمات والإرشادات للذكاء الاصطناعي في السعودية | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/saudi-ai-regulatory-tracker/",
+      "robots": "index, follow",
+      "htmlSha256": "59006c8f5a98564d8ac1fea8239af3506b16f12433e114bbc6b617f810e1789d"
+    },
+    {
+      "route": "/resources/secure-chat-evaluation/",
+      "title": "قائمة تقييم المحادثة المؤسسية الآمنة | BRIGHTAI",
+      "canonical": "https://brightai.live/resources/secure-chat-evaluation/",
+      "robots": "index, follow",
+      "htmlSha256": "e9ddc2e39d74bba161e573e47b12ec6c5c6ee91bd518433655d8187cc25f5e83"
+    },
+    {
+      "route": "/services/",
+      "title": "استشارات حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/services/",
+      "robots": "index, follow",
+      "htmlSha256": "ab6b8d412df2da86239ccd55a23643cfbf84629e8e4eb0a54d24b59efc250dcb"
+    },
+    {
+      "route": "/solutions/enterprise/",
+      "title": "حوكمة الذكاء الاصطناعي للشركات والمعاملات | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/enterprise/",
+      "robots": "index, follow",
+      "htmlSha256": "37c9a0ae7633ac1b299be0de54af6edbd9ba43e42f6624fcfc49f902c95befbe"
+    },
+    {
+      "route": "/solutions/finance/",
+      "title": "حوكمة الذكاء الاصطناعي في المصارف | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/finance/",
+      "robots": "index, follow",
+      "htmlSha256": "ba98da0cc48e59a6e8f6ed6cfae104aa552d4a335d0afb278c8b5369d8414fe8"
+    },
+    {
+      "route": "/solutions/government/",
+      "title": "حوكمة الذكاء الاصطناعي للحكومات | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/government/",
+      "robots": "index, follow",
+      "htmlSha256": "86b723f4334b51c1bb984dd2083071bf5a7f4f120e54e1e5e3cd3b5375bbaf95"
+    },
+    {
+      "route": "/solutions/healthcare/",
+      "title": "حوكمة الذكاء الاصطناعي للرعاية الصحية | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/healthcare/",
+      "robots": "index, follow",
+      "htmlSha256": "37dd20da0078dc7d15a7c60f526aed33934f9986ac001011fed1611416d31d11"
+    },
+    {
+      "route": "/solutions/",
+      "title": "حلول حوكمة الذكاء الاصطناعي حسب القطاع | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/",
+      "robots": "index, follow",
+      "htmlSha256": "50ddd3d108ed4ec0b3817727b997d73ed808474dc4149949eba55c4af43fad66"
+    },
+    {
+      "route": "/solutions/manufacturing/",
+      "title": "حوكمة الذكاء الاصطناعي للتصنيع | BRIGHTAI",
+      "canonical": "https://brightai.live/solutions/manufacturing/",
+      "robots": "index, follow",
+      "htmlSha256": "039c7926aefbe4fbc5de3dd9cc5707f3d5ce183824a03ecbb75e29ebe6350028"
+    },
+    {
+      "route": "/terms/",
+      "title": "الشروط وحدود الاستخدام | BRIGHTAI",
+      "canonical": "https://brightai.live/terms/",
+      "robots": "index, follow",
+      "htmlSha256": "023b2e3bca35fa2a52de34c988489f7810c7201e9bc788165555df5c20f92e78"
+    },
+    {
+      "route": "/trust/",
+      "title": "الثقة والشفافية في حوكمة الذكاء الاصطناعي | BRIGHTAI",
+      "canonical": "https://brightai.live/trust/",
+      "robots": "index, follow",
+      "htmlSha256": "dc382e24a932ccfb109929e234cde51d3b7641f5e6e51407e8bd1c48b98a8fc1"
+    }
+  ],
+  "verificationSummary": {
+    "command": "npm run seo:verify",
+    "routes": 90,
+    "served200": 90,
+    "sitemap": 90,
+    "links": 1297,
+    "redirects": 523,
+    "gone": 7,
+    "blocking": 0
+  },
+  "caveats": [
+    "The noindex list is derived from built HTML; not a statement about live deployment.",
+    "404.html is excluded from routePages and is an expected non-indexable error document."
+  ]
+}

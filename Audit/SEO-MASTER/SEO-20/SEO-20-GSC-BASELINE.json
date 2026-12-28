@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "phase": "SEO-20",
+  "collectedAt": "2026-12-28",
+  "dataThrough": "2026-12-25",
+  "property": "sc-domain:brightai.live",
+  "searchType": "web",
+  "connector": "google-seo",
+  "tool": "gsc_search_analytics",
+  "aggregation": "byProperty",
+  "metrics": [
+    "clicks",
+    "impressions"
+  ],
+  "periods": {
+    "7d": {
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 2,
+        "impressions": 305
+      },
+      "saudiArabia": {
+        "clicks": 2,
+        "impressions": 175
+      }
+    },
+    "28d": {
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 18,
+        "impressions": 1167
+      },
+      "saudiArabia": {
+        "clicks": 4,
+        "impressions": 653
+      }
+    },
+    "90d": {
+      "startDate": "2026-09-27",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 42,
+        "impressions": 3127
+      },
+      "saudiArabia": {
+        "clicks": 15,
+        "impressions": 1850
+      }
+    },
+    "180d": {
+      "startDate": "2026-06-29",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "saudiArabia": {
+        "clicks": 15,
+        "impressions": 1877
+      }
+    },
+    "365d": {
+      "startDate": "2025-12-26",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "saudiArabia": {
+        "clicks": 15,
+        "impressions": 1877
+      }
+    },
+    "maximum-returned": {
+      "startDate": "2025-08-01",
+      "endDate": "2026-12-25",
+      "site": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "saudiArabia": {
+        "clicks": 15,
+        "impressions": 1877
+      }
+    }
+  },
+  "caveats": [
+    "Maximum is the range returned by Search Console (2025-08-01 through 2026-12-25), not evidence beyond that range.",
+    "No CTR or average position is included; no values are inferred.",
+    "GSC query rows are privacy-filtered and their returned-row totals do not equal property totals; missing query rows do not imply zero demand.",
+    "The periods overlap; 180d, 365d and maximum returned identical totals and do not establish that traffic stopped outside the recorded range.",
+    "Saudi Arabia values are a country filter (sau), not a separate Search Console property."
+  ]
+}
