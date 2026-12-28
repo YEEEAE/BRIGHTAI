@@ -1,0 +1,16 @@
+{
+  "kind": "AUDIT_SNAPSHOT_NOT_SOURCE_OF_TRUTH",
+  "as_of": "2026-12-28",
+  "scope": "لقطة تحليلية قابلة للتقادم؛ لا تستخدم كبديل عن المصادر المرجعية ولا دليلًا على تشغيل الإنتاج.",
+  "identity_source": "src/data/product-entities.ts",
+  "commercial_sources": ["src/data/marketing-prices.mjs", "src/data/commercial-offer.mjs"],
+  "capability_evidence": "Audit/SEO-MASTER/SEO-22/PRODUCT-CAPABILITY-EVIDENCE.csv",
+  "common_boundaries": "التجربة اصطناعية و48 ساعة من التفعيل في مسارها المعني؛ توافرها الفعلي يعتمد على الجاهزية والصلاحيات. تفاصيل النشر والتكامل والمزوّد والاحتفاظ وشروط الخدمة بحاجة تحقق واعتماد خاصين بالنطاق.",
+  "facts": [
+    {"slug":"firewall","identity":"src/data/product-entities.ts:22-25","buyer":"فرق أمن تطبيقات الذكاء الاصطناعي","problem":"فحص الرسائل ضمن مسار تكامل محكوم","evidence_ids":["PC-01","PC-02","PC-03"],"input_output":"نص وقواعد؛ قرار سياسة وقد يعاد نص منقح","integration":"Kernel ومزود مسجل عند تهيئة مسار الإرسال","limits":"لا يراقب المسارات التي تتجاوز التكامل ولا يضمن كشف جميع الهجمات"},
+    {"slug":"risk-engine","identity":"src/data/product-entities.ts:27-30","buyer":"مالكو أصول الذكاء الاصطناعي وفرق المخاطر","problem":"توثيق تقييم الأصول والمخاطر ومعالجتها","evidence_ids":["PC-04","PC-05"],"input_output":"تقديرات بشرية لاحتمال وأثر؛ تصنيف واستدلال استرشادي","integration":"عمليات الأصول والتقييم والمعالجة حسب الصلاحية","limits":"الضوابط لا تخفض الدرجة آليًا؛ التقييم لا يجيز التشغيل"},
+    {"slug":"human-gate","identity":"src/data/product-entities.ts:32-35","buyer":"مالكو القرارات والمراجعون المخولون","problem":"تنظيم مراجعة وقرار على عمليات مدعومة","evidence_ids":["PC-06","PC-07"],"input_output":"طلب محدد السياق؛ قرار وإذن مرتبطان بشروطهما","integration":"العمليات المحددة في src/server/human-gate/core.mjs:7","limits":"ليس مسار موافقة عامًا لأي إجراء؛ التفويض وانتهاء الصلاحية مرتبطان بالإعداد"},
+    {"slug":"ledger","identity":"src/data/product-entities.ts:37-40","buyer":"المدققون ومالكو أدلة الحوكمة","problem":"فحص أدلة الأحداث الملتقطة وتصديرها","evidence_ids":["PC-08","PC-09"],"input_output":"بيانات وصفية مقيدة؛ تحقق سلامة وحزمة أدلة","integration":"مصادر الأحداث المعروفة في src/server/ledger/core.mjs:7-14","limits":"سلامة السجل لا تثبت حقيقة الحدث أو اكتمال كل الأحداث؛ لا إثبات احتفاظ دائم"},
+    {"slug":"secure-chat","identity":"src/data/product-entities.ts:42-45","buyer":"فرق تقييم استخدام المحادثة المؤسسية","problem":"تجربة محادثة بفحص إدخال وإخراج ضمن السياسة","evidence_ids":["PC-10","PC-11"],"input_output":"رسائل ضمن سياق مؤقت؛ مخرجات تمر بفحص السياسة","integration":"Kernel وفحص Firewall ومزوّد نموذج مؤهل وفق الإعداد","limits":"لا دليل على استرجاع مصادر مؤسسية؛ لا تفترض معالجة محلية أو عدم إرسال خارجي"}
+  ]
+}

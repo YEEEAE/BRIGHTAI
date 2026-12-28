@@ -1,0 +1,13 @@
+period,scope,property,start_date,end_date,search_type,data_state,aggregation_requested,country_filter,clicks,impressions,ctr_fraction,average_position,evidence_id
+7d,world,sc-domain:brightai.live,2026-12-20,2026-12-26,web,final,byProperty,,2,278,0.0072,14.4,7d-world
+7d,saudi,sc-domain:brightai.live,2026-12-20,2026-12-26,web,final,byProperty,sau,2,169,0.0118,16.57,7d-saudi
+28d,world,sc-domain:brightai.live,2026-11-29,2026-12-26,web,final,byProperty,,18,1114,0.0162,14.08,28d-world
+28d,saudi,sc-domain:brightai.live,2026-11-29,2026-12-26,web,final,byProperty,sau,4,637,0.0063,15.52,28d-saudi
+90d,world,sc-domain:brightai.live,2026-09-28,2026-12-26,web,final,byProperty,,42,3129,0.0134,15.09,90d-world
+90d,saudi,sc-domain:brightai.live,2026-09-28,2026-12-26,web,final,byProperty,sau,15,1867,0.008,17.32,90d-saudi
+180d,world,sc-domain:brightai.live,2026-06-30,2026-12-26,web,final,byProperty,,42,3260,0.0129,14.99,180d-world
+180d,saudi,sc-domain:brightai.live,2026-06-30,2026-12-26,web,final,byProperty,sau,15,1902,0.0079,17.58,180d-saudi
+365d,world,sc-domain:brightai.live,2025-12-27,2026-12-26,web,final,byProperty,,42,3260,0.0129,14.99,365d-world
+365d,saudi,sc-domain:brightai.live,2025-12-27,2026-12-26,web,final,byProperty,sau,15,1902,0.0079,17.58,365d-saudi
+maximum-requested,world,sc-domain:brightai.live,2025-08-01,2026-12-26,web,final,byProperty,,42,3260,0.0129,14.99,maximum-requested-world
+maximum-requested,saudi,sc-domain:brightai.live,2025-08-01,2026-12-26,web,final,byProperty,sau,15,1902,0.0079,17.58,maximum-requested-saudi

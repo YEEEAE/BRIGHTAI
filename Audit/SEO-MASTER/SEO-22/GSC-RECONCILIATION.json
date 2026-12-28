@@ -1,0 +1,327 @@
+{
+  "status": "PARTIAL",
+  "collected_at_utc": "2026-12-28T11:19:06.075682+00:00",
+  "source": "google-seo.gsc_search_analytics (read-only)",
+  "property": "sc-domain:brightai.live",
+  "search_type": "web",
+  "data_state": "final",
+  "aggregation": "byProperty requested for totals; auto requested for dimensional breakdown",
+  "date_probe": "gsc-evidence/final-date-probe.json",
+  "latest_observed_final_date": "2026-12-26",
+  "latest_caveat": "Last date with returned final row; absence of later rows is not proof they are finalized or have no activity.",
+  "maximum_caveat": "2025-08-01 is the requested historical baseline start, not proof of the earliest available GSC date or complete retention.",
+  "baseline": "GSC-BASELINE.csv",
+  "raw_latest": "gsc-evidence/2026-12-26-final-responses.json",
+  "raw_same_date_replay": "gsc-evidence/2026-12-25-replay-responses.json",
+  "historical_comparison": [
+    {
+      "period": "7d",
+      "scope": "world",
+      "date_start": "2026-12-19",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 2,
+        "impressions": 305
+      },
+      "seo21_1": {
+        "clicks": 2,
+        "impressions": 278,
+        "ctr": 0.0072,
+        "position": 14.29
+      },
+      "replayed_same_dates": {
+        "clicks": 2,
+        "impressions": 278,
+        "ctr": 0.0072,
+        "position": 14.29
+      },
+      "delta_seo21_minus_seo20_impressions": -27,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "7d",
+      "scope": "saudi",
+      "date_start": "2026-12-19",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 2,
+        "impressions": 175
+      },
+      "seo21_1": {
+        "clicks": 2,
+        "impressions": 158,
+        "ctr": 0.0127,
+        "position": 17.03
+      },
+      "replayed_same_dates": {
+        "clicks": 2,
+        "impressions": 158,
+        "ctr": 0.0127,
+        "position": 17.03
+      },
+      "delta_seo21_minus_seo20_impressions": -17,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "28d",
+      "scope": "world",
+      "date_start": "2026-11-28",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 18,
+        "impressions": 1167
+      },
+      "seo21_1": {
+        "clicks": 18,
+        "impressions": 1124,
+        "ctr": 0.016,
+        "position": 14.29
+      },
+      "replayed_same_dates": {
+        "clicks": 18,
+        "impressions": 1124,
+        "ctr": 0.016,
+        "position": 14.29
+      },
+      "delta_seo21_minus_seo20_impressions": -43,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "28d",
+      "scope": "saudi",
+      "date_start": "2026-11-28",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 4,
+        "impressions": 653
+      },
+      "seo21_1": {
+        "clicks": 4,
+        "impressions": 638,
+        "ctr": 0.0063,
+        "position": 15.95
+      },
+      "replayed_same_dates": {
+        "clicks": 4,
+        "impressions": 638,
+        "ctr": 0.0063,
+        "position": 15.95
+      },
+      "delta_seo21_minus_seo20_impressions": -15,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "90d",
+      "scope": "world",
+      "date_start": "2026-09-27",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 42,
+        "impressions": 3127
+      },
+      "seo21_1": {
+        "clicks": 42,
+        "impressions": 3115,
+        "ctr": 0.0135,
+        "position": 15.09
+      },
+      "replayed_same_dates": {
+        "clicks": 42,
+        "impressions": 3115,
+        "ctr": 0.0135,
+        "position": 15.09
+      },
+      "delta_seo21_minus_seo20_impressions": -12,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "90d",
+      "scope": "saudi",
+      "date_start": "2026-09-27",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 15,
+        "impressions": 1850
+      },
+      "seo21_1": {
+        "clicks": 15,
+        "impressions": 1849,
+        "ctr": 0.0081,
+        "position": 17.38
+      },
+      "replayed_same_dates": {
+        "clicks": 15,
+        "impressions": 1849,
+        "ctr": 0.0081,
+        "position": 17.38
+      },
+      "delta_seo21_minus_seo20_impressions": -1,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "180d",
+      "scope": "world",
+      "date_start": "2026-06-29",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "seo21_1": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "replayed_same_dates": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "180d",
+      "scope": "saudi",
+      "date_start": "2026-06-29",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 15,
+        "impressions": 1877
+      },
+      "seo21_1": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "replayed_same_dates": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "365d",
+      "scope": "world",
+      "date_start": "2025-12-26",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "seo21_1": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "replayed_same_dates": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "365d",
+      "scope": "saudi",
+      "date_start": "2025-12-26",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 15,
+        "impressions": 1877
+      },
+      "seo21_1": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "replayed_same_dates": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "maximum-returned",
+      "scope": "world",
+      "date_start": "2025-08-01",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 42,
+        "impressions": 3226
+      },
+      "seo21_1": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "replayed_same_dates": {
+        "clicks": 42,
+        "impressions": 3226,
+        "ctr": 0.013,
+        "position": 15.04
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    },
+    {
+      "period": "maximum-returned",
+      "scope": "saudi",
+      "date_start": "2025-08-01",
+      "date_end": "2026-12-25",
+      "seo20": {
+        "clicks": 15,
+        "impressions": 1877
+      },
+      "seo21_1": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "replayed_same_dates": {
+        "clicks": 15,
+        "impressions": 1877,
+        "ctr": 0.008,
+        "position": 17.66
+      },
+      "delta_seo21_minus_seo20_impressions": 0,
+      "replay_matches_seo21_clicks_impressions": true
+    }
+  ],
+  "comparison_method": "SEO-20 documented same property, web, byProperty, dates and Saudi scope; SEO-21.1 additionally records empty dimensions, final and sau. SEO-20 original request payload, device filters, exact state, provider transformations, timezone and pagination are not retained in baseline; actual identity is therefore not proven. Same-window replay reproduces SEO-21.1 clicks and impressions, not SEO-20 shorter windows. Cause remains unknown; do not interpret as trend.",
+  "limitations": [
+    "GSC privacy filtering and aggregation differences mean dimension-row sums need not equal property totals.",
+    "Connector returns rounded CTR and position and omits response aggregation metadata.",
+    "Rows below 1000 limit on first page; provider may still suppress rows.",
+    "Global includes Saudi, not non-Saudi; windows overlap.",
+    "Search appearance returned no rows; not evidence of zero appearances.",
+    "Snippet, current live title and meta description not collected; position-based CTR benchmark unavailable.",
+    "Ordinary search data does not establish AI citations or recommendations."
+  ],
+  "blogger_read_only": {
+    "blog_id": "2729694145689950763",
+    "reported_total_posts": 60,
+    "content_reaudit": "NOT_RUN"
+  },
+  "sha256": {
+    "gsc-evidence/2026-12-26-final-responses.json": "f95e684b9e1ab50a632049d1b5494f649a3c61d11ac98988667216e0422a6d6e",
+    "gsc-evidence/2026-12-25-replay-responses.json": "f90171d32a31252eeaed4573791bcba2d7131989053d169b2aeb86ce6f291498",
+    "gsc-evidence/final-date-probe.json": "daa371c059dfd380a16d7c9db7077b08f781dfd6c70b90c8d0788572f0658655",
+    "GSC-BASELINE.csv": "2d41b7bbb1d2c522a57add223f3dd9db2726119227349c29a6d8f7b3632b4b96"
+  }
+}

@@ -8,7 +8,7 @@ const brief = productAnswerBrief(slug);
   <h2 id={`answer-brief-${brief.slug}`}>إجابات مباشرة عن {brief.label}: التقييم والحدود</h2>
   <p class="brief-note">إجابات مختصرة مبنية على ما توثقه هذه الصفحة. المختبر متاح ببيانات اصطناعية بعد تسجيل الدخول، وإتاحة التقييم المؤسسي أو التشغيل الإنتاجي غير مثبتة هنا.</p>
   <div class="brief-list">
-    {brief.answers.map(item => <article class="brief-item">
+    {brief.answers.map(item => <article class="brief-item" id={item.id}>
       <h3>{item.question}</h3>
       <p>{item.answer}</p>
       <p class="brief-scope"><strong>النطاق والحدود:</strong> {item.scope}</p>

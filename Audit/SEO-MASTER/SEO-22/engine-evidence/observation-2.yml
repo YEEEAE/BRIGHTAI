@@ -1,0 +1,205 @@
+- generic [active] [ref=f396e1]:
+  - main [ref=f396e4]:
+    - generic [ref=f396e6]:
+      - link "‫Gemini - محادثة جديدة" [ref=f396e7] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f396e10]: Gemini
+      - text: side_nav_expand
+    - generic [ref=f396e12]:
+      - region "شريط التنقّل الجانبي" [ref=f396e13]:
+        - generic [ref=f396e15]:
+          - button "إغلاق الشريط الجانبي" [expanded] [ref=f396e18] [cursor=pointer]:
+            - img [aria-hidden] [ref=f396e20]: side_nav
+          - generic [ref=f396e22]:
+            - navigation "قائمة الإجراءات الرئيسية" [ref=f396e24]:
+              - link "محادثة جديدة" [ref=f396e26] [cursor=pointer]:
+                - /url: /app
+                - img [aria-hidden] [ref=f396e29]: gemini_chat
+            - generic [ref=f396e34]:
+              - navigation "قائمة الإجراءات الإضافية" [ref=f396e35]:
+                - link "الصور" [ref=f396e37] [cursor=pointer]:
+                  - /url: /image
+                  - img [aria-hidden] [ref=f396e40]: image_create
+              - generic [ref=f396e47]:
+                - img [aria-hidden] [ref=f396e49]: info
+                - generic [ref=f396e51]:
+                  - text: عليك
+                  - link "تسجيل الدخول" [ref=f396e52] [cursor=pointer]:
+                    - /url: "#"
+                  - text: لحفظ النشاط
+            - group [ref=f396e53]:
+              - button "لمحة عن Gemini" [ref=f396e55] [cursor=pointer]:
+                - img [aria-hidden] [ref=f396e58]: spark_outline
+              - button "للمؤسسات" [ref=f396e64] [cursor=pointer]:
+                - img [aria-hidden] [ref=f396e67]: work
+              - button "الاشتراكات" [ref=f396e73] [cursor=pointer]:
+                - img [aria-hidden] [ref=f396e76]: sell
+              - button "الإعدادات" [ref=f396e82] [cursor=pointer]:
+                - img [aria-hidden] [ref=f396e85]: settings
+              - generic [ref=f396e92]:
+                - button "تسجيل الدخول" [ref=f396e94]
+                - button "تنزيل التطبيق" [ref=f396e100]:
+                  - generic [ref=f396e102]:
+                    - img [aria-hidden] [ref=f396e105]: download
+                    - generic [ref=f396e106]: تنزيل التطبيق
+      - generic [ref=f396e113]:
+        - generic [ref=f396e114]:
+          - heading "محادثة مع Gemini" [level=1] [ref=f396e213]
+          - generic [ref=f396e214]:
+            - generic [ref=f396e218]:
+              - generic [ref=f396e223]:
+                - heading "طلبك كيف أختار منصة لحوكمة الذكاء الاصطناعي تناسب مؤسستي؟" [level=5]
+                - paragraph [aria-hidden] [ref=f396e224]: كيف أختار منصة لحوكمة الذكاء الاصطناعي تناسب مؤسستي؟
+              - generic [ref=f396e225]:
+                - button "نَسْخ الطلب" [ref=f396e227] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f396e229]: copy
+                - button "تعديل" [ref=f396e330] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f396e332]: edit
+            - generic [ref=f396e234]:
+              - generic [ref=f396e237]:
+                - generic:
+                  - heading "قال Gemini" [level=6]
+                - generic [ref=f396e243]:
+                  - paragraph [ref=f396e244]: اختيار منصة لحوكمة الذكاء الاصطناعي يبدأ بتحديد نطاق المخاطر والالتزامات التنظيمية لمؤسستك أولاً، ثم مطابقة قدرات المنصة مع دورة حياة النماذج والوكلاء الذكيين لديك — وليس البدء بشراء الأداة ثم البحث عن طريقة لتطبيقها.
+                  - heading "1. حدد المرجع التنظيمي والأطر المطلوبة" [level=3] [ref=f396e245]
+                  - paragraph [ref=f396e246]: "تختلف متطلبات الامتثال حسب القطاع والنطاق الجغرافي:"
+                  - list [ref=f396e247]:
+                    - listitem [ref=f396e248]:
+                      - paragraph [ref=f396e249]:
+                        - text: "الالتزامات المحلية والقطاعية: في السعودية مثلاً، يجب مراعاة نظام حماية البيانات الشخصية ("
+                        - generic [ref=f396e334]: PDPL
+                        - text: ) وضوابط الأمن السيبراني الأساسية (
+                        - generic [ref=f396e335]: NCA ECC
+                        - text: ) عند انطباقها، إلى جانب المواءمة مع أطر وأدلة
+                        - generic [ref=f396e336]: سدايا
+                        - generic [ref=f396e337]:
+                          - text: (SDAIA) لأخلاقيات الذكاء الاصطناعي وحوكمته.
+                          - superscript [ref=f396e338]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"العقد الذكي لتقنية المعلومات\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e342] [cursor=pointer]:
+                          - generic [ref=f396e343]: العقد الذكي لتقنية المعلومات
+                    - listitem [ref=f396e250]:
+                      - paragraph [ref=f396e251]:
+                        - text: "المعايير الدولية: تحقق من دعم المنصة لمعايير مثل"
+                        - generic [ref=f396e345]: ISO/IEC 42001
+                        - text: لإدارة الذكاء الاصطناعي، وإطار
+                        - generic [ref=f396e346]: NIST AI RMF
+                        - text: ، أو متطلبات
+                        - generic [ref=f396e347]: EU AI Act
+                        - generic [ref=f396e348]:
+                          - text: إذا كانت مؤسستك تعمل أو تتعامل مع أسواق دولية.
+                          - superscript [ref=f396e349]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"Willow\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e353] [cursor=pointer]:
+                          - generic [ref=f396e354]: Willow
+                    - listitem [ref=f396e252]:
+                      - paragraph [ref=f396e253]: "تكامل الحوكمة والامتثال: إذا كانت لديك منظومة حوكمة ومخاطر وامتثال (GRC) أو حوكمة بيانات قائمة (مثل ISO 27001 أو كتالوجات البيانات)، فالأفضل أن تتكامل المنصة معها بدل خلق صومعة منعزلة."
+                  - heading "2. فرّق بين حوكمة \"النماذج\" وحوكمة \"الوكلاء الذكيين\"" [level=3] [ref=f396e254]
+                  - paragraph [ref=f396e255]:
+                    - generic [ref=f396e356]:
+                      - text: "بعض المنصات تركز على التوثيق والاختبار ومطابقة الأطر التنظيمية للنماذج، بينما تركز منصات أخرى على صلاحيات الوصول وتنفيذ الإجراءات أثناء التشغيل للوكلاء الذكيين والأتمتة:"
+                      - superscript [ref=f396e357]
+                    - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"ريناد المجد RMG\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e361] [cursor=pointer]:
+                      - generic [ref=f396e362]: ريناد المجد RMG
+                  - list [ref=f396e256]:
+                    - listitem [ref=f396e257]:
+                      - paragraph [ref=f396e258]:
+                        - text: "حوكمة النماذج والأنظمة:"
+                        - generic [ref=f396e364]:
+                          - text: تركز على سجل حالات الاستخدام، تصنيف المخاطر، اختبارات التحيز والهلوسة وحقن الأوامر، وتوثيق قرارات الاعتماد والمراقبة المستمرة للانحراف (Drift).
+                          - superscript [ref=f396e365]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"العقد الذكي لتقنية المعلومات\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e369] [cursor=pointer]:
+                          - generic [ref=f396e370]: العقد الذكي لتقنية المعلومات
+                    - listitem [ref=f396e259]:
+                      - paragraph [ref=f396e260]: "حوكمة الوكلاء والصلاحيات: تركز على هوية الوكيل، وحدود صلاحياته (قراءة/كتابة/حذف)، وسجل تدقيق الإجراءات المنفذة عبر الأدوات والأنظمة المتصلة."
+                  - heading "3. معايير التقييم الأساسية قبل الشراء" [level=3] [ref=f396e261]
+                  - generic [ref=f396e266]:
+                    - table [ref=f396e372]:
+                      - rowgroup [ref=f396e373]:
+                        - row [ref=f396e374]:
+                          - columnheader "المعيار" [ref=f396e375]
+                          - columnheader "ما الذي يجب التحقق منه في المنصة؟" [ref=f396e376]
+                      - rowgroup [ref=f396e377]:
+                        - row [ref=f396e378]:
+                          - cell "الحصر واكتشاف الذكاء الاصطناعي الخفي" [ref=f396e379]
+                          - cell "هل تساعد في حصر النماذج والأنظمة المدمجة لدى الأطراف الثالثة، ورصد الاستخدام غير المعتمد من الموظفين؟" [ref=f396e381]
+                        - row [ref=f396e382]:
+                          - cell "تصنيف المخاطر وسير الاعتماد" [ref=f396e383]
+                          - cell "هل تدعم ربط مستوى الخطورة ببوابات موافقة واضحة، وتحديد المالك والمسؤوليات قبل الانتقال من التجربة إلى الإنتاج؟" [ref=f396e385]
+                        - row [ref=f396e386]:
+                          - cell "الاختبار والمراقبة المستمرة" [ref=f396e387]
+                          - cell "هل توفر فحوصات ما قبل النشر ومراقبة مستمرة بعد الإطلاق للانحراف، والتحيز، وجودة المخرجات مع تنبيهات وسجلات تدقيق؟" [ref=f396e389]
+                        - row [ref=f396e390]:
+                          - cell "البيانات والسيادة واللغة العربية" [ref=f396e391]
+                          - cell "أين تُخزّن البيانات وتعالج؟ وهل تدعم المنصة معالجة وتقييم المحتوى والسياسات باللغة العربية بكفاءة؟" [ref=f396e393]
+                        - row [ref=f396e394]:
+                          - cell "التكامل وسهولة التشغيل" [ref=f396e395]
+                          - cell "هل تندمج مع بيئة الهوية والصلاحيات، وخطوط البيانات (Data Pipelines)، ومنصات تطوير النماذج وأنظمة التذاكر والاعتماد الحالية؟" [ref=f396e397]
+                    - button "مزيد من الخيارات" [ref=f396e297] [cursor=pointer]:
+                      - img [aria-hidden] [ref=f396e299]: more_horiz
+                  - heading "4. خطوات عملية لاختيار المنصة وتجربتها" [level=3] [ref=f396e301]
+                  - list [ref=f396e302]:
+                    - listitem [ref=f396e303]:
+                      - paragraph [ref=f396e304]:
+                        - text: "احصر الحالات الحالية وصنّفها:"
+                        - generic [ref=f396e398]:
+                          - text: اجمع قائمة بما تستخدمه المؤسسة فعلياً وصنّفه حسب المخاطر (منخفضة، متوسطة، عالية/حرجة) لتعرف أين تكمن الفجوات الفعلية.
+                          - superscript [ref=f396e399]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"أون لاين لتقنية المعلومات\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e403] [cursor=pointer]:
+                          - generic [ref=f396e404]: أون لاين لتقنية المعلومات
+                    - listitem [ref=f396e305]:
+                      - paragraph [ref=f396e306]:
+                        - text: "صمّم سيناريو عرض تجريبي (PoC) واقعي: لا تكتفِ بعرض عام؛ اختبر المنصة على"
+                        - generic [ref=f396e406]: حالتي استخدام حقيقيتين
+                        - generic [ref=f396e407]:
+                          - text: — إحداهما منخفضة المخاطر (مثل تلخيص داخلي) والأخرى عالية الحساسية أو مرتبطة ببيانات وموافقات متعددة.
+                          - superscript [ref=f396e408]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"العقد الذكي لتقنية المعلومات\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e412] [cursor=pointer]:
+                          - generic [ref=f396e413]: العقد الذكي لتقنية المعلومات
+                    - listitem [ref=f396e415]:
+                      - paragraph [ref=f396e416]:
+                        - text: "أشرك أصحاب المصلحة في التقييم:"
+                        - generic [ref=f396e417]:
+                          - text: اجعل التقييم مشتركاً بين التقنية، والبيانات، والأمن السيبراني، والمخاطر والامتثال، والقانون، ومالكي الأعمال لضمان أن المنصة تخدم التشغيل الفعلي ولا تعطل الإنجاز.
+                          - superscript [ref=f396e418]
+                        - button "يمكنك الاطّلاع على تفاصيل المصدر للنص المقتبَس من \"العقد الذكي لتقنية المعلومات\". يُرجى الضغط على Enter لفتح مربّع حوار المصادر." [ref=f396e422] [cursor=pointer]:
+                          - generic [ref=f396e423]: العقد الذكي لتقنية المعلومات
+                  - generic [ref=f396e428]:
+                    - heading "لتضييق الخيارات بناءً على وضع مؤسستك:" [level=2] [ref=f396e429]
+                    - button "بناء قائمة أسئلة للعرض التجريبي للموردين" [ref=f396e430]:
+                      - img [aria-hidden] [ref=f396e434]: prompt_suggestion
+                    - button "مقارنة أطر الحوكمة وربطها بمؤسستي" [ref=f396e435]:
+                      - img [aria-hidden] [ref=f396e439]: prompt_suggestion
+                    - button "تحديد نموذج التشغيل والمسؤوليات لحوكمة الذكاء الاصطناعي" [ref=f396e440]:
+                      - img [aria-hidden] [ref=f396e444]: prompt_suggestion
+              - generic [ref=f396e448]:
+                - button "إعادة" [ref=f396e452] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f396e454]: refresh
+                - button "نسخ" [ref=f396e458] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f396e460]: copy
+                - button "عرض خيارات أكثر" [ref=f396e466] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f396e468]: more_horiz
+        - generic:
+          - status [ref=f396e132]
+          - button "الانتقال إلى الأسفل" [ref=f396e470] [cursor=pointer]:
+            - img [aria-hidden] [ref=f396e472]: arrow_downward
+          - generic [ref=f396e309]:
+            - generic [ref=f396e310]: يُرجى تسجيل الدخول لربط Gemini بتطبيقات Google وإنشاء الصور والمزيد
+            - button "تسجيل الدخول" [ref=f396e315]
+          - generic [ref=f396e135]:
+            - button "التحميل والأدوات" [ref=f396e141] [cursor=pointer]:
+              - img [aria-hidden] [ref=f396e143]: plus
+            - textbox "يُرجى إدخال طلب في Gemini" [ref=f396e150]:
+              - text: اسأل Gemini
+              - paragraph [ref=f396e321]
+            - generic [ref=f396e152]:
+              - group [ref=f396e155]:
+                - 'button "فتح أداة اختيار الوضع - الخيار الحالي: ‎المُتكيّف" [ref=f396e156]':
+                  - generic [ref=f396e158]:
+                    - generic [ref=f396e159]: المُتكيّف
+                    - img [aria-hidden] [ref=f396e161]: keyboard_arrow_down
+              - button "إملاء (⌘⇧D)" [ref=f396e169] [cursor=pointer]:
+                - img [aria-hidden] [ref=f396e171]: mic
+          - paragraph [ref=f396e328]: ‫Gemini هو نموذج ذكاء اصطناعي وقد يعرض معلومات خاطئة.
+    - generic [ref=f396e194]:
+      - generic: play_arrow
+      - button "تسجيل الدخول" [ref=f396e206]
+  - generic [ref=f396e211]: جارٍ البحث على الويب

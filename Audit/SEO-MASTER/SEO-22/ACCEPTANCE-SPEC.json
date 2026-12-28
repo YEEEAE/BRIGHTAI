@@ -1,0 +1,804 @@
+{
+  "criteria": [
+    {
+      "id": "REC-01",
+      "description": "Full execution specification preserved verbatim.",
+      "status": "NOT_RUN",
+      "expected_result": "Full execution specification preserved verbatim.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-02",
+      "description": "Acceptance specification contains exactly 80 unique criteria.",
+      "status": "NOT_RUN",
+      "expected_result": "Acceptance specification contains exactly 80 unique criteria.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-03",
+      "description": "Specification integrity hashes verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Specification integrity hashes verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-04",
+      "description": "Repository baseline and working tree recorded.",
+      "status": "NOT_RUN",
+      "expected_result": "Repository baseline and working tree recorded.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-05",
+      "description": "SEO-21.1 recovery findings evaluated.",
+      "status": "NOT_RUN",
+      "expected_result": "SEO-21.1 recovery findings evaluated.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-06",
+      "description": "All 153 existing answer records reviewed against actual content.",
+      "status": "NOT_RUN",
+      "expected_result": "All 153 existing answer records reviewed against actual content.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-07",
+      "description": "All 147 candidate questions classified.",
+      "status": "NOT_RUN",
+      "expected_result": "All 147 candidate questions classified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-08",
+      "description": "Evidence-supported priority answer gaps resolved locally.",
+      "status": "NOT_RUN",
+      "expected_result": "Evidence-supported priority answer gaps resolved locally.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-09",
+      "description": "Semantic answer duplication controlled.",
+      "status": "NOT_RUN",
+      "expected_result": "Semantic answer duplication controlled.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-10",
+      "description": "Canonical answer ownership verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Canonical answer ownership verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-11",
+      "description": "Accessibility discrepancy investigated.",
+      "status": "NOT_RUN",
+      "expected_result": "Accessibility discrepancy investigated.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-12",
+      "description": "Accessibility regressions resolved or explicitly documented.",
+      "status": "NOT_RUN",
+      "expected_result": "Accessibility regressions resolved or explicitly documented.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-13",
+      "description": "GSC baseline discrepancies reconciled where possible.",
+      "status": "NOT_RUN",
+      "expected_result": "GSC baseline discrepancies reconciled where possible.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-14",
+      "description": "Latest available GSC data collected.",
+      "status": "NOT_RUN",
+      "expected_result": "Latest available GSC data collected.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-15",
+      "description": "Saudi and global data separated.",
+      "status": "NOT_RUN",
+      "expected_result": "Saudi and global data separated.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-16",
+      "description": "Connected tool capabilities verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Connected tool capabilities verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-17",
+      "description": "Actual tool usage evidenced.",
+      "status": "NOT_RUN",
+      "expected_result": "Actual tool usage evidenced.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-18",
+      "description": "External engine access attempted through permitted methods.",
+      "status": "NOT_RUN",
+      "expected_result": "External engine access attempted through permitted methods.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-19",
+      "description": "External access blockers documented accurately.",
+      "status": "NOT_RUN",
+      "expected_result": "External access blockers documented accurately.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-20",
+      "description": "Buyer question benchmark prepared.",
+      "status": "NOT_RUN",
+      "expected_result": "Buyer question benchmark prepared.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-21",
+      "description": "Buyer questions deduplicated semantically.",
+      "status": "NOT_RUN",
+      "expected_result": "Buyer questions deduplicated semantically.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-22",
+      "description": "Buyer question provenance recorded.",
+      "status": "NOT_RUN",
+      "expected_result": "Buyer question provenance recorded.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-23",
+      "description": "Buyer personas and assumptions documented.",
+      "status": "NOT_RUN",
+      "expected_result": "Buyer personas and assumptions documented.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-24",
+      "description": "Buyer journey mapped to canonical destinations.",
+      "status": "NOT_RUN",
+      "expected_result": "Buyer journey mapped to canonical destinations.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-25",
+      "description": "Independent recommendation probes executed where accessible.",
+      "status": "NOT_RUN",
+      "expected_result": "Independent recommendation probes executed where accessible.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-26",
+      "description": "Actual observations distinguished from prepared questions.",
+      "status": "NOT_RUN",
+      "expected_result": "Actual observations distinguished from prepared questions.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-27",
+      "description": "Provider observations separated from independent observations.",
+      "status": "NOT_RUN",
+      "expected_result": "Provider observations separated from independent observations.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-28",
+      "description": "Recommendation classifications applied consistently.",
+      "status": "NOT_RUN",
+      "expected_result": "Recommendation classifications applied consistently.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-29",
+      "description": "Brand mentions separated from citations.",
+      "status": "NOT_RUN",
+      "expected_result": "Brand mentions separated from citations.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-30",
+      "description": "Citations separated from commercial recommendations.",
+      "status": "NOT_RUN",
+      "expected_result": "Citations separated from commercial recommendations.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-31",
+      "description": "External recommendation metrics use valid denominators.",
+      "status": "NOT_RUN",
+      "expected_result": "External recommendation metrics use valid denominators.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-32",
+      "description": "Missing observations represented as unknown.",
+      "status": "NOT_RUN",
+      "expected_result": "Missing observations represented as unknown.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-33",
+      "description": "Competitors verified for current relevance.",
+      "status": "NOT_RUN",
+      "expected_result": "Competitors verified for current relevance.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-34",
+      "description": "Competitor comparison claims supported by evidence.",
+      "status": "NOT_RUN",
+      "expected_result": "Competitor comparison claims supported by evidence.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-35",
+      "description": "Recommendation gaps prioritized.",
+      "status": "NOT_RUN",
+      "expected_result": "Recommendation gaps prioritized.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-36",
+      "description": "Product fact sheets grounded in actual implementation.",
+      "status": "NOT_RUN",
+      "expected_result": "Product fact sheets grounded in actual implementation.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-37",
+      "description": "Firewall recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Firewall recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-38",
+      "description": "Risk Engine recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Risk Engine recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-39",
+      "description": "Human Gate recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Human Gate recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-40",
+      "description": "Ledger recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Ledger recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-41",
+      "description": "Secure Chat recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Secure Chat recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-42",
+      "description": "Kernel shared-layer identity preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Kernel shared-layer identity preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-43",
+      "description": "Commercial decision content implemented where required.",
+      "status": "NOT_RUN",
+      "expected_result": "Commercial decision content implemented where required.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-44",
+      "description": "Product limitations clearly disclosed.",
+      "status": "NOT_RUN",
+      "expected_result": "Product limitations clearly disclosed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-45",
+      "description": "Pricing verified against current approved sources.",
+      "status": "NOT_RUN",
+      "expected_result": "Pricing verified against current approved sources.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-46",
+      "description": "Unsupported commercial claims excluded.",
+      "status": "NOT_RUN",
+      "expected_result": "Unsupported commercial claims excluded.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-47",
+      "description": "Saudi sector fit reviewed.",
+      "status": "NOT_RUN",
+      "expected_result": "Saudi sector fit reviewed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-48",
+      "description": "Regulatory claims linked to appropriate primary sources.",
+      "status": "NOT_RUN",
+      "expected_result": "Regulatory claims linked to appropriate primary sources.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-49",
+      "description": "Legal applicability and limitations disclosed.",
+      "status": "NOT_RUN",
+      "expected_result": "Legal applicability and limitations disclosed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-50",
+      "description": "Product capabilities mapped to technical evidence.",
+      "status": "NOT_RUN",
+      "expected_result": "Product capabilities mapped to technical evidence.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-51",
+      "description": "Procurement evidence resources reviewed and improved where needed.",
+      "status": "NOT_RUN",
+      "expected_result": "Procurement evidence resources reviewed and improved where needed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-52",
+      "description": "Independent authority evidence classified correctly.",
+      "status": "NOT_RUN",
+      "expected_result": "Independent authority evidence classified correctly.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-53",
+      "description": "Owned media distinguished from independent references.",
+      "status": "NOT_RUN",
+      "expected_result": "Owned media distinguished from independent references.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-54",
+      "description": "Blogger read-only findings verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Blogger read-only findings verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-55",
+      "description": "Blogger counting discrepancy investigated.",
+      "status": "NOT_RUN",
+      "expected_result": "Blogger counting discrepancy investigated.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-56",
+      "description": "Blogger changeset prepared without external mutation.",
+      "status": "NOT_RUN",
+      "expected_result": "Blogger changeset prepared without external mutation.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-57",
+      "description": "Organization and product entity consistency preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Organization and product entity consistency preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-58",
+      "description": "Citation-ready content implemented where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Citation-ready content implemented where justified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-59",
+      "description": "Visible answer extraction independently tested.",
+      "status": "NOT_RUN",
+      "expected_result": "Visible answer extraction independently tested.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-60",
+      "description": "Stable citation anchors verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Stable citation anchors verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-61",
+      "description": "Internal contextual authority reviewed before and after.",
+      "status": "NOT_RUN",
+      "expected_result": "Internal contextual authority reviewed before and after.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-62",
+      "description": "Structured data matches visible content.",
+      "status": "NOT_RUN",
+      "expected_result": "Structured data matches visible content.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-63",
+      "description": "AI discovery surfaces validated.",
+      "status": "NOT_RUN",
+      "expected_result": "AI discovery surfaces validated.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-64",
+      "description": "Private routes remain protected.",
+      "status": "NOT_RUN",
+      "expected_result": "Private routes remain protected.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-65",
+      "description": "Protected ranking queries preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Protected ranking queries preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-66",
+      "description": "Protected ChatGPT data-safety article preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Protected ChatGPT data-safety article preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-67",
+      "description": "Five product content requirements preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Five product content requirements preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-68",
+      "description": "Local source changes justified by actual evidence.",
+      "status": "NOT_RUN",
+      "expected_result": "Local source changes justified by actual evidence.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-69",
+      "description": "Build and typecheck completed.",
+      "status": "NOT_RUN",
+      "expected_result": "Build and typecheck completed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-70",
+      "description": "Relevant SEO and resource regressions completed.",
+      "status": "NOT_RUN",
+      "expected_result": "Relevant SEO and resource regressions completed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-71",
+      "description": "Security and privacy protections preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Security and privacy protections preserved.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-72",
+      "description": "Accessibility verification completed.",
+      "status": "NOT_RUN",
+      "expected_result": "Accessibility verification completed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-73",
+      "description": "Performance budgets verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Performance budgets verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-74",
+      "description": "Local recommendation readiness scored transparently.",
+      "status": "NOT_RUN",
+      "expected_result": "Local recommendation readiness scored transparently.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-75",
+      "description": "External visibility reported separately.",
+      "status": "NOT_RUN",
+      "expected_result": "External visibility reported separately.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-76",
+      "description": "Manual benchmark package prepared where required.",
+      "status": "NOT_RUN",
+      "expected_result": "Manual benchmark package prepared where required.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-77",
+      "description": "Experiment and post-deployment measurement plans prepared.",
+      "status": "NOT_RUN",
+      "expected_result": "Experiment and post-deployment measurement plans prepared.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-78",
+      "description": "CTR intelligence handoff prepared for SEO-23.",
+      "status": "NOT_RUN",
+      "expected_result": "CTR intelligence handoff prepared for SEO-23.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-79",
+      "description": "Evidence integrity and mutation boundaries verified.",
+      "status": "NOT_RUN",
+      "expected_result": "Evidence integrity and mutation boundaries verified.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    },
+    {
+      "id": "REC-80",
+      "description": "Final acceptance and SEO-23 handoff completed.",
+      "status": "NOT_RUN",
+      "expected_result": "Final acceptance and SEO-23 handoff completed.",
+      "actual_result": "Not evaluated",
+      "evidence": [],
+      "limitations": [],
+      "next_action": "Evaluate against evidence"
+    }
+  ]
+}

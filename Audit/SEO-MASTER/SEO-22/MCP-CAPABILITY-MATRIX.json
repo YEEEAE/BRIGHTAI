@@ -1,0 +1,47 @@
+{
+  "collected_at_utc": "2026-12-28T11:28:33.318463+00:00",
+  "policy": "No paid calls, account creation or external writes.",
+  "tools": [
+    {
+      "tool": "google-seo GSC",
+      "availability": "CONNECTED",
+      "calls": "final search analytics",
+      "evidence": "GSC-RECONCILIATION.json",
+      "cost": "no incremental credits reported"
+    },
+    {
+      "tool": "Blogger MCP",
+      "availability": "CONNECTED_READ_ONLY",
+      "calls": "list and get 60 live posts",
+      "evidence": "BLOGGER-READONLY-VERIFICATION.json",
+      "cost": "no incremental cost reported"
+    },
+    {
+      "tool": "Playwright browser",
+      "availability": "AVAILABLE",
+      "calls": "five anonymous engine probes",
+      "evidence": "ENGINE-ACCESSIBILITY-REGISTER.json",
+      "cost": "no paid usage"
+    },
+    {
+      "tool": "OpenSEO",
+      "availability": "CONNECTED_NO_MATCHING_PROJECT",
+      "calls": "list_projects brightai.live",
+      "evidence": "empty result for matching domain",
+      "cost": "tool documents no credits"
+    },
+    {
+      "tool": "ChatSEO",
+      "availability": "CONNECTED",
+      "calls": "list_sites",
+      "evidence": "brightai.live linked to GSC",
+      "cost": "no paid agent task started"
+    },
+    {
+      "tool": "OpenAEO/HYPD/VibeSEO/Ahrefs/Semrush",
+      "availability": "NOT_VERIFIED",
+      "calls": "none",
+      "cost": "unknown"
+    }
+  ]
+}

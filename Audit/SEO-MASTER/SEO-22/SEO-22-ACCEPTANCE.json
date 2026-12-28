@@ -1,0 +1,1082 @@
+{
+  "status": "PARTIAL",
+  "criteria": [
+    {
+      "id": "REC-01",
+      "description": "Full execution specification preserved verbatim.",
+      "status": "PASS",
+      "expected_result": "Full execution specification preserved verbatim.",
+      "actual_result": "Preserved from session user message; byte-compared to exported text.",
+      "evidence": [
+        "EXECUTION-SPEC.md",
+        "SPEC-INTEGRITY.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-02",
+      "description": "Acceptance specification contains exactly 80 unique criteria.",
+      "status": "PASS",
+      "expected_result": "Acceptance specification contains exactly 80 unique criteria.",
+      "actual_result": "80 unique sequential IDs extracted verbatim.",
+      "evidence": [
+        "ACCEPTANCE-SPEC.json",
+        "SPEC-INTEGRITY.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-03",
+      "description": "Specification integrity hashes verified.",
+      "status": "PASS",
+      "expected_result": "Specification integrity hashes verified.",
+      "actual_result": "SHA-256 recorded and rechecked.",
+      "evidence": [
+        "SPEC-INTEGRITY.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-04",
+      "description": "Repository baseline and working tree recorded.",
+      "status": "PARTIAL",
+      "expected_result": "Repository baseline and working tree recorded.",
+      "actual_result": "HEAD and working tree captured before website edits; complete pre-change inventories missing.",
+      "evidence": [
+        "BASELINE-FREEZE.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-05",
+      "description": "SEO-21.1 recovery findings evaluated.",
+      "status": "PARTIAL",
+      "expected_result": "SEO-21.1 recovery findings evaluated.",
+      "actual_result": "Replayed historical GSC periods, investigated a11y and Blogger; further answer and external evidence review remains.",
+      "evidence": [
+        "GSC-RECONCILIATION.json",
+        "ACCESSIBILITY-RECOVERY.json",
+        "BLOGGER-READONLY-VERIFICATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-06",
+      "description": "All 153 existing answer records reviewed against actual content.",
+      "status": "PARTIAL",
+      "expected_result": "All 153 existing answer records reviewed against actual content.",
+      "actual_result": "153 exact questions and direct paragraphs extracted from 43 local built routes; factual, regulatory and computed-visibility validation remains.",
+      "evidence": [
+        "AEO-ANSWER-VALIDATION.csv",
+        "AEO-ANSWER-VALIDATION-SUMMARY.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-07",
+      "description": "All 147 candidate questions classified.",
+      "status": "PARTIAL",
+      "expected_result": "All 147 candidate questions classified.",
+      "actual_result": "147 IDs inventoried; 4 reviewed as existing answers, 143 NOT_REVIEWED.",
+      "evidence": [
+        "AEO-CANDIDATE-RESOLUTION.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-08",
+      "description": "Evidence-supported priority answer gaps resolved locally.",
+      "status": "PARTIAL",
+      "expected_result": "Evidence-supported priority answer gaps resolved locally.",
+      "actual_result": "Added a WAF comparison and corrected three misleading claim areas; full P0/P1 review remains.",
+      "evidence": [
+        "seo-current.txt",
+        "AEO-CANDIDATE-RESOLUTION.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-09",
+      "description": "Semantic answer duplication controlled.",
+      "status": "PARTIAL",
+      "expected_result": "Semantic answer duplication controlled.",
+      "actual_result": "Exact duplicate headings and one semantic overlap identified; full semantic resolution remains.",
+      "evidence": [
+        "AEO-ANSWER-VALIDATION-SUMMARY.json",
+        "ANSWER-OWNERSHIP-MAP.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-10",
+      "description": "Canonical answer ownership verified.",
+      "status": "PARTIAL",
+      "expected_result": "Canonical answer ownership verified.",
+      "actual_result": "153 canonical owner URLs match built HTML; semantic ownership and 47 page-level-only anchors require review.",
+      "evidence": [
+        "ANSWER-OWNERSHIP-MAP.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-11",
+      "description": "Accessibility discrepancy investigated.",
+      "status": "PARTIAL",
+      "expected_result": "Accessibility discrepancy investigated.",
+      "actual_result": "Three controlled two-viewport runs completed on a prior fingerprinted build, plus a fresh-build smoke; original discrepancy remains unexplained.",
+      "evidence": [
+        "ACCESSIBILITY-RECOVERY.json",
+        "accessibility-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-12",
+      "description": "Accessibility regressions resolved or explicitly documented.",
+      "status": "PARTIAL",
+      "expected_result": "Accessibility regressions resolved or explicitly documented.",
+      "actual_result": "No violations in controlled unavailable-auth runs; contrast incomplete/inapplicable; enabled-auth and original cause unresolved.",
+      "evidence": [
+        "ACCESSIBILITY-RECOVERY.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-13",
+      "description": "GSC baseline discrepancies reconciled where possible.",
+      "status": "PARTIAL",
+      "expected_result": "GSC baseline discrepancies reconciled where possible.",
+      "actual_result": "Same-date replay matches SEO-21.1 for 12 cases; SEO-20 short-window discrepancy remains unexplained due to incomplete original parameters.",
+      "evidence": [
+        "GSC-RECONCILIATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-14",
+      "description": "Latest available GSC data collected.",
+      "status": "PARTIAL",
+      "expected_result": "Latest available GSC data collected.",
+      "actual_result": "Six windows measured to last date returning a final row, 2026-12-26; maximum available start is not established.",
+      "evidence": [
+        "GSC-BASELINE.csv",
+        "GSC-RECONCILIATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-15",
+      "description": "Saudi and global data separated.",
+      "status": "PASS",
+      "expected_result": "Saudi and global data separated.",
+      "actual_result": "World and Saudi filters separately collected for all six requested windows.",
+      "evidence": [
+        "GSC-BASELINE.csv",
+        "gsc-evidence/2026-12-26-final-responses.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-16",
+      "description": "Connected tool capabilities verified.",
+      "status": "PARTIAL",
+      "expected_result": "Connected tool capabilities verified.",
+      "actual_result": "GSC and Blogger connected; OpenSEO has no matching project; ChatSEO site connected; browser used. Other requested tools not comprehensively checked.",
+      "evidence": [
+        "MCP-CAPABILITY-MATRIX.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-17",
+      "description": "Actual tool usage evidenced.",
+      "status": "PARTIAL",
+      "expected_result": "Actual tool usage evidenced.",
+      "actual_result": "Actual GSC, Blogger and browser reads evidenced; exhaustive tool/quota audit not complete.",
+      "evidence": [
+        "GSC-RECONCILIATION.json",
+        "BLOGGER-READONLY-VERIFICATION.json",
+        "ENGINE-ACCESSIBILITY-REGISTER.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-18",
+      "description": "External engine access attempted through permitted methods.",
+      "status": "PARTIAL",
+      "expected_result": "External engine access attempted through permitted methods.",
+      "actual_result": "Permitted anonymous browser probes yielded answers from two engines; three blocked, 30-question target not run.",
+      "evidence": [
+        "ENGINE-ACCESSIBILITY-REGISTER.json",
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-19",
+      "description": "External access blockers documented accurately.",
+      "status": "PASS",
+      "expected_result": "External access blockers documented accurately.",
+      "actual_result": "Observed browser-specific 403 and sign-in limitations recorded, without bypass.",
+      "evidence": [
+        "ENGINE-ACCESSIBILITY-REGISTER.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-20",
+      "description": "Buyer question benchmark prepared.",
+      "status": "PARTIAL",
+      "expected_result": "Buyer question benchmark prepared.",
+      "actual_result": "100 buyer questions prepared; commercial intent and destination suitability need further validation.",
+      "evidence": [
+        "BUYER-QUESTION-BANK.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-21",
+      "description": "Buyer questions deduplicated semantically.",
+      "status": "PARTIAL",
+      "expected_result": "Buyer questions deduplicated semantically.",
+      "actual_result": "Distinct families reviewed editorially; semantic deduplication is not independently validated.",
+      "evidence": [
+        "BUYER-QUESTION-BANK.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-22",
+      "description": "Buyer question provenance recorded.",
+      "status": "PASS",
+      "expected_result": "Buyer question provenance recorded.",
+      "actual_result": "Question provenance and unverified demand recorded for each row.",
+      "evidence": [
+        "BUYER-QUESTION-BANK.csv"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-23",
+      "description": "Buyer personas and assumptions documented.",
+      "status": "PASS",
+      "expected_result": "Buyer personas and assumptions documented.",
+      "actual_result": "12 personas explicitly identified as editorial assumptions.",
+      "evidence": [
+        "BUYER-PERSONA-MATRIX.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-24",
+      "description": "Buyer journey mapped to canonical destinations.",
+      "status": "PARTIAL",
+      "expected_result": "Buyer journey mapped to canonical destinations.",
+      "actual_result": "Nine journey stages mapped to existing local canonicals; destination answer completeness not verified.",
+      "evidence": [
+        "BUYER-JOURNEY-MAP.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-25",
+      "description": "Independent recommendation probes executed where accessible.",
+      "status": "PARTIAL",
+      "expected_result": "Independent recommendation probes executed where accessible.",
+      "actual_result": "Two independent browser answer observations, not the requested 30.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-26",
+      "description": "Actual observations distinguished from prepared questions.",
+      "status": "PASS",
+      "expected_result": "Actual observations distinguished from prepared questions.",
+      "actual_result": "Actual two observations separated from prepared benchmark and manual pack.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json",
+        "MANUAL-AI-BENCHMARK-PACK.md"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-27",
+      "description": "Provider observations separated from independent observations.",
+      "status": "PARTIAL",
+      "expected_result": "Provider observations separated from independent observations.",
+      "actual_result": "Anonymous browser observations recorded; provider research reports not comprehensively inspected.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-28",
+      "description": "Recommendation classifications applied consistently.",
+      "status": "PARTIAL",
+      "expected_result": "Recommendation classifications applied consistently.",
+      "actual_result": "Two answers classified; broader cases and partial citation attribution remain.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-29",
+      "description": "Brand mentions separated from citations.",
+      "status": "PARTIAL",
+      "expected_result": "Brand mentions separated from citations.",
+      "actual_result": "For two observations source attribution and brand mentions recorded separately; sample insufficient.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-30",
+      "description": "Citations separated from commercial recommendations.",
+      "status": "PARTIAL",
+      "expected_result": "Citations separated from commercial recommendations.",
+      "actual_result": "Sources and vendor recommendations separated in two observed answers.",
+      "evidence": [
+        "RECOMMENDATION-OBSERVATIONS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-31",
+      "description": "External recommendation metrics use valid denominators.",
+      "status": "PARTIAL",
+      "expected_result": "External recommendation metrics use valid denominators.",
+      "actual_result": "Two-observation denominators stated; breakdowns and recommendation accuracy remain insufficient.",
+      "evidence": [
+        "EXTERNAL-RECOMMENDATION-METRICS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-32",
+      "description": "Missing observations represented as unknown.",
+      "status": "PASS",
+      "expected_result": "Missing observations represented as unknown.",
+      "actual_result": "Unmeasured external score and incomplete citation capture explicitly UNKNOWN; observed zero counts scoped to two answers.",
+      "evidence": [
+        "EXTERNAL-VISIBILITY-SCORECARD.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-33",
+      "description": "Competitors verified for current relevance.",
+      "status": "NOT_RUN",
+      "expected_result": "Competitors verified for current relevance.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-34",
+      "description": "Competitor comparison claims supported by evidence.",
+      "status": "NOT_RUN",
+      "expected_result": "Competitor comparison claims supported by evidence.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-35",
+      "description": "Recommendation gaps prioritized.",
+      "status": "NOT_RUN",
+      "expected_result": "Recommendation gaps prioritized.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-36",
+      "description": "Product fact sheets grounded in actual implementation.",
+      "status": "PARTIAL",
+      "expected_result": "Product fact sheets grounded in actual implementation.",
+      "actual_result": "Audit snapshots for five products tied to evidence, not a full reusable verified product fact source.",
+      "evidence": [
+        "PRODUCT-FACT-SHEETS.json",
+        "PRODUCT-CAPABILITY-EVIDENCE.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-37",
+      "description": "Firewall recommendation readiness improved where justified.",
+      "status": "PARTIAL",
+      "expected_result": "Firewall recommendation readiness improved where justified.",
+      "actual_result": "Added grounded conceptual WAF comparison; full product review pending.",
+      "evidence": [
+        "seo-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-38",
+      "description": "Risk Engine recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Risk Engine recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-39",
+      "description": "Human Gate recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Human Gate recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-40",
+      "description": "Ledger recommendation readiness improved where justified.",
+      "status": "NOT_RUN",
+      "expected_result": "Ledger recommendation readiness improved where justified.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-41",
+      "description": "Secure Chat recommendation readiness improved where justified.",
+      "status": "PARTIAL",
+      "expected_result": "Secure Chat recommendation readiness improved where justified.",
+      "actual_result": "Corrected retrieval and trial claims; full product review pending.",
+      "evidence": [
+        "seo-current.txt",
+        "PRODUCT-CAPABILITY-EVIDENCE.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-42",
+      "description": "Kernel shared-layer identity preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Kernel shared-layer identity preserved.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-43",
+      "description": "Commercial decision content implemented where required.",
+      "status": "NOT_RUN",
+      "expected_result": "Commercial decision content implemented where required.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-44",
+      "description": "Product limitations clearly disclosed.",
+      "status": "PARTIAL",
+      "expected_result": "Product limitations clearly disclosed.",
+      "actual_result": "Secure Chat and Firewall limitations clarified; comprehensive product review pending.",
+      "evidence": [
+        "PRODUCT-FACT-SHEETS.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-45",
+      "description": "Pricing verified against current approved sources.",
+      "status": "PARTIAL",
+      "expected_result": "Pricing verified against current approved sources.",
+      "actual_result": "Local marketing and commercial sources inspected; owner approval and contract not independently confirmed.",
+      "evidence": [
+        "PRICING-VERIFICATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-46",
+      "description": "Unsupported commercial claims excluded.",
+      "status": "PARTIAL",
+      "expected_result": "Unsupported commercial claims excluded.",
+      "actual_result": "Corrected unsupported compliance implication and clarified introductory pricing, but all claims not audited.",
+      "evidence": [
+        "seo-current.txt",
+        "PRICING-VERIFICATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-47",
+      "description": "Saudi sector fit reviewed.",
+      "status": "NOT_RUN",
+      "expected_result": "Saudi sector fit reviewed.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-48",
+      "description": "Regulatory claims linked to appropriate primary sources.",
+      "status": "NOT_RUN",
+      "expected_result": "Regulatory claims linked to appropriate primary sources.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-49",
+      "description": "Legal applicability and limitations disclosed.",
+      "status": "NOT_RUN",
+      "expected_result": "Legal applicability and limitations disclosed.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-50",
+      "description": "Product capabilities mapped to technical evidence.",
+      "status": "PARTIAL",
+      "expected_result": "Product capabilities mapped to technical evidence.",
+      "actual_result": "11 capabilities mapped to code/tests; not all product capabilities or deployment states verified.",
+      "evidence": [
+        "PRODUCT-CAPABILITY-EVIDENCE.csv",
+        "PRODUCT-UNIT-TESTS.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-51",
+      "description": "Procurement evidence resources reviewed and improved where needed.",
+      "status": "PARTIAL",
+      "expected_result": "Procurement evidence resources reviewed and improved where needed.",
+      "actual_result": "Existing resources reviewed and procurement pack prepared; full resource gap analysis and integration remain.",
+      "evidence": [
+        "PROCUREMENT-EVIDENCE-PACK.md"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-52",
+      "description": "Independent authority evidence classified correctly.",
+      "status": "NOT_RUN",
+      "expected_result": "Independent authority evidence classified correctly.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-53",
+      "description": "Owned media distinguished from independent references.",
+      "status": "NOT_RUN",
+      "expected_result": "Owned media distinguished from independent references.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-54",
+      "description": "Blogger read-only findings verified.",
+      "status": "PARTIAL",
+      "expected_result": "Blogger read-only findings verified.",
+      "actual_result": "All 60 live Blogger bodies read; not all claims source-verified.",
+      "evidence": [
+        "BLOGGER-READONLY-VERIFICATION.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-55",
+      "description": "Blogger counting discrepancy investigated.",
+      "status": "PASS",
+      "expected_result": "Blogger counting discrepancy investigated.",
+      "actual_result": "245 links lacking explicit noopener across 21 posts; previous zero affected-post count inconsistent, cause unproven.",
+      "evidence": [
+        "BLOGGER-READONLY-VERIFICATION.json"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-56",
+      "description": "Blogger changeset prepared without external mutation.",
+      "status": "PARTIAL",
+      "expected_result": "Blogger changeset prepared without external mutation.",
+      "actual_result": "Local read-only changeset proposed, requiring owner approval and claim-by-claim review.",
+      "evidence": [
+        "BLOGGER-PROPOSED-CHANGESET.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-57",
+      "description": "Organization and product entity consistency preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Organization and product entity consistency preserved.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-58",
+      "description": "Citation-ready content implemented where justified.",
+      "status": "PARTIAL",
+      "expected_result": "Citation-ready content implemented where justified.",
+      "actual_result": "Visible WAF comparison with stable anchor and corrected answers; sitewide citation readiness incomplete.",
+      "evidence": [
+        "seo-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-59",
+      "description": "Visible answer extraction independently tested.",
+      "status": "PARTIAL",
+      "expected_result": "Visible answer extraction independently tested.",
+      "actual_result": "153 answers mechanically extracted and selected regressions tested; computed visibility and factual entailment not comprehensively verified.",
+      "evidence": [
+        "AEO-ANSWER-VALIDATION.csv",
+        "seo-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-60",
+      "description": "Stable citation anchors verified.",
+      "status": "PARTIAL",
+      "expected_result": "Stable citation anchors verified.",
+      "actual_result": "New Firewall anchor tested; 47 historical answers have only page-level anchors.",
+      "evidence": [
+        "seo-current.txt",
+        "AEO-ANSWER-VALIDATION-SUMMARY.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-61",
+      "description": "Internal contextual authority reviewed before and after.",
+      "status": "NOT_RUN",
+      "expected_result": "Internal contextual authority reviewed before and after.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-62",
+      "description": "Structured data matches visible content.",
+      "status": "NOT_RUN",
+      "expected_result": "Structured data matches visible content.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-63",
+      "description": "AI discovery surfaces validated.",
+      "status": "NOT_RUN",
+      "expected_result": "AI discovery surfaces validated.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-64",
+      "description": "Private routes remain protected.",
+      "status": "NOT_RUN",
+      "expected_result": "Private routes remain protected.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-65",
+      "description": "Protected ranking queries preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Protected ranking queries preserved.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-66",
+      "description": "Protected ChatGPT data-safety article preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Protected ChatGPT data-safety article preserved.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-67",
+      "description": "Five product content requirements preserved.",
+      "status": "NOT_RUN",
+      "expected_result": "Five product content requirements preserved.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-68",
+      "description": "Local source changes justified by actual evidence.",
+      "status": "PARTIAL",
+      "expected_result": "Local source changes justified by actual evidence.",
+      "actual_result": "Changes linked to source contradictions and red-green tests; full page KEEP/CHANGE review remains.",
+      "evidence": [
+        "commercial-claims-red.txt",
+        "secure-chat-trial-red.txt",
+        "seo-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-69",
+      "description": "Build and typecheck completed.",
+      "status": "PASS",
+      "expected_result": "Build and typecheck completed.",
+      "actual_result": "Fresh build through test:seo and typecheck passed after latest edits.",
+      "evidence": [
+        "seo-current.txt",
+        "typecheck-current.txt"
+      ],
+      "limitations": [],
+      "next_action": "None"
+    },
+    {
+      "id": "REC-70",
+      "description": "Relevant SEO and resource regressions completed.",
+      "status": "PARTIAL",
+      "expected_result": "Relevant SEO and resource regressions completed.",
+      "actual_result": "SEO 74/74, links 20/20 and resources 9/9; full authenticated and browser journeys not completed.",
+      "evidence": [
+        "seo-current.txt",
+        "links-current.txt",
+        "resources-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-71",
+      "description": "Security and privacy protections preserved.",
+      "status": "PARTIAL",
+      "expected_result": "Security and privacy protections preserved.",
+      "actual_result": "Local security smoke passed 94 built documents and selected endpoints, not a comprehensive security audit.",
+      "evidence": [
+        "security-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-72",
+      "description": "Accessibility verification completed.",
+      "status": "PARTIAL",
+      "expected_result": "Accessibility verification completed.",
+      "actual_result": "Fresh smoke passed; controlled earlier build runs identify unresolved contrast and auth-fixture limitations.",
+      "evidence": [
+        "accessibility-current.txt",
+        "ACCESSIBILITY-RECOVERY.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-73",
+      "description": "Performance budgets verified.",
+      "status": "PARTIAL",
+      "expected_result": "Performance budgets verified.",
+      "actual_result": "Local budget 90 pages/0 failures; before-after comparison absent.",
+      "evidence": [
+        "performance-current.txt"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-74",
+      "description": "Local recommendation readiness scored transparently.",
+      "status": "NOT_RUN",
+      "expected_result": "Local recommendation readiness scored transparently.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-75",
+      "description": "External visibility reported separately.",
+      "status": "PARTIAL",
+      "expected_result": "External visibility reported separately.",
+      "actual_result": "Two external answer observations reported separately; small sample and regional/citation capture limitations.",
+      "evidence": [
+        "EXTERNAL-VISIBILITY-SCORECARD.json"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-76",
+      "description": "Manual benchmark package prepared where required.",
+      "status": "PARTIAL",
+      "expected_result": "Manual benchmark package prepared where required.",
+      "actual_result": "30 neutral prompts and capture protocol prepared; 30 prompts not yet executed.",
+      "evidence": [
+        "MANUAL-AI-BENCHMARK-PACK.md"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-77",
+      "description": "Experiment and post-deployment measurement plans prepared.",
+      "status": "NOT_RUN",
+      "expected_result": "Experiment and post-deployment measurement plans prepared.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-78",
+      "description": "CTR intelligence handoff prepared for SEO-23.",
+      "status": "PARTIAL",
+      "expected_result": "CTR intelligence handoff prepared for SEO-23.",
+      "actual_result": "487 query-page-device rows prepared; metadata, snippet and intent review incomplete, no SEO-23 implementation.",
+      "evidence": [
+        "SEO-23-GSC-PARTIAL-HANDOFF.md",
+        "SEO-23-GSC-PARTIAL-ROWS.csv"
+      ],
+      "limitations": [
+        "See actual_result and linked evidence."
+      ],
+      "next_action": "Complete remaining review and capture evidence."
+    },
+    {
+      "id": "REC-79",
+      "description": "Evidence integrity and mutation boundaries verified.",
+      "status": "PARTIAL",
+      "expected_result": "Evidence integrity and mutation boundaries verified.",
+      "actual_result": "Specification hashes and local test outputs captured; full phase manifest and mutation audit not completed.",
+      "evidence": [
+        "SPEC-INTEGRITY.json"
+      ],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    },
+    {
+      "id": "REC-80",
+      "description": "Final acceptance and SEO-23 handoff completed.",
+      "status": "NOT_RUN",
+      "expected_result": "Final acceptance and SEO-23 handoff completed.",
+      "actual_result": "Not evaluated; no claim of completion.",
+      "evidence": [],
+      "limitations": [
+        "Full criterion not established."
+      ],
+      "next_action": "Complete the remaining criterion and capture evidence."
+    }
+  ]
+}

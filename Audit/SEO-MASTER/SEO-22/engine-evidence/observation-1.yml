@@ -1,0 +1,297 @@
+- generic [ref=f384e5]:
+  - complementary [ref=f384e7]:
+    - navigation "التنقل في الشريط الجانبي" [ref=f384e8]:
+      - generic [ref=f384e10]:
+        - generic [ref=f384e11]:
+          - link "Perplexity" [ref=f384e15] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f384e20]:
+            - group "بحث في الجلسات" [ref=f384e21]:
+              - button "بحث في الجلسات" [ref=f384e22] [cursor=pointer]
+            - button "طي الشريط الجانبي" [ref=f384e28] [cursor=pointer]
+        - group "إنشاء" [ref=f384e35]:
+          - link "جلسة جديدة" [ref=f384e39] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f384e48]:
+          - group "الرئيسي" [ref=f384e50]:
+            - link "الأتمتة" [ref=f384e54] [cursor=pointer]:
+              - /url: /automations
+            - link "القطع" [ref=f384e64] [cursor=pointer]:
+              - /url: /artifacts
+            - link "المكونات الإضافية" [ref=f384e74] [cursor=pointer]:
+              - /url: /plugins
+            - button "المزيد" [ref=f384e84] [cursor=pointer]
+          - generic [ref=f384e91]:
+            - region "الزملاء" [ref=f384e94]:
+              - generic [ref=f384e95]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading "الزملاء" [level=2]:
+                        - button "طي الزملاء" [expanded] [ref=f384e96] [cursor=pointer]:
+                          - generic [ref=f384e97]: الزملاء
+              - generic [ref=f384e103]:
+                - generic [ref=f384e104]:
+                  - status [ref=f384e105]: لا يوجد زملاء لعرضهم
+                  - generic [ref=f384e107]:
+                    - generic [ref=f384e108]:
+                      - generic [ref=f384e109]: أنشئ زميلك الأول
+                      - paragraph [ref=f384e110]: وكلاء دائمون يعملون من أجلك.
+                    - button "إنشاء زميل جديد" [ref=f384e112] [cursor=pointer]
+                - list "الزملاء"
+            - region "المشاريع" [ref=f384e117]:
+              - generic [ref=f384e118]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading "المشاريع" [level=2]:
+                        - button "طي المشاريع" [expanded] [ref=f384e119] [cursor=pointer]:
+                          - generic [ref=f384e120]: المشاريع
+                    - toolbar "المشاريع" [ref=f384e124]:
+                      - button "إنشاء مشروع" [ref=f384e125] [cursor=pointer]
+              - generic [ref=f384e130]:
+                - paragraph [ref=f384e132]: لا توجد مشاريع
+                - list "المشاريع"
+            - region "الجلسات" [ref=f384e135]:
+              - generic [ref=f384e136]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - heading "الجلسات" [level=2]:
+                        - button "طي الجلسات" [expanded] [ref=f384e137] [cursor=pointer]:
+                          - generic [ref=f384e138]: الجلسات
+              - generic [ref=f384e144]:
+                - paragraph [ref=f384e146]: لا توجد جلسات حديثة
+                - list "الجلسات"
+      - generic [ref=f384e151]:
+        - button "تسجيل الدخول" [ref=f384e155] [cursor=pointer]
+        - button "عرض الخطط" [ref=f384e164] [cursor=pointer]
+    - separator "تغيير حجم الشريط الجانبي" [ref=f384e167]
+  - main [ref=f384e170]:
+    - generic [ref=f384e365]:
+      - generic [ref=f384e366]:
+        - generic:
+          - generic:
+            - button "العودة إلى الصفحة السابقة" [ref=f384e369] [cursor=pointer]
+            - tablist "علامات تبويب وضع الإجابة" [ref=f384e378]:
+              - tab "الإجابة" [selected] [ref=f384e379] [cursor=pointer]
+              - tab "الروابط" [ref=f384e382] [cursor=pointer]
+              - tab "الصور" [ref=f384e385] [cursor=pointer]
+            - group "إجراءات الجلسة" [ref=f384e390]:
+              - button "إجراءات الجلسة" [ref=f384e392] [cursor=pointer]
+              - button "مشاركة" [disabled]
+              - button "إخفاء التفاصيل" [expanded] [ref=f384e398] [cursor=pointer]
+      - generic [ref=f384e405]:
+        - generic [ref=f384e412]:
+          - generic [ref=f384e414]:
+            - generic [ref=f384e421]:
+              - generic:
+                - generic: ٢:٢٢ م
+                - button "تعديل الاستعلام"
+                - button "نسخ الاستعلام"
+              - paragraph [ref=f384e427]: كيف أحدد المتطلبات السعودية المنطبقة على حالة استخدام الذكاء الاصطناعي قبل الشراء؟
+            - generic [ref=f384e430]:
+              - generic [ref=f384e431]:
+                - button "اكتمل" [ref=f384e435] [cursor=pointer]:
+                  - generic "اكتمل" [ref=f384e438]
+                - generic [ref=f384e446]:
+                  - paragraph [ref=f384e447]:
+                    - text: لتحديد المتطلبات السعودية المنطبقة على حالة استخدام الذكاء الاصطناعي قبل الشراء، ابدأ بتوصيف دقيق لحالة الاستخدام (البيانات، الصلاحيات، القطاع، مستوى المخاطر)، ثم حوّل ذلك إلى متطلبات ملموسة يراجعها مختصو القانون والخصوصية والأمن السيبراني والقطاع، بدل الاكتفاء بعبارة عامة مثل «متوافق مع السعودية».
+                    - generic [ref=f384e453] [cursor=pointer]:
+                      - generic [ref=f384e454]: openforai
+                      - generic [ref=f384e455]: ؜+١
+                  - heading "الخطوات العملية" [level=2] [ref=f384e456]
+                  - list [ref=f384e457]:
+                    - listitem [ref=f384e458]:
+                      - paragraph [ref=f384e459]:
+                        - strong [ref=f384e460]: "حدّد صفة الجهة والقطاع:"
+                        - text: هل أنت جهة حكومية أم خاصة؟ وما الأنشطة المنظمة التي يلامسها النظام؟ فالمتطلبات تختلف بحسب صفة الجهة والبيانات التي تعالجها.
+                        - generic "حوكمة الذكاء الاصطناعي والجاهزية التنظيمية سياسات وحصر وأدلة للذكاء الاصطناعي الذي تستخدمونه فعلاً" [ref=f384e463]:
+                          - link "datasec" [ref=f384e465] [cursor=pointer]:
+                            - /url: https://datasec.sa/ar/services/ai-governance
+                    - listitem [ref=f384e469]:
+                      - paragraph [ref=f384e470]:
+                        - strong [ref=f384e471]: "صنّف البيانات:"
+                        - text: افصل بين البيانات العامة والبيانات التجارية الداخلية والبيانات الشخصية والبيانات الحساسة (صحية أو مالية). كلما ارتفعت حساسية البيانات ارتفع سقف متطلبات الاستضافة والوصول والمعالجين الفرعيين.
+                        - generic "What should an AI vendor due diligence checklist cover?" [ref=f384e474]:
+                          - link "tingsaudi" [ref=f384e476] [cursor=pointer]:
+                            - /url: https://www.tingsaudi.com/guides/ai-vendor-due-diligence-checklist
+                    - listitem [ref=f384e480]:
+                      - paragraph [ref=f384e481]:
+                        - strong [ref=f384e482]: "حدّد مستوى المخاطر:"
+                        - text: راجع مبادئ أخلاقيات الذكاء الاصطناعي الصادرة عن سدايا، التي تصنّف الأنظمة من منخفضة المخاطر إلى غير المقبولة، وتُلزم الأنظمة عالية المخاطر بتقييمات مطابقة قبل التشغيل وبعده. كما تلتزم الجهات الحكومية بتحديد وتصنيف مخاطر الأنظمة قبل تطويرها أو تشغيلها أو تحديثها وفق الإطار العام لمخاطر الذكاء الاصطناعي.
+                        - generic [ref=f384e488] [cursor=pointer]:
+                          - img "نطاق موثوق" [ref=f384e490]
+                          - generic [ref=f384e493]: istitlaa.scbc.gov
+                          - generic [ref=f384e494]: ؜+١
+                    - listitem [ref=f384e495]:
+                      - paragraph [ref=f384e496]:
+                        - strong [ref=f384e497]: "ارسم مسار البيانات:"
+                        - text: وثّق أين تُخزّن وتُعالج كل مكوّنات الحل، بما فيها مزوّد النموذج والنسخ الاحتياطية والدعم والتشخيص. عبارة «مستضاف في المنطقة» ليست إجابة كافية؛ المطلوب قائمة بالمكوّنات ومواقعها.
+                        - generic "What should an AI vendor due diligence checklist cover?" [ref=f384e500]:
+                          - link "tingsaudi" [ref=f384e502] [cursor=pointer]:
+                            - /url: https://www.tingsaudi.com/guides/ai-vendor-due-diligence-checklist
+                    - listitem [ref=f384e506]:
+                      - paragraph [ref=f384e507]:
+                        - strong [ref=f384e508]: "تحقق من حماية البيانات ونقلها خارج المملكة:"
+                        - text: إذا كان النظام يعالج بيانات شخصية، راجع نظام حماية البيانات الشخصية ولائحته التنفيذية، خاصة ضوابط نقل البيانات خارج المملكة والضمانات المطلوبة مثل البنود التعاقدية القياسية. ولاحظ أن اختيار المورد لا ينقل عنك مسؤولية المتحكم في البيانات.
+                        - generic [ref=f384e514] [cursor=pointer]:
+                          - generic [ref=f384e515]: tingsaudi
+                          - generic [ref=f384e516]: ؜+١
+                    - listitem [ref=f384e517]:
+                      - paragraph [ref=f384e518]:
+                        - strong [ref=f384e519]: "حدد متطلبات الأمن السيبراني:"
+                        - text: تحقق من ضوابط الهيئة الوطنية للأمن السيبراني والقطاع الذي تنتمي إليه، مثل الضوابط الأساسية للأمن السيبراني (ECC 2-2024) التي تحدد نطاق التطبيق بحسب التقنيات المستخدمة، دون افتراض أن كل ضابط obligation متطابق على كل جهة.
+                        - generic "Ready-Made or Custom AI? How to Choose the Right Approach for Your Organization" [ref=f384e522]:
+                          - link "rmg-sa" [ref=f384e524] [cursor=pointer]:
+                            - /url: https://www.rmg-sa.com/en/ready-made-or-custom-ai-how-to-choose-the-right-approach-for-your-organization/
+                    - listitem [ref=f384e528]:
+                      - paragraph [ref=f384e529]:
+                        - strong [ref=f384e530]: "راجع متطلبات الشراء والاعتماد:"
+                        - text: لا يوجد حتى الآن قانون خاص بمشتريات أنظمة الذكاء الاصطناعي في السعودية، لكن مبادئ الأخلاقيات تُلزم مالكي الأنظمة بإجراء العناية الواجبة الأخلاقية قبل الشراء أو الاعتماد، مع إتاحة الوثائق ذات الصلة. وفي القطاع الحكومي تُرفع الأنظمة عالية المخاطر المستخدمة في دعم القرار الحكومي إلى سدايا للنظر في اعتمادها.
+                        - generic [ref=f384e536] [cursor=pointer]:
+                          - img "نطاق موثوق" [ref=f384e538]
+                          - generic [ref=f384e541]: istitlaa.scbc.gov
+                          - generic [ref=f384e542]: ؜+١
+                  - heading "تحويلها إلى متطلبات تعاقدية" [level=2] [ref=f384e543]
+                  - paragraph [ref=f384e544]:
+                    - text: "بعد تحديد ما ينطبق، صِغ «موجز متطلبات سعودية» يفصل بين الإلزامي والتفضيلي، ويسجّل أساس تصنيف كل متطلب والجهة المالكة له. اربط كل متطلب بدليل يمكن فحصه: خريطة تدفق البيانات، ومواقع المعالجة، وسياسات الاحتفاظ والحذف، وتقرير تقييم مخاطر أو تحيّز، ونتائج اختبار على بياناتك الفعلية بما فيها العربية واللهجات."
+                    - generic [ref=f384e550] [cursor=pointer]:
+                      - generic [ref=f384e551]: openforai
+                      - generic [ref=f384e552]: ؜+٢
+                  - paragraph [ref=f384e553]:
+                    - text: من المفيد أن تجري تجربة مدفوعة محددة النطاق (Proof of Concept) على عينات من بياناتك، بمعايير قبول مكتوبة، بدل الاعتماد على عرض تجريبي مُعدّ مسبقاً. وتذكّر أن هذا عرض عام وليس استشارة قانونية؛ يُستحسن أن يؤكد مستشارك القانوني انطباق كل متطلب على حالتك تحديداً.
+                    - generic [ref=f384e559] [cursor=pointer]:
+                      - img "نطاق موثوق" [ref=f384e561]
+                      - generic [ref=f384e564]: sdaia.gov
+                      - generic [ref=f384e565]: ؜+٣
+              - generic [ref=f384e566]:
+                - generic [ref=f384e567]:
+                  - button "نسخ" [ref=f384e568] [cursor=pointer]
+                  - generic [ref=f384e575]:
+                    - button "مفيد" [ref=f384e576] [cursor=pointer]
+                    - button "غير مفيد" [ref=f384e582] [cursor=pointer]
+                  - button "تفريع" [ref=f384e588] [cursor=pointer]
+                  - button "١٠ مصادر" [active] [ref=f384e595] [cursor=pointer]
+                - button "المزيد من الإجراءات" [ref=f384e616] [cursor=pointer]
+          - generic [ref=f384e625]:
+            - generic [ref=f384e633]:
+              - button "كيف أصمم تجربة عملية (POC) للتحقق من الموردين" [ref=f384e634] [cursor=pointer]
+              - text: كيف أصمم تجربة عملية (POC) للتحقق من الموردين
+            - generic [ref=f384e642]:
+              - button "ما أبرز بنود العقود لحماية البيانات الشخصية" [ref=f384e643] [cursor=pointer]
+              - text: ما أبرز بنود العقود لحماية البيانات الشخصية
+            - generic [ref=f384e651]:
+              - button "كيف أتحقق من ضوابط الأمن السيبراني للذكاء الاصطناعي" [ref=f384e652] [cursor=pointer]
+              - text: كيف أتحقق من ضوابط الأمن السيبراني للذكاء الاصطناعي
+            - generic [ref=f384e660]:
+              - button "كيف أطابق حالة الاستخدام مع تصنيف سدايا للمخاطر" [ref=f384e661] [cursor=pointer]
+              - text: كيف أطابق حالة الاستخدام مع تصنيف سدايا للمخاطر
+            - generic [ref=f384e669]:
+              - button "كيف أطلب الأدلة الفنية من موردي الذكاء الاصطناعي" [ref=f384e670] [cursor=pointer]
+              - text: كيف أطلب الأدلة الفنية من موردي الذكاء الاصطناعي
+        - generic [ref=f384e673]:
+          - button "المصادر" [expanded] [ref=f384e804] [cursor=pointer]
+          - generic [ref=f384e809]:
+            - 'link "openforai AI Procurement in Saudi Enterprises: A Buyer’s Guide | Open for AI A private-enterprise AI procurement guide covering scope, charging units, paid trials, contract evidence, acceptance, ownership, exit and renewal." [ref=f384e811] [cursor=pointer]':
+              - /url: https://openforai.com/insights/ai-procurement-saudi-enterprises
+              - generic [ref=f384e818]:
+                - generic [ref=f384e819]: openforai
+                - generic [ref=f384e822]: "AI Procurement in Saudi Enterprises: A Buyer’s Guide | Open for AI"
+                - generic [ref=f384e823]: A private-enterprise AI procurement guide covering scope, charging units, paid trials, contract evidence, acceptance, ownership, exit and renewal.
+            - link "openforai أفضل أدوات حوكمة الذكاء الاصطناعي للمؤسسات السعودية اختر أدوات حوكمة الذكاء الاصطناعي للمؤسسات السعودية بمتطلبات واضحة واختبارات عربية وأدلة نشر ودعم ومقارنة تكلفة بنطاق متكافئ." [ref=f384e825] [cursor=pointer]:
+              - /url: https://openforai.com/ar/insights/best-ai-governance-tools-saudi
+              - generic [ref=f384e832]:
+                - generic [ref=f384e833]: openforai
+                - generic [ref=f384e836]: أفضل أدوات حوكمة الذكاء الاصطناعي للمؤسسات السعودية
+                - generic [ref=f384e837]: اختر أدوات حوكمة الذكاء الاصطناعي للمؤسسات السعودية بمتطلبات واضحة واختبارات عربية وأدلة نشر ودعم ومقارنة تكلفة بنطاق متكافئ.
+            - link "datasec حوكمة الذكاء الاصطناعي والجاهزية التنظيمية سياسات وحصر وأدلة للذكاء الاصطناعي الذي تستخدمونه فعلاً سياسات الذكاء الاصطناعي وحصره وتصنيف مخاطره والإشراف البشري، مع أدلة لما ينطبق عليكم من نظام حماية البيانات الشخصية وضوابط NCA وإرشادات سدايا." [ref=f384e839] [cursor=pointer]:
+              - /url: https://datasec.sa/ar/services/ai-governance
+              - generic [ref=f384e846]:
+                - generic [ref=f384e847]: datasec
+                - generic [ref=f384e850]: حوكمة الذكاء الاصطناعي والجاهزية التنظيمية سياسات وحصر وأدلة للذكاء الاصطناعي الذي تستخدمونه فعلاً
+                - generic [ref=f384e851]: سياسات الذكاء الاصطناعي وحصره وتصنيف مخاطره والإشراف البشري، مع أدلة لما ينطبق عليكم من نظام حماية البيانات الشخصية وضوابط NCA وإرشادات سدايا.
+            - 'link "tingsaudi What should an AI vendor due diligence checklist cover? What to check before you sign with an AI vendor, and the evidence that settles each point: a live run on your data, data location, models, exit terms." [ref=f384e853] [cursor=pointer]':
+              - /url: https://www.tingsaudi.com/guides/ai-vendor-due-diligence-checklist
+              - generic [ref=f384e860]:
+                - generic [ref=f384e861]: tingsaudi
+                - generic [ref=f384e864]: What should an AI vendor due diligence checklist cover?
+                - generic [ref=f384e865]: "What to check before you sign with an AI vendor, and the evidence that settles each point: a live run on your data, data location, models, exit terms."
+            - link "istitlaa.scbc.gov نطاق موثوق سياسة الذكاء الاصطناعي المسؤول تتيح منصة استطلاع للعموم وللقطاع الخاص وللجهات الحكومية إبداء مرئياتهم على مشروعات الأنظمة واللوائح والقواعد والقرارات وما في حكمها ذات الصلة بالشؤون الاقتصادية والتنموية." [ref=f384e867] [cursor=pointer]:
+              - /url: https://istitlaa.scbc.gov.sa/ar/Transportation/NDMO/ResponsibleAIPolicy/Pages/default.aspx
+              - generic [ref=f384e875]:
+                - generic [ref=f384e877]:
+                  - generic [ref=f384e878]: istitlaa.scbc.gov
+                  - img "نطاق موثوق" [ref=f384e879]
+                - generic [ref=f384e882]: سياسة الذكاء الاصطناعي المسؤول
+                - generic [ref=f384e883]: تتيح منصة استطلاع للعموم وللقطاع الخاص وللجهات الحكومية إبداء مرئياتهم على مشروعات الأنظمة واللوائح والقواعد والقرارات وما في حكمها ذات الصلة بالشؤون الاقتصادية والتنموية.
+            - 'link "rmg-sa Ready-Made or Custom AI? How to Choose the Right Approach for Your Organization After defining an AI use case, the investment decision becomes more concrete: should the organization buy a ready-made solution, adapt an existing product, or" [ref=f384e885] [cursor=pointer]':
+              - /url: https://www.rmg-sa.com/en/ready-made-or-custom-ai-how-to-choose-the-right-approach-for-your-organization/
+              - generic [ref=f384e892]:
+                - generic [ref=f384e893]: rmg-sa
+                - generic [ref=f384e896]: Ready-Made or Custom AI? How to Choose the Right Approach for Your Organization
+                - generic [ref=f384e897]: "After defining an AI use case, the investment decision becomes more concrete: should the organization buy a ready-made solution, adapt an existing product, or"
+            - 'link "unesdoc.unesco نطاق موثوق Saudi Arabia: artificial intelligence readiness assessment report UNESCO Digital Library" [ref=f384e899] [cursor=pointer]':
+              - /url: https://unesdoc.unesco.org/ark:/48223/pf0000392184
+              - generic [ref=f384e906]:
+                - generic [ref=f384e908]:
+                  - generic [ref=f384e909]: unesdoc.unesco
+                  - img "نطاق موثوق" [ref=f384e910]
+                - generic [ref=f384e913]: "Saudi Arabia: artificial intelligence readiness assessment report"
+                - generic [ref=f384e914]: UNESCO Digital Library
+            - link "sdaia.gov نطاق موثوق تـبنــي أنظمــة الذكاء االصطناعي ... اعتبارات عامة جهود سدايا … ... ضعيف البناء البناء إن أمكن ضمان الجدوى من حالة االستخدام القيمة االستراتيجية للذكاء االصطناعي؟ مناسبة الحل التجاري لحالة استخدام نظام الذكاء االصطناعي؟ ... . عدم القدرة على التنبؤ بحجم طلبات الوصول إلى النظام ϒ . الحاجة إلى استخدام النظام خارج شبكة المنشأة دواعي االستخدام ϒ . امتالك المنشأة البنية التحتية الالزمة ϒ . الحاجة إلى تثبيت تكاليف الوصول إلى النظام ... قد تواجه المنشآت بعض التحديات عند اتخاذ قرار شراء أنظمة الذكاء االصطناعي كتحديد النظام األمثل..." [ref=f384e916] [cursor=pointer]:
+              - /url: https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AdoptionOfArtificialIntelligenceSystemsGuidleline.pdf
+              - generic [ref=f384e924]:
+                - generic [ref=f384e926]:
+                  - generic [ref=f384e927]: sdaia.gov
+                  - img "نطاق موثوق" [ref=f384e928]
+                - generic [ref=f384e931]: تـبنــي أنظمــة الذكاء االصطناعي
+                - generic [ref=f384e932]: ... اعتبارات عامة جهود سدايا … ... ضعيف البناء البناء إن أمكن ضمان الجدوى من حالة االستخدام القيمة االستراتيجية للذكاء االصطناعي؟ مناسبة الحل التجاري لحالة استخدام نظام الذكاء االصطناعي؟ ... . عدم القدرة على التنبؤ بحجم طلبات الوصول إلى النظام ϒ . الحاجة إلى استخدام النظام خارج شبكة المنشأة دواعي االستخدام ϒ . امتالك المنشأة البنية التحتية الالزمة ϒ . الحاجة إلى تثبيت تكاليف الوصول إلى النظام ... قد تواجه المنشآت بعض التحديات عند اتخاذ قرار شراء أنظمة الذكاء االصطناعي كتحديد النظام األمثل...
+            - 'link "openforai Artificial Intelligence in Saudi Arabia: Business Guide | Open for AI A practical Saudi business guide to choosing AI uses, testing Arabic quality, setting data boundaries and connecting investment to accepted work." [ref=f384e934] [cursor=pointer]':
+              - /url: https://openforai.com/insights/artificial-intelligence-saudi-business-guide
+              - generic [ref=f384e941]:
+                - generic [ref=f384e942]: openforai
+                - generic [ref=f384e945]: "Artificial Intelligence in Saudi Arabia: Business Guide | Open for AI"
+                - generic [ref=f384e946]: A practical Saudi business guide to choosing AI uses, testing Arabic quality, setting data boundaries and connecting investment to accepted work.
+            - link "sdaia.gov نطاق موثوق مشتريات الذكاء االصطناعي في القطاع الحكومي مشتريات الذكاء االصطناعي في القطاع الحكومي السعودي المنافسة العامة والمنافسة على مرحلتين مبادرات المملكة المساندة لمشتريات الذكاء االصطناعي تجارب وتحديات واقعية بالمشتريات الحكومية السعودية أبرز االعتبارات في مشتريات الذكاء االصطناعي للقطاع الحكومي التحضير والتخطيط ... النمـوذج علـى البيانـات المتاحـة وضبـط معاييـره لتحقيـق أفضـل أداء ممكـن خـال هـذه المرحلـة، إذ تُ ؤخـذ فـي الحسـبان متطلبـات الحوكمـة ... يتـم فـي هـذه المرحلـة إجـراء اختبـارات داخليـة وخارجيـة؛ كتجربـة النظـام علـى بيانـات..." [ref=f384e948] [cursor=pointer]:
+              - /url: https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/AIProcurementGovernmentSector-ar.pdf
+              - generic [ref=f384e956]:
+                - generic [ref=f384e958]:
+                  - generic [ref=f384e959]: sdaia.gov
+                  - img "نطاق موثوق" [ref=f384e960]
+                - generic [ref=f384e963]: مشتريات الذكاء االصطناعي في القطاع الحكومي
+                - generic [ref=f384e964]: مشتريات الذكاء االصطناعي في القطاع الحكومي السعودي المنافسة العامة والمنافسة على مرحلتين مبادرات المملكة المساندة لمشتريات الذكاء االصطناعي تجارب وتحديات واقعية بالمشتريات الحكومية السعودية أبرز االعتبارات في مشتريات الذكاء االصطناعي للقطاع الحكومي التحضير والتخطيط ... النمـوذج علـى البيانـات المتاحـة وضبـط معاييـره لتحقيـق أفضـل أداء ممكـن خـال هـذه المرحلـة، إذ تُ ؤخـذ فـي الحسـبان متطلبـات الحوكمـة ... يتـم فـي هـذه المرحلـة إجـراء اختبـارات داخليـة وخارجيـة؛ كتجربـة النظـام علـى بيانـات...
+        - generic [ref=f384e701]:
+          - button "مرّر إلى النهاية" [ref=f384e703] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f384e707]:
+              - generic [ref=f384e708]: ⠋
+              - generic [ref=f384e709]: ⠙
+              - generic [ref=f384e710]: ⠹
+              - generic [ref=f384e711]: ⠸
+              - generic [ref=f384e712]: ⠼
+              - generic [ref=f384e713]: ⠴
+              - generic [ref=f384e714]: ⠦
+              - generic [ref=f384e715]: ⠧
+              - generic [ref=f384e716]: ⠇
+              - generic [ref=f384e717]: ⠏
+          - generic [ref=f384e724]:
+            - generic [ref=f384e730]:
+              - generic [ref=f384e731]: سجّل الدخول لحفظ سجلّك والوصول إلى المزيد من الميزات
+              - button "تسجيل الدخول" [ref=f384e735] [cursor=pointer]
+              - button "تجاهل" [ref=f384e739] [cursor=pointer]
+            - generic [ref=f384e751]:
+              - button "أضف ملفات وإضافات والمزيد" [ref=f384e754] [cursor=pointer]
+              - generic [ref=f384e763]:
+                - textbox "اطرح سؤال متابعة" [ref=f384e764]:
+                  - paragraph [ref=f384e765]
+                - generic [aria-hidden]:
+                  - generic: اطرح سؤال متابعة
+              - generic [ref=f384e766]:
+                - button "الإملاء" [ref=f384e767] [cursor=pointer]
+                - button "إرسال" [disabled]
+            - generic [ref=f384e778]:
+              - generic [ref=f384e779]:
+                - button "بحث" [pressed] [ref=f384e782] [cursor=pointer]
+                - button "Computer" [ref=f384e791] [cursor=pointer]:
+                  - generic [ref=f384e796]: Computer
+              - button "النموذج" [ref=f384e798] [cursor=pointer]

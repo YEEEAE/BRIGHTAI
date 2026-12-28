@@ -1,0 +1,66 @@
+{
+  "status": "PARTIAL",
+  "runs": [
+    {
+      "exit_code": 0,
+      "evidence": "accessibility-1-final.txt"
+    },
+    {
+      "exit_code": 0,
+      "evidence": "accessibility-2-final.txt"
+    },
+    {
+      "exit_code": 0,
+      "evidence": "accessibility-3-final.txt"
+    }
+  ],
+  "browser": "Chrome 159.0.8154.113",
+  "desktop_viewport": "1280x900",
+  "mobile_viewport": "375x812",
+  "reduced_motion": "desktop emulated; mobile not explicitly set",
+  "theme": "not pinned",
+  "authentication_fixture": "not explicitly pinned",
+  "loading": "mobile networkidle; see test script for other paths",
+  "build_file_sha256": "7738078d20623f28829f8d15d4b5239813bfb54daf46fceb0547e8c6e9a1b976",
+  "conclusion": "Previous smoke runs passed but lacked controls. Three later controlled sign-up runs found no axe violations under the unavailable-auth fixture; contrast remains inconclusive and the cause of the historical discrepancy remains unknown.",
+  "controlled_investigation": {
+    "status": "PARTIAL",
+    "historical_failure": {
+      "description": "SEO-21.1 reports an earlier combined smoke failure on sign-up color-contrast and target-size followed by a pass without a source edit. Neither the exact nodes nor controlled state of the original failure were established here.",
+      "evidence": ["../SEO-21.1/SEO-21.1-LOCAL-VERIFICATION.json", "../SEO-21.1/SEO-21.1-MASTER-REPORT.md"],
+      "preserved": true
+    },
+    "method": "Three sequential independent Node/Chrome launches against the same local standalone production build and isolated server. Both desktop and mobile tested each run; fresh context and empty cookies/storage each time. External browser requests aborted. No application source or existing assertions changed.",
+    "fixture": "env -i, NODE_ENV=production, no auth or database configuration, anonymous sign-up URL, unavailable-auth branch verified for every case. No production database or authenticated account.",
+    "controls": {
+      "browser": "Google Chrome 159.0.8154.113",
+      "desktop_viewport": "1280x900",
+      "mobile_viewport": "375x812, isMobile and hasTouch",
+      "device_scale_factor": 1,
+      "locale": "ar-SA",
+      "timezone": "Asia/Riyadh",
+      "theme": "prefers-color-scheme dark; computed html color-scheme dark",
+      "loading": "networkidle, document.fonts.ready, then 1000ms; readyState complete and fonts loaded verified",
+      "animation": "prefers-reduced-motion reduce; zero running animations over 10ms verified",
+      "build_fingerprint": "sha256:dd307db38adaf885b6d9d6a2e54265b60a7e2cf558b12e0de5bbf09d759d9c31",
+      "fingerprint_method": "SHA-256 over lexicographically sorted paths and bytes of regular files recursively in dist, checked before and after each run",
+      "build_provenance": "dist/server/version.json records commit 69c3ef9f75e64955ab562ca0a865732e4b1a3ed2, sourceClean false, builtAt 2026-12-28T09:24:27.539Z; this investigation did not rebuild or establish source-to-build equivalence"
+    },
+    "runs": [
+      {"exit_code": 0, "evidence": "accessibility-controlled/run-1.json", "sha256": "bf4a70e668f042af775afc44aae28adf1e40ce37377189f8494d9cd32bec35c6"},
+      {"exit_code": 0, "evidence": "accessibility-controlled/run-2.json", "sha256": "c50226310f2106f82bdedd0cb3b7ed4e2ce88290ec9d0cff3fe00363d9c735bd"},
+      {"exit_code": 0, "evidence": "accessibility-controlled/run-3.json", "sha256": "2756238bc595302e5f789b00c587dd694a36f92dafe6ec7422ce5a7c180dfff8"}
+    ],
+    "harness": "accessibility-controlled.mjs",
+    "harness_sha256": "2022d06931fc57e844054fc75b1466a681348772f62ce274532b3faa9ee1a08c",
+    "results": "All six states HTTP 200, unavailable fixture, no axe violations, target-size rule passed, three unavailable links at least 44x44 CSS pixels with at least 8px spacing. Full axe results, including incomplete and inapplicable checks, and screenshots are retained per run.",
+    "limitations": [
+      "Desktop color-contrast is INCOMPLETE: p[lang=\"en\"] has an overlapping background that axe cannot determine; manual contrast review remains necessary. Mobile color-contrast was INAPPLICABLE, not a pass.",
+      "The enabled signup and authenticated states were not exercised; no auth service fixture was available in these runs.",
+      "Controlled reruns do not reproduce the historical failure and cannot establish its root cause. Differences in auth branch, theme, loading or motion are hypotheses, not established causes.",
+      "This targeted harness is not a full replay of every assertion and route in the existing accessibility smoke suite and does not establish WCAG compliance.",
+      "The existing dist build was fingerprinted but not rebuilt; the shared working tree changed concurrently, so equivalence to its latest source state was not established."
+    ],
+    "next_action": "Manually resolve desktop contrast uncertainty and investigate mobile axe inapplicability; obtain an isolated configured-auth fixture and compare its state with preserved original raw failure evidence if available."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "as_of": "2026-12-28",
+  "robots_txt_present": true,
+  "robots_sha256": "0679ea94ecfcda7b3e23bf518b8f4de6f042fb8db1d341e37fe4f327b566eaac",
+  "robots_grep": {
+    "gptbot": true,
+    "chatgpt_user": true,
+    "claudebot": true,
+    "perplexitybot": true,
+    "googlebot": true,
+    "bingbot": false,
+    "training_crawlers_disallowed": true
+  },
+  "llms_txt_present": true,
+  "llms_sha256": "a5d4e264af458c9e5630bedc861676f7d3d401fbceff03d695210d6bacefc735",
+  "sitemap_index_present": true,
+  "private_routes": [
+    "/app/ and /app/lab/ excluded from sitemap; guarded by auth (trial.denied 401 in seo:verify output)"
+  ],
+  "notes": [
+    "robots.txt separates citation/search crawlers from training crawlers; exact policy lines preserved in file.",
+    "Discovery surfaces present does not guarantee AI recommendations."
+  ]
+}

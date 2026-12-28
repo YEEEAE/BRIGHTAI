@@ -1,0 +1,31 @@
+{
+  "as_of": "2026-12-28",
+  "status": "PARTIAL",
+  "verification_scope": "فحص مصادر الشيفرة المحلية والتجارب الوحدية؛ لم تُراجع موافقة المالك الأصلية أو الموقع المنشور أو عقد تجاري.",
+  "authoritative_commercial_gate": "src/data/commercial-offer.mjs",
+  "marketing_source": "src/data/marketing-prices.mjs",
+  "local_marketing_starting_prices": {
+    "currency": "SAR",
+    "billing_period": "MONTHLY",
+    "individual_product": 488,
+    "complete_suite": 1999,
+    "classification": "مبالغ بداية تسويقية غير ملزمة؛ ليست أسعار تراخيص معتمدة أو عرضًا نهائيًا",
+    "source": "src/data/marketing-prices.mjs:1-9; src/pages/pricing.astro:14-26"
+  },
+  "approval": {
+    "individual_licences": "NOT_APPROVED؛ سجل قرارات المالك فارغ في النسخة المحلية",
+    "suite": "سعر بداية تسويقي فقط؛ COMMERCIAL_OFFER.state=NOT_APPROVED",
+    "sla_support_retention": "NOT_APPROVED",
+    "source": "src/data/commercial-offer.mjs:14-54"
+  },
+  "trial": {
+    "duration": "48 ساعة من التفعيل في عقد المسار",
+    "restrictions": "بيانات اصطناعية؛ الاستحقاق والجاهزية يتطلبان تحققًا منفصلًا",
+    "availability": "NOT_VERIFIED_LIVE",
+    "source": ["src/server/kernel/trial.mjs:5-6", "src/server/kernel/trial.mjs:299-308", "src/server/kernel/self-service-trial.mjs:10-31", "src/pages/pricing.astro:64-70"]
+  },
+  "undisclosed_or_unapproved": ["نموذج الترخيص النهائي لكل منتج", "تكلفة البنية والتكامل والمزود", "شروط الدعم والاحتفاظ وSLA", "السعر النهائي والضرائب وسياسة الاسترداد", "خيارات النشر المثبتة للعميل", "إتاحة Pilot أو الإنتاج"],
+  "observation": "src/data/paa-faqs.ts:31 ينفي وجود سعر معتمد؛ هذا ينسجم مع غياب سعر ترخيص معتمد فقط إذا فُرق صراحةً عن أسعار البداية التسويقية المنشورة محليًا في صفحة التسعير. يوصى بمراجعة الوضوح التحريري لا باعتبار الأرقام سعرًا تعاقديًا.",
+  "test": "tests/commercial-offer.test.mjs — نجح ضمن تشغيل 49 اختبارًا محليًا؛ لا يثبت اعتماد المالك خارج المستودع",
+  "next_action": "تحقق من قرار المالك الأصلي وحالة العرض الحالية وشروط كل عميل قبل اعتماد أي عرض مكتوب."
+}

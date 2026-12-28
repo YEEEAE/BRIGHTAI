@@ -1,0 +1,30 @@
+{
+  "input": "Audit/SEO-MASTER/SEO-21.1/SEO-21.1-ANSWER-REVIEW.csv",
+  "input_sha256": "a8ac11f12bfb054f19683db36dd38111ad764412bfd57233d65a4c9128916973",
+  "count": 153,
+  "statuses": {
+    "PARTIALLY_VERIFIED": 153
+  },
+  "extraction": {
+    "EXACT_HEADING_AND_DIRECT_PARAGRAPH_IN_MAIN": 153
+  },
+  "canonical_matches": {
+    "TRUE": 153
+  },
+  "anchor_scope": {
+    "QUESTION": 55,
+    "PAGE_MAIN_ONLY": 47,
+    "ANSWER_CONTAINER": 30,
+    "ANCESTOR_SECTION": 21
+  },
+  "multiple_visible_headings": [
+    "AEO-050",
+    "AEO-053"
+  ],
+  "limits": [
+    "Mechanical HTML extraction is not 153 independent factual or legal verifications.",
+    "No browser computed-style validation or external primary-source verification.",
+    "Build file SHA-256 is recorded per row; build-to-current-source parity is not established.",
+    "Semantic duplicates and authoritative ownership require human review."
+  ]
+}

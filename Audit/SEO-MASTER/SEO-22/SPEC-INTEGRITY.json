@@ -1,0 +1,8 @@
+{
+  "execution_spec_sha256": "ab44dea50342a619645d98c30d655584234d47692f70d23b24f02814d73329d9",
+  "acceptance_spec_sha256": "41d938858cab03bbb1da68b606e060bd6848b5465cae3ec1527c28c0b22636a1",
+  "criteria_count": 80,
+  "unique_ids": 80,
+  "verbatim_source": "OpenCode session export user message",
+  "verified": true
+}

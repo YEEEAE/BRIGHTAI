@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "2026-12-28T09:20:16.862620+00:00",
+  "head": "69c3ef9f75e64955ab562ca0a865732e4b1a3ed2",
+  "branch": "main",
+  "working_tree_before_source_changes": "?? Audit/SEO-MASTER/SEO-22/ACCEPTANCE-SPEC.json\n?? Audit/SEO-MASTER/SEO-22/EXECUTION-SPEC.md\n?? Audit/SEO-MASTER/SEO-22/SPEC-INTEGRITY.json",
+  "note": "Baseline is partial; route, sitemap, redirect, canonical, full product and GSC inventories not yet remeasured. SEO-21.1 is historical evidence only.",
+  "source_sha256": {
+    "src/data/product-answer-briefs.ts": "5b0da081b381d54677756833eb6b18b258f9b7bc81bf09ba035fea832cafdc20",
+    "src/pages/products/secure-chat.astro": "f9462ac468aa376795dd76a126ae38c1cb6e7d5ce5ff2dbc97e9b750200bd27e",
+    "src/content/product-marketing/secure-chat.md": "9ef3f023f24eceecf9b276d0e5ae9db0d7167670d54982f72107af94ab1bb505",
+    "tests/seo-aeo-extractability.test.mjs": "0007c45da28c542041dfa88b9605c81ff9861729d9143edeb49d188d398ec906"
+  }
+}

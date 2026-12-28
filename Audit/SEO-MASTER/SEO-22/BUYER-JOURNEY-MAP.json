@@ -1,0 +1,62 @@
+{
+  "status": "EDITORIAL_MAPPING",
+  "limitations": [
+    "Routes canonical in local built HTML; mapping does not establish full answer coverage, commercial availability, or production deployment."
+  ],
+  "stages": [
+    {
+      "stage": "problem_awareness",
+      "canonical_destination": "https://brightai.live/knowledge/ai-governance-saudi/",
+      "purpose": "فهم المشكلة والسياق",
+      "evidence": "dist/client/knowledge/ai-governance-saudi/index.html; canonical link"
+    },
+    {
+      "stage": "solution_discovery",
+      "canonical_destination": "https://brightai.live/products/",
+      "purpose": "استكشاف فئات الحلول",
+      "evidence": "dist/client/products/index.html; canonical link"
+    },
+    {
+      "stage": "category_evaluation",
+      "canonical_destination": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "purpose": "مقارنة معايير الفئات",
+      "evidence": "dist/client/resources/ai-governance-solutions-comparison/index.html; canonical link"
+    },
+    {
+      "stage": "vendor_comparison",
+      "canonical_destination": "https://brightai.live/resources/ai-governance-solutions-comparison/",
+      "purpose": "تحديد معايير المقارنة لا افتراض نتائجها",
+      "evidence": "dist/client/resources/ai-governance-solutions-comparison/index.html; canonical link"
+    },
+    {
+      "stage": "technical_validation",
+      "canonical_destination": "https://brightai.live/kernel/",
+      "purpose": "بحث التبعيات والتكامل وطلب إثبات",
+      "evidence": "dist/client/kernel/index.html; canonical link"
+    },
+    {
+      "stage": "security_assessment",
+      "canonical_destination": "https://brightai.live/resources/ai-security-checklist/",
+      "purpose": "صياغة أسئلة الأمن",
+      "evidence": "dist/client/resources/ai-security-checklist/index.html; canonical link"
+    },
+    {
+      "stage": "procurement",
+      "canonical_destination": "https://brightai.live/pricing/",
+      "purpose": "مراجعة المعلومات العامة وطلب شروط معتمدة",
+      "evidence": "dist/client/pricing/index.html; canonical link"
+    },
+    {
+      "stage": "trial",
+      "canonical_destination": "https://brightai.live/request-access/",
+      "purpose": "طلب الوصول والتحقق من شروط التجربة",
+      "evidence": "dist/client/request-access/index.html; canonical link"
+    },
+    {
+      "stage": "purchase_consideration",
+      "canonical_destination": "https://brightai.live/contact/",
+      "purpose": "مناقشة النطاق والعرض المعتمد",
+      "evidence": "dist/client/contact/index.html; canonical link"
+    }
+  ]
+}

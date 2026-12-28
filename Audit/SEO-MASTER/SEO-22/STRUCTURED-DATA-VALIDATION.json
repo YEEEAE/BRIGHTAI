@@ -1,0 +1,149 @@
+{
+  "status": "PARTIAL",
+  "as_of": "2026-12-28",
+  "validated_by": "local dist JSON-LD scan",
+  "schema_types_by_page": {
+    "home": [
+      "Brand",
+      "Organization",
+      "WebPage",
+      "WebSite"
+    ],
+    "products": [
+      "Brand",
+      "BreadcrumbList",
+      "CollectionPage",
+      "FAQPage",
+      "Organization",
+      "WebSite"
+    ],
+    "firewall": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "SoftwareApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "risk": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "SoftwareApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "human": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "SoftwareApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "ledger": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "SoftwareApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "chat": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "SoftwareApplication",
+      "WebPage",
+      "WebSite"
+    ],
+    "kernel": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebPage",
+      "WebSite"
+    ],
+    "about": [
+      "AboutPage",
+      "Brand",
+      "BreadcrumbList",
+      "Organization",
+      "WebSite"
+    ],
+    "trust": [
+      "Brand",
+      "BreadcrumbList",
+      "Organization",
+      "WebPage",
+      "WebSite"
+    ],
+    "pricing": [
+      "Brand",
+      "BreadcrumbList",
+      "FAQPage",
+      "Organization",
+      "WebPage",
+      "WebSite"
+    ],
+    "chatgpt-article": [
+      "Article",
+      "Brand",
+      "BreadcrumbList",
+      "Organization",
+      "WebPage",
+      "WebSite"
+    ]
+  },
+  "faq_page_entry_counts": {
+    "products": 3,
+    "firewall": 4,
+    "risk": 4,
+    "human": 2,
+    "ledger": 12,
+    "chat": 12,
+    "kernel": 1,
+    "pricing": 1
+  },
+  "organization_nodes_sample": [
+    {
+      "page": "home",
+      "type": "Organization",
+      "name": "مؤسسة مُشرقة BRIGHT AI",
+      "legalName": null,
+      "sameAs": null
+    },
+    {
+      "page": "home",
+      "type": "Brand",
+      "name": "BRIGHT AI",
+      "legalName": null,
+      "sameAs": null
+    },
+    {
+      "page": "products",
+      "type": "Organization",
+      "name": "مؤسسة مُشرقة BRIGHT AI",
+      "legalName": null,
+      "sameAs": null
+    },
+    {
+      "page": "products",
+      "type": "Brand",
+      "name": "BRIGHT AI",
+      "legalName": null,
+      "sameAs": null
+    }
+  ],
+  "notes": [
+    "FAQPage answers exist on product and sector pages per tests/editorial-schema + seo-keyword-coverage.",
+    "Organization/Brand nodes carry no unverified legalName/sameAs per editorial-schema test.",
+    "No Google Rich Results API validation run."
+  ]
+}

@@ -1,0 +1,572 @@
+
+> brightai-monorepo@2.0.0 test:seo
+> npm run build && node --test tests/sitemap-regression.test.mjs tests/seo-build.test.mjs tests/seo-redirects.test.mjs tests/seo-url-governance.test.mjs tests/editorial-schema.test.mjs tests/seo-keyword-coverage.test.mjs tests/seo-onpage-quality.test.mjs tests/internal-link-quality.test.mjs tests/evidence-index-integrity.test.mjs tests/seo-topical-quality.test.mjs tests/brand-consistency.test.mjs tests/claim-integrity.test.mjs tests/seo-aeo-extractability.test.mjs
+
+
+> brightai-monorepo@2.0.0 build
+> astro build
+
+١٢:٢٤:٢٥ [@astrojs/node] Enabling sessions with filesystem storage
+١٢:٢٤:٢٥ [types] Generated 53ms
+١٢:٢٤:٢٥ [build] output: "server"
+١٢:٢٤:٢٥ [build] mode: "server"
+١٢:٢٤:٢٥ [build] directory: /Users/yzydalshmry/Desktop/BRIGHTAI/dist/
+١٢:٢٤:٢٥ [build] adapter: @astrojs/node
+١٢:٢٤:٢٥ [build] Collecting build info...
+١٢:٢٤:٢٥ [build] ✓ Completed in 148ms.
+١٢:٢٤:٢٦ [build] Building server entrypoints...
+١٢:٢٤:٢٦ [vite] ✓ built in 487ms
+١٢:٢٤:٢٦ [vite] ✓ built in 328ms
+١٢:٢٤:٢٧ [vite] ✓ built in 193ms
+
+ prerendering static routes 
+١٢:٢٤:٢٧   ├─ /404.html (+38ms) 
+١٢:٢٤:٢٧   ├─ /about/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /authors/brightai-team/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /authors/yazeed-alshareef/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /authors/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /compliance/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /contact/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /data-handling/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /docs/api-contract/index.html (+27ms) 
+١٢:٢٤:٢٧   ├─ /docs/design-system/index.html (+6ms) 
+١٢:٢٤:٢٧   ├─ /docs/openapi.json (+10ms) 
+١٢:٢٤:٢٧   ├─ /docs/topics/ai-governance/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /docs/topics/ai-risk/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /docs/topics/ai-data-security/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /docs/index.html (+52ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/input-policy/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/output-review/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/risk-matrix/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/risk-treatment/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/approval-review/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/approval-information/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/evidence-verification/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/evidence-export/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/chat-request-review/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/chat-response-review/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/workspace-access/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/policy-versioning/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /governance-lab/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /kernel/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-governance-saudi/index.html (+4ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-risk-assessment/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-use-policy-employees/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/iso-42001-saudi/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/pdpl-and-ai/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/prompt-injection/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/protect-company-data-chatgpt/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/saudi-ai-ethics-principles/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/saudi-ai-law-binding-vs-guidance/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/sdaia-ai-adoption-framework/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/sdaia-ai-ethics-self-assessment/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/sdaia-generative-ai-guidelines/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/shadow-ai-detection/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-hallucinations-controls/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/deepfake-policy-organizations/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-inventory-register/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-employee-training/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-vendor-assessment/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/data-classification-for-ai/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-governance-committee-raci/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-impact-assessment/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-audit-trail/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/saudi-ai-regulators-map/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/choose-ai-governance-platform/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-cybersecurity-nca/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-governance-financial-sector/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-governance-healthcare/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-bias-fairness/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-contract-clauses/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/data-breach-72-hours-ai/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/ai-data-residency-saudi/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/data-governance-vs-ai-governance/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /knowledge/nist-ai-rmf-saudi/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /pillars/safety/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /pillars/transparency/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /pillars/privacy/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /pricing/index.html (+9ms) 
+١٢:٢٤:٢٧   ├─ /privacy/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /products/firewall/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /products/human-gate/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /products/ledger/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /products/risk-engine/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /products/secure-chat/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /products/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /request-access/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-governance-readiness/index.html (+3ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-governance-solutions-comparison/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-risk-calculator/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-risk-register/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-security-checklist/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-use-policy/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/ai-use-policy-generator/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/responsibility-evidence-matrix/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/saudi-ai-regulatory-tracker/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /resources/secure-chat-evaluation/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /resources/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /services/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /solutions/government/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /solutions/finance/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /solutions/healthcare/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /solutions/enterprise/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /solutions/manufacturing/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /solutions/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /terms/index.html (+1ms) 
+١٢:٢٤:٢٧   ├─ /trust/index.html (+2ms) 
+١٢:٢٤:٢٧   ├─ /index.html (+2ms) 
+١٢:٢٤:٢٧ ✓ Completed in 306ms.
+
+١٢:٢٤:٢٧ [build] Rearranging server assets...
+١٢:٢٤:٢٧ [build] ✓ Completed in 1.37s.
+١٢:٢٤:٢٧ [@astrojs/sitemap] `sitemap-index.xml` created at `dist/client`
+١٢:٢٤:٢٧ [brightai-seo-coverage] PASS: 90 public pages in sitemap and llms.txt (0 server-rendered); HTML aliases covered
+١٢:٢٤:٢٧ [brightai-build-version] version.json: 69c3ef9f75e6
+١٢:٢٤:٢٧ [build] Server built in 1.73s
+١٢:٢٤:٢٧ [build] Complete!
+TAP version 13
+# Subtest: built site passes the brand consistency gate with zero blockers
+ok 1 - built site passes the brand consistency gate with zero blockers
+  ---
+  duration_ms: 93.043083
+  type: 'test'
+  ...
+# Subtest: adding an unverified sameAs or legalName fails the gate
+ok 2 - adding an unverified sameAs or legalName fails the gate
+  ---
+  duration_ms: 200.439292
+  type: 'test'
+  ...
+# Subtest: a product page without its own SoftwareApplication fails
+ok 3 - a product page without its own SoftwareApplication fails
+  ---
+  duration_ms: 181.345833
+  type: 'test'
+  ...
+# Subtest: a Person node inside an authors page is rejected
+ok 4 - a Person node inside an authors page is rejected
+  ---
+  duration_ms: 145.801416
+  type: 'test'
+  ...
+# Subtest: built site passes the claim integrity gate
+ok 5 - built site passes the claim integrity gate
+  ---
+  duration_ms: 69.925166
+  type: 'test'
+  ...
+# Subtest: absolute security and certification claims are blocked
+ok 6 - absolute security and certification claims are blocked
+  ---
+  duration_ms: 180.336292
+  type: 'test'
+  ...
+# Subtest: Secure Chat as a Ledger event source and blockchain Ledger are blocked
+ok 7 - Secure Chat as a Ledger event source and blockchain Ledger are blocked
+  ---
+  duration_ms: 318.6005
+  type: 'test'
+  ...
+# (node:95532) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: No fixed modified date or access-to-modified fallback
+ok 8 - No fixed modified date or access-to-modified fallback
+  ---
+  duration_ms: 0.47375
+  type: 'test'
+  ...
+# Subtest: Only documented substantive edits emit dateModified; original publication stays
+ok 9 - Only documented substantive edits emit dateModified; original publication stays
+  ---
+  duration_ms: 0.079083
+  type: 'test'
+  ...
+# Subtest: Pending, missing scope/evidence and stale version cannot appear as approved
+ok 10 - Pending, missing scope/evidence and stale version cannot appear as approved
+  ---
+  duration_ms: 0.42575
+  type: 'test'
+  ...
+# Subtest: First publication can be reviewed without inventing a modification; WebPage owns reviewedBy
+ok 11 - First publication can be reviewed without inventing a modification; WebPage owns reviewedBy
+  ---
+  duration_ms: 0.11725
+  type: 'test'
+  ...
+# Subtest: One publisher identity without invented legal or social claims
+ok 12 - One publisher identity without invented legal or social claims
+  ---
+  duration_ms: 0.264292
+  type: 'test'
+  ...
+# Subtest: SEO-14 evidence index matches every on-disk file and SHA-256 digest
+ok 13 - SEO-14 evidence index matches every on-disk file and SHA-256 digest
+  ---
+  duration_ms: 0.527833
+  type: 'test'
+  ...
+# Subtest: historical verification preserves the original register count without reclassifying it
+ok 14 - historical verification preserves the original register count without reclassifying it
+  ---
+  duration_ms: 0.060916
+  type: 'test'
+  ...
+# Subtest: evidence index carries bound source digests and the final regression summary
+ok 15 - evidence index carries bound source digests and the final regression summary
+  ---
+  duration_ms: 0.046417
+  type: 'test'
+  ...
+# Subtest: current phase requires exact artifact and source coverage
+ok 16 - current phase requires exact artifact and source coverage
+  ---
+  duration_ms: 72.791
+  type: 'test'
+  ...
+# Subtest: current phase rejects invalid config, missing requirements, and symlinks
+ok 17 - current phase rejects invalid config, missing requirements, and symlinks
+  ---
+  duration_ms: 17.587125
+  type: 'test'
+  ...
+# Subtest: historical phase cannot be rewritten
+ok 18 - historical phase cannot be rewritten
+  ---
+  duration_ms: 0.112125
+  type: 'test'
+  ...
+# Subtest: redaction replaces complete matches, including private key bodies
+ok 19 - redaction replaces complete matches, including private key bodies
+  ---
+  duration_ms: 0.278417
+  type: 'test'
+  ...
+# Subtest: refuses to index secret-shaped or invalid UTF-8 text without publishing an index
+ok 20 - refuses to index secret-shaped or invalid UTF-8 text without publishing an index
+  ---
+  duration_ms: 15.805709
+  type: 'test'
+  ...
+# Subtest: runner preserves nonzero exit codes and redacts stdout, stderr, and argv
+ok 21 - runner preserves nonzero exit codes and redacts stdout, stderr, and argv
+  ---
+  duration_ms: 40.553167
+  type: 'test'
+  ...
+# internal link quality: 90 pages, 1561 main edges, 0 blocking; max depth 3
+# Subtest: parser reads main anchors, placements and accessible names
+ok 22 - parser reads main anchors, placements and accessible names
+  ---
+  duration_ms: 4.552542
+  type: 'test'
+  ...
+# Subtest: graph computes inbound, outbound and BFS depth from main links only
+ok 23 - graph computes inbound, outbound and BFS depth from main links only
+  ---
+  duration_ms: 21.030042
+  type: 'test'
+  ...
+# Subtest: gate blocks orphan, weak, deep and generic anchors
+ok 24 - gate blocks orphan, weak, deep and generic anchors
+  ---
+  duration_ms: 1.724541
+  type: 'test'
+  ...
+# Subtest: gate blocks redirect-source links and broken targets
+ok 25 - gate blocks redirect-source links and broken targets
+  ---
+  duration_ms: 1.669083
+  type: 'test'
+  ...
+# Subtest: gate fails closed when protected metadata or its baseline is missing
+ok 26 - gate fails closed when protected metadata or its baseline is missing
+  ---
+  duration_ms: 0.704542
+  type: 'test'
+  ...
+# Subtest: built site passes the internal link quality gate with zero blocking issues
+ok 27 - built site passes the internal link quality gate with zero blocking issues
+  ---
+  duration_ms: 538.404333
+  type: 'test'
+  ...
+# Subtest: missing registry HTML fails closed
+ok 28 - missing registry HTML fails closed
+  ---
+  duration_ms: 0.751375
+  type: 'test'
+  ...
+# Subtest: HTML recovery handles unquoted relative URLs, entities, nested names, and hidden links
+ok 29 - HTML recovery handles unquoted relative URLs, entities, nested names, and hidden links
+  ---
+  duration_ms: 0.384916
+  type: 'test'
+  ...
+# Subtest: redirect chain resolves the final canonical path and detects cycles
+ok 30 - redirect chain resolves the final canonical path and detects cycles
+  ---
+  duration_ms: 0.250375
+  type: 'test'
+  ...
+# Subtest: simulated authority conserves mass with dangling pages and deduplicates repeated edges
+ok 31 - simulated authority conserves mass with dangling pages and deduplicates repeated edges
+  ---
+  duration_ms: 0.547292
+  type: 'test'
+  ...
+# Subtest: the ChatGPT data-safety answer is visible, extractable, and source-attributed in built HTML
+ok 32 - the ChatGPT data-safety answer is visible, extractable, and source-attributed in built HTML
+  ---
+  duration_ms: 21.064167
+  type: 'test'
+  ...
+# Subtest: the dedicated responsibility-evidence matrix has exactly one built route
+ok 33 - the dedicated responsibility-evidence matrix has exactly one built route
+  ---
+  duration_ms: 0.873417
+  type: 'test'
+  ...
+# Subtest: Secure Chat answer distinguishes the current build from conceptual source retrieval
+ok 34 - Secure Chat answer distinguishes the current build from conceptual source retrieval
+  ---
+  duration_ms: 27.692459
+  type: 'test'
+  ...
+# Subtest: valid indexable and excluded HTML are both checked
+ok 35 - valid indexable and excluded HTML are both checked
+  ---
+  duration_ms: 1.285584
+  type: 'test'
+  ...
+# Subtest: an accidental empty Markdown artifact fails
+ok 36 - an accidental empty Markdown artifact fails
+  ---
+  duration_ms: 1.118875
+  type: 'test'
+  ...
+# Subtest: ambiguous indexing directives fail
+ok 37 - ambiguous indexing directives fail
+  ---
+  duration_ms: 2.02225
+  type: 'test'
+  ...
+# Subtest: Googlebot-specific exclusion cannot silently override an indexable page
+ok 38 - Googlebot-specific exclusion cannot silently override an indexable page
+  ---
+  duration_ms: 0.713958
+  type: 'test'
+  ...
+# Subtest: missing metadata fails even on noindex pages
+ok 39 - missing metadata fails even on noindex pages
+  ---
+  duration_ms: 0.821625
+  type: 'test'
+  ...
+# Subtest: shared public path policy excludes private, demo and error surfaces
+ok 40 - shared public path policy excludes private, demo and error surfaces
+  ---
+  duration_ms: 0.906541
+  type: 'test'
+  ...
+# Subtest: discovery rejects empty URLs, titles and descriptions and private routes
+ok 41 - discovery rejects empty URLs, titles and descriptions and private routes
+  ---
+  duration_ms: 0.833833
+  type: 'test'
+  ...
+# Subtest: every indexable built page declares exactly one non-empty H1
+ok 42 - every indexable built page declares exactly one non-empty H1
+  ---
+  duration_ms: 1.834875
+  type: 'test'
+  ...
+# Subtest: high-intent pages carry their Arabic query in the H1
+ok 43 - high-intent pages carry their Arabic query in the H1
+  ---
+  duration_ms: 0.312542
+  type: 'test'
+  ...
+# Subtest: product, product index and sector pages expose a visible FAQPage with answers
+ok 44 - product, product index and sector pages expose a visible FAQPage with answers
+  ---
+  duration_ms: 0.547166
+  type: 'test'
+  ...
+# Subtest: publisher entity advertises a supported service area without unverified legal claims
+ok 45 - publisher entity advertises a supported service area without unverified legal claims
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: sitewide on-page audit has zero blocking errors
+ok 46 - sitewide on-page audit has zero blocking errors
+  ---
+  duration_ms: 312.417458
+  type: 'test'
+  ...
+# Subtest: every public alias returns the same 301 destination and preserves the query for GET and HEAD
+ok 47 - every public alias returns the same 301 destination and preserves the query for GET and HEAD
+  ---
+  duration_ms: 12.437208
+  type: 'test'
+  ...
+# Subtest: legacy search and GSC sector URLs resolve to their current equivalents
+ok 48 - legacy search and GSC sector URLs resolve to their current equivalents
+  ---
+  duration_ms: 0.20125
+  type: 'test'
+  ...
+# Subtest: the reported aliases match in raw and encoded URL path forms
+ok 49 - the reported aliases match in raw and encoded URL path forms
+  ---
+  duration_ms: 0.091875
+  type: 'test'
+  ...
+# Subtest: unsupported methods and unknown paths do not receive public redirects
+ok 50 - unsupported methods and unknown paths do not receive public redirects
+  ---
+  duration_ms: 0.046166
+  type: 'test'
+  ...
+# Subtest: known case variants use the official public URL without losing context
+ok 51 - known case variants use the official public URL without losing context
+  ---
+  duration_ms: 0.165542
+  type: 'test'
+  ...
+# Subtest: lab aliases normalize in one hop and discard unrelated parameters
+ok 52 - lab aliases normalize in one hop and discard unrelated parameters
+  ---
+  duration_ms: 0.076334
+  type: 'test'
+  ...
+# Subtest: workspace selectors survive canonical navigation without entering analytics
+ok 53 - workspace selectors survive canonical navigation without entering analytics
+  ---
+  duration_ms: 3.146
+  type: 'test'
+  ...
+# Subtest: lab redirects retain valid resource context for the destination product only
+ok 54 - lab redirects retain valid resource context for the destination product only
+  ---
+  duration_ms: 0.165291
+  type: 'test'
+  ...
+# Subtest: topical gate accepts routable registered owners with stable fragment and product sources
+ok 55 - topical gate accepts routable registered owners with stable fragment and product sources
+  ---
+  duration_ms: 1.062125
+  type: 'test'
+  ...
+# Subtest: missing owner and repeated ownership fail; uncertain linking is editorial only
+ok 56 - missing owner and repeated ownership fail; uncertain linking is editorial only
+  ---
+  duration_ms: 0.542875
+  type: 'test'
+  ...
+# Subtest: rejects private/redirect sitemap URLs and protected losses
+ok 57 - rejects private/redirect sitemap URLs and protected losses
+  ---
+  duration_ms: 0.161458
+  type: 'test'
+  ...
+# Subtest: historical protection resolves to its owner, and depth must be finite
+ok 58 - historical protection resolves to its owner, and depth must be finite
+  ---
+  duration_ms: 0.25575
+  type: 'test'
+  ...
+# Subtest: the real redirect manifest is an acyclic one-hop graph with safe internal targets
+ok 59 - the real redirect manifest is an acyclic one-hop graph with safe internal targets
+  ---
+  duration_ms: 2.906334
+  type: 'test'
+  ...
+# Subtest: every redirect source and gone path stays out of the sitemap and the canonical registry
+ok 60 - every redirect source and gone path stays out of the sitemap and the canonical registry
+  ---
+  duration_ms: 0.745875
+  type: 'test'
+  ...
+# Subtest: the five official product URLs are commercial canonical owners and Kernel stays shared
+ok 61 - the five official product URLs are commercial canonical owners and Kernel stays shared
+  ---
+  duration_ms: 0.242875
+  type: 'test'
+  ...
+# Subtest: redirect graph validation rejects loops, chains, self redirects, missing targets, sitemap leaks and unbounded gone entries
+ok 62 - redirect graph validation rejects loops, chains, self redirects, missing targets, sitemap leaks and unbounded gone entries
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: legacy content recovery redirects stay one hop and preserve campaign queries for GET and HEAD
+ok 63 - legacy content recovery redirects stay one hop and preserve campaign queries for GET and HEAD
+  ---
+  duration_ms: 0.644917
+  type: 'test'
+  ...
+# Subtest: permanently removed pages return 410 for GET and HEAD and never redirect
+ok 64 - permanently removed pages return 410 for GET and HEAD and never redirect
+  ---
+  duration_ms: 0.076208
+  type: 'test'
+  ...
+# Subtest: parameter policy covers every functional and tracking parameter and bounds selectors
+ok 65 - parameter policy covers every functional and tracking parameter and bounds selectors
+  ---
+  duration_ms: 0.2675
+  type: 'test'
+  ...
+# Subtest: redirect resolution blocks external, protocol-relative and malformed paths
+ok 66 - redirect resolution blocks external, protocol-relative and malformed paths
+  ---
+  duration_ms: 0.170417
+  type: 'test'
+  ...
+# Subtest: published sitemap contract on the production Node entry point
+    # Subtest: robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+    ok 1 - robots advertises a valid discovery tree and every URL is indexable, canonical and structured
+      ---
+      duration_ms: 129.86775
+      type: 'test'
+      ...
+    # Subtest: legacy aliases return one permanent hop and preserve the query for GET and HEAD
+    ok 2 - legacy aliases return one permanent hop and preserve the query for GET and HEAD
+      ---
+      duration_ms: 334.16575
+      type: 'test'
+      ...
+    # Subtest: public lab guides link to the authorized sign-in destination for each product
+    ok 3 - public lab guides link to the authorized sign-in destination for each product
+      ---
+      duration_ms: 5.388667
+      type: 'test'
+      ...
+    # Subtest: all lab entries require authentication and preserve the destination
+    ok 4 - all lab entries require authentication and preserve the destination
+      ---
+      duration_ms: 13.920875
+      type: 'test'
+      ...
+    # Subtest: explicit and unknown error URLs give a real 404 with custom, noindex HTML
+    ok 5 - explicit and unknown error URLs give a real 404 with custom, noindex HTML
+      ---
+      duration_ms: 5.358959
+      type: 'test'
+      ...
+    1..5
+ok 67 - published sitemap contract on the production Node entry point
+  ---
+  duration_ms: 830.681833
+  type: 'suite'
+  ...
+1..67
+# tests 71
+# suites 1
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1287.986459

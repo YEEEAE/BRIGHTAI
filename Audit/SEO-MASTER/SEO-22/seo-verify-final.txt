@@ -1,0 +1,2 @@
+{"event":"trial.denied","code":"UNAUTHORIZED","status":401,"operation":"GET"}
+{"routes":90,"served200":90,"sitemap":90,"robots":12,"links":1297,"redirects":523,"gone":7,"rendered":90,"products":5,"blocking":0,"issueTypes":{}}

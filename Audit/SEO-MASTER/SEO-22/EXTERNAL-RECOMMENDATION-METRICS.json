@@ -1,0 +1,55 @@
+{
+  "status": "PARTIAL",
+  "external_recommendation_score": "UNKNOWN",
+  "successful_answer_observations": 2,
+  "questions_tested": 2,
+  "prepared_question_count": 100,
+  "engines_with_answer": 2,
+  "engines_attempted": 5,
+  "period": "2026-12-28",
+  "metrics": {
+    "brand_mention_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "product_mention_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "vendor_shortlist_inclusion_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "explicit_recommendation_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "direct_product_citation_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0
+    },
+    "independent_citation_rate": "UNKNOWN — Perplexity source panel is not equivalent to inline citation attribution; Gemini capture incomplete",
+    "question_coverage": {
+      "numerator": 2,
+      "denominator": 100,
+      "value": 0.02
+    },
+    "engine_coverage": {
+      "numerator": 2,
+      "denominator": 5,
+      "value": 0.4
+    }
+  },
+  "limitations": [
+    "Two non-representative observations only; zeros describe these observations, not overall engine visibility.",
+    "Saudi location not established; question and engine differ so no comparison.",
+    "Gemini captured only one source URL; source panels do not establish recommendations.",
+    "No post-deployment effect measured."
+  ],
+  "evidence": "RECOMMENDATION-OBSERVATIONS.json"
+}

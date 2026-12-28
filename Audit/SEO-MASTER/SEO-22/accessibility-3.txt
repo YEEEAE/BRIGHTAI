@@ -1,0 +1,4637 @@
+
+> brightai-monorepo@2.0.0 test:accessibility:smoke
+> node tests/accessibility-performance-smoke.mjs
+
+{
+  "checkedAt": "2026-12-28T09:22:38.134Z",
+  "origin": "http://127.0.0.1:4321",
+  "pages": 10,
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 23,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "ذكاء اصطناعيتثق به...وتحاسبه"
+          },
+          {
+            "level": 2,
+            "text": "من أول طلب،إلى أثر يمكن مراجعته."
+          },
+          {
+            "level": 3,
+            "text": "ابدأ بالسياقابدأ بالسياق"
+          },
+          {
+            "level": 3,
+            "text": "افحص قبل العبورافحص قبل العبور"
+          },
+          {
+            "level": 3,
+            "text": "اترك مساحة للحكم البشرياترك مساحة للحكم البشري"
+          },
+          {
+            "level": 3,
+            "text": "احتفظ بأثر القراراحتفظ بأثر القرار"
+          },
+          {
+            "level": 2,
+            "text": "ما السؤال الذي تبدأ منه؟ما السؤال الذي تبدأ منه؟"
+          },
+          {
+            "level": 2,
+            "text": "موظفوك يستخدمونالذكاء الاصطناعي اليوم.السؤال: هل تعرفماذا يرسلون؟"
+          },
+          {
+            "level": 2,
+            "text": "ذكاء أقوى.وضوابط أوضح."
+          },
+          {
+            "level": 3,
+            "text": "السلامة والموثوقية"
+          },
+          {
+            "level": 3,
+            "text": "الشفافية والمساءلة"
+          },
+          {
+            "level": 3,
+            "text": "الخصوصية وحماية البيانات"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة واضحة.من تحديد الاستخدامحتى المراجعة."
+          },
+          {
+            "level": 3,
+            "text": "حدد حالة الاستخدام ومالكها"
+          },
+          {
+            "level": 3,
+            "text": "صنّف البيانات والأطراف المتأثرة"
+          },
+          {
+            "level": 3,
+            "text": "قيّم المخاطر واختر الضوابط"
+          },
+          {
+            "level": 3,
+            "text": "راقب النتائج وراجع القرار"
+          },
+          {
+            "level": 2,
+            "text": "خمسة منتجات مستقلة.وKernel أساس مشترك."
+          },
+          {
+            "level": 3,
+            "text": "AIGAS Firewall"
+          },
+          {
+            "level": 3,
+            "text": "AIGAS Risk Engine"
+          },
+          {
+            "level": 3,
+            "text": "AIGAS Human Gate"
+          },
+          {
+            "level": 3,
+            "text": "AIGAS Ledger"
+          },
+          {
+            "level": 3,
+            "text": "AIGAS Secure Chat"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ من مسؤولياتكوسياقك التنظيمي."
+          },
+          {
+            "level": 3,
+            "text": "الجهات الحكومية ↖"
+          },
+          {
+            "level": 3,
+            "text": "البنوك والمالية ↖"
+          },
+          {
+            "level": 3,
+            "text": "الصحة ↖"
+          },
+          {
+            "level": 3,
+            "text": "الشركات ↖"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ بفهم المخاطرقبل اختيار الأداة."
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "فصول رحلة الحوكمة"
+          },
+          {
+            "role": "nav",
+            "label": "أدلة عملية للمنشآت السعودية"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 59,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/media/brightai-hero-poster.jpg",
+            "alt": "",
+            "width": 1280,
+            "height": 960
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 2,
+        "lcpMs": 76,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.000022174803415934243,
+            "atMs": 84,
+            "sources": [
+              {
+                "node": "lab-link__pulse",
+                "previous": {
+                  "x": 150.578125,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 194.578125,
+                  "bottom": 76,
+                  "left": 150.578125
+                },
+                "current": {
+                  "x": 158.40625,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 202.40625,
+                  "bottom": 76,
+                  "left": 158.40625
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 92,
+                  "y": 45.203125,
+                  "width": 66.578125,
+                  "height": 21,
+                  "top": 45.203125,
+                  "right": 158.578125,
+                  "bottom": 66.203125,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              },
+              {
+                "node": "SPAN",
+                "previous": {
+                  "x": 92,
+                  "y": 44.203125,
+                  "width": 66.578125,
+                  "height": 19.59375,
+                  "top": 44.203125,
+                  "right": 158.578125,
+                  "bottom": 63.796875,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 24
+      },
+      "cssCoverage": {
+        "allRuleBytes": 64058,
+        "usedRuleBytes": 34036,
+        "estimatedUnusedPercent": 46.9,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/index.BX_7PF7y.css",
+            "totalBytes": 35596,
+            "usedBytes": 24573,
+            "unusedPercent": 31
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2668,
+            "unusedPercent": 85.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3385,
+            "unusedPercent": 14.5
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 26,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "منصة حوكمة الذكاء الاصطناعي AIGAS: منتجات حوكمة وأمان الذكاء الاصطناعي"
+          },
+          {
+            "level": 2,
+            "text": "Firewall"
+          },
+          {
+            "level": 2,
+            "text": "Risk Engine"
+          },
+          {
+            "level": 2,
+            "text": "Human Gate"
+          },
+          {
+            "level": 2,
+            "text": "Ledger"
+          },
+          {
+            "level": 2,
+            "text": "Secure Chat"
+          },
+          {
+            "level": 2,
+            "text": "Kernel ◈"
+          },
+          {
+            "level": 2,
+            "text": "ما هي منصة حوكمة الذكاء الاصطناعي AIGAS؟"
+          },
+          {
+            "level": 2,
+            "text": "مراحل الوصول"
+          },
+          {
+            "level": 2,
+            "text": "إتاحة المنتجات"
+          },
+          {
+            "level": 3,
+            "text": "Firewall"
+          },
+          {
+            "level": 3,
+            "text": "Ledger"
+          },
+          {
+            "level": 3,
+            "text": "Human Gate"
+          },
+          {
+            "level": 3,
+            "text": "Risk Engine"
+          },
+          {
+            "level": 3,
+            "text": "Secure Chat"
+          },
+          {
+            "level": 2,
+            "text": "مكوّن مشترك. وخمسة منتجات مستقلة."
+          },
+          {
+            "level": 2,
+            "text": "ما الذي يتطلب تحققاً؟"
+          },
+          {
+            "level": 2,
+            "text": "أي دور تحتاجه أولاً؟"
+          },
+          {
+            "level": 2,
+            "text": "استقلال المنتج والتكامل الاختياري"
+          },
+          {
+            "level": 2,
+            "text": "النشر السحابي والمحلي والمعزول: قارن الاعتماديات"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "ما هي منصة حوكمة الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين AIGAS Suite وAIGAS Kernel؟"
+          },
+          {
+            "level": 3,
+            "text": "هل منتجات AIGAS متاحة للشراء الآن؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار الوصول"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 77,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 44,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.00007486982345581054,
+            "atMs": 58,
+            "sources": [
+              {
+                "node": "LI",
+                "previous": {
+                  "x": 1078.515625,
+                  "y": 511.03125,
+                  "width": 90.765625,
+                  "height": 44,
+                  "top": 511.03125,
+                  "right": 1169.28125,
+                  "bottom": 555.03125,
+                  "left": 1078.515625
+                },
+                "current": {
+                  "x": 1073.765625,
+                  "y": 511.03125,
+                  "width": 90.765625,
+                  "height": 44,
+                  "top": 511.03125,
+                  "right": 1164.53125,
+                  "bottom": 555.03125,
+                  "left": 1073.765625
+                }
+              },
+              {
+                "node": "LI",
+                "previous": {
+                  "x": 899.484375,
+                  "y": 520.078125,
+                  "width": 91.734375,
+                  "height": 25.890625,
+                  "top": 520.078125,
+                  "right": 991.21875,
+                  "bottom": 545.96875,
+                  "left": 899.484375
+                },
+                "current": {
+                  "x": 894.734375,
+                  "y": 520.078125,
+                  "width": 91.734375,
+                  "height": 25.890625,
+                  "top": 520.078125,
+                  "right": 986.46875,
+                  "bottom": 545.96875,
+                  "left": 894.734375
+                }
+              },
+              {
+                "node": "lab-link__pulse",
+                "previous": {
+                  "x": 150.578125,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 194.578125,
+                  "bottom": 76,
+                  "left": 150.578125
+                },
+                "current": {
+                  "x": 158.40625,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 202.40625,
+                  "bottom": 76,
+                  "left": 158.40625
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": null,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "none",
+        "heavyResources": [],
+        "resourceCount": 23
+      },
+      "cssCoverage": {
+        "allRuleBytes": 131949,
+        "usedRuleBytes": 27403,
+        "estimatedUnusedPercent": 79.2,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 5931,
+            "unusedPercent": 91.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 5074,
+            "unusedPercent": 72.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 1840,
+            "unusedPercent": 89.2
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/experience-hub.j-9xdovD.css",
+            "totalBytes": 7455,
+            "usedBytes": 3036,
+            "unusedPercent": 59.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/index.DLq5nmg6.css",
+            "totalBytes": 3304,
+            "usedBytes": 1578,
+            "unusedPercent": 52.2
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ContentExtension.OLn7wlDq.css",
+            "totalBytes": 2481,
+            "usedBytes": 1048,
+            "unusedPercent": 57.8
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/firewall/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 27,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "AIGAS Firewall · جدار حماية الذكاء الاصطناعي كل طلب يمر عبر سياسة واضحة"
+          },
+          {
+            "level": 2,
+            "text": "كيف يتحول الطلب إلى إجراء محكوم؟"
+          },
+          {
+            "level": 2,
+            "text": "فاحص الطلبات والسياسات التفاعلي"
+          },
+          {
+            "level": 3,
+            "text": "بيانات تحتاج تنقيح"
+          },
+          {
+            "level": 2,
+            "text": "أمن الذكاء الاصطناعي يبدأ عند حدود التطبيق"
+          },
+          {
+            "level": 3,
+            "text": "كيف أختار تطبيقًا واحدًا لاختبار الحماية قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي تثبته مصفوفة التهديدات والضوابط؟"
+          },
+          {
+            "level": 3,
+            "text": "لماذا يحتاج المدخل والمخرج إلى فحص مستقل؟"
+          },
+          {
+            "level": 3,
+            "text": "البيانات الحساسة في النص العربي"
+          },
+          {
+            "level": 3,
+            "text": "تفسير القرار"
+          },
+          {
+            "level": 2,
+            "text": "خريطة تطوير قدرات الحماية"
+          },
+          {
+            "level": 2,
+            "text": "حالات استخدام في المؤسسات السعودية"
+          },
+          {
+            "level": 3,
+            "text": "خدمة العملاء والتمويل"
+          },
+          {
+            "level": 3,
+            "text": "الجهات الحكومية"
+          },
+          {
+            "level": 3,
+            "text": "القطاع الصحي"
+          },
+          {
+            "level": 2,
+            "text": "كيف يتكامل Firewall مع AIGAS؟"
+          },
+          {
+            "level": 2,
+            "text": "من أين يبدأ قرار الحماية؟"
+          },
+          {
+            "level": 3,
+            "text": "خمس نتائج تقود إلى خمسة تصرفات"
+          },
+          {
+            "level": 3,
+            "text": "كيف تتعامل السياسة مع أكثر من مؤشر؟"
+          },
+          {
+            "level": 2,
+            "text": "بناء سياسة حماية يمكن إدارتها"
+          },
+          {
+            "level": 3,
+            "text": "نطاق واضح لكل قاعدة"
+          },
+          {
+            "level": 3,
+            "text": "اعتماد النماذج والوجهات"
+          },
+          {
+            "level": 3,
+            "text": "من تجربة القاعدة إلى تعديلها"
+          },
+          {
+            "level": 3,
+            "text": "فحص المدخل قبل النمذجة"
+          },
+          {
+            "level": 3,
+            "text": "فحص الجواب قبل عرضه"
+          },
+          {
+            "level": 3,
+            "text": "تصنيف المخاطر والتحقيق"
+          },
+          {
+            "level": 3,
+            "text": "العمل عند التعذر"
+          },
+          {
+            "level": 2,
+            "text": "أين يضيف جدار الحماية قيمة عملية؟"
+          },
+          {
+            "level": 3,
+            "text": "المشتريات والعقود"
+          },
+          {
+            "level": 3,
+            "text": "إدارة الموارد البشرية"
+          },
+          {
+            "level": 3,
+            "text": "المؤسسات الصناعية"
+          },
+          {
+            "level": 3,
+            "text": "التعليم والتدريب المؤسسي"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة تدعم المراجعة اليومية"
+          },
+          {
+            "level": 3,
+            "text": "أدوار ومسؤوليات واضحة"
+          },
+          {
+            "level": 3,
+            "text": "السجلات والخصوصية في سياق سعودي"
+          },
+          {
+            "level": 3,
+            "text": "قياس تجربة الموظف وقرار الحماية"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة عملية قبل التجربة"
+          },
+          {
+            "level": 3,
+            "text": "هل أبدأ بنموذج واحد أم بعدة نماذج؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف أختبر التنقيح دون إدخال بيانات أشخاص؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تفيدنا الموافقة البشرية إذا كانت لدينا سياسة؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نراجع حجبًا اعترض عليه الموظف؟"
+          },
+          {
+            "level": 3,
+            "text": "ما العلاقة بين Firewall وحماية المستندات؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يحتاج الموظف إلى تعلم تفاصيل كل سياسة؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي أحضره لاجتماع تقييم التكامل؟"
+          },
+          {
+            "level": 2,
+            "text": "رحلة تقييم تمتد من الفريق التقني إلى صاحب القرار"
+          },
+          {
+            "level": 3,
+            "text": "اتفقوا على ما الذي تعتبرونه تجربة ناجحة"
+          },
+          {
+            "level": 3,
+            "text": "راجعوا رحلة الطلب مرة من جهة الموظف ومرة من جهة المراجع"
+          },
+          {
+            "level": 3,
+            "text": "جهّزوا الانتقال من عينة صغيرة إلى نطاق متفق عليه"
+          },
+          {
+            "level": 3,
+            "text": "عندما تتغير قناة عرض المخرجات"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "ما هو جدار حماية الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يوجد جدار حماية مخصص للذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تحمي الملكية الفكرية عند استخدام الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين حماية الطلب وحماية الشبكة؟"
+          },
+          {
+            "level": 2,
+            "text": "منظومة مترابطة تعمل منتجاتها باستقلالية"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ من تطبيق واحد"
+          },
+          {
+            "level": 2,
+            "text": "استكشف رحلة الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "إجابات مباشرة عن AIGAS Firewall: التقييم والحدود"
+          },
+          {
+            "level": 3,
+            "text": "كيف يفحص جدار حماية الذكاء الاصطناعي الطلب قبل وبعد النموذج؟"
+          },
+          {
+            "level": 3,
+            "text": "ما معايير اختيار أداة حماية مدخلات ومخرجات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأدلة التي ينبغي طلبها عند تقييم Firewall قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يرتبط Firewall بحوكمة البيانات في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود حلول حماية مدخلات ومخرجات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يقارن المشتري بين حلول جدار حماية الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يختبر الفريق Firewall قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "من يوافق على سياسات Firewall وكيف تُراجع؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "فصول Firewall"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "منتجات AIGAS"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 67,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 44,
+        "cls": 0.002,
+        "layoutShifts": [
+          {
+            "value": 0.0017367518107096356,
+            "atMs": 57,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 717.03125,
+                  "y": 428.953125,
+                  "width": 514.96875,
+                  "height": 104,
+                  "top": 428.953125,
+                  "right": 1232,
+                  "bottom": 532.953125,
+                  "left": 717.03125
+                },
+                "current": {
+                  "x": 717.03125,
+                  "y": 415.953125,
+                  "width": 514.96875,
+                  "height": 104,
+                  "top": 415.953125,
+                  "right": 1232,
+                  "bottom": 519.953125,
+                  "left": 717.03125
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 717.03125,
+                  "y": 313.859375,
+                  "width": 514.96875,
+                  "height": 22,
+                  "top": 313.859375,
+                  "right": 1232,
+                  "bottom": 335.859375,
+                  "left": 717.03125
+                },
+                "current": {
+                  "x": 717.03125,
+                  "y": 310.859375,
+                  "width": 514.96875,
+                  "height": 22,
+                  "top": 310.859375,
+                  "right": 1232,
+                  "bottom": 332.859375,
+                  "left": 717.03125
+                }
+              },
+              {
+                "node": "A",
+                "previous": {
+                  "x": 911.140625,
+                  "y": 645.59375,
+                  "width": 145.140625,
+                  "height": 44,
+                  "top": 645.59375,
+                  "right": 1056.28125,
+                  "bottom": 689.59375,
+                  "left": 911.140625
+                },
+                "current": {
+                  "x": 885,
+                  "y": 645.59375,
+                  "width": 145.140625,
+                  "height": 44,
+                  "top": 645.59375,
+                  "right": 1030.140625,
+                  "bottom": 689.59375,
+                  "left": 885
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 31
+      },
+      "cssCoverage": {
+        "allRuleBytes": 128752,
+        "usedRuleBytes": 23845,
+        "estimatedUnusedPercent": 81.5,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 3426,
+            "unusedPercent": 95.2
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2293,
+            "unusedPercent": 87.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 845,
+            "unusedPercent": 95
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/firewall.DPvk-DuH.css",
+            "totalBytes": 8299,
+            "usedBytes": 7003,
+            "unusedPercent": 15.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GovernanceScenarios.wL4wWOXs.css",
+            "totalBytes": 1444,
+            "usedBytes": 1190,
+            "unusedPercent": 17.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ProductAnswerBrief.DCo5sJqL.css",
+            "totalBytes": 1264,
+            "usedBytes": 1255,
+            "unusedPercent": 0.7
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/risk-engine/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 26,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "AIGAS Risk Engine · إدارة مخاطر الذكاء الاصطناعي المخاطر ليست مجهولة عندما تستطيع قياسها"
+          },
+          {
+            "level": 2,
+            "text": "مصفوفة الاحتمال والأثر"
+          },
+          {
+            "level": 3,
+            "text": "فرز طلبات التوظيف"
+          },
+          {
+            "level": 2,
+            "text": "كيف يتغيّر التقييم بعد المعالجة؟"
+          },
+          {
+            "level": 3,
+            "text": "توصيف الخطر الأولي"
+          },
+          {
+            "level": 2,
+            "text": "من التقييم الأولي إلى الخطر المتبقي"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ من حالة الاستخدام"
+          },
+          {
+            "level": 3,
+            "text": "ماذا يشتري فريق المخاطر وكيف يختبره؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تُحسب درجة الخطر في المختبر؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تصنّف الخطر قبل اختيار الضابط؟"
+          },
+          {
+            "level": 3,
+            "text": "ورقة قرار قبول الخطر المتبقي"
+          },
+          {
+            "level": 3,
+            "text": "أي مرجع يناسب قرار المنشأة السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "الاحتمال والأثر"
+          },
+          {
+            "level": 3,
+            "text": "المخاطر المتبقية وخطة المعالجة"
+          },
+          {
+            "level": 3,
+            "text": "المواءمة مع أطر إدارة المخاطر"
+          },
+          {
+            "level": 3,
+            "text": "دور AIGAS Kernel والمنتجات المرتبطة"
+          },
+          {
+            "level": 2,
+            "text": "كيف يتحول سجل الأصول إلى خريطة للعمل؟"
+          },
+          {
+            "level": 3,
+            "text": "أنواع الاستخدام والمسارات التي تتطلب مراجعة إضافية"
+          },
+          {
+            "level": 2,
+            "text": "صياغة المخاطر حتى يفهمها المراجع"
+          },
+          {
+            "level": 3,
+            "text": "نوع الدليل الذي يغير التقدير"
+          },
+          {
+            "level": 2,
+            "text": "المصفوفة أداة للنقاش والفرز"
+          },
+          {
+            "level": 3,
+            "text": "حدود الاحتمال عندما يكون الاستخدام جديدًا"
+          },
+          {
+            "level": 2,
+            "text": "ما الذي يجعل الضابط قابلًا للتحقق؟"
+          },
+          {
+            "level": 3,
+            "text": "عندما يثبت التطبيق أن الضابط يحتاج تعديلًا"
+          },
+          {
+            "level": 2,
+            "text": "من التقييم الأولي إلى قرار المعالجة"
+          },
+          {
+            "level": 3,
+            "text": "قبول الخطر وتحديد مدة القرار"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي يعيد فتح حالة سبق تقييمها؟"
+          },
+          {
+            "level": 2,
+            "text": "دراسة حالات من قطاعات مختلفة"
+          },
+          {
+            "level": 3,
+            "text": "خدمات الجهات الحكومية"
+          },
+          {
+            "level": 3,
+            "text": "المصارف والخدمات المالية"
+          },
+          {
+            "level": 3,
+            "text": "مراكز الرعاية الصحية"
+          },
+          {
+            "level": 3,
+            "text": "التصنيع وسلاسل الإمداد"
+          },
+          {
+            "level": 3,
+            "text": "الموارد البشرية وإدارة المواهب"
+          },
+          {
+            "level": 2,
+            "text": "القدرات المتقدمة ضمن خارطة المنتج"
+          },
+          {
+            "level": 3,
+            "text": "اكتشاف مخاطر تستحق التحقيق"
+          },
+          {
+            "level": 3,
+            "text": "اقتراح الضوابط ومحاكاة السيناريوهات"
+          },
+          {
+            "level": 3,
+            "text": "التقارير من مستوى الحالة إلى مستوى المحفظة"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة يطرحها فريق المخاطر قبل البداية"
+          },
+          {
+            "level": 3,
+            "text": "كم نموذجًا نحتاج إلى تسجيله؟"
+          },
+          {
+            "level": 3,
+            "text": "ماذا نفعل عندما يختلف فريقان في تقدير الخطر؟"
+          },
+          {
+            "level": 3,
+            "text": "هل تكفي نتيجة الفحص مرة واحدة؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نربط المراجعة بإطار دون ادعاء الامتثال؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نبدأ تجربة تستحق وقت الفريق؟"
+          },
+          {
+            "level": 2,
+            "text": "ماذا يشاهد مراجع مستقل في ملف التقييم؟"
+          },
+          {
+            "level": 3,
+            "text": "تسليم التقييم عندما يتغير مالك التطبيق"
+          },
+          {
+            "level": 3,
+            "text": "مقارنة معالجة مركزية بعمل محلي داخل الإدارات"
+          },
+          {
+            "level": 3,
+            "text": "متى يستحق التقرير إعادة بناء تقييم كامل؟"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "هل يكفي انخفاض درجة الخطر لقبول الاستخدام؟"
+          },
+          {
+            "level": 3,
+            "text": "ما هي مخاطر الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تنشئ سجل مخاطر لأنظمة الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين تقييم المخاطر وتقييم الأثر؟"
+          },
+          {
+            "level": 2,
+            "text": "اربط التقييم بالسياسة والموافقة والدليل"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ تقييم أول حالة استخدام"
+          },
+          {
+            "level": 2,
+            "text": "استكشف رحلة الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "إجابات مباشرة عن AIGAS Risk Engine: التقييم والحدود"
+          },
+          {
+            "level": 3,
+            "text": "كيف يعمل تقييم مخاطر الذكاء الاصطناعي في Risk Engine؟"
+          },
+          {
+            "level": 3,
+            "text": "ما معايير اختيار أداة تقييم مخاطر الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأدلة التي ينبغي طلبها عند تقييم Risk Engine؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يرتبط تقييم مخاطر الذكاء الاصطناعي بحوكمة البيانات في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود حلول تقييم مخاطر الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يقارن المشتري بين حلول تقييم وإدارة مخاطر الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يختبر الفريق Risk Engine قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "من يوافق على الخطر المتبقي وكيف يُدقق؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "فصول Risk Engine"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "منتجات AIGAS المرتبطة"
+          },
+          {
+            "role": "nav",
+            "label": "الخطوة التالية"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 95,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 52,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.00014248253504435223,
+            "atMs": 62,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 351.0625,
+                  "y": 307,
+                  "width": 880.9375,
+                  "height": 22,
+                  "top": 307,
+                  "right": 1232,
+                  "bottom": 329,
+                  "left": 351.0625
+                },
+                "current": {
+                  "x": 281.609375,
+                  "y": 305,
+                  "width": 950.390625,
+                  "height": 22,
+                  "top": 305,
+                  "right": 1232,
+                  "bottom": 327,
+                  "left": 281.609375
+                }
+              },
+              {
+                "node": "lab-link__pulse",
+                "previous": {
+                  "x": 150.578125,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 194.578125,
+                  "bottom": 76,
+                  "left": 150.578125
+                },
+                "current": {
+                  "x": 158.40625,
+                  "y": 32,
+                  "width": 44,
+                  "height": 44,
+                  "top": 32,
+                  "right": 202.40625,
+                  "bottom": 76,
+                  "left": 158.40625
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 92,
+                  "y": 45.203125,
+                  "width": 66.578125,
+                  "height": 21,
+                  "top": 45.203125,
+                  "right": 158.578125,
+                  "bottom": 66.203125,
+                  "left": 92
+                },
+                "current": {
+                  "x": 89.78125,
+                  "y": 43.203125,
+                  "width": 76.625,
+                  "height": 21,
+                  "top": 43.203125,
+                  "right": 166.40625,
+                  "bottom": 64.203125,
+                  "left": 89.78125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 27
+      },
+      "cssCoverage": {
+        "allRuleBytes": 125592,
+        "usedRuleBytes": 21043,
+        "estimatedUnusedPercent": 83.2,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 3213,
+            "unusedPercent": 95.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2293,
+            "unusedPercent": 87.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 845,
+            "unusedPercent": 95
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/risk-engine.Cmh6mjB2.css",
+            "totalBytes": 5139,
+            "usedBytes": 4633,
+            "unusedPercent": 9.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GovernanceScenarios.wL4wWOXs.css",
+            "totalBytes": 1444,
+            "usedBytes": 971,
+            "unusedPercent": 32.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ProductAnswerBrief.DCo5sJqL.css",
+            "totalBytes": 1264,
+            "usedBytes": 1255,
+            "unusedPercent": 0.7
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/human-gate/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 29,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "AIGAS Human Gate · الرقابة البشرية عندما يصبح القرار مهمًا، يتدخل الإنسان"
+          },
+          {
+            "level": 2,
+            "text": "توصية النموذج"
+          },
+          {
+            "level": 2,
+            "text": "قرار المخوّل"
+          },
+          {
+            "level": 2,
+            "text": "متى يتوقف التنفيذ؟"
+          },
+          {
+            "level": 2,
+            "text": "مساحة المراجعة البشرية"
+          },
+          {
+            "level": 3,
+            "text": "طلب مشاركة ملخص مشروع مع مورد"
+          },
+          {
+            "level": 4,
+            "text": "الأدلة"
+          },
+          {
+            "level": 4,
+            "text": "البدائل"
+          },
+          {
+            "level": 2,
+            "text": "الإشراف البشري عند لحظة القرار"
+          },
+          {
+            "level": 3,
+            "text": "من يحق له تقديم الطلب ومن يحق له حسمه؟"
+          },
+          {
+            "level": 3,
+            "text": "اجمع سياقًا يمكن للمراجع استخدامه"
+          },
+          {
+            "level": 3,
+            "text": "سبب القرار جزء من رحلة العمل"
+          },
+          {
+            "level": 2,
+            "text": "حدد حدود القرار قبل تصميم شاشة الموافقة"
+          },
+          {
+            "level": 3,
+            "text": "متى يحتاج الإجراء إلى تدخل شخص؟"
+          },
+          {
+            "level": 3,
+            "text": "حالة الطلب من منظور صاحب العمل"
+          },
+          {
+            "level": 2,
+            "text": "من يقبل القرار ومتى تنتهي أهليته؟"
+          },
+          {
+            "level": 3,
+            "text": "توزيع الصلاحيات وفق نطاق العمل"
+          },
+          {
+            "level": 3,
+            "text": "الفصل بين مقدم الطلب والمخوّل"
+          },
+          {
+            "level": 3,
+            "text": "القرارات التي تحتاج أكثر من مستوى"
+          },
+          {
+            "level": 2,
+            "text": "من البيانات المتفرقة إلى ملف قرار واضح"
+          },
+          {
+            "level": 3,
+            "text": "موجز يستطيع المراجع قراءته بسرعة"
+          },
+          {
+            "level": 3,
+            "text": "عرض الأدلة والبدائل"
+          },
+          {
+            "level": 3,
+            "text": "عندما يطلب المراجع مزيدًا من المعلومات"
+          },
+          {
+            "level": 2,
+            "text": "طرق حسم الطلب وإعادة القرار إلى التطبيق"
+          },
+          {
+            "level": 3,
+            "text": "موافقة مرتبطة بما عُرض على المراجع"
+          },
+          {
+            "level": 3,
+            "text": "رفض يشرح الخطوة التالية"
+          },
+          {
+            "level": 3,
+            "text": "انتهاء المهلة قبل اتخاذ القرار"
+          },
+          {
+            "level": 2,
+            "text": "سيناريوهات لقطاعات سعودية"
+          },
+          {
+            "level": 3,
+            "text": "خدمة مستفيد في جهة حكومية"
+          },
+          {
+            "level": 3,
+            "text": "موافقة مالية داخل مؤسسة"
+          },
+          {
+            "level": 3,
+            "text": "تصعيد اقتراح داخل عمل سريري أو إداري صحي"
+          },
+          {
+            "level": 3,
+            "text": "مراجعة مشاركة معلومات تخص موردًا"
+          },
+          {
+            "level": 2,
+            "text": "قدرات الذكاء الاصطناعي في خارطة المراجعة"
+          },
+          {
+            "level": 3,
+            "text": "قياس الفائدة التشغيلية للمساعدة"
+          },
+          {
+            "level": 2,
+            "text": "كيف تختبر مؤسستك نقطة التوقف؟"
+          },
+          {
+            "level": 3,
+            "text": "تتبع القرارات عبر المنتجات"
+          },
+          {
+            "level": 3,
+            "text": "حوكمة الوصول والاحتفاظ"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة عملية عن الإشراف قبل الشراء"
+          },
+          {
+            "level": 3,
+            "text": "هل يحتاج كل جواب من النموذج إلى موافقة؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نميز بين الموافقة التشغيلية ورأي المختص؟"
+          },
+          {
+            "level": 3,
+            "text": "ماذا يحدث لو غاب المراجع الأساسي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يظهر القرار للموظف الذي بدأ الإجراء؟"
+          },
+          {
+            "level": 3,
+            "text": "ما علاقة البوابة بالتدقيق بعد التنفيذ؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نقيس تحسن المسار بعد تطبيقه؟"
+          },
+          {
+            "level": 3,
+            "text": "متى تستفيد المؤسسة من تجربة مستقلة؟"
+          },
+          {
+            "level": 2,
+            "text": "بعد إطلاق المسار داخل نطاق اعتمدته المؤسسة"
+          },
+          {
+            "level": 3,
+            "text": "الاستعداد لمراجعة أكثر من مسار"
+          },
+          {
+            "level": 3,
+            "text": "إبقاء القرار مفهومًا مع مرور الوقت"
+          },
+          {
+            "level": 3,
+            "text": "قراءة الطلب على شاشة صغيرة"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "ما المقصود بالرقابة البشرية ضمن حلقة التنفيذ؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تضبط صلاحيات وكلاء الذكاء الاصطناعي قبل تنفيذ الإجراءات؟"
+          },
+          {
+            "level": 2,
+            "text": "كيف تعمل منصة الإشراف البشري على قرارات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "من الطلب إلى النتيجة المسجلة"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي يحدث عند نقص الأدلة؟"
+          },
+          {
+            "level": 3,
+            "text": "مثال على تفويض إجراء لوكيل ذكي"
+          },
+          {
+            "level": 3,
+            "text": "ضوابط يختبرها المشتري قبل التفعيل"
+          },
+          {
+            "level": 3,
+            "text": "السياق السعودي وحدود الاستخدام"
+          },
+          {
+            "level": 2,
+            "text": "الإشراف البشري ومنظومة AIGAS"
+          },
+          {
+            "level": 2,
+            "text": "جرّب مراجعة طلب داخل المختبر"
+          },
+          {
+            "level": 2,
+            "text": "استكشف رحلة الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "إجابات مباشرة عن AIGAS Human Gate: التقييم والحدود"
+          },
+          {
+            "level": 3,
+            "text": "كيف تعمل الرقابة البشرية على قرارات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما معايير اختيار نظام موافقات وأدوار للذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأدلة التي ينبغي طلبها عند تقييم Human Gate؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف ترتبط الموافقة البشرية بحوكمة البيانات في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود حلول الموافقة البشرية على قرارات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يقارن المشتري بين حلول الرقابة البشرية والإشراف؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يختبر الفريق Human Gate قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يُوثق قرار المراجع وتُدقق مسؤولية الموافقة؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "منتجات AIGAS"
+          },
+          {
+            "role": "nav",
+            "label": "الخطوة التالية"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 55,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 44,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.00032846816380818685,
+            "atMs": 61,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 232,
+                  "y": 308.59375,
+                  "width": 1000,
+                  "height": 22,
+                  "top": 308.59375,
+                  "right": 1232,
+                  "bottom": 330.59375,
+                  "left": 232
+                },
+                "current": {
+                  "x": 232,
+                  "y": 306.59375,
+                  "width": 1000,
+                  "height": 22,
+                  "top": 306.59375,
+                  "right": 1232,
+                  "bottom": 328.59375,
+                  "left": 232
+                }
+              },
+              {
+                "node": "human-button",
+                "previous": {
+                  "x": 537.46875,
+                  "y": 640.046875,
+                  "width": 205.0625,
+                  "height": 44,
+                  "top": 640.046875,
+                  "right": 742.53125,
+                  "bottom": 684.046875,
+                  "left": 537.46875
+                },
+                "current": {
+                  "x": 526.453125,
+                  "y": 640.046875,
+                  "width": 227.09375,
+                  "height": 44,
+                  "top": 640.046875,
+                  "right": 753.546875,
+                  "bottom": 684.046875,
+                  "left": 526.453125
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 544.328125,
+                  "y": 762.84375,
+                  "width": 191.359375,
+                  "height": 27,
+                  "top": 762.84375,
+                  "right": 735.6875,
+                  "bottom": 789.84375,
+                  "left": 544.328125
+                },
+                "current": {
+                  "x": 544.328125,
+                  "y": 759.84375,
+                  "width": 191.359375,
+                  "height": 27,
+                  "top": 759.84375,
+                  "right": 735.6875,
+                  "bottom": 786.84375,
+                  "left": 544.328125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 27
+      },
+      "cssCoverage": {
+        "allRuleBytes": 125601,
+        "usedRuleBytes": 21360,
+        "estimatedUnusedPercent": 83,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 3960,
+            "unusedPercent": 94.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2399,
+            "unusedPercent": 87
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 845,
+            "unusedPercent": 95
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/human-gate.C6OZBR3A.css",
+            "totalBytes": 4617,
+            "usedBytes": 4097,
+            "unusedPercent": 11.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GovernanceScenarios.wL4wWOXs.css",
+            "totalBytes": 1444,
+            "usedBytes": 971,
+            "unusedPercent": 32.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ProductAnswerBrief.DCo5sJqL.css",
+            "totalBytes": 1264,
+            "usedBytes": 1255,
+            "unusedPercent": 0.7
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/ledger/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 27,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "AIGAS Ledger · سجل تدقيق الذكاء الاصطناعي لا ينتهي القرار عند تنفيذه"
+          },
+          {
+            "level": 2,
+            "text": "من الحدث إلى ملف دليل قابل للمراجعة"
+          },
+          {
+            "level": 3,
+            "text": "يعرف المراجع من أين بدأت العملية"
+          },
+          {
+            "level": 2,
+            "text": "من الحدث إلى التصدير القابل للفحص"
+          },
+          {
+            "level": 2,
+            "text": "ما يثبته Ledger وما لا يدّعيه"
+          },
+          {
+            "level": 3,
+            "text": "مطبق وقابل للفحص"
+          },
+          {
+            "level": 3,
+            "text": "حدود يجب قراءتها"
+          },
+          {
+            "level": 3,
+            "text": "ليس بديلًا عن"
+          },
+          {
+            "level": 2,
+            "text": "مستكشف الأدلة"
+          },
+          {
+            "level": 3,
+            "text": "تنقيح حقل تعريف في مسودة عقد"
+          },
+          {
+            "level": 2,
+            "text": "سجل التدقيق يبدأ من سؤال يحتاج إلى جواب"
+          },
+          {
+            "level": 3,
+            "text": "من يحدد ما ينبغي تسجيله؟"
+          },
+          {
+            "level": 3,
+            "text": "فرق مهم بين تسجيل النتيجة وتسجيل مضمونها"
+          },
+          {
+            "level": 2,
+            "text": "رحلة الحدث من وقت الالتقاط إلى حزمة الدليل"
+          },
+          {
+            "level": 3,
+            "text": "الالتقاط مع لحظة العمل"
+          },
+          {
+            "level": 3,
+            "text": "ربط الحدث بالقرار الذي نتج عنه"
+          },
+          {
+            "level": 3,
+            "text": "سياق يبقى مفهومًا بعد التغيير"
+          },
+          {
+            "level": 3,
+            "text": "تجميع ما يكفي من أدلة"
+          },
+          {
+            "level": 2,
+            "text": "معرف الربط والخط الزمني"
+          },
+          {
+            "level": 3,
+            "text": "فصل عملية تشغيلية عن تحقيق أوسع"
+          },
+          {
+            "level": 2,
+            "text": "قراءة سلامة الدليل في حدود ما تم فحصه"
+          },
+          {
+            "level": 3,
+            "text": "التأكد من اكتمال سلسلة الأحداث"
+          },
+          {
+            "level": 3,
+            "text": "كيف نقرأ تغييرات غير متوقعة؟"
+          },
+          {
+            "level": 2,
+            "text": "البحث والتصفية لأسئلة التدقيق اليومية"
+          },
+          {
+            "level": 3,
+            "text": "ابدأ من الذي تعرفه"
+          },
+          {
+            "level": 3,
+            "text": "الانتقال من قائمة نتائج إلى عمل محدد"
+          },
+          {
+            "level": 3,
+            "text": "مؤشرات تدعم الأولوية"
+          },
+          {
+            "level": 2,
+            "text": "تصدير الأدلة بحدود يمكن إدارتها"
+          },
+          {
+            "level": 3,
+            "text": "التعامل مع نسخ خارج مساحة العمل"
+          },
+          {
+            "level": 2,
+            "text": "حماية السجل والاحتفاظ وفق المسؤولية المؤسسية"
+          },
+          {
+            "level": 3,
+            "text": "عزل المؤسسات وتفويض الوصول"
+          },
+          {
+            "level": 3,
+            "text": "سياسات الاحتفاظ دون افتراض مدة عامة"
+          },
+          {
+            "level": 2,
+            "text": "قدرات التحليل والذكاء الاصطناعي في الحدود المثبتة"
+          },
+          {
+            "level": 3,
+            "text": "البحث والتصفية المنظم"
+          },
+          {
+            "level": 3,
+            "text": "ترابط الأحداث وإعادة بناء الحادث"
+          },
+          {
+            "level": 3,
+            "text": "فجوات الأدلة ومسوّدات التقارير"
+          },
+          {
+            "level": 2,
+            "text": "أمثلة لاستخدام Ledger في المؤسسات السعودية"
+          },
+          {
+            "level": 3,
+            "text": "مراجعة معاملة في قطاع الخدمات الحكومية"
+          },
+          {
+            "level": 3,
+            "text": "مراجعة استثناء في قطاع مالي"
+          },
+          {
+            "level": 3,
+            "text": "إدارة أدلة مساعد داخلي في جهة صحية"
+          },
+          {
+            "level": 3,
+            "text": "تحقيق في عملية صناعية"
+          },
+          {
+            "level": 2,
+            "text": "تكامل الأدلة في دورة حوكمة واحدة"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة قبل اعتماد مسار توثيق جديد"
+          },
+          {
+            "level": 3,
+            "text": "هل يجب أن يدخل كل حدث تقني في سجل التدقيق؟"
+          },
+          {
+            "level": 3,
+            "text": "ماذا لو وجدت سياسة مختلفة في التطبيق عن السياسة الظاهرة في التقرير؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نبدأ من دليل يمكن عرضه دون إفشاء محتوى خاص؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تُستفاد الأدلة في مراجعة الالتزامات؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي يحدث عند عدم ظهور المادة الأصلية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما مخرجات أول تجربة مفيدة للسجل؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف نستفيد من سجل المراجعة لتحسين العملية؟"
+          },
+          {
+            "level": 2,
+            "text": "قراءة السجل عند تسليم المسؤولية إلى فريق آخر"
+          },
+          {
+            "level": 2,
+            "text": "ما الذي يثبته Ledger فعلًا: حدود القدرات"
+          },
+          {
+            "level": 2,
+            "text": "دورة الأدلة من الحدث إلى التصدير"
+          },
+          {
+            "level": 2,
+            "text": "الفرق بين الحدث والسجل والدليل والقرار والتقرير"
+          },
+          {
+            "level": 2,
+            "text": "التموضع: أين يقع Ledger بين الأنظمة المؤسسية؟"
+          },
+          {
+            "level": 2,
+            "text": "مصفوفة الأدلة والضوابط وفق مصادر الأحداث المعتمدة"
+          },
+          {
+            "level": 2,
+            "text": "الخصوصية وتقليل البيانات في السجل"
+          },
+          {
+            "level": 2,
+            "text": "السياق التنظيمي السعودي وحدود الاستدلال"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة أدلة تتغير بحسب القطاع"
+          },
+          {
+            "level": 2,
+            "text": "من القدرة إلى الشهادة: ما لا يدّعيه Ledger"
+          },
+          {
+            "level": 2,
+            "text": "موارد عملية وخطوة التقييم التالية"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "ما هو سجل تدقيق الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الغرض من سجلات التدقيق في أنظمة الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين سجل AI وسجل المحادثات الخام؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تحلل سجلات قرارات الذكاء الاصطناعي لأغراض التدقيق؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين سجل تدقيق الذكاء الاصطناعي وسجل التطبيق العام؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأحداث التي يمكن أن يسجلها AIGAS Ledger حاليًا؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يسجل Ledger نص الطلب أو مخرجات النموذج أو المحادثات؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يتحقق Ledger من سلامة الدليل؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يمنع Ledger تعديل السجل أو يضمن حجيته القانونية؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تُصدَّر أدلة التدقيق ومن يستطيع ذلك؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يمكن تتبع إجراءات وكلاء الذكاء الاصطناعي في Ledger؟"
+          },
+          {
+            "level": 3,
+            "text": "ما البيانات الشخصية التي يجب ألا تدخل سجل أدلة الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 2,
+            "text": "أدلة تربط قرارات منظومة AIGAS"
+          },
+          {
+            "level": 2,
+            "text": "موارد وأدلة مرتبطة"
+          },
+          {
+            "level": 2,
+            "text": "افتح سجل الأدلة في المختبر"
+          },
+          {
+            "level": 2,
+            "text": "استكشف رحلة الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "إجابات مباشرة عن AIGAS Ledger: التقييم والحدود"
+          },
+          {
+            "level": 3,
+            "text": "كيف يعمل سجل تدقيق الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما معايير اختيار أداة تدقيق أحداث الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأدلة التي ينبغي طلبها عند تقييم AIGAS Ledger؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يرتبط سجل تدقيق الذكاء الاصطناعي بحوكمة البيانات في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود حلول سجل تدقيق الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يقارن المشتري بين حلول AI Audit Trail؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يختبر الفريق Ledger قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يُدقق السجل ويُحفظ الوصول إليه؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "استكشف Ledger"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "منتجات AIGAS"
+          },
+          {
+            "role": "nav",
+            "label": "الخطوة التالية"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 76,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 44,
+        "cls": 0.002,
+        "layoutShifts": [
+          {
+            "value": 0.0023539395014444985,
+            "atMs": 62,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 638.625,
+                  "y": 431.34375,
+                  "width": 593.375,
+                  "height": 134,
+                  "top": 431.34375,
+                  "right": 1232,
+                  "bottom": 565.34375,
+                  "left": 638.625
+                },
+                "current": {
+                  "x": 638.625,
+                  "y": 414.34375,
+                  "width": 593.375,
+                  "height": 134,
+                  "top": 414.34375,
+                  "right": 1232,
+                  "bottom": 548.34375,
+                  "left": 638.625
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 638.625,
+                  "y": 299.796875,
+                  "width": 593.375,
+                  "height": 22,
+                  "top": 299.796875,
+                  "right": 1232,
+                  "bottom": 321.796875,
+                  "left": 638.625
+                },
+                "current": {
+                  "x": 638.625,
+                  "y": 297.796875,
+                  "width": 593.375,
+                  "height": 22,
+                  "top": 297.796875,
+                  "right": 1232,
+                  "bottom": 319.796875,
+                  "left": 638.625
+                }
+              },
+              {
+                "node": "A",
+                "previous": {
+                  "x": 912.484375,
+                  "y": 626.03125,
+                  "width": 125.171875,
+                  "height": 33.296875,
+                  "top": 626.03125,
+                  "right": 1037.65625,
+                  "bottom": 659.328125,
+                  "left": 912.484375
+                },
+                "current": {
+                  "x": 884.765625,
+                  "y": 626.03125,
+                  "width": 125.171875,
+                  "height": 33.296875,
+                  "top": 626.03125,
+                  "right": 1009.9375,
+                  "bottom": 659.328125,
+                  "left": 884.765625
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 29
+      },
+      "cssCoverage": {
+        "allRuleBytes": 128526,
+        "usedRuleBytes": 23903,
+        "estimatedUnusedPercent": 81.4,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 3841,
+            "unusedPercent": 94.7
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2293,
+            "unusedPercent": 87.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 845,
+            "unusedPercent": 95
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ledger.2St2JFsq.css",
+            "totalBytes": 6472,
+            "usedBytes": 5860,
+            "unusedPercent": 9.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GovernanceScenarios.wL4wWOXs.css",
+            "totalBytes": 1444,
+            "usedBytes": 971,
+            "unusedPercent": 32.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ProductStageStory.B9uo6myd.css",
+            "totalBytes": 1424,
+            "usedBytes": 1005,
+            "unusedPercent": 29.4
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/products/secure-chat/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 29,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "AIGAS Secure Chat · محادثة ذكاء اصطناعي مؤسسية ذكاء اصطناعي يعمل داخل حدود مؤسستك"
+          },
+          {
+            "level": 2,
+            "text": "ثلاثة حدود لتقييم رحلة المحادثة"
+          },
+          {
+            "level": 3,
+            "text": "تبدأ المحادثة من مساحة الموظف"
+          },
+          {
+            "level": 2,
+            "text": "معاينة المحادثة المحكومة"
+          },
+          {
+            "level": 2,
+            "text": "المحادثة المؤسسية تبدأ من مهمة معروفة"
+          },
+          {
+            "level": 3,
+            "text": "نطاق العمل قبل اختيار النموذج"
+          },
+          {
+            "level": 2,
+            "text": "حدود القدرات المثبتة في النسخة الحالية"
+          },
+          {
+            "level": 2,
+            "text": "الهوية والصلاحيات عند لحظة السؤال"
+          },
+          {
+            "level": 3,
+            "text": "المشاركة تحتاج سياقًا مستقلًا"
+          },
+          {
+            "level": 2,
+            "text": "سياسة البيانات من المدخل إلى المخرج"
+          },
+          {
+            "level": 3,
+            "text": "ماذا يحدث عند تنقيح السياق؟"
+          },
+          {
+            "level": 3,
+            "text": "إذا كان السؤال خارج العمل المعتمد"
+          },
+          {
+            "level": 2,
+            "text": "معرفة يمكن الرجوع إليها"
+          },
+          {
+            "level": 3,
+            "text": "عند اختلاف مصدرين"
+          },
+          {
+            "level": 3,
+            "text": "تحليل الوثائق لعمل يومي"
+          },
+          {
+            "level": 2,
+            "text": "السياق والذاكرة خلال رحلة المحادثة"
+          },
+          {
+            "level": 2,
+            "text": "تشغيل الأدوات ضمن حدود واضحة"
+          },
+          {
+            "level": 3,
+            "text": "مسارات الوكلاء ضمن خارطة قدرات المنتج"
+          },
+          {
+            "level": 3,
+            "text": "مساعدة للحوكمة من داخل مساحة العمل"
+          },
+          {
+            "level": 2,
+            "text": "من جواب نصي إلى مخرج يمكن مراجعته"
+          },
+          {
+            "level": 3,
+            "text": "الجداول والمخرجات المنظمة"
+          },
+          {
+            "level": 3,
+            "text": "واجهات تتكيف مع المخرجات"
+          },
+          {
+            "level": 3,
+            "text": "إعداد التقارير مع أثر واضح للمصادر"
+          },
+          {
+            "level": 2,
+            "text": "الخصوصية والحصص في العمل اليومي"
+          },
+          {
+            "level": 3,
+            "text": "أين تذهب المواد التي نستخدمها؟"
+          },
+          {
+            "level": 3,
+            "text": "الاحتفاظ والوصول بعد انتهاء الجلسة"
+          },
+          {
+            "level": 3,
+            "text": "الحصص ورؤية الاستهلاك"
+          },
+          {
+            "level": 2,
+            "text": "استخدامات تساعد الفرق على البدء"
+          },
+          {
+            "level": 3,
+            "text": "المشتريات والعقود"
+          },
+          {
+            "level": 3,
+            "text": "الجهات الحكومية وخدمة المستفيد"
+          },
+          {
+            "level": 3,
+            "text": "فرق الرعاية الصحية"
+          },
+          {
+            "level": 3,
+            "text": "فرق الصيانة وخدمة العمليات"
+          },
+          {
+            "level": 3,
+            "text": "فرق الموارد البشرية"
+          },
+          {
+            "level": 2,
+            "text": "ربط المحادثة بالحوكمة والأدلة"
+          },
+          {
+            "level": 3,
+            "text": "مراجعة أثر محادثة محددة"
+          },
+          {
+            "level": 2,
+            "text": "تجربة مؤسسية تقيس الفائدة"
+          },
+          {
+            "level": 3,
+            "text": "أسئلة يطرحها مسؤول التطبيق"
+          },
+          {
+            "level": 2,
+            "text": "تهيئة الفرق قبل توسيع الاستخدام"
+          },
+          {
+            "level": 2,
+            "text": "دورة المحادثة المحكومة من الهوية إلى العرض"
+          },
+          {
+            "level": 3,
+            "text": "١. المصادقة والعضوية والوصول إلى المنتج"
+          },
+          {
+            "level": 3,
+            "text": "٢. سياق المحادثة وإيصاله"
+          },
+          {
+            "level": 3,
+            "text": "٣. تقييم سياسة المدخل"
+          },
+          {
+            "level": 3,
+            "text": "٤. التحقق من النموذج المعتمد والتحكم في الوجهة"
+          },
+          {
+            "level": 3,
+            "text": "٥. الحصة والطلب الفريد والإلغاء"
+          },
+          {
+            "level": 3,
+            "text": "٦. استدعاء المزوّد والتحقق من اكتمال الرد"
+          },
+          {
+            "level": 3,
+            "text": "٧. فحص المخرج والعرض المصرح به"
+          },
+          {
+            "level": 3,
+            "text": "حالات القرار والأخطاء"
+          },
+          {
+            "level": 2,
+            "text": "الخصوصية وحدود نقل البيانات إلى مزوّد النموذج"
+          },
+          {
+            "level": 3,
+            "text": "ما يخرج من التطبيق"
+          },
+          {
+            "level": 3,
+            "text": "ما يبقى داخل التطبيق وما يُخزن"
+          },
+          {
+            "level": 3,
+            "text": "مزوّد النموذج والحدود التعاقدية"
+          },
+          {
+            "level": 2,
+            "text": "علاقة Secure Chat بـ Ledger وKernel وFirewall"
+          },
+          {
+            "level": 3,
+            "text": "Ledger ليس مصدر أحداث Secure Chat"
+          },
+          {
+            "level": 3,
+            "text": "Firewall وKernel"
+          },
+          {
+            "level": 2,
+            "text": "مصفوفة ضوابط المحادثة"
+          },
+          {
+            "level": 2,
+            "text": "تبنّي الذكاء الاصطناعي في المؤسسات: الممارسة والمنتج"
+          },
+          {
+            "level": 2,
+            "text": "السياق التنظيمي السعودي: الملزم والإرشادي والاختياري"
+          },
+          {
+            "level": 2,
+            "text": "استخدامات قطاعية واقعية ببيانات اصطناعية"
+          },
+          {
+            "level": 2,
+            "text": "التموضع والفرق عن الفئات الأخرى"
+          },
+          {
+            "level": 2,
+            "text": "تقييم Secure Chat قبل الاعتماد"
+          },
+          {
+            "level": 2,
+            "text": "أسئلة شائعة عن هذا الموضوع"
+          },
+          {
+            "level": 3,
+            "text": "ما هي مخاطر استخدام ChatGPT في العمل؟"
+          },
+          {
+            "level": 3,
+            "text": "هل محادثات ChatGPT خاصة؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الذي لا يجب مشاركته مع مساعدات الذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الفرق بين المحادثة العامة والمحادثة المؤسسية؟"
+          },
+          {
+            "level": 3,
+            "text": "هل تُحفظ محادثات Secure Chat في قاعدة البيانات؟"
+          },
+          {
+            "level": 3,
+            "text": "ما البيانات التي تصل إلى مزوّد النموذج في Secure Chat؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يطبق Secure Chat سياسات المدخلات والمخرجات؟"
+          },
+          {
+            "level": 3,
+            "text": "هل يسجل Secure Chat كل رسالة في Ledger؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تُعزل بيانات كل مؤسسة في Secure Chat؟"
+          },
+          {
+            "level": 3,
+            "text": "من يستطيع استخدام Secure Chat وبأي نماذج؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود Secure Chat في النسخة الحالية؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف تبدأ المؤسسة السعودية تقييم Secure Chat قبل الاعتماد؟"
+          },
+          {
+            "level": 2,
+            "text": "محادثة تتصل بمنظومة AIGAS"
+          },
+          {
+            "level": 2,
+            "text": "ابدأ محادثة داخل المختبر"
+          },
+          {
+            "level": 2,
+            "text": "استكشف رحلة الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "إجابات مباشرة عن AIGAS Secure Chat: التقييم والحدود"
+          },
+          {
+            "level": 3,
+            "text": "كيف تعمل المحادثة المؤسسية الآمنة للذكاء الاصطناعي؟"
+          },
+          {
+            "level": 3,
+            "text": "ما معايير اختيار أداة محادثة ذكاء اصطناعي مؤسسية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما الأدلة التي ينبغي طلبها عند تقييم Secure Chat؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف ترتبط المحادثة المؤسسية بحوكمة البيانات في السعودية؟"
+          },
+          {
+            "level": 3,
+            "text": "ما حدود حلول المحادثة المؤسسية الآمنة؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يقارن المشتري بين حلول المحادثة المؤسسية الآمنة؟"
+          },
+          {
+            "level": 3,
+            "text": "كيف يختبر الفريق Secure Chat قبل التعاقد؟"
+          },
+          {
+            "level": 3,
+            "text": "من يوافق على استخدام Secure Chat وما الذي يُوثق؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "استكشف Secure Chat"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "منتجات AIGAS"
+          },
+          {
+            "role": "nav",
+            "label": "الخطوة التالية"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 78,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 48,
+        "cls": 0.03,
+        "layoutShifts": [
+          {
+            "value": 0.03038330404493544,
+            "atMs": 49,
+            "sources": [
+              {
+                "node": "chat-boundary",
+                "previous": {
+                  "x": 48.015625,
+                  "y": 304.484375,
+                  "width": 605.921875,
+                  "height": 347.234375,
+                  "top": 304.484375,
+                  "right": 653.9375,
+                  "bottom": 651.71875,
+                  "left": 48.015625
+                },
+                "current": {
+                  "x": 48.015625,
+                  "y": 341.140625,
+                  "width": 605.921875,
+                  "height": 346.234375,
+                  "top": 341.140625,
+                  "right": 653.9375,
+                  "bottom": 687.375,
+                  "left": 48.015625
+                }
+              },
+              {
+                "node": "boundaries",
+                "previous": {
+                  "x": 48,
+                  "y": 752.203125,
+                  "width": 1184,
+                  "height": 147.796875,
+                  "top": 752.203125,
+                  "right": 1232,
+                  "bottom": 900,
+                  "left": 48
+                },
+                "current": {
+                  "x": 48,
+                  "y": 824.515625,
+                  "width": 1184,
+                  "height": 75.484375,
+                  "top": 824.515625,
+                  "right": 1232,
+                  "bottom": 900,
+                  "left": 48
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 705.125,
+                  "y": 408.90625,
+                  "width": 526.875,
+                  "height": 168.3125,
+                  "top": 408.90625,
+                  "right": 1232,
+                  "bottom": 577.21875,
+                  "left": 705.125
+                },
+                "current": {
+                  "x": 705.125,
+                  "y": 396.90625,
+                  "width": 526.875,
+                  "height": 168.3125,
+                  "top": 396.90625,
+                  "right": 1232,
+                  "bottom": 565.21875,
+                  "left": 705.125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 24,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 29
+      },
+      "cssCoverage": {
+        "allRuleBytes": 126308,
+        "usedRuleBytes": 22617,
+        "estimatedUnusedPercent": 82.1,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 4263,
+            "unusedPercent": 94.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2399,
+            "unusedPercent": 87
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 845,
+            "unusedPercent": 95
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/secure-chat.Ck0V4kZc.css",
+            "totalBytes": 4431,
+            "usedBytes": 4046,
+            "unusedPercent": 8.7
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/GovernanceScenarios.wL4wWOXs.css",
+            "totalBytes": 1444,
+            "usedBytes": 971,
+            "unusedPercent": 32.8
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/ProductStageStory.B9uo6myd.css",
+            "totalBytes": 1424,
+            "usedBytes": 1005,
+            "unusedPercent": 29.4
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/docs/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 29,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "أدلة حوكمة الذكاء الاصطناعيفي السعودية."
+          },
+          {
+            "level": 2,
+            "text": "مسارات المعرفة"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة الذكاء الاصطناعي في السعودية"
+          },
+          {
+            "level": 2,
+            "text": "حماية بيانات المنشأة عند استخدام ChatGPT"
+          },
+          {
+            "level": 2,
+            "text": "تقييم مخاطر الذكاء الاصطناعي"
+          },
+          {
+            "level": 2,
+            "text": "Prompt Injection وطبقات الحماية"
+          },
+          {
+            "level": 2,
+            "text": "سياسة استخدام الذكاء الاصطناعي للموظفين"
+          },
+          {
+            "level": 2,
+            "text": "إطار تبني الذكاء الاصطناعي من سدايا"
+          },
+          {
+            "level": 2,
+            "text": "مبادئ أخلاقيات الذكاء الاصطناعي في السعودية"
+          },
+          {
+            "level": 2,
+            "text": "مبادئ الذكاء الاصطناعي التوليدي من سدايا: نسختان"
+          },
+          {
+            "level": 2,
+            "text": "PDPL والذكاء الاصطناعي: متى يخضع إدخال البيانات؟"
+          },
+          {
+            "level": 2,
+            "text": "هل في السعودية قانون للذكاء الاصطناعي؟"
+          },
+          {
+            "level": 2,
+            "text": "أداة التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا"
+          },
+          {
+            "level": 2,
+            "text": "ISO/IEC 42001 للمنشآت السعودية: ما هو نظام إدارة الذكاء الاصطناعي ومتى تحتاجه؟"
+          },
+          {
+            "level": 2,
+            "text": "اكتشاف Shadow AI: استخدامات الذكاء الاصطناعي غير المعتمدة"
+          },
+          {
+            "level": 2,
+            "text": "هلوسة الذكاء الاصطناعي: ضوابط التحقق من الإجابات"
+          },
+          {
+            "level": 2,
+            "text": "سياسة التزييف العميق للمنشآت: الصوت والصورة والتحقق"
+          },
+          {
+            "level": 2,
+            "text": "سجل جرد استخدامات الذكاء الاصطناعي: الحقول ودورة التحديث"
+          },
+          {
+            "level": 2,
+            "text": "تدريب الموظفين على الذكاء الاصطناعي: من السياسة إلى السلوك"
+          },
+          {
+            "level": 2,
+            "text": "تقييم موردي الذكاء الاصطناعي قبل التعاقد والتكامل"
+          },
+          {
+            "level": 2,
+            "text": "تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي"
+          },
+          {
+            "level": 2,
+            "text": "لجنة حوكمة الذكاء الاصطناعي ومصفوفة RACI للمسؤوليات"
+          },
+          {
+            "level": 2,
+            "text": "تقييم أثر الذكاء الاصطناعي على الأشخاص والقرارات"
+          },
+          {
+            "level": 2,
+            "text": "سجل تدقيق الذكاء الاصطناعي: ما الذي تحفظه كدليل؟"
+          },
+          {
+            "level": 2,
+            "text": "خريطة الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية"
+          },
+          {
+            "level": 2,
+            "text": "كيف تختار منصة حوكمة ذكاء اصطناعي للمنشأة؟"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة الذكاء الاصطناعي وضوابط NCA ECC: من المواءمة إلى الدليل"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة الذكاء الاصطناعي في القطاع المالي السعودي"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية"
+          },
+          {
+            "level": 2,
+            "text": "العدالة والتحيز في أنظمة الذكاء الاصطناعي: ماذا تختبر؟"
+          },
+          {
+            "level": 2,
+            "text": "بنود عقود الذكاء الاصطناعي: قائمة مراجعة قبل التوقيع"
+          },
+          {
+            "level": 2,
+            "text": "تسرّب بيانات عبر AI: متى تبدأ مهلة 72 ساعة؟"
+          },
+          {
+            "level": 2,
+            "text": "إقامة بيانات الذكاء الاصطناعي في السعودية: ما الذي تتحقق منه؟"
+          },
+          {
+            "level": 2,
+            "text": "حوكمة البيانات وحوكمة الذكاء الاصطناعي: الفرق والتكامل"
+          },
+          {
+            "level": 2,
+            "text": "NIST AI RMF لإدارة مخاطر الذكاء الاصطناعي في السعودية: دليل المنشآت"
+          },
+          {
+            "level": 2,
+            "text": "خذ نظرة قبل القراءة"
+          },
+          {
+            "level": 2,
+            "text": "أصول عربية قابلة للتحرير"
+          },
+          {
+            "level": 2,
+            "text": "عقد API للمطورين"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "مساحة المعرفة"
+          },
+          {
+            "role": "nav",
+            "label": "الموضوعات"
+          },
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسارات المعرفة"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 167,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 40,
+        "cls": 0,
+        "layoutShifts": [
+          {
+            "value": 0.00037478841145833336,
+            "atMs": 47,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 595.625,
+                  "y": 349.703125,
+                  "width": 372.40625,
+                  "height": 58,
+                  "top": 349.703125,
+                  "right": 968.03125,
+                  "bottom": 407.703125,
+                  "left": 595.625
+                },
+                "current": {
+                  "x": 534.984375,
+                  "y": 341.703125,
+                  "width": 433.375,
+                  "height": 58,
+                  "top": 341.703125,
+                  "right": 968.359375,
+                  "bottom": 399.703125,
+                  "left": 534.984375
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 595.625,
+                  "y": 290.1875,
+                  "width": 372.40625,
+                  "height": 58,
+                  "top": 290.1875,
+                  "right": 968.03125,
+                  "bottom": 348.1875,
+                  "left": 595.625
+                },
+                "current": {
+                  "x": 534.984375,
+                  "y": 282.1875,
+                  "width": 433.375,
+                  "height": 58,
+                  "top": 282.1875,
+                  "right": 968.359375,
+                  "bottom": 340.1875,
+                  "left": 534.984375
+                }
+              },
+              {
+                "node": "A",
+                "previous": {
+                  "x": 462.890625,
+                  "y": 31.5,
+                  "width": 62.03125,
+                  "height": 44,
+                  "top": 31.5,
+                  "right": 524.921875,
+                  "bottom": 75.5,
+                  "left": 462.890625
+                },
+                "current": {
+                  "x": 466.8125,
+                  "y": 31.5,
+                  "width": 62.03125,
+                  "height": 44,
+                  "top": 31.5,
+                  "right": 528.84375,
+                  "bottom": 75.5,
+                  "left": 466.8125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": null,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "none",
+        "heavyResources": [],
+        "resourceCount": 32
+      },
+      "cssCoverage": {
+        "allRuleBytes": 292001,
+        "usedRuleBytes": 23747,
+        "estimatedUnusedPercent": 91.9,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 3477,
+            "unusedPercent": 95.2
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/sdaia-ai-ethics-self-assessment.Dt0zsw70.css",
+            "totalBytes": 29695,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/sdaia-generative-ai-guidelines.CbG4SdI9.css",
+            "totalBytes": 27238,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/saudi-ai-ethics-principles.BTvgDsfK.css",
+            "totalBytes": 22760,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/saudi-ai-law-binding-vs-guidance.Dy4ZnVOf.css",
+            "totalBytes": 21852,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/sdaia-ai-adoption-framework.B2N3-gH2.css",
+            "totalBytes": 21468,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/pdpl-and-ai.Cjj2BjUr.css",
+            "totalBytes": 20895,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 2287,
+            "unusedPercent": 87.6
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/contact/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 29,
+        "incomplete": 2
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "تواصل مع BRIGHTAI: ما القرار الذي تحتاج مساعدة فيه؟"
+          },
+          {
+            "level": 2,
+            "text": "1. جهّز رسالتك — اختياري"
+          },
+          {
+            "level": 2,
+            "text": "2. افتح القناة والصق الرسالة"
+          },
+          {
+            "level": 2,
+            "text": "3. أرسل من تطبيقك وانتظر تأكيدًا"
+          },
+          {
+            "level": 2,
+            "text": "تريد الاطلاع أولًا؟"
+          },
+          {
+            "level": 2,
+            "text": "المنصة"
+          },
+          {
+            "level": 2,
+            "text": "الحوكمة"
+          },
+          {
+            "level": 2,
+            "text": "الشركة"
+          },
+          {
+            "level": 2,
+            "text": "قانوني"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "التنقل الرئيسي"
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "nav",
+            "label": "مسار التنقل"
+          },
+          {
+            "role": "nav",
+            "label": "فهرس أقسام الصفحة"
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 42,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          },
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تخطّ إلى المحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "المنتجات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الحلول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الخدمات",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "الأسعار",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 1,
+        "lcpMs": 28,
+        "cls": 0.063,
+        "layoutShifts": [
+          {
+            "value": 0.06347232263353136,
+            "atMs": 51,
+            "sources": [
+              {
+                "node": "H1",
+                "previous": {
+                  "x": 678,
+                  "y": 253,
+                  "width": 554.21875,
+                  "height": 284.90625,
+                  "top": 253,
+                  "right": 1232.21875,
+                  "bottom": 537.90625,
+                  "left": 678
+                },
+                "current": {
+                  "x": 678,
+                  "y": 359.6875,
+                  "width": 554.578125,
+                  "height": 386.90625,
+                  "top": 359.6875,
+                  "right": 1232.578125,
+                  "bottom": 746.59375,
+                  "left": 678
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 678,
+                  "y": 262,
+                  "width": 554.21875,
+                  "height": 386.90625,
+                  "top": 262,
+                  "right": 1232.21875,
+                  "bottom": 648.90625,
+                  "left": 678
+                },
+                "current": {
+                  "x": 678,
+                  "y": 359.6875,
+                  "width": 554.578125,
+                  "height": 386.90625,
+                  "top": 359.6875,
+                  "right": 1232.578125,
+                  "bottom": 746.59375,
+                  "left": 678
+                }
+              },
+              {
+                "node": "lead",
+                "previous": {
+                  "x": 678,
+                  "y": 561.90625,
+                  "width": 554.625,
+                  "height": 165.375,
+                  "top": 561.90625,
+                  "right": 1232.625,
+                  "bottom": 727.28125,
+                  "left": 678
+                },
+                "current": {
+                  "x": 678,
+                  "y": 767.5625,
+                  "width": 554.625,
+                  "height": 132.4375,
+                  "top": 767.5625,
+                  "right": 1232.625,
+                  "bottom": 900,
+                  "left": 678
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": 16,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "details-summary click",
+        "heavyResources": [],
+        "resourceCount": 27
+      },
+      "cssCoverage": {
+        "allRuleBytes": 118758,
+        "usedRuleBytes": 20618,
+        "estimatedUnusedPercent": 82.6,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/PageShell.Dun2lF5s.css",
+            "totalBytes": 72113,
+            "usedBytes": 8393,
+            "unusedPercent": 88.4
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BaseLayout.Chz36A1p.css",
+            "totalBytes": 18443,
+            "usedBytes": 3142,
+            "unusedPercent": 83
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/interior-motion.C0o9L1RC.css",
+            "totalBytes": 17056,
+            "usedBytes": 659,
+            "unusedPercent": 96.1
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/Footer.CeEwGS3K.css",
+            "totalBytes": 5354,
+            "usedBytes": 3410,
+            "unusedPercent": 36.3
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3956,
+            "unusedPercent": 0
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/contact.CPyjOEXS.css",
+            "totalBytes": 1481,
+            "usedBytes": 1058,
+            "unusedPercent": 28.6
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          },
+          {
+            "url": "(inline stylesheet)",
+            "totalBytes": 177,
+            "usedBytes": 0,
+            "unusedPercent": 100
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/auth/sign-up/",
+      "status": 200,
+      "dependencyBlocked": false,
+      "axe": {
+        "violations": [],
+        "passes": 17,
+        "incomplete": 1
+      },
+      "structure": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "إنشاء حساب"
+          },
+          {
+            "level": 2,
+            "text": "بوابة مساحة العمل"
+          }
+        ],
+        "landmarks": [
+          {
+            "role": "header",
+            "label": ""
+          },
+          {
+            "role": "main",
+            "label": ""
+          },
+          {
+            "role": "footer",
+            "label": ""
+          }
+        ],
+        "invalid": [],
+        "unlabelledControls": [],
+        "focusable": 8,
+        "images": [
+          {
+            "src": "/images/brightai-logo.webp",
+            "alt": "BRIGHTAI",
+            "width": 384,
+            "height": 384
+          }
+        ],
+        "reducedMotionScrollBehavior": "auto",
+        "activeMotion": 0,
+        "headingIssues": [],
+        "hasMain": true
+      },
+      "keyboard": [
+        {
+          "tag": "a",
+          "id": "",
+          "text": "انتقل للمحتوى",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "BRIGHTAI — الرئيسية",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "العودة إلى المنتجات\n↗",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "خيارات طلب الوصول",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "تواصل معنا",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "text": "حالة النظام",
+          "focusVisible": true
+        }
+      ],
+      "reducedMotionEmulated": true,
+      "openDialogs": 0,
+      "colorScheme": "dark",
+      "metrics": {
+        "ttfbMs": 10,
+        "lcpMs": 96,
+        "cls": 0.001,
+        "layoutShifts": [
+          {
+            "value": 0.00040212673611111113,
+            "atMs": 87,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 80.53125,
+                  "y": 715.65625,
+                  "width": 448,
+                  "height": 77,
+                  "top": 715.65625,
+                  "right": 528.53125,
+                  "bottom": 792.65625,
+                  "left": 80.53125
+                },
+                "current": {
+                  "x": 80.53125,
+                  "y": 707.65625,
+                  "width": 448,
+                  "height": 77,
+                  "top": 707.65625,
+                  "right": 528.53125,
+                  "bottom": 784.65625,
+                  "left": 80.53125
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 731.171875,
+                  "y": 133,
+                  "width": 424.265625,
+                  "height": 77,
+                  "top": 133,
+                  "right": 1155.4375,
+                  "bottom": 210,
+                  "left": 731.171875
+                },
+                "current": {
+                  "x": 731.171875,
+                  "y": 125,
+                  "width": 424.3125,
+                  "height": 77,
+                  "top": 125,
+                  "right": 1155.484375,
+                  "bottom": 202,
+                  "left": 731.171875
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00012518506579928926,
+            "atMs": 94,
+            "sources": [
+              {
+                "node": "",
+                "previous": {
+                  "x": 80.53125,
+                  "y": 800.015625,
+                  "width": 448.890625,
+                  "height": 24,
+                  "top": 800.015625,
+                  "right": 529.421875,
+                  "bottom": 824.015625,
+                  "left": 80.53125
+                },
+                "current": {
+                  "x": 80.53125,
+                  "y": 797.015625,
+                  "width": 448,
+                  "height": 24,
+                  "top": 797.015625,
+                  "right": 528.53125,
+                  "bottom": 821.015625,
+                  "left": 80.53125
+                }
+              },
+              {
+                "node": "",
+                "previous": {
+                  "x": 731.171875,
+                  "y": 234.4375,
+                  "width": 421.109375,
+                  "height": 24,
+                  "top": 234.4375,
+                  "right": 1152.28125,
+                  "bottom": 258.4375,
+                  "left": 731.171875
+                },
+                "current": {
+                  "x": 731.171875,
+                  "y": 231.4375,
+                  "width": 421,
+                  "height": 24,
+                  "top": 231.4375,
+                  "right": 1152.171875,
+                  "bottom": 255.4375,
+                  "left": 731.171875
+                }
+              },
+              {
+                "node": "A",
+                "previous": {
+                  "x": 875.515625,
+                  "y": 277.625,
+                  "width": 62,
+                  "height": 44,
+                  "top": 277.625,
+                  "right": 937.515625,
+                  "bottom": 321.625,
+                  "left": 875.515625
+                },
+                "current": {
+                  "x": 884.03125,
+                  "y": 277.625,
+                  "width": 58.828125,
+                  "height": 44,
+                  "top": 277.625,
+                  "right": 942.859375,
+                  "bottom": 321.625,
+                  "left": 884.03125
+                }
+              }
+            ]
+          }
+        ],
+        "inpProxyMs": null,
+        "inpNote": "Synthetic single-page event-timing proxy; not field INP (requires real-user CrUX/RUM distribution).",
+        "syntheticInteraction": "none",
+        "heavyResources": [
+          {
+            "name": "/_astro/workspace-context.BwFpDIZ5.js",
+            "transferSize": 162658,
+            "duration": 2.100000001490116
+          }
+        ],
+        "resourceCount": 10
+      },
+      "cssCoverage": {
+        "allRuleBytes": 13931,
+        "usedRuleBytes": 6683,
+        "estimatedUnusedPercent": 52,
+        "largestStylesheets": [
+          {
+            "url": "http://127.0.0.1:4321/_astro/sign-up.CSeUQOm_.css",
+            "totalBytes": 9578,
+            "usedBytes": 3099,
+            "unusedPercent": 67.6
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/variables.DFD_5DwA.css",
+            "totalBytes": 3957,
+            "usedBytes": 3385,
+            "unusedPercent": 14.5
+          },
+          {
+            "url": "http://127.0.0.1:4321/_astro/BrandLogo.SBMmlBMi.css",
+            "totalBytes": 396,
+            "usedBytes": 199,
+            "unusedPercent": 49.7
+          }
+        ],
+        "note": "Chromium CSS rule-use snapshot for this page/state; route-level coverage, not a safe deletion list."
+      },
+      "pageErrors": []
+    },
+    {
+      "path": "/auth/sign-up/ (mobile target-size)",
+      "violations": [],
+      "unavailableLinks": 3
+    },
+    {
+      "path": "/docs/design-system/ (error association)",
+      "errorAssociation": {
+        "invalid": true,
+        "errorReferenced": true,
+        "errorVisible": true
+      }
+    },
+    {
+      "path": "/docs/design-system/ (dialog interaction)",
+      "focusTrap": {
+        "wrapsForward": true,
+        "wrapsBackward": true,
+        "activeAfterForward": {
+          "tag": "button",
+          "id": "",
+          "insideDialog": true
+        },
+        "focusRemainsTrapped": true
+      }
+    }
+  ],
+  "failures": []
+}

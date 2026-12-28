@@ -1,0 +1,49 @@
+{
+  "source": "google-seo.gsc_search_analytics",
+  "request": {
+    "siteUrl": "sc-domain:brightai.live",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-28",
+    "dimensions": [
+      "date"
+    ],
+    "searchType": "web",
+    "dataState": "final",
+    "aggregationType": "byProperty",
+    "rowLimit": 100
+  },
+  "response": {
+    "siteUrl": "sc-domain:brightai.live",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-28",
+    "rowCount": 3,
+    "totalsOfReturnedRows": {
+      "clicks": 1,
+      "impressions": 107
+    },
+    "rows": [
+      {
+        "date": "2026-12-24",
+        "clicks": 1,
+        "impressions": 42,
+        "ctr": 0.0238,
+        "position": 21.6
+      },
+      {
+        "date": "2026-12-25",
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 11.61
+      },
+      {
+        "date": "2026-12-26",
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 10.38
+      }
+    ]
+  },
+  "note": "Reconstructed verbatim from tool response; absence of later rows does not distinguish zero traffic from unavailable data."
+}

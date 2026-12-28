@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: marketing starting prices are separate from individual licence and SLA approval gates
+ok 1 - marketing starting prices are separate from individual licence and SLA approval gates
+  ---
+  duration_ms: 3.183666
+  type: 'test'
+  ...
+# Subtest: a complete synthetic owner decision is the only way a price appears
+ok 2 - a complete synthetic owner decision is the only way a price appears
+  ---
+  duration_ms: 1.079875
+  type: 'test'
+  ...
+# Subtest: output screening releases only redacted text and reports rule/version evidence
+ok 3 - output screening releases only redacted text and reports rule/version evidence
+  ---
+  duration_ms: 27.273625
+  type: 'test'
+  ...
+# Subtest: raw and encoded credentials never cross the output boundary
+ok 4 - raw and encoded credentials never cross the output boundary
+  ---
+  duration_ms: 1.977208
+  type: 'test'
+  ...
+# Subtest: output screening fails closed on missing or inactive policy and oversized text
+ok 5 - output screening fails closed on missing or inactive policy and oversized text
+  ---
+  duration_ms: 0.49875
+  type: 'test'
+  ...
+# Subtest: guard blocks an output leak before release and never returns the raw output
+ok 6 - guard blocks an output leak before release and never returns the raw output
+  ---
+  duration_ms: 1.631833
+  type: 'test'
+  ...
+# Subtest: human approval cannot be reused for another decision
+ok 7 - human approval cannot be reused for another decision
+  ---
+  duration_ms: 0.689875
+  type: 'test'
+  ...
+# Subtest: synthetic outcomes, denial precedence and priority within the winning action
+ok 8 - synthetic outcomes, denial precedence and priority within the winning action
+  ---
+  duration_ms: 14.634417
+  type: 'test'
+  ...
+# Subtest: literal patterns are never compiled; corrupt policy and empty policy fail closed
+ok 9 - literal patterns are never compiled; corrupt policy and empty policy fail closed
+  ---
+  duration_ms: 0.385209
+  type: 'test'
+  ...
+# Subtest: server-side rule validation stays literal and bounded
+ok 10 - server-side rule validation stays literal and bounded
+  ---
+  duration_ms: 0.505875
+  type: 'test'
+  ...
+# Subtest: HTTP rejects missing identity, cross origin, tenant injection, unknown fields and oversized bodies
+ok 11 - HTTP rejects missing identity, cross origin, tenant injection, unknown fields and oversized bodies
+  ---
+  duration_ms: 21.126625
+  type: 'test'
+  ...
+# Subtest: missing Firewall tables and unknown failures never return ALLOW
+ok 12 - missing Firewall tables and unknown failures never return ALLOW
+  ---
+  duration_ms: 2.959667
+  type: 'test'
+  ...
+# Subtest: Human Gate input and separation of duties
+ok 13 - Human Gate input and separation of duties
+  ---
+  duration_ms: 0.630709
+  type: 'test'
+  ...
+# Subtest: Human Gate HTTP: auth first, origin, size, JSON and private errors
+ok 14 - Human Gate HTTP: auth first, origin, size, JSON and private errors
+  ---
+  duration_ms: 28.391041
+  type: 'test'
+  ...
+# Subtest: Human Gate reports missing schema and database privilege without leaking driver details
+ok 15 - Human Gate reports missing schema and database privilege without leaking driver details
+  ---
+  duration_ms: 2.198583
+  type: 'test'
+  ...
+# Subtest: Human Gate list is routed to the transaction and rejects injected fields
+ok 16 - Human Gate list is routed to the transaction and rejects injected fields
+  ---
+  duration_ms: 0.800375
+  type: 'test'
+  ...
+# Subtest: rename approval binding changes with its principal, policy, target and effect
+ok 17 - rename approval binding changes with its principal, policy, target and effect
+  ---
+  duration_ms: 0.376625
+  type: 'test'
+  ...
+# Subtest: historical Firewall BLOCK projects to DENY only in public metadata
+ok 18 - historical Firewall BLOCK projects to DENY only in public metadata
+  ---
+  duration_ms: 1.696125
+  type: 'test'
+  ...
+# Subtest: canonical digest survives DB time/JSON ordering; detects changes to each covered field
+ok 19 - canonical digest survives DB time/JSON ordering; detects changes to each covered field
+  ---
+  duration_ms: 6.340916
+  type: 'test'
+  ...
+# Subtest: bounded filters reject huge pages and invalid types/periods
+ok 20 - bounded filters reject huge pages and invalid types/periods
+  ---
+  duration_ms: 1.339792
+  type: 'test'
+  ...
+# Subtest: HTTP rejects missing identity, cross-origin writes, invalid/oversized JSON, and hides internal failures
+ok 21 - HTTP rejects missing identity, cross-origin writes, invalid/oversized JSON, and hides internal failures
+  ---
+  duration_ms: 28.551958
+  type: 'test'
+  ...
+# Subtest: due acceptance is excluded from current acceptance counts
+ok 22 - due acceptance is excluded from current acceptance counts
+  ---
+  duration_ms: 44.349875
+  type: 'test'
+  ...
+# Subtest: Risk Engine: every draft matrix cell and untrusted fields
+ok 23 - Risk Engine: every draft matrix cell and untrusted fields
+  ---
+  duration_ms: 1.53125
+  type: 'test'
+  ...
+# Subtest: Risk Engine service: validate search and filter input before database access
+ok 24 - Risk Engine service: validate search and filter input before database access
+  ---
+  duration_ms: 0.565042
+  type: 'test'
+  ...
+# Subtest: Risk Engine HTTP: auth before data, origin, JSON limit, private failure
+ok 25 - Risk Engine HTTP: auth before data, origin, JSON limit, private failure
+  ---
+  duration_ms: 15.089792
+  type: 'test'
+  ...
+# Subtest: audit constraint failures are dependency failures, never bad user input
+ok 26 - audit constraint failures are dependency failures, never bad user input
+  ---
+  duration_ms: 0.731041
+  type: 'test'
+  ...
+# Subtest: provider boundary requires readable policy audit evidence
+ok 27 - provider boundary requires readable policy audit evidence
+  ---
+  duration_ms: 28.053958
+  type: 'test'
+  ...
+# Subtest: policy inspects and redacts every role while preserving immutable context
+ok 28 - policy inspects and redacts every role while preserving immutable context
+  ---
+  duration_ms: 1.91525
+  type: 'test'
+  ...
+# Subtest: history deny, escalation, warning, secret and missing allow all stop egress
+ok 29 - history deny, escalation, warning, secret and missing allow all stop egress
+  ---
+  duration_ms: 15.718125
+  type: 'test'
+  ...
+# Subtest: redaction cannot become an implicit allow or expose a hidden deny
+ok 30 - redaction cannot become an implicit allow or expose a hidden deny
+  ---
+  duration_ms: 0.861
+  type: 'test'
+  ...
+# Subtest: expired and unavailable model approval fail before any fetch
+ok 31 - expired and unavailable model approval fail before any fetch
+  ---
+  duration_ms: 0.298791
+  type: 'test'
+  ...
+# Subtest: model reply uses baseline and enforced Firewall before disclosure
+ok 32 - model reply uses baseline and enforced Firewall before disclosure
+  ---
+  duration_ms: 6.494666
+  type: 'test'
+  ...
+# Subtest: valid registry shape still requires matching runtime model and server secret
+ok 33 - valid registry shape still requires matching runtime model and server secret
+  ---
+  duration_ms: 0.980792
+  type: 'test'
+  ...
+# Subtest: Secure Chat exposes no approved model to an arbitrary tenant
+ok 34 - Secure Chat exposes no approved model to an arbitrary tenant
+  ---
+  duration_ms: 1.059417
+  type: 'test'
+  ...
+# Subtest: missing Kernel and Firewall integration refuses dispatch with a server error
+ok 35 - missing Kernel and Firewall integration refuses dispatch with a server error
+  ---
+  duration_ms: 0.1955
+  type: 'test'
+  ...
+# Subtest: baseline blocks synthetic secrets and redacts every outgoing history item
+ok 36 - baseline blocks synthetic secrets and redacts every outgoing history item
+  ---
+  duration_ms: 0.769625
+  type: 'test'
+  ...
+# Subtest: unapproved quota fails closed
+ok 37 - unapproved quota fails closed
+  ---
+  duration_ms: 0.080084
+  type: 'test'
+  ...
+# Subtest: configured message size accepts only bounded integer limits
+ok 38 - configured message size accepts only bounded integer limits
+  ---
+  duration_ms: 0.138041
+  type: 'test'
+  ...
+# Subtest: database setup errors are mapped without exposing SQL details
+ok 39 - database setup errors are mapped without exposing SQL details
+  ---
+  duration_ms: 10.856333
+  type: 'test'
+  ...
+# Subtest: registry excludes unscoped, expired and incomplete owner approvals
+ok 40 - registry excludes unscoped, expired and incomplete owner approvals
+  ---
+  duration_ms: 3.86425
+  type: 'test'
+  ...
+# Subtest: approved quota configuration has no defaults and emergency switch closes it
+ok 41 - approved quota configuration has no defaults and emergency switch closes it
+  ---
+  duration_ms: 0.613541
+  type: 'test'
+  ...
+# Subtest: instruction-like strings carry no privileged role or tool control
+ok 42 - instruction-like strings carry no privileged role or tool control
+  ---
+  duration_ms: 1.089375
+  type: 'test'
+  ...
+# Subtest: oversized history and multibyte model limits close before provider use
+ok 43 - oversized history and multibyte model limits close before provider use
+  ---
+  duration_ms: 2.150375
+  type: 'test'
+  ...
+# Subtest: work email policy rejects disposable domains and gates free mail
+ok 44 - work email policy rejects disposable domains and gates free mail
+  ---
+  duration_ms: 0.464417
+  type: 'test'
+  ...
+# Subtest: the consent text is versioned and names the retention window without an assurance claim
+ok 45 - the consent text is versioned and names the retention window without an assurance claim
+  ---
+  duration_ms: 0.280666
+  type: 'test'
+  ...
+# Subtest: role permissions are explicit and default closed
+ok 46 - role permissions are explicit and default closed
+  ---
+  duration_ms: 0.127166
+  type: 'test'
+  ...
+# Subtest: the memory limiter enforces per-action windows with an injected clock
+ok 47 - the memory limiter enforces per-action windows with an injected clock
+  ---
+  duration_ms: 0.134125
+  type: 'test'
+  ...
+# Subtest: IP hashing is keyed and never returns the raw address
+ok 48 - IP hashing is keyed and never returns the raw address
+  ---
+  duration_ms: 0.308292
+  type: 'test'
+  ...
+# Subtest: signed email flow expires on the server and uses a separate purpose from the challenge
+ok 49 - signed email flow expires on the server and uses a separate purpose from the challenge
+  ---
+  duration_ms: 55.574708
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 359.048
