@@ -1,6 +1,12 @@
  # Project Mind —  BRIGHTAI / AIGAS
 
+## Invariants
+- **الصلاحيات (قرار المالك 2027-01-01):** التعديل المحلي — إنشاء/تعديل/حذف الملفات داخل المشروع، البناء، الاختبارات، الأوامر المحلية — **مسموح مسبقًا** ضمن نطاق الطلب بلا تأكيد لكل عملية. `git commit` والدفع وأي كتابة عن بُعد في GitHub تبقى **ممنوعة** بلا تفويض صريح منفصل لكل عملية. التفويضان مستقلان: لا يُستنتج أحدهما من الآخر.
+- `PASS ≠ RELEASED`: نجاح build أو اختبارات لا يعني جاهزية إنتاج أو نشرًا.
+- الأدلة المؤرخة في `Audit/**` لا تُحذف ولا تُعاد كتابتها لإجمال ادعاء.
+
 ## Current State
+- 2027-01-01 الصلاحيات: تفويض التعديل المحلي مُفعّل وموثّق في 7 أسطح تعليمات (`~/.grok/AGENTS.md`, `AGENTS.md`, `.cursor/`, `.freebuff/`, `SOUL.md`, `.agents/`, `.claude/`) + `docs/MASTER-AGENT-CONTEXT.md`؛ الدفع وcommit ما زالا ممنوعين. الحالة: DONE، التحقق PASS (diff + لا تعارض متبقٍ).
 - 2027-01-01 تدقيق SEO مرجعي `Audit/SEO-MASTER/FORENSIC-AUDIT-2027-01-01/`: 90 صفحة مؤهلة، المنتجات الخمسة مفهرسة في Google، 6 مسارات عامة محجوبة حسب آخر زحف رغم سماح robots الحي، وخطأ sitemap index واحد؛ سبب التفاوت وBing Webmaster وGA4 غير متحققة. التحقق من مرفقات التدقيق وروابطها PASS؛ لا إصلاح إنتاجي.
 - 2027-01-01 MCP: 29 سيرفرًا مسجلًا في `~/.grok/config.toml` (user scope)؛ 5 عامل (gmail 30 أداة، google-calendar 9، cloudflare-docs 2، browser-use-docs 3، browser-use) و24 ينتظر OAuth/مفتاح. قواعد التوجيه والحالة في `AGENTS.md` §12؛ الأدوات لا تظهر إلا بعد `grok mcp login <name>`. Adobe/Opera/Genspark/Editable Diagram بلا endpoint عام → مستبعدة.
 - 2027-01-01 Phase A-01 GSC baseline captured read-only through HYPD: exact property `sc-domain:brightai.live`, web/final through 2026-12-29; comparable 90d/28d windows, page/query/country/device rows, Saudi query-date-page details and GSC generative-AI totals saved in `Audit/SEO-MASTER/CONTENT-AUTHORITY-ENGINEERING/PHASE-A-01/`; query anonymization and bounded URL rows remain material limits.
