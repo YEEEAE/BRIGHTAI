@@ -1,0 +1,145 @@
+source,route_pattern,surface,expanded_public_routes
+src/pages/404.astro,/404/,public page or explicit exclusion,
+src/pages/about.astro,/about/,public page or explicit exclusion,/about/
+src/pages/api/enterprise-inquiry.ts,/api/enterprise-inquiry/,endpoint; not search landing,
+src/pages/api/measurement-status.ts,/api/measurement-status/,endpoint; not search landing,
+src/pages/api/observability.ts,/api/observability/,endpoint; not search landing,
+src/pages/api/public-demo/groq-sandbox.ts,/api/public-demo/groq-sandbox/,endpoint; not search landing,
+src/pages/api/security/csp-report.ts,/api/security/csp-report/,endpoint; not search landing,
+src/pages/api/trial-availability.ts,/api/trial-availability/,endpoint; not search landing,
+src/pages/app/api/account/deletion.ts,/app/api/account/deletion/,private route template; not probed,
+src/pages/app/api/account/export.ts,/app/api/account/export/,private route template; not probed,
+src/pages/app/api/agents/orchestrations.ts,/app/api/agents/orchestrations/,private route template; not probed,
+src/pages/app/api/agents/runs.ts,/app/api/agents/runs/,private route template; not probed,
+src/pages/app/api/agents/runs/[runId].ts,/app/api/agents/runs/[runId]/,private route template; not probed,
+src/pages/app/api/agents/runs/[runId]/cancel.ts,/app/api/agents/runs/[runId]/cancel/,private route template; not probed,
+src/pages/app/api/agents/runs/[runId]/resume.ts,/app/api/agents/runs/[runId]/resume/,private route template; not probed,
+src/pages/app/api/agents/runs/[runId]/retry.ts,/app/api/agents/runs/[runId]/retry/,private route template; not probed,
+src/pages/app/api/agents/runs/[runId]/step.ts,/app/api/agents/runs/[runId]/step/,private route template; not probed,
+src/pages/app/api/firewall/agent.ts,/app/api/firewall/agent/,private route template; not probed,
+src/pages/app/api/firewall/evaluate.ts,/app/api/firewall/evaluate/,private route template; not probed,
+src/pages/app/api/firewall/guarded-executions.ts,/app/api/firewall/guarded-executions/,private route template; not probed,
+src/pages/app/api/firewall/rules.ts,/app/api/firewall/rules/,private route template; not probed,
+src/pages/app/api/human-gate/delegations/[delegationId]/revoke.ts,/app/api/human-gate/delegations/[delegationId]/revoke/,private route template; not probed,
+src/pages/app/api/human-gate/delegations/index.ts,/app/api/human-gate/delegations/,private route template; not probed,
+src/pages/app/api/human-gate/policy.ts,/app/api/human-gate/policy/,private route template; not probed,
+src/pages/app/api/human-gate/requests/[requestId]/cancel.ts,/app/api/human-gate/requests/[requestId]/cancel/,private route template; not probed,
+src/pages/app/api/human-gate/requests/[requestId]/decide.ts,/app/api/human-gate/requests/[requestId]/decide/,private route template; not probed,
+src/pages/app/api/human-gate/requests/[requestId]/execute.ts,/app/api/human-gate/requests/[requestId]/execute/,private route template; not probed,
+src/pages/app/api/human-gate/requests/index.ts,/app/api/human-gate/requests/,private route template; not probed,
+src/pages/app/api/kernel.ts,/app/api/kernel/,private route template; not probed,
+src/pages/app/api/kernel/health.ts,/app/api/kernel/health/,private route template; not probed,
+src/pages/app/api/kernel/invitations.ts,/app/api/kernel/invitations/,private route template; not probed,
+src/pages/app/api/kernel/members.ts,/app/api/kernel/members/,private route template; not probed,
+src/pages/app/api/kernel/pilot-report.ts,/app/api/kernel/pilot-report/,private route template; not probed,
+src/pages/app/api/kernel/policies.ts,/app/api/kernel/policies/,private route template; not probed,
+src/pages/app/api/kernel/products.ts,/app/api/kernel/products/,private route template; not probed,
+src/pages/app/api/kernel/registry.ts,/app/api/kernel/registry/,private route template; not probed,
+src/pages/app/api/kernel/trials/[trialId]/cancel.ts,/app/api/kernel/trials/[trialId]/cancel/,private route template; not probed,
+src/pages/app/api/kernel/trials/[trialId]/submit.ts,/app/api/kernel/trials/[trialId]/submit/,private route template; not probed,
+src/pages/app/api/kernel/trials/index.ts,/app/api/kernel/trials/,private route template; not probed,
+src/pages/app/api/ledger/events/[eventId]/export.ts,/app/api/ledger/events/[eventId]/export/,private route template; not probed,
+src/pages/app/api/ledger/events/[eventId]/index.ts,/app/api/ledger/events/[eventId]/,private route template; not probed,
+src/pages/app/api/ledger/events/[eventId]/verify.ts,/app/api/ledger/events/[eventId]/verify/,private route template; not probed,
+src/pages/app/api/ledger/events/index.ts,/app/api/ledger/events/,private route template; not probed,
+src/pages/app/api/operator/contracts.ts,/app/api/operator/contracts/,private route template; not probed,
+src/pages/app/api/operator/trials/[trialId]/activate.ts,/app/api/operator/trials/[trialId]/activate/,private route template; not probed,
+src/pages/app/api/operator/trials/[trialId]/close.ts,/app/api/operator/trials/[trialId]/close/,private route template; not probed,
+src/pages/app/api/operator/trials/[trialId]/decide.ts,/app/api/operator/trials/[trialId]/decide/,private route template; not probed,
+src/pages/app/api/operator/trials/[trialId]/expire.ts,/app/api/operator/trials/[trialId]/expire/,private route template; not probed,
+src/pages/app/api/operator/trials/index.ts,/app/api/operator/trials/,private route template; not probed,
+src/pages/app/api/risk-engine/actions.ts,/app/api/risk-engine/actions/,private route template; not probed,
+src/pages/app/api/risk-engine/assets/[assetId]/assessments.ts,/app/api/risk-engine/assets/[assetId]/assessments/,private route template; not probed,
+src/pages/app/api/risk-engine/assets/[assetId]/index.ts,/app/api/risk-engine/assets/[assetId]/,private route template; not probed,
+src/pages/app/api/risk-engine/assets/[assetId]/revisions.ts,/app/api/risk-engine/assets/[assetId]/revisions/,private route template; not probed,
+src/pages/app/api/risk-engine/assets/[assetId]/treatments.ts,/app/api/risk-engine/assets/[assetId]/treatments/,private route template; not probed,
+src/pages/app/api/risk-engine/assets/index.ts,/app/api/risk-engine/assets/,private route template; not probed,
+src/pages/app/api/risk-engine/assist.ts,/app/api/risk-engine/assist/,private route template; not probed,
+src/pages/app/api/risk-engine/export.ts,/app/api/risk-engine/export/,private route template; not probed,
+src/pages/app/api/secure-chat/messages.ts,/app/api/secure-chat/messages/,private route template; not probed,
+src/pages/app/api/secure-chat/models.ts,/app/api/secure-chat/models/,private route template; not probed,
+src/pages/app/api/trial.ts,/app/api/trial/,private route template; not probed,
+src/pages/app/api/trial/workspace/[...resource].ts,/app/api/trial/workspace/[...resource]/,private route template; not probed,
+src/pages/app/firewall/index.astro,/app/firewall/,private route template; not probed,
+src/pages/app/human-gate/index.astro,/app/human-gate/,private route template; not probed,
+src/pages/app/index.astro,/app/,private route template; not probed,
+src/pages/app/kernel/index.astro,/app/kernel/,private route template; not probed,
+src/pages/app/lab/[section].astro,/app/lab/[section]/,private route template; not probed,
+src/pages/app/lab/index.astro,/app/lab/,private route template; not probed,
+src/pages/app/lab/risk-engine/[assetId].astro,/app/lab/risk-engine/[assetId]/,private route template; not probed,
+src/pages/app/ledger/index.astro,/app/ledger/,private route template; not probed,
+src/pages/app/operator/trials/index.astro,/app/operator/trials/,private route template; not probed,
+src/pages/app/profile/index.astro,/app/profile/,private route template; not probed,
+src/pages/app/risk-engine/[assetId].astro,/app/risk-engine/[assetId]/,private route template; not probed,
+src/pages/app/risk-engine/index.astro,/app/risk-engine/,private route template; not probed,
+src/pages/app/secure-chat/index.astro,/app/secure-chat/,private route template; not probed,
+src/pages/app/settings/index.astro,/app/settings/,private route template; not probed,
+src/pages/app/trial/index.astro,/app/trial/,private route template; not probed,
+src/pages/app/trial/workspace.astro,/app/trial/workspace/,private route template; not probed,
+src/pages/auth/accept-invitation.astro,/auth/accept-invitation/,private route template; not probed,
+src/pages/auth/api/[...operation].ts,/auth/api/[...operation]/,private route template; not probed,
+src/pages/auth/google/callback.ts,/auth/google/callback/,private route template; not probed,
+src/pages/auth/google/start.ts,/auth/google/start/,private route template; not probed,
+src/pages/auth/sign-in.astro,/auth/sign-in/,private route template; not probed,
+src/pages/auth/sign-up.astro,/auth/sign-up/,private route template; not probed,
+src/pages/auth/sso/callback.ts,/auth/sso/callback/,private route template; not probed,
+src/pages/auth/sso/start.ts,/auth/sso/start/,private route template; not probed,
+src/pages/auth/trial/api/[...operation].ts,/auth/trial/api/[...operation]/,private route template; not probed,
+src/pages/auth/trial/index.astro,/auth/trial/,private route template; not probed,
+src/pages/authors/[author].astro,/authors/[author]/,public page or explicit exclusion,/authors/brightai-team/ | /authors/yazeed-alshareef/
+src/pages/authors/index.astro,/authors/,public page or explicit exclusion,/authors/
+src/pages/compliance.astro,/compliance/,public page or explicit exclusion,/compliance/
+src/pages/contact.astro,/contact/,public page or explicit exclusion,/contact/
+src/pages/data-handling.astro,/data-handling/,public page or explicit exclusion,/data-handling/
+src/pages/demo/workshop-preview/[view].astro,/demo/workshop-preview/[view]/,public page or explicit exclusion,
+src/pages/docs.astro,/docs/,public page or explicit exclusion,/docs/
+src/pages/docs/api-contract.astro,/docs/api-contract/,public page or explicit exclusion,
+src/pages/docs/design-system/index.astro,/docs/design-system/,public page or explicit exclusion,
+src/pages/docs/openapi.json.ts,/docs/openapi.json/,endpoint; not search landing,
+src/pages/docs/topics/[topic].astro,/docs/topics/[topic]/,public page or explicit exclusion,/docs/topics/ai-governance/ | /docs/topics/ai-risk/ | /docs/topics/ai-data-security/
+src/pages/governance-lab/[guide].astro,/governance-lab/[guide]/,public page or explicit exclusion,/governance-lab/input-policy/ | /governance-lab/output-review/ | /governance-lab/risk-matrix/ | /governance-lab/risk-treatment/ | /governance-lab/approval-review/ | /governance-lab/approval-information/ | /governance-lab/evidence-verification/ | /governance-lab/evidence-export/ | /governance-lab/chat-request-review/ | /governance-lab/chat-response-review/ | /governance-lab/workspace-access/ | /governance-lab/policy-versioning/
+src/pages/governance-lab/index.astro,/governance-lab/,public page or explicit exclusion,/governance-lab/
+src/pages/healthz.ts,/healthz/,endpoint; not search landing,
+src/pages/index.astro,/,public page or explicit exclusion,/
+src/pages/kernel.astro,/kernel/,public page or explicit exclusion,/kernel/
+src/pages/knowledge/[article].astro,/knowledge/[article]/,public page or explicit exclusion,/knowledge/choose-ai-governance-platform/ | /knowledge/ai-audit-trail/ | /knowledge/ai-impact-assessment/ | /knowledge/ai-inventory-register/ | /knowledge/ai-governance-committee-raci/ | /knowledge/ai-employee-training/ | /knowledge/ai-hallucinations-controls/ | /knowledge/ai-bias-fairness/ | /knowledge/ai-cybersecurity-nca/ | /knowledge/ai-contract-clauses/ | /knowledge/ai-vendor-assessment/ | /knowledge/ai-data-residency-saudi/ | /knowledge/data-breach-72-hours-ai/ | /knowledge/data-classification-for-ai/ | /knowledge/data-governance-vs-ai-governance/ | /knowledge/deepfake-policy-organizations/ | /knowledge/nist-ai-rmf-saudi/ | /knowledge/saudi-ai-regulators-map/ | /knowledge/shadow-ai-detection/ | /knowledge/ai-governance-financial-sector/ | /knowledge/ai-governance-healthcare/
+src/pages/knowledge/ai-governance-saudi.astro,/knowledge/ai-governance-saudi/,public page or explicit exclusion,/knowledge/ai-governance-saudi/
+src/pages/knowledge/ai-risk-assessment.astro,/knowledge/ai-risk-assessment/,public page or explicit exclusion,/knowledge/ai-risk-assessment/
+src/pages/knowledge/ai-use-policy-employees.astro,/knowledge/ai-use-policy-employees/,public page or explicit exclusion,/knowledge/ai-use-policy-employees/
+src/pages/knowledge/iso-42001-saudi.astro,/knowledge/iso-42001-saudi/,public page or explicit exclusion,/knowledge/iso-42001-saudi/
+src/pages/knowledge/pdpl-and-ai.astro,/knowledge/pdpl-and-ai/,public page or explicit exclusion,/knowledge/pdpl-and-ai/
+src/pages/knowledge/prompt-injection.astro,/knowledge/prompt-injection/,public page or explicit exclusion,/knowledge/prompt-injection/
+src/pages/knowledge/protect-company-data-chatgpt.astro,/knowledge/protect-company-data-chatgpt/,public page or explicit exclusion,/knowledge/protect-company-data-chatgpt/
+src/pages/knowledge/saudi-ai-ethics-principles.astro,/knowledge/saudi-ai-ethics-principles/,public page or explicit exclusion,/knowledge/saudi-ai-ethics-principles/
+src/pages/knowledge/saudi-ai-law-binding-vs-guidance.astro,/knowledge/saudi-ai-law-binding-vs-guidance/,public page or explicit exclusion,/knowledge/saudi-ai-law-binding-vs-guidance/
+src/pages/knowledge/sdaia-ai-adoption-framework.astro,/knowledge/sdaia-ai-adoption-framework/,public page or explicit exclusion,/knowledge/sdaia-ai-adoption-framework/
+src/pages/knowledge/sdaia-ai-ethics-self-assessment.astro,/knowledge/sdaia-ai-ethics-self-assessment/,public page or explicit exclusion,/knowledge/sdaia-ai-ethics-self-assessment/
+src/pages/knowledge/sdaia-generative-ai-guidelines.astro,/knowledge/sdaia-generative-ai-guidelines/,public page or explicit exclusion,/knowledge/sdaia-generative-ai-guidelines/
+src/pages/pillars/[pillar].astro,/pillars/[pillar]/,public page or explicit exclusion,/pillars/privacy/ | /pillars/safety/ | /pillars/transparency/
+src/pages/pricing.astro,/pricing/,public page or explicit exclusion,/pricing/
+src/pages/privacy.astro,/privacy/,public page or explicit exclusion,/privacy/
+src/pages/products/firewall.astro,/products/firewall/,public page or explicit exclusion,/products/firewall/
+src/pages/products/human-gate.astro,/products/human-gate/,public page or explicit exclusion,/products/human-gate/
+src/pages/products/index.astro,/products/,public page or explicit exclusion,/products/
+src/pages/products/ledger.astro,/products/ledger/,public page or explicit exclusion,/products/ledger/
+src/pages/products/risk-engine.astro,/products/risk-engine/,public page or explicit exclusion,/products/risk-engine/
+src/pages/products/secure-chat.astro,/products/secure-chat/,public page or explicit exclusion,/products/secure-chat/
+src/pages/readyz.ts,/readyz/,endpoint; not search landing,
+src/pages/request-access.astro,/request-access/,public page or explicit exclusion,
+src/pages/resources/[slug].astro,/resources/[slug]/,public page or explicit exclusion,/resources/secure-chat-evaluation/
+src/pages/resources/ai-governance-readiness.astro,/resources/ai-governance-readiness/,public page or explicit exclusion,/resources/ai-governance-readiness/
+src/pages/resources/ai-governance-solutions-comparison.astro,/resources/ai-governance-solutions-comparison/,public page or explicit exclusion,/resources/ai-governance-solutions-comparison/
+src/pages/resources/ai-risk-calculator.astro,/resources/ai-risk-calculator/,public page or explicit exclusion,/resources/ai-risk-calculator/
+src/pages/resources/ai-risk-register.astro,/resources/ai-risk-register/,public page or explicit exclusion,/resources/ai-risk-register/
+src/pages/resources/ai-security-checklist.astro,/resources/ai-security-checklist/,public page or explicit exclusion,/resources/ai-security-checklist/
+src/pages/resources/ai-use-policy-generator.astro,/resources/ai-use-policy-generator/,public page or explicit exclusion,/resources/ai-use-policy-generator/
+src/pages/resources/ai-use-policy.astro,/resources/ai-use-policy/,public page or explicit exclusion,/resources/ai-use-policy/
+src/pages/resources/index.astro,/resources/,public page or explicit exclusion,/resources/
+src/pages/resources/responsibility-evidence-matrix.astro,/resources/responsibility-evidence-matrix/,public page or explicit exclusion,/resources/responsibility-evidence-matrix/
+src/pages/resources/saudi-ai-regulatory-tracker.astro,/resources/saudi-ai-regulatory-tracker/,public page or explicit exclusion,/resources/saudi-ai-regulatory-tracker/
+src/pages/services.astro,/services/,public page or explicit exclusion,/services/
+src/pages/solutions/[sector].astro,/solutions/[sector]/,public page or explicit exclusion,/solutions/government/ | /solutions/finance/ | /solutions/healthcare/ | /solutions/enterprise/ | /solutions/manufacturing/
+src/pages/solutions/index.astro,/solutions/,public page or explicit exclusion,/solutions/
+src/pages/status.astro,/status/,public page or explicit exclusion,
+src/pages/terms.astro,/terms/,public page or explicit exclusion,/terms/
+src/pages/trust.astro,/trust/,public page or explicit exclusion,/trust/

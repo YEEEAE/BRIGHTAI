@@ -1,0 +1,427 @@
+keyword,language,target,intent_hypothesis,provider_intent,monthly_volume,kd,cpc_usd,volume_status,gsc_sa_impressions,gsc_sa_clicks,gsc_sa_avg_pos,serp_features,competitor_sample,brightai_google_sample,declared_owners,business_value,priority
+ai audit,en,https://brightai.live/products/ledger/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai audit trail,en,https://brightai.live/products/ledger/,commercial,,,,,UNAVAILABLE,,,,ai_overview | organic | people_also_ask,www.aiforbusinesses.com | learn.qbc.network | trustedinstitute.com | www.linkedin.com | verifiability.ai,Not returned in sample,,HIGH,MEDIUM
+ai compliance,en,https://brightai.live/compliance/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+ai consultant riyadh,en,https://brightai.live/services/,commercial,,,,,NOT_QUERIED,1,0,4,,,Not sampled,,HIGH,HIGH
+ai data protection,en,https://brightai.live/docs/topics/ai-data-security/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+ai firewall,en,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,1,0,6,ai_overview | organic | people_also_ask | video,danyalahmaad.medium.com | com-protectstar-firewall-android.en.uptodown.com | chromewebstore.google.com | www.protectstar.com | google.com,Not returned in sample,/resources/ai-governance-solutions-comparison/,HIGH,HIGH
+ai gateway,en,https://brightai.live/resources/ai-governance-solutions-comparison/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-solutions-comparison/,MEDIUM,MEDIUM
+ai governance,en,https://brightai.live/docs/topics/ai-governance/,informational,informational,140,36,22.5,PROVIDER_ESTIMATE,,,,ai_overview | organic | people_also_ask | related_searches,,Not sampled,,MEDIUM,HIGH
+ai governance platform,en,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai governance platform saudi arabia,en,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai governance saudi arabia,en,https://brightai.live/docs/topics/ai-governance/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+ai governance software,en,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai human oversight,en,https://brightai.live/products/human-gate/,commercial,,,,,UNAVAILABLE,,,,ai_overview | organic | people_also_ask,tailor.isti.cnr.it | masaar.net | google.com | responsibleai.founderz.com | eywasystems.com,Not returned in sample,,HIGH,MEDIUM
+ai monitoring,en,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai risk assessment saudi,en,https://brightai.live/knowledge/ai-risk-assessment/,informational,,,,,UNAVAILABLE,6,0,59.5,,,Not sampled,,MEDIUM,HIGH
+ai risk management,en,https://brightai.live/products/risk-engine/,commercial,commercial,30,35,4.19,PROVIDER_ESTIMATE,,,,ai_overview | organic | people_also_ask | video | related_searches,www-nist-gov.archer.luc.edu | www.teamblind.com | aiproductivelab.com | www.intellspot.com | www.youtube.com,Not returned in sample,,HIGH,HIGH
+ai risk management software,en,https://brightai.live/products/risk-engine/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+ai security,en,https://brightai.live/docs/topics/ai-data-security/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+aib audit,en,,,,,,,NOT_QUERIED,1,0,4,,,Not sampled,,UNASSESSED,REVIEW
+aigas,en,https://brightai.live/products/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/,MEDIUM,MEDIUM
+aigas governance lab,en,https://brightai.live/governance-lab/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/,MEDIUM,MEDIUM
+aigas kernel,en,https://brightai.live/kernel/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/kernel/,HIGH,MEDIUM
+aims,en,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/iso-42001-saudi/,MEDIUM,MEDIUM
+bright ai,en,https://brightai.live/,navigational,,,,,NOT_QUERIED,21,0,40.19047619047619,organic | ai_overview | people_also_ask,www.brightstartai.com | getbrightly.ai | brightitpl.com | getbrightplatforms.net | play.google.com,Not returned in sample,/,MEDIUM,HIGH
+bright firewall,en,,,,,,,NOT_QUERIED,1,0,5,,,Not sampled,,UNASSESSED,REVIEW
+brightai,en,https://brightai.live/,navigational,,,,,NOT_QUERIED,5,0,3.6,,,Not sampled,/,MEDIUM,MEDIUM
+brightai official website,en,https://brightai.live/,navigational,,,,,NOT_QUERIED,1,0,11,,,Not sampled,/,MEDIUM,MEDIUM
+brightai.site,en,,,,,,,NOT_QUERIED,5,0,25.2,,,Not sampled,,UNASSESSED,REVIEW
+enterprise ai security,en,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+enterprise secure ai chat,en,https://brightai.live/products/secure-chat/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+firewall ia,en,,,,,,,NOT_QUERIED,1,0,11,,,Not sampled,,UNASSESSED,REVIEW
+google analytics,en,https://brightai.live/privacy/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/privacy/,MEDIUM,MEDIUM
+governance solution,en,,,,,,,NOT_QUERIED,1,0,52,,,Not sampled,,UNASSESSED,REVIEW
+human gate,en,https://brightai.live/products/human-gate/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/human-gate/,HIGH,MEDIUM
+human in the loop approval workflow,en,https://brightai.live/products/human-gate/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+iso 42001,en,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,NOT_QUERIED,1,0,56,,,Not sampled,/knowledge/iso-42001-saudi/,MEDIUM,MEDIUM
+iso 42001 saudi arabia,en,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+iso 42001 السعودية,ar/mixed,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+iso/iec 42001 للمنشآت السعودية,ar/mixed,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/iso-42001-saudi/,MEDIUM,MEDIUM
+ledger,en,https://brightai.live/products/ledger/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/ledger/,HIGH,MEDIUM
+llm firewall,en,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+llm security,en,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+nist ai rmf,en,https://brightai.live/knowledge/nist-ai-rmf-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/nist-ai-rmf-saudi/,MEDIUM,MEDIUM
+nist ai rmf لإدارة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/nist-ai-rmf-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/nist-ai-rmf-saudi/,MEDIUM,MEDIUM
+pdpl,en,https://brightai.live/knowledge/pdpl-and-ai/,informational,,,,,NOT_QUERIED,2,0,51,,,Not sampled,/knowledge/pdpl-and-ai/,MEDIUM,MEDIUM
+pdpl arabic,en,,,,,,,NOT_QUERIED,6,0,79.5,,,Not sampled,,UNASSESSED,REVIEW
+pdpl automation,en,,,,,,,NOT_QUERIED,3,0,66.66666666666667,,,Not sampled,,UNASSESSED,REVIEW
+predictive risk engine,en,,,,,,,NOT_QUERIED,1,0,65,,,Not sampled,,UNASSESSED,REVIEW
+prompt injection,en,https://brightai.live/knowledge/prompt-injection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/prompt-injection/,MEDIUM,MEDIUM
+prompt injection protection,en,https://brightai.live/knowledge/prompt-injection/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+responsible ai,en,https://brightai.live/docs/topics/ai-governance/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+risk engine,en,https://brightai.live/products/risk-engine/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/risk-engine/,HIGH,MEDIUM
+saudi vision 2030 ai,en,,,,,,,NOT_QUERIED,7,0,5.571428571428571,,,Not sampled,,UNASSESSED,REVIEW
+sdaia ai risk management framework,en,https://brightai.live/resources/saudi-ai-regulatory-tracker/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+secure ai chat,en,https://brightai.live/products/secure-chat/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+secure chat,en,https://brightai.live/products/secure-chat/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/secure-chat/,HIGH,MEDIUM
+secure chat evaluation checklist,en,https://brightai.live/resources/secure-chat-evaluation/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/secure-chat-evaluation/,MEDIUM,MEDIUM
+shadow ai,en,https://brightai.live/knowledge/shadow-ai-detection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/shadow-ai-detection/,MEDIUM,MEDIUM
+site:https://dpl-surveillance-equipment.com/bitcoin-and-crypto-currency/black-americans-crypto-gotbitcoin/,en,,,,,,,NOT_QUERIED,1,0,48,,,Not sampled,,UNASSESSED,REVIEW
+where to buy bright intelligence,en,,,,,,,NOT_QUERIED,1,0,4,,,Not sampled,,UNASSESSED,REVIEW
+xlsx,en,https://brightai.live/resources/ai-risk-register/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-register/,MEDIUM,MEDIUM
+أخطاء القرار,ar/mixed,https://brightai.live/knowledge/ai-bias-fairness/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-bias-fairness/,MEDIUM,MEDIUM
+أخلاقيات الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/saudi-ai-ethics-principles/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-ethics-principles/,MEDIUM,MEDIUM
+أداة تفاعلية,ar/mixed,https://brightai.live/resources/ai-governance-readiness/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-readiness/,MEDIUM,MEDIUM
+أدلة تجربة حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/,MEDIUM,MEDIUM
+أدلة حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/,MEDIUM,MEDIUM
+أدلة حوكمة الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/docs/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/,MEDIUM,MEDIUM
+أدوات العمل,ar/mixed,https://brightai.live/resources/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/,MEDIUM,MEDIUM
+أسئلة المورد,ar/mixed,https://brightai.live/knowledge/ai-vendor-assessment/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-vendor-assessment/,MEDIUM,MEDIUM
+أسعار حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/pricing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/pricing/,MEDIUM,MEDIUM
+أصول حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/,MEDIUM,MEDIUM
+أصول حوكمة الذكاء الاصطناعي العربية,ar/mixed,https://brightai.live/resources/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/,MEDIUM,MEDIUM
+أفضل ممارسات حكم الذكاء الاصطناعي الوكالي,ar/mixed,,,,,,,NOT_QUERIED,3,0,30,,,Not sampled,,UNASSESSED,REVIEW
+أمان الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-data-security/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-data-security/,MEDIUM,MEDIUM
+أمان الذكاء الاصطناعي وحماية بيانات المنشأة,ar/mixed,https://brightai.live/docs/topics/ai-data-security/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-data-security/,MEDIUM,MEDIUM
+أمن الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-data-security/,informational,informational,20,,,PROVIDER_ESTIMATE,,,,,,Not sampled,/ | /products/firewall/,MEDIUM,HIGH
+أنظمة الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/resources/saudi-ai-regulatory-tracker/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/saudi-ai-regulatory-tracker/,MEDIUM,MEDIUM
+أنظمة كشف المخاطر بالذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,6,0,69.33333333333333,,,Not sampled,,UNASSESSED,REVIEW
+إجراء معالجة,ar/mixed,https://brightai.live/governance-lab/risk-treatment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-treatment/,MEDIUM,MEDIUM
+إدارة إصدارات سياسات الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/policy-versioning/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/policy-versioning/,MEDIUM,MEDIUM
+إدارة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/risk-engine/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,/products/risk-engine/,HIGH,MEDIUM
+إطار إدارة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/nist-ai-rmf-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/nist-ai-rmf-saudi/,MEDIUM,MEDIUM
+إطار تبني الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-adoption-framework/,MEDIUM,MEDIUM
+إطار تبني الذكاء الاصطناعي من سدايا,ar/mixed,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-adoption-framework/,MEDIUM,MEDIUM
+إقامة بيانات الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-data-residency-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-data-residency-saudi/,MEDIUM,MEDIUM
+إقامة بيانات الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/knowledge/ai-data-residency-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-data-residency-saudi/,MEDIUM,MEDIUM
+إنفاذ السياسات,ar/mixed,https://brightai.live/knowledge/choose-ai-governance-platform/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/choose-ai-governance-platform/,MEDIUM,MEDIUM
+اختبار جاهزية الذكاء الاصطناعي للشركات,ar/mixed,https://brightai.live/resources/ai-governance-readiness/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-readiness/,MEDIUM,MEDIUM
+اختبار سياسة مدخلات الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/input-policy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/input-policy/,MEDIUM,MEDIUM
+اختصار سدايا,ar/mixed,,,,,,,NOT_QUERIED,1,0,7,,,Not sampled,,UNASSESSED,REVIEW
+اخلاقيات الذكاء الاصطناعي سدايا,ar/mixed,,,,,,,NOT_QUERIED,1,0,36,,,Not sampled,,UNASSESSED,REVIEW
+استشارات حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/services/,commercial,,,,,UNAVAILABLE,99,0,24.757575757575758,,,Not sampled,/solutions/government/ | /services/,HIGH,HIGH
+استفسار,ar/mixed,https://brightai.live/contact/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/contact/,MEDIUM,MEDIUM
+اعطي مثال,ar/mixed,,,,,,,NOT_QUERIED,2,0,1,,,Not sampled,,UNASSESSED,REVIEW
+اكتشاف shadow ai,ar/mixed,https://brightai.live/knowledge/shadow-ai-detection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/shadow-ai-detection/,MEDIUM,MEDIUM
+الأدلة المعلنة,ar/mixed,https://brightai.live/trust/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/trust/,MEDIUM,MEDIUM
+الأدوات المعتمدة,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+الأشخاص والقرارات,ar/mixed,https://brightai.live/knowledge/ai-impact-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-impact-assessment/,MEDIUM,MEDIUM
+الأمن السيبراني,ar/mixed,https://brightai.live/knowledge/ai-cybersecurity-nca/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-cybersecurity-nca/,MEDIUM,MEDIUM
+الأمن السيبراني بالذكاء الاصطناعي للحكومات,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,NOT_QUERIED,25,0,21.4,,,Not sampled,/solutions/government/,HIGH,MEDIUM
+الإدخال الآمن,ar/mixed,https://brightai.live/knowledge/protect-company-data-chatgpt/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/protect-company-data-chatgpt/,MEDIUM,MEDIUM
+الإرشادات والمعايير,ar/mixed,https://brightai.live/resources/saudi-ai-regulatory-tracker/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/saudi-ai-regulatory-tracker/,MEDIUM,MEDIUM
+الإشراف البشري,ar/mixed,https://brightai.live/products/human-gate/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/human-gate/,HIGH,MEDIUM
+الإشعار النظامي,ar/mixed,https://brightai.live/knowledge/data-breach-72-hours-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-breach-72-hours-ai/,MEDIUM,MEDIUM
+الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/saudi-ai-regulatory-tracker/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+الإنصاف,ar/mixed,https://brightai.live/knowledge/ai-bias-fairness/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-bias-fairness/,MEDIUM,MEDIUM
+الاحتفاظ,ar/mixed,https://brightai.live/data-handling/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/data-handling/,MEDIUM,MEDIUM
+الاستخدام المسموح,ar/mixed,https://brightai.live/knowledge/ai-use-policy-employees/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-use-policy-employees/,MEDIUM,MEDIUM
+الاستخدامات غير المعتمدة,ar/mixed,https://brightai.live/knowledge/shadow-ai-detection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/shadow-ai-detection/,MEDIUM,MEDIUM
+الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+الالتزامات حسب القطاع,ar/mixed,https://brightai.live/compliance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/compliance/,MEDIUM,MEDIUM
+الامتثال التنظيمي للذكاء الاصطناعي,ar/mixed,https://brightai.live/compliance/,informational,,,,,NOT_QUERIED,31,0,20.70967741935484,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,HIGH
+البيانات الشخصية,ar/mixed,https://brightai.live/knowledge/data-classification-for-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-classification-for-ai/,MEDIUM,MEDIUM
+التأليف,ar/mixed,https://brightai.live/authors/yazeed-alshareef/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/yazeed-alshareef/,MEDIUM,MEDIUM
+التحقق من الإجابات,ar/mixed,https://brightai.live/knowledge/ai-hallucinations-controls/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-hallucinations-controls/,MEDIUM,MEDIUM
+التحقق من السجل,ar/mixed,https://brightai.live/governance-lab/evidence-verification/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-verification/,MEDIUM,MEDIUM
+التحقق من الطلبات,ar/mixed,https://brightai.live/knowledge/deepfake-policy-organizations/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/deepfake-policy-organizations/,MEDIUM,MEDIUM
+التحقق من سجل قرارات الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/evidence-verification/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-verification/,MEDIUM,MEDIUM
+التحقق والإيقاف,ar/mixed,https://brightai.live/pillars/safety/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/safety/,MEDIUM,MEDIUM
+التحكم بالوصول حسب الدور,ar/mixed,https://brightai.live/governance-lab/workspace-access/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/workspace-access/,MEDIUM,MEDIUM
+التحيز في الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-bias-fairness/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-bias-fairness/,MEDIUM,MEDIUM
+التزييف العميق,ar/mixed,https://brightai.live/knowledge/deepfake-policy-organizations/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/deepfake-policy-organizations/,MEDIUM,MEDIUM
+التصعيد والإبلاغ,ar/mixed,https://brightai.live/knowledge/ai-employee-training/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-employee-training/,MEDIUM,MEDIUM
+التقييم الذاتي لأخلاقيات الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-ethics-self-assessment/,MEDIUM,MEDIUM
+التقييم الذاتي لأخلاقيات الذكاء الاصطناعي من سدايا,ar/mixed,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-ethics-self-assessment/,MEDIUM,MEDIUM
+التوصيل المباشر بين مراكز البيانات,ar/mixed,,,,,,,NOT_QUERIED,1,0,78,,,Not sampled,,UNASSESSED,REVIEW
+الثقة,ar/mixed,https://brightai.live/trust/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/trust/,MEDIUM,MEDIUM
+الثقة والشفافية في حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/trust/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/trust/,MEDIUM,MEDIUM
+الجهات التنظيمية,ar/mixed,https://brightai.live/knowledge/saudi-ai-regulators-map/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-regulators-map/,MEDIUM,MEDIUM
+الجهات الحكومية والمالية,ar/mixed,https://brightai.live/solutions/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/,MEDIUM,MEDIUM
+الجهات والشركات,ar/mixed,https://brightai.live/knowledge/ai-governance-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-saudi/,MEDIUM,MEDIUM
+الجهات والمتطلبات المرتبطة بالذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/knowledge/saudi-ai-regulators-map/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-regulators-map/,MEDIUM,MEDIUM
+الحماية من حقن التعليمات,ar/mixed,https://brightai.live/knowledge/prompt-injection/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+الخدمة والبيانات,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/government/,HIGH,MEDIUM
+الخصوصية,ar/mixed,https://brightai.live/privacy/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/privacy/,MEDIUM,MEDIUM
+الخصوصية وحماية البيانات,ar/mixed,https://brightai.live/pillars/privacy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/privacy/,MEDIUM,MEDIUM
+الخصوصية وحماية البيانات في حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/pillars/privacy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/privacy/,MEDIUM,MEDIUM
+الدليل,ar/mixed,https://brightai.live/resources/responsibility-evidence-matrix/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/responsibility-evidence-matrix/,MEDIUM,MEDIUM
+الذكاء الاصطناعي التوليدي,ar/mixed,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-generative-ai-guidelines/,MEDIUM,MEDIUM
+الذكاء الاصطناعي السريري,ar/mixed,https://brightai.live/solutions/healthcare/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/healthcare/,HIGH,MEDIUM
+الذكاء الاصطناعي السريري السعودية,ar/mixed,,,,,,,NOT_QUERIED,2,0,33.5,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء الاصطناعي الصحي,ar/mixed,https://brightai.live/solutions/healthcare/,commercial,,,,,NOT_QUERIED,2,0,52.5,,,Not sampled,/solutions/healthcare/,HIGH,MEDIUM
+الذكاء الاصطناعي المحادثة في المصارف,ar/mixed,,,,,,,NOT_QUERIED,2,0,46.5,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء الاصطناعي المسؤول,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,transactional,10,,,PROVIDER_ESTIMATE,,,,,,Not sampled,,MEDIUM,HIGH
+الذكاء الاصطناعي الوكالي في التصنيع,ar/mixed,,,,,,,NOT_QUERIED,3,0,22,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء الاصطناعي في أمن المصرفية الرقمية,ar/mixed,,,,,,,NOT_QUERIED,3,0,20.333333333333332,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء الاصطناعي في إدارة الهوية والوصول,ar/mixed,,,,,,,NOT_QUERIED,1,0,28,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء الاصطناعي في إكسبو 2030,ar/mixed,,,,,,,NOT_QUERIED,7,0,10.142857142857142,,,Not sampled,,UNASSESSED,REVIEW
+الذكاء التجاري للحكومات,ar/mixed,,,,,,,NOT_QUERIED,9,0,25.88888888888889,,,Not sampled,,UNASSESSED,REVIEW
+الرعاية الصحية والتصنيع,ar/mixed,https://brightai.live/solutions/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/,MEDIUM,MEDIUM
+الرقابة البشرية,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-governance/ | /products/human-gate/,UNASSESSED,REVIEW
+الرقابة البشرية على الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/human-gate/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+السلامة والموثوقية,ar/mixed,https://brightai.live/pillars/safety/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/safety/,MEDIUM,MEDIUM
+السلامة والموثوقية في حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/pillars/safety/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/safety/,MEDIUM,MEDIUM
+السياسة إلى السلوك,ar/mixed,https://brightai.live/knowledge/ai-employee-training/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-employee-training/,MEDIUM,MEDIUM
+الشروط,ar/mixed,https://brightai.live/terms/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/terms/,MEDIUM,MEDIUM
+الشروط وحدود الاستخدام,ar/mixed,https://brightai.live/terms/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/terms/,MEDIUM,MEDIUM
+الشفافية,ar/mixed,https://brightai.live/trust/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/trust/,MEDIUM,MEDIUM
+الشفافية والمساءلة,ar/mixed,https://brightai.live/pillars/transparency/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/transparency/,MEDIUM,MEDIUM
+الشفافية والمساءلة في حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/pillars/transparency/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/transparency/,MEDIUM,MEDIUM
+الصوت والصورة المولدة,ar/mixed,https://brightai.live/knowledge/deepfake-policy-organizations/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/deepfake-policy-organizations/,MEDIUM,MEDIUM
+الضابط والمالك,ar/mixed,https://brightai.live/knowledge/ai-risk-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-risk-assessment/,MEDIUM,MEDIUM
+الظهور في إجابات الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,1,0,31,,,Not sampled,,UNASSESSED,REVIEW
+العدالة والتحيز في أنظمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-bias-fairness/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-bias-fairness/,MEDIUM,MEDIUM
+العضوية والأدوار,ar/mixed,https://brightai.live/governance-lab/workspace-access/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/workspace-access/,MEDIUM,MEDIUM
+العقد,ar/mixed,https://brightai.live/terms/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/terms/,MEDIUM,MEDIUM
+الغرض والقناة,ar/mixed,https://brightai.live/pillars/privacy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/privacy/,MEDIUM,MEDIUM
+الفرق بين nist ai rmf وiso 42001,ar/mixed,https://brightai.live/knowledge/nist-ai-rmf-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/nist-ai-rmf-saudi/,MEDIUM,MEDIUM
+الفرق والتكامل,ar/mixed,https://brightai.live/knowledge/data-governance-vs-ai-governance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-governance-vs-ai-governance/,MEDIUM,MEDIUM
+القرار السريري,ar/mixed,https://brightai.live/knowledge/ai-governance-healthcare/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-healthcare/,MEDIUM,MEDIUM
+القناة والصلاحيات,ar/mixed,https://brightai.live/knowledge/data-classification-for-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-classification-for-ai/,MEDIUM,MEDIUM
+المؤلف,ar/mixed,https://brightai.live/authors/yazeed-alshareef/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/yazeed-alshareef/,MEDIUM,MEDIUM
+المالك والبيانات,ar/mixed,https://brightai.live/knowledge/ai-inventory-register/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-inventory-register/,MEDIUM,MEDIUM
+المبادئ السبعة,ar/mixed,https://brightai.live/knowledge/saudi-ai-ethics-principles/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-ethics-principles/,MEDIUM,MEDIUM
+المتحكم والمعالج,ar/mixed,https://brightai.live/knowledge/pdpl-and-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/pdpl-and-ai/,MEDIUM,MEDIUM
+المتطلبات المنطبقة,ar/mixed,https://brightai.live/knowledge/saudi-ai-regulators-map/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-regulators-map/,MEDIUM,MEDIUM
+المخاطر والتوصيات,ar/mixed,https://brightai.live/knowledge/ai-governance-financial-sector/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-financial-sector/,MEDIUM,MEDIUM
+المراجعة,ar/mixed,https://brightai.live/authors/yazeed-alshareef/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/yazeed-alshareef/,MEDIUM,MEDIUM
+المراجعة البشرية,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-hallucinations-controls/ | /solutions/finance/,UNASSESSED,REVIEW
+المراجعة التخصصية,ar/mixed,https://brightai.live/authors/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/,MEDIUM,MEDIUM
+المراجعة المهنية,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-healthcare/ | /solutions/healthcare/,UNASSESSED,REVIEW
+المراجعة قبل التشغيل,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+المسؤوليات,ar/mixed,https://brightai.live/knowledge/ai-governance-committee-raci/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-committee-raci/,MEDIUM,MEDIUM
+المستلمون,ar/mixed,https://brightai.live/pillars/privacy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/privacy/,MEDIUM,MEDIUM
+المعالجون الفرعيون,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/data-handling/ | /knowledge/ai-contract-clauses/,UNASSESSED,REVIEW
+الملزم والإرشادي,ar/mixed,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-law-binding-vs-guidance/,MEDIUM,MEDIUM
+الملكية,ar/mixed,https://brightai.live/pillars/transparency/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/transparency/,MEDIUM,MEDIUM
+المناطق والمعالجون,ar/mixed,https://brightai.live/knowledge/ai-vendor-assessment/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-vendor-assessment/,MEDIUM,MEDIUM
+المواءمة والأدلة,ar/mixed,https://brightai.live/knowledge/ai-cybersecurity-nca/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-cybersecurity-nca/,MEDIUM,MEDIUM
+الموافقات البشرية على قرارات الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/human-gate/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/human-gate/,HIGH,MEDIUM
+الموافقات والتصعيد,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/government/,HIGH,MEDIUM
+الموظفون,ar/mixed,https://brightai.live/knowledge/ai-use-policy-employees/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-use-policy-employees/,MEDIUM,MEDIUM
+الناشر والمساهمون,ar/mixed,https://brightai.live/authors/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/,MEDIUM,MEDIUM
+امتثال الذكاء الاصطناعي,ar/mixed,https://brightai.live/compliance/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+بدائل الاستخدام,ar/mixed,https://brightai.live/knowledge/ai-impact-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-impact-assessment/,MEDIUM,MEDIUM
+برنامج حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+بنود عقود الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-contract-clauses/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-contract-clauses/,MEDIUM,MEDIUM
+بيانات التشغيل,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+بيانات العملاء,ar/mixed,https://brightai.live/solutions/finance/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/finance/,HIGH,MEDIUM
+بيانات المرضى,ar/mixed,https://brightai.live/solutions/healthcare/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/healthcare/,HIGH,MEDIUM
+بيانات المنشأة,ar/mixed,https://brightai.live/knowledge/protect-company-data-chatgpt/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/protect-company-data-chatgpt/,MEDIUM,MEDIUM
+تتبّع دليل قرار ai,ar/mixed,https://brightai.live/governance-lab/evidence-verification/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-verification/,MEDIUM,MEDIUM
+تحليل سجلات الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,7,0,24,,,Not sampled,,UNASSESSED,REVIEW
+تحول الذكاء الاصطناعي مشكلة حوكمة,ar/mixed,,,,,,,NOT_QUERIED,22,0,27.045454545454547,,,Not sampled,,UNASSESSED,REVIEW
+تدريب الموظفين على الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-employee-training/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-employee-training/,MEDIUM,MEDIUM
+تدقيق الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/ledger/,commercial,informational,10,,0.31,PROVIDER_ESTIMATE,,,,,,Not sampled,/products/ledger/,HIGH,HIGH
+تسرب البيانات,ar/mixed,https://brightai.live/knowledge/data-breach-72-hours-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-breach-72-hours-ai/,MEDIUM,MEDIUM
+تسرب بيانات عبر ai,ar/mixed,https://brightai.live/knowledge/data-breach-72-hours-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-breach-72-hours-ai/,MEDIUM,MEDIUM
+تصدير أدلة تدقيق الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/evidence-export/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-export/,MEDIUM,MEDIUM
+تصدير دليل حدث,ar/mixed,https://brightai.live/governance-lab/evidence-export/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-export/,MEDIUM,MEDIUM
+تصنيف البيانات,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-data-security/ | /knowledge/data-classification-for-ai/,UNASSESSED,REVIEW
+تصنيف البيانات قبل استخدامها في الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/data-classification-for-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-classification-for-ai/,MEDIUM,MEDIUM
+تصنيف بيانات الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,23,0,25.91304347826087,,,Not sampled,,UNASSESSED,REVIEW
+تقليل البيانات,ar/mixed,https://brightai.live/knowledge/ai-audit-trail/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-audit-trail/,MEDIUM,MEDIUM
+تقييم أثر الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-impact-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-impact-assessment/,MEDIUM,MEDIUM
+تقييم أمن أدوات الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-security-checklist/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-security-checklist/,MEDIUM,MEDIUM
+تقييم الخطر المتبقي للذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/risk-treatment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-treatment/,MEDIUM,MEDIUM
+تقييم المخاطر,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-risk/ | /services/,UNASSESSED,REVIEW
+تقييم المخاطر بالذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-risk-assessment/,informational,,,,,NOT_QUERIED,17,0,62.8235294117647,,,Not sampled,,MEDIUM,HIGH
+تقييم جاهزية الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-governance-readiness/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-readiness/,MEDIUM,MEDIUM
+تقييم جاهزية حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-governance-readiness/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-readiness/,MEDIUM,MEDIUM
+تقييم مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-risk-assessment/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,/knowledge/ai-risk-assessment/ | /products/risk-engine/ | /resources/ai-risk-calculator/,MEDIUM,MEDIUM
+تقييم منصة محادثة ذكاء اصطناعي,ar/mixed,https://brightai.live/resources/secure-chat-evaluation/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/secure-chat-evaluation/,MEDIUM,MEDIUM
+تقييم موردي الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-vendor-assessment/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-vendor-assessment/,MEDIUM,MEDIUM
+تكلفة منصة الحوكمة,ar/mixed,https://brightai.live/pricing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/pricing/,MEDIUM,MEDIUM
+تنزيل docx,ar/mixed,https://brightai.live/resources/ai-use-policy-generator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy-generator/,MEDIUM,MEDIUM
+تنزيل القالب القابل للتحرير,ar/mixed,https://brightai.live/resources/ai-use-policy/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy/,MEDIUM,MEDIUM
+تنفيذ حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-governance-saudi/,informational,,,,,UNAVAILABLE,103,0,22.339805825242717,,,Not sampled,/knowledge/ai-governance-saudi/,MEDIUM,HIGH
+تنقيح البيانات الحساسة,ar/mixed,https://brightai.live/governance-lab/input-policy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/input-policy/,MEDIUM,MEDIUM
+تنقيح مخرجات الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/output-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/output-review/,MEDIUM,MEDIUM
+تواصل,ar/mixed,https://brightai.live/contact/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/contact/,MEDIUM,MEDIUM
+تواصل مع brightai,ar/mixed,https://brightai.live/contact/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/contact/,MEDIUM,MEDIUM
+توثيق القرار,ar/mixed,https://brightai.live/pillars/transparency/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/transparency/,MEDIUM,MEDIUM
+توثيق قرارات الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/ledger/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/ledger/,HIGH,MEDIUM
+جدار حماية الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,2,0,9.5,,,Not sampled,/products/firewall/,HIGH,HIGH
+جمعية حوكمة الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,1,0,32,,,Not sampled,,UNASSESSED,REVIEW
+حاسبة تقييم مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-risk-calculator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-calculator/,MEDIUM,MEDIUM
+حاسبة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-risk-calculator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-calculator/,MEDIUM,MEDIUM
+حالة سياسة الحوكمة,ar/mixed,https://brightai.live/governance-lab/policy-versioning/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/policy-versioning/,MEDIUM,MEDIUM
+حجب الطلب,ar/mixed,https://brightai.live/governance-lab/input-policy/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/input-policy/,MEDIUM,MEDIUM
+حدود الأدلة,ar/mixed,https://brightai.live/authors/brightai-team/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/brightai-team/,MEDIUM,MEDIUM
+حدود الاستخدام,ar/mixed,https://brightai.live/terms/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/terms/,MEDIUM,MEDIUM
+حدود التحقق,ar/mixed,https://brightai.live/trust/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/trust/,MEDIUM,MEDIUM
+حدود النظام,ar/mixed,https://brightai.live/pillars/safety/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/pillars/safety/,MEDIUM,MEDIUM
+حزمة أدلة قرار ai,ar/mixed,https://brightai.live/governance-lab/evidence-export/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/evidence-export/,MEDIUM,MEDIUM
+حصر الأدوات,ar/mixed,https://brightai.live/knowledge/shadow-ai-detection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/shadow-ai-detection/,MEDIUM,MEDIUM
+حصر الاستخدامات,ar/mixed,https://brightai.live/knowledge/ai-inventory-register/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-inventory-register/,MEDIUM,MEDIUM
+حقن التعليمات,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-data-security/ | /knowledge/prompt-injection/,UNASSESSED,REVIEW
+حكم الذكاء الاصطناعي في التصنيع,ar/mixed,,,,,,,NOT_QUERIED,1,0,23,,,Not sampled,,UNASSESSED,REVIEW
+حلول ai للشركات,ar/mixed,,,,,,,NOT_QUERIED,1,0,59,,,Not sampled,,UNASSESSED,REVIEW
+حلول التغليف الذكية,ar/mixed,,,,,,,NOT_QUERIED,1,0,74,,,Not sampled,,UNASSESSED,REVIEW
+حلول الذكاء الاصطناعي للمؤسسات mea,ar/mixed,,,,,,,NOT_QUERIED,2,0,32,,,Not sampled,,UNASSESSED,REVIEW
+حلول حوكمة الذكاء الاصطناعي حسب القطاع,ar/mixed,https://brightai.live/solutions/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/,MEDIUM,MEDIUM
+حلول حوكمة الذكاء الاصطناعي في الجهات الحكومية,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/government/,HIGH,MEDIUM
+حماية البيانات الشخصية,ar/mixed,https://brightai.live/knowledge/pdpl-and-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/pdpl-and-ai/,MEDIUM,MEDIUM
+حماية البيانات في الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-data-security/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+حماية البيانات قبل الاستدلال,ar/mixed,https://brightai.live/governance-lab/chat-request-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-request-review/,MEDIUM,MEDIUM
+حماية الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/firewall/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/firewall/,HIGH,MEDIUM
+حماية النماذج اللغوية الكبيرة,ar/mixed,https://brightai.live/products/firewall/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+حماية بيانات المنشأة,ar/mixed,https://brightai.live/knowledge/protect-company-data-chatgpt/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/protect-company-data-chatgpt/,MEDIUM,MEDIUM
+حماية بيانات المنشأة عند استخدام chatgpt,ar/mixed,https://brightai.live/knowledge/protect-company-data-chatgpt/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/protect-company-data-chatgpt/,MEDIUM,MEDIUM
+حوكمة,ar/mixed,https://brightai.live/compliance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/compliance/,MEDIUM,MEDIUM
+حوكمة البيانات,ar/mixed,https://brightai.live/knowledge/data-governance-vs-ai-governance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-governance-vs-ai-governance/,MEDIUM,MEDIUM
+حوكمة البيانات في المصارف,ar/mixed,https://brightai.live/solutions/finance/,commercial,,,,,NOT_QUERIED,54,0,24.462962962962962,,,Not sampled,/solutions/finance/,HIGH,MEDIUM
+حوكمة البيانات وحوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/data-governance-vs-ai-governance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-governance-vs-ai-governance/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,informational,90,4,3.68,PROVIDER_ESTIMATE,48,0,33.145833333333336,ai_overview | organic | people_also_ask,ae.linkedin.com | nabd.com | www.taqnia.me | astrabyte.sa | www.youtube.com,Not returned in sample,/ | /docs/ | /docs/topics/ai-governance/ | /knowledge/data-governance-vs-ai-governance/ | /kernel/,MEDIUM,HIGH
+حوكمة الذكاء الاصطناعي الوكالي,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,24,0,15.916666666666666,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,HIGH
+حوكمة الذكاء الاصطناعي حسب القطاع,ar/mixed,https://brightai.live/solutions/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي في التصنيع,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي في الجهات الحكومية,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/government/,HIGH,MEDIUM
+حوكمة الذكاء الاصطناعي في الرعاية الصحية,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-healthcare/ | /solutions/healthcare/,UNASSESSED,REVIEW
+حوكمة الذكاء الاصطناعي في الرعاية الصحية السعودية,ar/mixed,https://brightai.live/knowledge/ai-governance-healthcare/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-healthcare/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,/ | /knowledge/ai-governance-saudi/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي في القطاع المالي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-financial-sector/ | /solutions/finance/,UNASSESSED,REVIEW
+حوكمة الذكاء الاصطناعي في القطاع المالي السعودي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-financial-sector/ | /solutions/finance/,UNASSESSED,REVIEW
+حوكمة الذكاء الاصطناعي في المصارف,ar/mixed,https://brightai.live/solutions/finance/,commercial,,,,,UNAVAILABLE,187,0,14.524064171122994,,,Not sampled,/solutions/finance/,HIGH,HIGH
+حوكمة الذكاء الاصطناعي في تجارب المؤسسات,ar/mixed,https://brightai.live/knowledge/ai-governance-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-saudi/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي للتصنيع,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي للتصنيع في السعودية,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي للحكومات,ar/mixed,https://brightai.live/solutions/government/,commercial,,,,,UNAVAILABLE,203,0,17.226600985221676,ai_overview | organic | video | scholarly_articles | images,www.argaam.com | dga.gov.sa | www.youtube.com | www.alemtithal.com | www.aleqt.com,Not returned in sample,/solutions/government/,HIGH,HIGH
+حوكمة الذكاء الاصطناعي للرعاية الصحية,ar/mixed,https://brightai.live/solutions/healthcare/,commercial,,,,,UNAVAILABLE,166,0,17.379518072289155,ai_overview | organic | people_also_ask,t.co | enmaeya.com | pop.akhbar-alkhaleej.com | cpr.um.edu.sa | hekmasolutions.net,Not returned in sample,/solutions/healthcare/,HIGH,HIGH
+حوكمة الذكاء الاصطناعي للشركات,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي من السياسة إلى الدليل,ar/mixed,https://brightai.live/kernel/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/kernel/,HIGH,MEDIUM
+حوكمة الذكاء الاصطناعي والتعلم الآلي,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,21,0,26.428571428571427,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,MEDIUM
+حوكمة الذكاء الاصطناعي وضوابط nca ecc,ar/mixed,https://brightai.live/knowledge/ai-cybersecurity-nca/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-cybersecurity-nca/,MEDIUM,MEDIUM
+حوكمة الهوية للوكلاء الذكية,ar/mixed,,,,,,,NOT_QUERIED,1,0,23,,,Not sampled,,UNASSESSED,REVIEW
+حوكمة وأمان الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/ | /about/,UNASSESSED,REVIEW
+حوكمة وأمان الذكاء الاصطناعي للمنشآت السعودية,ar/mixed,https://brightai.live/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/,MEDIUM,MEDIUM
+حوكمة ومتطلبات الذكاء الاصطناعي,ar/mixed,https://brightai.live/compliance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/compliance/,MEDIUM,MEDIUM
+درجة مخاطر أصل ذكاء اصطناعي,ar/mixed,https://brightai.live/governance-lab/risk-matrix/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-matrix/,MEDIUM,MEDIUM
+دليل التنفيذ,ar/mixed,https://brightai.live/knowledge/ai-governance-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-saudi/,MEDIUM,MEDIUM
+دليل حكم الذكاء الاصطناعي الوكالي,ar/mixed,,,,,,,NOT_QUERIED,23,0,23.869565217391305,,,Not sampled,,UNASSESSED,REVIEW
+دليل عملي,ar/mixed,https://brightai.live/docs/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/,MEDIUM,MEDIUM
+دليل مختصر لحوكمة البيانات,ar/mixed,,,,,,,NOT_QUERIED,1,0,22,,,Not sampled,,UNASSESSED,REVIEW
+ذكاء اصطناعي مؤسسي,ar/mixed,https://brightai.live/products/secure-chat/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/secure-chat/,HIGH,MEDIUM
+سجل ai,ar/mixed,https://brightai.live/products/ledger/,commercial,,,,,NOT_QUERIED,3,0,7,,,Not sampled,/products/ledger/,HIGH,MEDIUM
+سجل الجهات,ar/mixed,https://brightai.live/knowledge/saudi-ai-regulators-map/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-regulators-map/,MEDIUM,MEDIUM
+سجل الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,4,0,8,,,Not sampled,,UNASSESSED,REVIEW
+سجل تدقيق الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/ledger/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,/knowledge/ai-audit-trail/ | /products/ledger/,HIGH,MEDIUM
+سجل تدقيق الذكاء الاصطناعي ما الذي تحفظه كدليل,ar/mixed,https://brightai.live/knowledge/ai-audit-trail/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-audit-trail/,MEDIUM,MEDIUM
+سجل جرد استخدامات الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-inventory-register/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-inventory-register/,MEDIUM,MEDIUM
+سجل مخاطر الذكاء الاصطناعي excel,ar/mixed,https://brightai.live/resources/ai-risk-register/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-register/,MEDIUM,MEDIUM
+سدايا,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-ethics-principles/ | /knowledge/sdaia-ai-ethics-self-assessment/ | /knowledge/sdaia-generative-ai-guidelines/ | /knowledge/sdaia-ai-adoption-framework/ | /knowledge/saudi-ai-law-binding-vs-guidance/,UNASSESSED,REVIEW
+سلامة الذكاء الاصطناعي,ar/mixed,https://brightai.live/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/,MEDIUM,MEDIUM
+سلامة السجل,ar/mixed,https://brightai.live/knowledge/ai-audit-trail/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-audit-trail/,MEDIUM,MEDIUM
+سياسة استخدام chatgpt في العمل,ar/mixed,https://brightai.live/resources/ai-use-policy-generator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy-generator/,MEDIUM,MEDIUM
+سياسة استخدام الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-use-policy-employees/ | /services/,UNASSESSED,REVIEW
+سياسة استخدام الذكاء الاصطناعي للموظفين,ar/mixed,https://brightai.live/knowledge/ai-use-policy-employees/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,/knowledge/ai-use-policy-employees/,MEDIUM,MEDIUM
+سياسة استخدام الموظفين,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+سياسة التزييف العميق للمنشآت,ar/mixed,https://brightai.live/knowledge/deepfake-policy-organizations/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/deepfake-policy-organizations/,MEDIUM,MEDIUM
+سياسة الحماية,ar/mixed,https://brightai.live/products/firewall/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/firewall/,HIGH,MEDIUM
+صحة المخرجات,ar/mixed,https://brightai.live/governance-lab/chat-response-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-response-review/,MEDIUM,MEDIUM
+صلاحيات مساحة عمل حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/workspace-access/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/workspace-access/,MEDIUM,MEDIUM
+ضبط الوصول,ar/mixed,https://brightai.live/knowledge/ai-audit-trail/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-audit-trail/,MEDIUM,MEDIUM
+ضوابط nca ecc,ar/mixed,https://brightai.live/knowledge/ai-cybersecurity-nca/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-cybersecurity-nca/,MEDIUM,MEDIUM
+ضوابط استخدام الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-security-checklist/ | /resources/saudi-ai-regulatory-tracker/,UNASSESSED,REVIEW
+ضوابط مشاركة الإجابات,ar/mixed,https://brightai.live/governance-lab/output-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/output-review/,MEDIUM,MEDIUM
+ط¨ط±ط§ظٹطھ ظ„ط£ظپظ„ط,ar/mixed,,,,,,,NOT_QUERIED,4,0,1,,,Not sampled,,UNASSESSED,REVIEW
+طبقات الحماية,ar/mixed,https://brightai.live/knowledge/prompt-injection/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/prompt-injection/,MEDIUM,MEDIUM
+طلب الاستكمال,ar/mixed,https://brightai.live/governance-lab/approval-information/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-information/,MEDIUM,MEDIUM
+طلب عرض سعر,ar/mixed,https://brightai.live/contact/,transactional,,,,,NOT_QUERIED,,,,,,Not sampled,/contact/,MEDIUM,MEDIUM
+طلب قرار اصطناعي,ar/mixed,https://brightai.live/governance-lab/approval-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-review/,MEDIUM,MEDIUM
+طلب معلومات قبل اعتماد قرار الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/approval-information/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-information/,MEDIUM,MEDIUM
+عرض سعر,ar/mixed,https://brightai.live/pricing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/pricing/,MEDIUM,MEDIUM
+عمل,ar/mixed,,,,,,,NOT_QUERIED,2,0,1,,,Not sampled,,UNASSESSED,REVIEW
+عن brightai,ar/mixed,https://brightai.live/about/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/about/,MEDIUM,MEDIUM
+فحص الطلبات,ar/mixed,https://brightai.live/products/firewall/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/firewall/,HIGH,MEDIUM
+فحص مخرج النموذج,ar/mixed,https://brightai.live/governance-lab/output-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/output-review/,MEDIUM,MEDIUM
+فريق التحرير,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/ | /authors/brightai-team/,UNASSESSED,REVIEW
+فريق التحرير القديم,ar/mixed,https://brightai.live/authors/brightai-team/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/brightai-team/,MEDIUM,MEDIUM
+فصل الطالب عن المعتمد,ar/mixed,https://brightai.live/governance-lab/approval-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-review/,MEDIUM,MEDIUM
+فصل المهام في الموافقة على الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/approval-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-review/,MEDIUM,MEDIUM
+فعالية الضوابط,ar/mixed,https://brightai.live/governance-lab/risk-treatment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-treatment/,MEDIUM,MEDIUM
+قائمة تحقق أمن الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-security-checklist/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-security-checklist/,MEDIUM,MEDIUM
+قائمة تحقق المحادثة المؤسسية,ar/mixed,https://brightai.live/resources/secure-chat-evaluation/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/secure-chat-evaluation/,MEDIUM,MEDIUM
+قائمة تقييم المحادثة المؤسسية,ar/mixed,https://brightai.live/resources/secure-chat-evaluation/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/secure-chat-evaluation/,MEDIUM,MEDIUM
+قائمة تقييم المحادثة المؤسسية الآمنة,ar/mixed,https://brightai.live/resources/secure-chat-evaluation/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/secure-chat-evaluation/,MEDIUM,MEDIUM
+قائمة فحص أمن الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-security-checklist/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-security-checklist/,MEDIUM,MEDIUM
+قائمة مراجعة العقد,ar/mixed,https://brightai.live/knowledge/ai-contract-clauses/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-contract-clauses/,MEDIUM,MEDIUM
+قائمة مراجعة حكم وأمن ذكاء اصطناعي llm,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,6,0,23.666666666666668,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,MEDIUM
+قائمة مراجعة حوكمة البيانات,ar/mixed,,,,,,,NOT_QUERIED,2,0,10,,,Not sampled,,UNASSESSED,REVIEW
+قالب سجل مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-risk-register/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-register/,MEDIUM,MEDIUM
+قالب سياسة استخدام الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-use-policy/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy/,MEDIUM,MEDIUM
+قانون الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-law-binding-vs-guidance/,MEDIUM,MEDIUM
+قانون الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/knowledge/saudi-ai-law-binding-vs-guidance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-law-binding-vs-guidance/,MEDIUM,MEDIUM
+قبول إجابات الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/chat-response-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-response-review/,MEDIUM,MEDIUM
+قرار السياسة,ar/mixed,https://brightai.live/governance-lab/chat-request-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-request-review/,MEDIUM,MEDIUM
+قوالب عربية,ar/mixed,https://brightai.live/resources/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/,MEDIUM,MEDIUM
+قوانين الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,2,0,56,,,Not sampled,,UNASSESSED,REVIEW
+كم تبدأ أسعار منظومة aigas المتكاملة؟,ar/mixed,https://brightai.live/pricing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/pricing/,MEDIUM,MEDIUM
+كيف أطبق نظام دعم القرار الطبي المعتمد على الذكاء الاصطناعي؟,ar/mixed,,,,,,,NOT_QUERIED,1,0,11,,,Not sampled,,UNASSESSED,REVIEW
+كيف تختار منصة حوكمة ذكاء اصطناعي,ar/mixed,https://brightai.live/knowledge/choose-ai-governance-platform/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/choose-ai-governance-platform/,MEDIUM,MEDIUM
+كيف يمكن لتجار التجزئة ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,29,0,2.4827586206896552,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+كيف يمكن للشركات ضمان الالتزام في المعاملات التي تتضمن الذكاء الاصطناعي؟,ar/mixed,https://brightai.live/solutions/enterprise/,commercial,,,,,NOT_QUERIED,10,0,3.8,,,Not sampled,/solutions/enterprise/,MEDIUM,MEDIUM
+لجنة حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-governance-committee-raci/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-committee-raci/,MEDIUM,MEDIUM
+لجنة حوكمة الذكاء الاصطناعي ومصفوفة raci,ar/mixed,https://brightai.live/knowledge/ai-governance-committee-raci/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-committee-raci/,MEDIUM,MEDIUM
+مؤسسة,ar/mixed,https://brightai.live/about/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/about/,MEDIUM,MEDIUM
+ما المقصود بحوكمة الذكاء الاصطناعي في تجارب المؤسسات؟,ar/mixed,,,,,,,NOT_QUERIED,1,0,3,,,Not sampled,,UNASSESSED,REVIEW
+مبادئ أخلاقيات الذكاء الاصطناعي في السعودية,ar/mixed,https://brightai.live/knowledge/saudi-ai-ethics-principles/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/saudi-ai-ethics-principles/,MEDIUM,MEDIUM
+مبادئ الذكاء الاصطناعي التوليدي من سدايا,ar/mixed,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-generative-ai-guidelines/,MEDIUM,MEDIUM
+متطلبات الذكاء الاصطناعي,ar/mixed,https://brightai.live/compliance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/compliance/,MEDIUM,MEDIUM
+متطلبات تخزين البيانات للذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,1,0,29,,,Not sampled,,UNASSESSED,REVIEW
+محادثات الذكاء الاصطناعي المؤسسية,ar/mixed,https://brightai.live/products/secure-chat/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/secure-chat/,HIGH,MEDIUM
+محادثة ذكاء اصطناعي آمنة للشركات,ar/mixed,https://brightai.live/products/secure-chat/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+محادثة ذكاء اصطناعي مؤسسية,ar/mixed,https://brightai.live/products/secure-chat/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/secure-chat/,HIGH,MEDIUM
+مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/risk-engine/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/risk-engine/,HIGH,MEDIUM
+مخاطر المورد,ar/mixed,https://brightai.live/docs/topics/ai-risk/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-risk/,MEDIUM,MEDIUM
+مختبر حوكمة الذكاء الاصطناعي,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/kernel/ | /governance-lab/,UNASSESSED,REVIEW
+مراجعة إجابة النموذج في المحادثة المؤسسية,ar/mixed,https://brightai.live/governance-lab/chat-response-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-response-review/,MEDIUM,MEDIUM
+مراجعة طلب المحادثة قبل الإرسال للنموذج,ar/mixed,https://brightai.live/governance-lab/chat-request-review/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/chat-request-review/,MEDIUM,MEDIUM
+مراقبة الذكاء الاصطناعي,ar/mixed,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+مرجع السياسة وإصدارها,ar/mixed,https://brightai.live/governance-lab/policy-versioning/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/policy-versioning/,MEDIUM,MEDIUM
+مرصد التنظيمات,ar/mixed,https://brightai.live/resources/saudi-ai-regulatory-tracker/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/saudi-ai-regulatory-tracker/,MEDIUM,MEDIUM
+مزايا حكم البيانات في الرعاية الصحية,ar/mixed,,,,,,,NOT_QUERIED,6,0,10,,,Not sampled,,UNASSESSED,REVIEW
+مسؤوليات المراجعة,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,MEDIUM
+مسؤولية القرار,ar/mixed,https://brightai.live/knowledge/ai-governance-financial-sector/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-financial-sector/,MEDIUM,MEDIUM
+مسؤولية القرار البشري,ar/mixed,https://brightai.live/solutions/manufacturing/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/manufacturing/,MEDIUM,MEDIUM
+مسار تقييم مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-risk/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-risk/,MEDIUM,MEDIUM
+مسارات القطاعات,ar/mixed,https://brightai.live/solutions/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/solutions/,MEDIUM,MEDIUM
+مستويات النضج,ar/mixed,https://brightai.live/knowledge/sdaia-ai-adoption-framework/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-adoption-framework/,MEDIUM,MEDIUM
+مسودة تعليمية,ar/mixed,https://brightai.live/resources/ai-use-policy/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy/,MEDIUM,MEDIUM
+مصفوفة raci,ar/mixed,https://brightai.live/knowledge/ai-governance-committee-raci/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-governance-committee-raci/,MEDIUM,MEDIUM
+مصفوفة الاحتمال والأثر,ar/mixed,https://brightai.live/governance-lab/risk-matrix/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-matrix/,MEDIUM,MEDIUM
+مصفوفة المخاطر,ar/mixed,https://brightai.live/resources/ai-risk-calculator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-calculator/,MEDIUM,MEDIUM
+مصفوفة المسؤوليات والأدلة,ar/mixed,https://brightai.live/resources/responsibility-evidence-matrix/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/responsibility-evidence-matrix/,MEDIUM,MEDIUM
+مصفوفة المسؤوليات والأدلة لحوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/responsibility-evidence-matrix/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/responsibility-evidence-matrix/,MEDIUM,MEDIUM
+مصفوفة مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/governance-lab/risk-matrix/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/risk-matrix/,MEDIUM,MEDIUM
+معالجة الفجوات,ar/mixed,https://brightai.live/knowledge/sdaia-ai-ethics-self-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-ai-ethics-self-assessment/,MEDIUM,MEDIUM
+معالجة بيانات التجربة,ar/mixed,https://brightai.live/data-handling/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/data-handling/,MEDIUM,MEDIUM
+معلومات داعمة للمعتمد,ar/mixed,https://brightai.live/governance-lab/approval-information/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/governance-lab/approval-information/,MEDIUM,MEDIUM
+مقارنة أدوات حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-governance-solutions-comparison/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-solutions-comparison/,MEDIUM,MEDIUM
+مقارنة حلول حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-governance-solutions-comparison/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-governance-solutions-comparison/,MEDIUM,MEDIUM
+مقارنة منصات حوكمة ai,ar/mixed,https://brightai.live/knowledge/choose-ai-governance-platform/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/choose-ai-governance-platform/,MEDIUM,MEDIUM
+ملف المؤلف الشخصي,ar/mixed,https://brightai.live/authors/yazeed-alshareef/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/yazeed-alshareef/,MEDIUM,MEDIUM
+ملفات الارتباط,ar/mixed,https://brightai.live/privacy/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/privacy/,MEDIUM,MEDIUM
+من السياسة إلى الدليل,ar/mixed,https://brightai.live/kernel/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/kernel/,HIGH,MEDIUM
+من ينفذ ومن يعتمد,ar/mixed,https://brightai.live/resources/responsibility-evidence-matrix/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/responsibility-evidence-matrix/,MEDIUM,MEDIUM
+منتجات أمان الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/,MEDIUM,MEDIUM
+منتجات حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/,MEDIUM,MEDIUM
+منتجات حوكمة وأمان الذكاء الاصطناعي,ar/mixed,https://brightai.live/products/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/products/,MEDIUM,MEDIUM
+منصة المراقبة الاصطناعية,ar/mixed,,,,,,,NOT_QUERIED,6,0,15.333333333333334,,,Not sampled,,UNASSESSED,REVIEW
+منصة حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/kernel/,commercial,,,,,UNAVAILABLE,7,1,6.714285714285714,ai_overview | organic,enb.gov.sa | daamtech.sa | dgp.sdaia.gov.sa,Not returned in sample,/products/,HIGH,HIGH
+منصة حوكمة ذكاء اصطناعي,ar/mixed,https://brightai.live/knowledge/choose-ai-governance-platform/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/choose-ai-governance-platform/,MEDIUM,MEDIUM
+منطقة المعالجة,ar/mixed,https://brightai.live/knowledge/ai-data-residency-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-data-residency-saudi/,MEDIUM,MEDIUM
+مهلة 72 ساعة,ar/mixed,https://brightai.live/knowledge/data-breach-72-hours-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/data-breach-72-hours-ai/,MEDIUM,MEDIUM
+موافقات بشرية للذكاء الاصطناعي,ar/mixed,https://brightai.live/products/human-gate/,commercial,,,,,UNAVAILABLE,,,,,,Not sampled,,HIGH,MEDIUM
+مولد سياسة استخدام الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-use-policy-generator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy-generator/,MEDIUM,MEDIUM
+نسبة التأليف,ar/mixed,https://brightai.live/authors/brightai-team/,navigational,,,,,NOT_QUERIED,,,,,,Not sampled,/authors/brightai-team/,MEDIUM,MEDIUM
+نسخة الجهات الحكومية,ar/mixed,https://brightai.live/knowledge/sdaia-generative-ai-guidelines/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/sdaia-generative-ai-guidelines/,MEDIUM,MEDIUM
+نطاق التكامل,ar/mixed,https://brightai.live/knowledge/choose-ai-governance-platform/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/choose-ai-governance-platform/,MEDIUM,MEDIUM
+نظام إدارة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/iso-42001-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/iso-42001-saudi/,MEDIUM,MEDIUM
+نظام حماية البيانات الشخصية pdpl والذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/pdpl-and-ai/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/pdpl-and-ai/,MEDIUM,MEDIUM
+نظام حماية البيانات الشخصية والذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/pdpl-and-ai/,informational,,,,,UNAVAILABLE,,,,,,Not sampled,,MEDIUM,MEDIUM
+نعم,ar/mixed,,,,,,,NOT_QUERIED,1,0,10,,,Not sampled,,UNASSESSED,REVIEW
+نقل البيانات,ar/mixed,https://brightai.live/knowledge/ai-data-residency-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-data-residency-saudi/,MEDIUM,MEDIUM
+نموذج سجل مخاطر الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-risk-register/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-risk-register/,MEDIUM,MEDIUM
+نموذج سياسة استخدام الذكاء الاصطناعي,ar/mixed,https://brightai.live/resources/ai-use-policy-generator/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/resources/ai-use-policy-generator/,MEDIUM,MEDIUM
+نموذج نضج حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,53,0,23.88679245283019,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,HIGH
+هل البيانات آمنة مع chatgpt,ar/mixed,,,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/protect-company-data-chatgpt/ | /knowledge/protect-company-data-chatgpt/,UNASSESSED,REVIEW
+هل التجارة القائمة على موافقة المستخدم ضرورية في مدفوعات الذكاء الاصطناعي؟,ar/mixed,https://brightai.live/solutions/finance/,commercial,,,,,NOT_QUERIED,22,0,2.8636363636363633,,,Not sampled,/solutions/finance/,HIGH,MEDIUM
+هلوسة الذكاء الاصطناعي,ar/mixed,https://brightai.live/knowledge/ai-hallucinations-controls/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-hallucinations-controls/,MEDIUM,MEDIUM
+وتحويل الذكاء الاصطناعي إلى مشكلة حوكمة,ar/mixed,https://brightai.live/docs/topics/ai-governance/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/docs/topics/ai-governance/,MEDIUM,MEDIUM
+ورش وخدمات حوكمة الذكاء الاصطناعي,ar/mixed,https://brightai.live/services/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/services/,HIGH,MEDIUM
+ورشة عربية,ar/mixed,https://brightai.live/services/,commercial,,,,,NOT_QUERIED,,,,,,Not sampled,/services/,HIGH,MEDIUM
+ورقة عمل المخاطر,ar/mixed,https://brightai.live/knowledge/ai-risk-assessment/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/ai-risk-assessment/,MEDIUM,MEDIUM
+وظائف govern وmap وmeasure وmanage,ar/mixed,https://brightai.live/knowledge/nist-ai-rmf-saudi/,informational,,,,,NOT_QUERIED,,,,,,Not sampled,/knowledge/nist-ai-rmf-saudi/,MEDIUM,MEDIUM

@@ -1,0 +1,183 @@
+{
+  "method": "Regex on comment-stripped selected source; color-like count includes token values, selector-like tokens and color functions; not a CSS AST, not unique colors or declarations. Controllers count raw addEventListener call sites, not runtime listeners.",
+  "css": [
+    {
+      "file": "src/styles/workspace.css",
+      "lines": 305,
+      "definitions": 103,
+      "uniqueDefinitions": 103,
+      "varReferences": 136,
+      "colorLikeOccurrences": 34,
+      "important": 5
+    },
+    {
+      "file": "src/styles/ai-response.css",
+      "lines": 512,
+      "definitions": 8,
+      "uniqueDefinitions": 8,
+      "varReferences": 124,
+      "colorLikeOccurrences": 145,
+      "important": 2
+    },
+    {
+      "file": "src/styles/variables.css",
+      "lines": 178,
+      "definitions": 122,
+      "uniqueDefinitions": 122,
+      "varReferences": 40,
+      "colorLikeOccurrences": 35,
+      "important": 0
+    },
+    {
+      "file": "src/styles/design-system.css",
+      "lines": 272,
+      "definitions": 52,
+      "uniqueDefinitions": 41,
+      "varReferences": 130,
+      "colorLikeOccurrences": 13,
+      "important": 1
+    },
+    {
+      "file": "src/styles/trial-lab.css",
+      "lines": 272,
+      "definitions": 65,
+      "uniqueDefinitions": 59,
+      "varReferences": 92,
+      "colorLikeOccurrences": 21,
+      "important": 0
+    },
+    {
+      "file": "src/styles/lab-app.css",
+      "lines": 372,
+      "definitions": 4,
+      "uniqueDefinitions": 3,
+      "varReferences": 68,
+      "colorLikeOccurrences": 1,
+      "important": 2
+    },
+    {
+      "file": "src/styles/workbench-excellence.css",
+      "lines": 416,
+      "definitions": 91,
+      "uniqueDefinitions": 63,
+      "varReferences": 130,
+      "colorLikeOccurrences": 55,
+      "important": 4
+    },
+    {
+      "file": "src/styles/aigas/tokens.css",
+      "lines": 319,
+      "definitions": 274,
+      "uniqueDefinitions": 199,
+      "varReferences": 46,
+      "colorLikeOccurrences": 124,
+      "important": 0
+    },
+    {
+      "file": "src/styles/aigas/foundations.css",
+      "lines": 271,
+      "definitions": 2,
+      "uniqueDefinitions": 1,
+      "varReferences": 113,
+      "colorLikeOccurrences": 0,
+      "important": 1
+    },
+    {
+      "file": "src/styles/aigas/components.css",
+      "lines": 999,
+      "definitions": 71,
+      "uniqueDefinitions": 14,
+      "varReferences": 585,
+      "colorLikeOccurrences": 12,
+      "important": 5
+    },
+    {
+      "file": "src/styles/aigas/shell.css",
+      "lines": 271,
+      "definitions": 176,
+      "uniqueDefinitions": 148,
+      "varReferences": 188,
+      "colorLikeOccurrences": 25,
+      "important": 0
+    },
+    {
+      "file": "src/styles/aigas/motion.css",
+      "lines": 252,
+      "definitions": 6,
+      "uniqueDefinitions": 3,
+      "varReferences": 40,
+      "colorLikeOccurrences": 0,
+      "important": 0
+    },
+    {
+      "file": "src/features/governance-lab/app/desktop.css",
+      "lines": 81,
+      "definitions": 2,
+      "uniqueDefinitions": 2,
+      "varReferences": 9,
+      "colorLikeOccurrences": 0,
+      "important": 0
+    },
+    {
+      "file": "src/features/governance-lab/firewall/styles.css",
+      "lines": 1125,
+      "definitions": 38,
+      "uniqueDefinitions": 37,
+      "varReferences": 178,
+      "colorLikeOccurrences": 37,
+      "important": 3
+    },
+    {
+      "file": "src/features/governance-lab/risk-engine/styles.css",
+      "lines": 944,
+      "definitions": 27,
+      "uniqueDefinitions": 27,
+      "varReferences": 145,
+      "colorLikeOccurrences": 24,
+      "important": 3
+    }
+  ],
+  "sharedTokenNames": [],
+  "controllers": [
+    [
+      "src/features/governance-lab/kernel/controller.ts",
+      1652,
+      22
+    ],
+    [
+      "src/features/governance-lab/firewall/controller.ts",
+      1063,
+      13
+    ],
+    [
+      "src/features/governance-lab/risk-engine/controller.ts",
+      430,
+      14
+    ],
+    [
+      "src/features/governance-lab/human-gate/controller.ts",
+      2806,
+      46
+    ],
+    [
+      "src/features/governance-lab/ledger/controller.ts",
+      571,
+      17
+    ],
+    [
+      "src/features/governance-lab/secure-chat/controller.ts",
+      1147,
+      35
+    ],
+    [
+      "src/features/governance-lab/human-gate/presentation.ts",
+      2152,
+      0
+    ],
+    [
+      "src/scripts/lab-app.ts",
+      1280,
+      17
+    ]
+  ]
+}

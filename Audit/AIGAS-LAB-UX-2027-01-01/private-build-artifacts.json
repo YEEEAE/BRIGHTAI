@@ -1,0 +1,11 @@
+{
+  "method": "Raw UTF-8 bytes from build output file; not compressed network transfer, not dependency total, not per-route attribution",
+  "js": {
+    "file": "dist/client/_astro/LabApp.astro_astro_type_script_index_0_lang.BwMrRUVU.js",
+    "bytes": 487807
+  },
+  "css": {
+    "file": "dist/client/_astro/LabApp.D212v4mL.css",
+    "bytes": 298041
+  }
+}

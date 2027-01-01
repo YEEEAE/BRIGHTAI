@@ -1,0 +1,12 @@
+import { readFile,writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const require=createRequire(process.env.AUDIT_DEPS || import.meta.url);
+const { chromium }=require('playwright');
+const AxeBuilder=require('@axe-core/playwright').default;
+const css=await Promise.all(['src/styles/variables.css','src/styles/aigas/tokens.css','src/styles/aigas/shell.css'].map(p=>readFile(p,'utf8')));
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking']});
+const result={method:'Isolated HTML/CSS probe, not the authenticated UI. Source custom property cascade on matching body classes, and source landmark nesting on minimal markup.'};
+try{const context=await browser.newContext();const page=await context.newPage();await page.route('**/*',r=>r.abort());await page.setContent('<html lang="ar-SA" dir="rtl"><head><title>Probe</title><style>'+css.join('\n')+'</style></head><body class="ds-theme trial-lab-theme lab-app-theme aigas-ds"><main id="main"><h1>المختبر</h1><section id="secure-chat" aria-label="المحادثة"><main id="scChatMain">محتوى</main></section></main></body></html>');
+result.cascade=[];for(const theme of ['light','dark']) result.cascade.push(await page.evaluate(theme=>{document.body.dataset.aigasTheme=theme;document.documentElement.dataset.colorScheme=theme;const props=['--color-text','--aigas-ink','--surface-raised','--aigas-bg'];return {theme,root:Object.fromEntries(props.map(p=>[p,getComputedStyle(document.documentElement).getPropertyValue(p).trim()])),body:Object.fromEntries(props.map(p=>[p,getComputedStyle(document.body).getPropertyValue(p).trim()]))};},theme));
+result.landmark= (await new AxeBuilder({page}).withRules(['landmark-main-is-top-level','landmark-no-duplicate-main']).analyze()).violations.map(x=>({id:x.id,tags:x.tags,nodes:x.nodes.map(y=>y.target)}));
+} finally {await browser.close()};await writeFile(process.env.AUDIT_OUT+'/isolated-dom-css.json',JSON.stringify(result,null,2));

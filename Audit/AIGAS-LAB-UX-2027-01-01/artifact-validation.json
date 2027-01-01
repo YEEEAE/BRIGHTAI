@@ -1,0 +1,31 @@
+{
+  "inventory": {
+    "total": 382,
+    "partial": 13,
+    "blocked": 352,
+    "notTested": 17
+  },
+  "priorClaims": {
+    "total": 252,
+    "notVerified": 248
+  },
+  "findings": {
+    "total": 9,
+    "medium": 6,
+    "low": 3
+  },
+  "testLog": {
+    "total": 171,
+    "pass": 155,
+    "blocked": 12,
+    "fail": 1,
+    "notTested": 2,
+    "partial": 1
+  },
+  "screens": {
+    "local": 78,
+    "live": 73,
+    "annotated": 1,
+    "contactSheet": 1
+  }
+}

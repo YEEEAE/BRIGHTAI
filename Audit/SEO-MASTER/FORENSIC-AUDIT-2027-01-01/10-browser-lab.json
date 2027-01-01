@@ -1,0 +1,714 @@
+[
+  {
+    "path": "/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 1372,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 962.1000000014901
+  },
+  {
+    "path": "/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.002757333361844458,
+    "lcp": 1656,
+    "shifts": [
+      [
+        2781.89999999851,
+        0.0026605039306664253,
+        [
+          "",
+          "cinematic-hero__ellipsis",
+          "cinematic-hero__accent"
+        ]
+      ],
+      [
+        3266.699999999255,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 878.2999999970198
+  },
+  {
+    "path": "/docs/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0.001007173166931809,
+    "lcp": 884,
+    "shifts": [
+      [
+        1475.800000000745,
+        0.001007173166931809,
+        [
+          "",
+          "",
+          "lab-link",
+          "",
+          "lab-link"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 518.3000000007451
+  },
+  {
+    "path": "/docs/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.029398877835481677,
+    "lcp": 1612,
+    "shifts": [
+      [
+        2248.2000000029802,
+        0.02839170466854987,
+        [
+          "",
+          "",
+          "",
+          "",
+          "breadcrumb"
+        ]
+      ],
+      [
+        2729.5,
+        0.001007173166931809,
+        [
+          "",
+          "",
+          "lab-link",
+          "",
+          "lab-link"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 476
+  },
+  {
+    "path": "/products/firewall/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 848,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 476.6000000014901
+  },
+  {
+    "path": "/products/firewall/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.018398901767827183,
+    "lcp": 1404,
+    "shifts": [
+      [
+        2016.300000000745,
+        0.01580812483312096,
+        [
+          "firewall-intro",
+          "",
+          "",
+          "breadcrumb",
+          "breadcrumb"
+        ]
+      ],
+      [
+        2853.199999999255,
+        0.0007183065542314621,
+        [
+          ""
+        ]
+      ],
+      [
+        2870.60000000149,
+        0.0018724703804747617,
+        [
+          "firewall-label product-eyebrow",
+          "firewall-actions",
+          "lab-link",
+          "",
+          "lab-link"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 404.8999999985099
+  },
+  {
+    "path": "/products/risk-engine/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0.00031568845942043117,
+    "lcp": 800,
+    "shifts": [
+      [
+        1171,
+        0.00031568845942043117,
+        [
+          "accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 476.1000000014901
+  },
+  {
+    "path": "/products/risk-engine/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.00031568845942043117,
+    "lcp": 1556,
+    "shifts": [
+      [
+        3108.199999999255,
+        0.00031568845942043117,
+        [
+          "accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 619.3999999985099
+  },
+  {
+    "path": "/products/human-gate/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0.00031568845942043117,
+    "lcp": 884,
+    "shifts": [
+      [
+        1228.0999999977648,
+        0.00031568845942043117,
+        [
+          "human-accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 562.5
+  },
+  {
+    "path": "/products/human-gate/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.004730395688537313,
+    "lcp": 1436,
+    "shifts": [
+      [
+        2068.599999997765,
+        0.004414707229116882,
+        [
+          "",
+          "",
+          "human-accent",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2874.39999999851,
+        0.00031568845942043117,
+        [
+          "human-accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 479.8999999985099
+  },
+  {
+    "path": "/products/ledger/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0.00568459646246711,
+    "lcp": 884,
+    "shifts": [
+      [
+        1236.800000000745,
+        0.00031568845942043117,
+        [
+          "ledger-accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        1253,
+        0.0007080450320281555,
+        [
+          ""
+        ]
+      ],
+      [
+        1600.699999999255,
+        0.004660862971018523,
+        [
+          "",
+          "",
+          "ledger-accent",
+          "breadcrumb",
+          "breadcrumb"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 539.6999999992549
+  },
+  {
+    "path": "/products/ledger/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.00568459646246711,
+    "lcp": 1484,
+    "shifts": [
+      [
+        2207.300000000745,
+        0.004660862971018523,
+        [
+          "",
+          "",
+          "ledger-accent",
+          "breadcrumb",
+          "breadcrumb"
+        ]
+      ],
+      [
+        2863.400000002235,
+        0.00031568845942043117,
+        [
+          "ledger-accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2869.2000000029802,
+        0.0007080450320281555,
+        [
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 463.70000000298023
+  },
+  {
+    "path": "/products/secure-chat/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 1000,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 629.6999999992549
+  },
+  {
+    "path": "/products/secure-chat/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.03967852816769915,
+    "lcp": 1648,
+    "shifts": [
+      [
+        2276.39999999851,
+        0.03865479467625056,
+        [
+          "",
+          "chat-marketing",
+          "",
+          "",
+          "chat-note"
+        ]
+      ],
+      [
+        3048.39999999851,
+        0.00031568845942043117,
+        [
+          "chat-accent product-eyebrow",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        3064.7999999970198,
+        0.0007080450320281555,
+        [
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 584.0999999977648
+  },
+  {
+    "path": "/solutions/government/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 760,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 380.0999999977648
+  },
+  {
+    "path": "/solutions/government/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.027743256568791373,
+    "lcp": 1236,
+    "shifts": [
+      [
+        2291.5,
+        0.0022283676888361107,
+        [
+          "lead",
+          "eyebrow",
+          "breadcrumb",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2735,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2888,
+        0.02541805944877723,
+        [
+          "",
+          "",
+          "sector-story"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 394.0999999977648
+  },
+  {
+    "path": "/solutions/finance/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0.02615729247419548,
+    "lcp": 704,
+    "shifts": [
+      [
+        1084.5,
+        0.02615729247419548,
+        [
+          "",
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 389.0999999977648
+  },
+  {
+    "path": "/solutions/finance/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.02939226536453651,
+    "lcp": 1316,
+    "shifts": [
+      [
+        1996.8999999985099,
+        0.0029765244844609175,
+        [
+          "lead",
+          "eyebrow",
+          "breadcrumb",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2712.599999997765,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2758.099999997765,
+        0.02631891144889756,
+        [
+          "",
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 368.3999999985099
+  },
+  {
+    "path": "/solutions/healthcare/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 788,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 481.4000000022352
+  },
+  {
+    "path": "/solutions/healthcare/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.029074798551595792,
+    "lcp": 1492,
+    "shifts": [
+      [
+        2104,
+        0.002646241113042487,
+        [
+          "lead",
+          "eyebrow",
+          "breadcrumb",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2860.10000000149,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2948.60000000149,
+        0.026331728007375273,
+        [
+          "",
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 484
+  },
+  {
+    "path": "/solutions/enterprise/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 812,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 348.4000000022352
+  },
+  {
+    "path": "/solutions/enterprise/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.029934776652004048,
+    "lcp": 1272,
+    "shifts": [
+      [
+        2017.2000000029802,
+        0.0035190357719284554,
+        [
+          "lead",
+          "eyebrow",
+          "breadcrumb",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2741.5,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2755.300000000745,
+        0.02631891144889756,
+        [
+          "",
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 383
+  },
+  {
+    "path": "/solutions/manufacturing/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 832,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 516.3000000007451
+  },
+  {
+    "path": "/solutions/manufacturing/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.005103303674574553,
+    "lcp": 1588,
+    "shifts": [
+      [
+        2115.300000000745,
+        0.0026569787413430646,
+        [
+          "lead",
+          "eyebrow",
+          "breadcrumb",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        3039.60000000149,
+        0.00009682943117803255,
+        [
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        3084.900000002235,
+        0.002349495502053456,
+        [
+          ""
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 649.8000000007451
+  },
+  {
+    "path": "/contact/",
+    "mode": "unthrottled",
+    "status": 200,
+    "cls": 0,
+    "lcp": 856,
+    "shifts": [],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 490.69999999925494
+  },
+  {
+    "path": "/contact/",
+    "mode": "mobile-network",
+    "status": 200,
+    "cls": 0.040897694026144515,
+    "lcp": 1336,
+    "shifts": [
+      [
+        2117.39999999851,
+        0.012451131396957431,
+        [
+          "lead",
+          "wrap section page page-family-contact interior-page interior-contact-index public-content",
+          "wrap section page page-family-contact interior-page interior-contact-index public-content",
+          "breadcrumb",
+          ""
+        ]
+      ],
+      [
+        2775.699999999255,
+        0.0002746449566763084,
+        [
+          "actions",
+          "lab-link",
+          "",
+          "lab-link",
+          "lab-link__arrow"
+        ]
+      ],
+      [
+        2821.199999999255,
+        0.028171917672510774,
+        [
+          "wrap section page page-family-contact interior-page interior-contact-index public-content",
+          "",
+          "wrap section page page-family-contact interior-page interior-contact-index public-content",
+          "wrap section page page-family-contact interior-page interior-contact-index public-content"
+        ]
+      ]
+    ],
+    "viewport": 412,
+    "scrollWidth": 412,
+    "ttfb": 401.19999999925494
+  }
+]

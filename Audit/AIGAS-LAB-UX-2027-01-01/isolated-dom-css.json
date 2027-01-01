@@ -1,0 +1,61 @@
+{
+  "method": "Isolated HTML/CSS probe, not the authenticated UI. Source custom property cascade on matching body classes, and source landmark nesting on minimal markup.",
+  "cascade": [
+    {
+      "theme": "light",
+      "root": {
+        "--color-text": "#ffffff",
+        "--aigas-ink": "",
+        "--surface-raised": "#10120d",
+        "--aigas-bg": ""
+      },
+      "body": {
+        "--color-text": "#1a1b1d",
+        "--aigas-ink": "#1a1b1d",
+        "--surface-raised": "#ffffff",
+        "--aigas-bg": "#faf8f4"
+      }
+    },
+    {
+      "theme": "dark",
+      "root": {
+        "--color-text": "#ffffff",
+        "--aigas-ink": "",
+        "--surface-raised": "#10120d",
+        "--aigas-bg": ""
+      },
+      "body": {
+        "--color-text": "#f2efe9",
+        "--aigas-ink": "#f2efe9",
+        "--surface-raised": "#141615",
+        "--aigas-bg": "#141615"
+      }
+    }
+  ],
+  "landmark": [
+    {
+      "id": "landmark-main-is-top-level",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "nodes": [
+        [
+          "#scChatMain"
+        ]
+      ]
+    },
+    {
+      "id": "landmark-no-duplicate-main",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "nodes": [
+        [
+          "#main"
+        ]
+      ]
+    }
+  ]
+}

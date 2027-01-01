@@ -1,0 +1,2145 @@
+{
+  "metrics_ar": {
+    "status": "completed",
+    "job_id": "wd76vxpx7f5fdth0baq4b67pc98n6nyw",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "currency": "USD"
+    },
+    "keywords": [
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي",
+        "search_volume": 90,
+        "keyword_difficulty": 4,
+        "intent": "informational",
+        "secondary_intents": [],
+        "cpc": 3.68,
+        "competition": "MEDIUM",
+        "yearly_trend_percent": 22,
+        "serp_features": [
+          "ai_overview",
+          "organic",
+          "people_also_ask"
+        ]
+      },
+      {
+        "keyword": "أمن الذكاء الاصطناعي",
+        "search_volume": 20,
+        "keyword_difficulty": null,
+        "intent": "informational",
+        "secondary_intents": [],
+        "cpc": null,
+        "competition": "LOW",
+        "yearly_trend_percent": 0,
+        "serp_features": []
+      },
+      {
+        "keyword": "الذكاء الاصطناعي المسؤول",
+        "search_volume": 10,
+        "keyword_difficulty": null,
+        "intent": "transactional",
+        "secondary_intents": [],
+        "cpc": null,
+        "competition": "LOW",
+        "yearly_trend_percent": 0,
+        "serp_features": []
+      },
+      {
+        "keyword": "تدقيق الذكاء الاصطناعي",
+        "search_volume": 10,
+        "keyword_difficulty": null,
+        "intent": "informational",
+        "secondary_intents": [],
+        "cpc": 0.31,
+        "competition": "HIGH",
+        "yearly_trend_percent": 0,
+        "serp_features": []
+      }
+    ],
+    "skipped_keywords": [
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي في السعودية",
+        "reason": "no data"
+      },
+      {
+        "keyword": "منصة حوكمة الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "برنامج حوكمة الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "تنفيذ حوكمة الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "استشارات حوكمة الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "جدار حماية الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "حماية النماذج اللغوية الكبيرة",
+        "reason": "no data"
+      },
+      {
+        "keyword": "الحماية من حقن التعليمات",
+        "reason": "no data"
+      },
+      {
+        "keyword": "إدارة مخاطر الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "تقييم مخاطر الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "الإطار الوطني لإدارة مخاطر الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "امتثال الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "الرقابة البشرية على الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "موافقات بشرية للذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "سجل تدقيق الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "مراقبة الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "حماية البيانات في الذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "محادثة ذكاء اصطناعي آمنة للشركات",
+        "reason": "no data"
+      },
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي للحكومات",
+        "reason": "no data"
+      },
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي للرعاية الصحية",
+        "reason": "no data"
+      },
+      {
+        "keyword": "حوكمة الذكاء الاصطناعي في المصارف",
+        "reason": "no data"
+      },
+      {
+        "keyword": "سياسة استخدام الذكاء الاصطناعي للموظفين",
+        "reason": "no data"
+      },
+      {
+        "keyword": "نظام حماية البيانات الشخصية والذكاء الاصطناعي",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ISO 42001 السعودية",
+        "reason": "no data"
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 4,
+      "sortable_by": [
+        "search_volume",
+        "keyword_difficulty"
+      ]
+    }
+  },
+  "metrics_en": {
+    "status": "completed",
+    "job_id": "wd72g3ty25hatwfeypk4vs1mw58n7jhh",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "English",
+      "currency": "USD"
+    },
+    "keywords": [
+      {
+        "keyword": "ai governance",
+        "search_volume": 140,
+        "keyword_difficulty": 36,
+        "intent": "informational",
+        "secondary_intents": [],
+        "cpc": 22.5,
+        "competition": "MEDIUM",
+        "yearly_trend_percent": 0,
+        "serp_features": [
+          "ai_overview",
+          "organic",
+          "people_also_ask",
+          "related_searches"
+        ]
+      },
+      {
+        "keyword": "ai risk management",
+        "search_volume": 30,
+        "keyword_difficulty": 35,
+        "intent": "commercial",
+        "secondary_intents": [
+          "informational"
+        ],
+        "cpc": 4.19,
+        "competition": "HIGH",
+        "yearly_trend_percent": -50,
+        "serp_features": [
+          "ai_overview",
+          "organic",
+          "people_also_ask",
+          "paid",
+          "video"
+        ]
+      }
+    ],
+    "skipped_keywords": [
+      {
+        "keyword": "ai governance saudi arabia",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai governance platform",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai governance software",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai governance platform saudi arabia",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai security",
+        "reason": "no data"
+      },
+      {
+        "keyword": "enterprise ai security",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai firewall",
+        "reason": "no data"
+      },
+      {
+        "keyword": "llm firewall",
+        "reason": "no data"
+      },
+      {
+        "keyword": "llm security",
+        "reason": "no data"
+      },
+      {
+        "keyword": "prompt injection protection",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai risk management software",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai risk assessment saudi",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai compliance",
+        "reason": "no data"
+      },
+      {
+        "keyword": "responsible ai",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai audit",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai audit trail",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai monitoring",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai human oversight",
+        "reason": "no data"
+      },
+      {
+        "keyword": "human in the loop approval workflow",
+        "reason": "no data"
+      },
+      {
+        "keyword": "ai data protection",
+        "reason": "no data"
+      },
+      {
+        "keyword": "enterprise secure ai chat",
+        "reason": "no data"
+      },
+      {
+        "keyword": "secure ai chat",
+        "reason": "no data"
+      },
+      {
+        "keyword": "sdaia ai risk management framework",
+        "reason": "no data"
+      },
+      {
+        "keyword": "iso 42001 saudi arabia",
+        "reason": "no data"
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 2,
+      "sortable_by": [
+        "search_volume",
+        "keyword_difficulty"
+      ]
+    }
+  },
+  "backlink_summary": {
+    "status": "completed",
+    "job_id": "wd789sxthgk928ysmhw0bejtcs8n7n7e",
+    "message": "No backlinks found for: https://brightai.live/products/firewall/, https://brightai.live/products/risk-engine/.",
+    "searched": {
+      "include_subdomains": true
+    },
+    "sites": [
+      {
+        "target": "brightai.live",
+        "authority": 0,
+        "backlinks": 15,
+        "referring_domains": 12,
+        "referring_main_domains": 12,
+        "referring_ips": 5,
+        "dofollow_domain_share": 0.08,
+        "spam_score": 47,
+        "broken_backlinks": 0,
+        "first_seen": "2026-03-09 13:13:05 +00:00",
+        "top_tlds": {
+          "eu": 0.21,
+          "website": 0.14,
+          "party": 0.14,
+          "com": 0.07,
+          "shop": 0.07,
+          "world": 0.07,
+          "cloud": 0.07,
+          "fyi": 0.07,
+          "pro": 0.07,
+          "co.in": 0.07
+        },
+        "link_types": {
+          "anchor": 1
+        },
+        "site_platforms": {
+          "unknown": 0.87,
+          "blogs": 0.07,
+          "cms": 0.07
+        },
+        "top_countries": {
+          "IN": 0.5,
+          "DE": 0.5
+        }
+      },
+      {
+        "target": "marrsad.com",
+        "authority": 12,
+        "backlinks": 23,
+        "referring_domains": 4,
+        "referring_main_domains": 4,
+        "referring_ips": 4,
+        "dofollow_domain_share": 0.5,
+        "spam_score": 11,
+        "broken_backlinks": 0,
+        "first_seen": "2026-07-17 11:07:19 +00:00",
+        "top_tlds": {
+          "com": 0.75,
+          "ru": 0.15,
+          "agency": 0.05,
+          "shop": 0.05
+        },
+        "link_types": {
+          "anchor": 1
+        },
+        "site_platforms": {
+          "shops": 0.42,
+          "organizations": 0.42,
+          "unknown": 0.11,
+          "blogs": 0.03,
+          "cms": 0.03
+        },
+        "top_countries": {
+          "RU": 1
+        }
+      },
+      {
+        "target": "saifcheck.ai",
+        "authority": 20,
+        "backlinks": 64,
+        "referring_domains": 40,
+        "referring_main_domains": 40,
+        "referring_ips": 34,
+        "dofollow_domain_share": 0.63,
+        "spam_score": 25,
+        "broken_backlinks": 1,
+        "first_seen": "2024-03-15 15:01:06 +00:00",
+        "top_tlds": {
+          "com": 0.42,
+          "agency": 0.1,
+          "ai": 0.1,
+          "eu": 0.08,
+          "co": 0.08,
+          "org": 0.06,
+          "party": 0.04,
+          "io": 0.04,
+          "xyz": 0.04,
+          "ae": 0.04
+        },
+        "link_types": {
+          "anchor": 0.93,
+          "image": 0.07
+        },
+        "site_platforms": {
+          "unknown": 0.31,
+          "blogs": 0.22,
+          "cms": 0.22,
+          "organizations": 0.22,
+          "shops": 0.03
+        },
+        "top_countries": {
+          "US": 0.32,
+          "AI": 0.21,
+          "WW": 0.14,
+          "CO": 0.14,
+          "AE": 0.07,
+          "IO": 0.07,
+          "DE": 0.04
+        }
+      },
+      {
+        "target": "aicura.app",
+        "authority": 0,
+        "backlinks": 16,
+        "referring_domains": 14,
+        "referring_main_domains": 14,
+        "referring_ips": 14,
+        "dofollow_domain_share": 0.57,
+        "spam_score": 29,
+        "broken_backlinks": 0,
+        "first_seen": "2026-10-08 00:33:58 +00:00",
+        "top_tlds": {
+          "com": 0.47,
+          "spot": 0.13,
+          "ai": 0.07,
+          "xyz": 0.07,
+          "shop": 0.07,
+          "biz": 0.07,
+          "ru": 0.07,
+          "com.sg": 0.07
+        },
+        "link_types": {
+          "anchor": 0.73,
+          "image": 0.27
+        },
+        "site_platforms": {
+          "unknown": 0.53,
+          "organizations": 0.35,
+          "shops": 0.12
+        },
+        "top_countries": {
+          "AI": 0.33,
+          "SG": 0.33,
+          "RU": 0.33
+        }
+      },
+      {
+        "target": "onetrust.com",
+        "authority": 90,
+        "backlinks": 93618372,
+        "referring_domains": 58118,
+        "referring_main_domains": 49691,
+        "referring_ips": 24385,
+        "dofollow_domain_share": 0.92,
+        "spam_score": 16,
+        "broken_backlinks": 5452,
+        "first_seen": "2019-01-16 02:58:16 +00:00",
+        "top_tlds": {
+          "com": 0.66,
+          "net": 0.1,
+          "com.au": 0.07,
+          "ca": 0.05,
+          "biz": 0.04,
+          "co.uk": 0.03,
+          "com.br": 0.03,
+          "co.in": 0.01,
+          "fr": 0.01,
+          "com.mx": 0.01
+        },
+        "link_types": {
+          "anchor": 0.9,
+          "image": 0.1
+        },
+        "site_platforms": {
+          "unknown": 0.61,
+          "organizations": 0.18,
+          "shops": 0.08,
+          "news": 0.07,
+          "cms": 0.02,
+          "blogs": 0.02
+        },
+        "top_countries": {
+          "US": 0.54,
+          "WW": 0.15,
+          "AU": 0.08,
+          "FR": 0.07,
+          "CA": 0.06,
+          "GB": 0.04,
+          "BR": 0.03,
+          "IN": 0.01,
+          "MX": 0.01
+        }
+      },
+      {
+        "target": "holisticai.com",
+        "authority": 49,
+        "backlinks": 12234,
+        "referring_domains": 2543,
+        "referring_main_domains": 1984,
+        "referring_ips": 1588,
+        "dofollow_domain_share": 0.55,
+        "spam_score": 20,
+        "broken_backlinks": 34,
+        "first_seen": "2021-11-06 02:52:55 +00:00",
+        "top_tlds": {
+          "com": 0.5,
+          "xyz": 0.17,
+          "ai": 0.14,
+          "space": 0.03,
+          "website": 0.03,
+          "site": 0.03,
+          "online": 0.03,
+          "org": 0.03,
+          "eu": 0.02,
+          "co": 0.02
+        },
+        "link_types": {
+          "anchor": 0.99,
+          "image": 0.01
+        },
+        "site_platforms": {
+          "organizations": 0.41,
+          "unknown": 0.37,
+          "cms": 0.09,
+          "blogs": 0.08,
+          "news": 0.03,
+          "shops": 0.02
+        },
+        "top_countries": {
+          "AI": 0.3,
+          "WW": 0.27,
+          "US": 0.26,
+          "GB": 0.07,
+          "CO": 0.04,
+          "IO": 0.03,
+          "IN": 0.01,
+          "DE": 0.01,
+          "FR": 0.01
+        }
+      },
+      {
+        "target": "lakera.ai",
+        "authority": 53,
+        "backlinks": 51208,
+        "referring_domains": 5133,
+        "referring_main_domains": 4329,
+        "referring_ips": 3274,
+        "dofollow_domain_share": 0.66,
+        "spam_score": 19,
+        "broken_backlinks": 352,
+        "first_seen": "2019-01-16 02:01:50 +00:00",
+        "top_tlds": {
+          "com": 0.4,
+          "org": 0.23,
+          "blogspot.com": 0.09,
+          "xyz": 0.06,
+          "coffee": 0.05,
+          "eu": 0.04,
+          "ai": 0.04,
+          "it": 0.04,
+          "my": 0.03,
+          "io": 0.02
+        },
+        "link_types": {
+          "anchor": 0.73,
+          "redirect": 0.15,
+          "image": 0.12
+        },
+        "site_platforms": {
+          "blogs": 0.3,
+          "unknown": 0.27,
+          "cms": 0.24,
+          "organizations": 0.17,
+          "news": 0.01,
+          "shops": 0.01
+        },
+        "top_countries": {
+          "US": 0.21,
+          "WW": 0.17,
+          "AI": 0.14,
+          "IT": 0.13,
+          "MY": 0.11,
+          "IO": 0.09,
+          "DE": 0.06,
+          "CA": 0.05,
+          "GB": 0.04
+        }
+      },
+      {
+        "target": "https://brightai.live/products/firewall/",
+        "backlinks": 0
+      },
+      {
+        "target": "https://brightai.live/products/risk-engine/",
+        "backlinks": 0
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 50,
+      "total_pages": 1,
+      "total_rows": 9
+    }
+  },
+  "live_domains": {
+    "status": "completed",
+    "job_id": "wd746x6hefdm3ndrmqf3h80jch8n6jjh",
+    "searched": {
+      "target": "brightai.live",
+      "include_subdomains": true,
+      "status": "live",
+      "max_domains": 30,
+      "sort_by": "link_value"
+    },
+    "total_referring_domains": 12,
+    "referring_domains": [
+      {
+        "domain": "urls-shortener.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-12-06 13:29:13 +00:00"
+      },
+      {
+        "domain": "jake.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-11-30 10:05:31 +00:00"
+      },
+      {
+        "domain": "bye.fyi",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-11-02 08:23:26 +00:00"
+      },
+      {
+        "domain": "rank-seo-now.shop",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 0,
+        "spam_score": 70,
+        "first_seen": "2026-10-12 20:16:44 +00:00"
+      },
+      {
+        "domain": "five.co.in",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 30,
+        "first_seen": "2026-09-18 23:31:12 +00:00"
+      },
+      {
+        "domain": "quero.party",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-09-11 02:51:20 +00:00"
+      },
+      {
+        "domain": "liashkovart.com",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 15,
+        "first_seen": "2026-09-09 21:34:26 +00:00"
+      },
+      {
+        "domain": "shortenurls.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-08-25 05:10:48 +00:00"
+      },
+      {
+        "domain": "anchorurl.cloud",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-07-23 11:09:27 +00:00"
+      },
+      {
+        "domain": "drjack.world",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-07-03 17:07:07 +00:00"
+      },
+      {
+        "domain": "ready.pro",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-06-18 14:27:42 +00:00"
+      },
+      {
+        "domain": "buzzshrink.website",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-03-09 13:13:05 +00:00"
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 12
+    }
+  },
+  "lost_domains": {
+    "status": "completed",
+    "job_id": "wd754dff4y13hc5bd2b0zs23v98n75c6",
+    "searched": {
+      "target": "brightai.live",
+      "include_subdomains": true,
+      "status": "lost",
+      "max_domains": 30,
+      "sort_by": "link_value"
+    },
+    "total_referring_domains": 9,
+    "referring_domains": [
+      {
+        "domain": "urls-shortener.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-09-26 23:37:14 +00:00",
+        "lost_date": "2026-12-06 16:00:49 +00:00"
+      },
+      {
+        "domain": "electronic-gear-shop.shop",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 0,
+        "first_seen": "2026-09-25 04:57:45 +00:00",
+        "lost_date": "2026-10-28 00:20:34 +00:00"
+      },
+      {
+        "domain": "drjack.world",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-08-19 09:31:30 +00:00",
+        "lost_date": "2026-11-01 15:56:31 +00:00"
+      },
+      {
+        "domain": "ready.pro",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-06-20 03:16:29 +00:00",
+        "lost_date": "2026-07-22 12:17:03 +00:00"
+      },
+      {
+        "domain": "bye.fyi",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-06-03 06:48:04 +00:00",
+        "lost_date": "2026-11-03 01:25:46 +00:00"
+      },
+      {
+        "domain": "jake.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-02-14 13:09:41 +00:00",
+        "lost_date": "2026-12-03 08:54:40 +00:00"
+      },
+      {
+        "domain": "screenshots.wiki",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-02-05 21:49:51 +00:00",
+        "lost_date": "2026-12-19 10:41:12 +00:00"
+      },
+      {
+        "domain": "anchorurl.cloud",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-02-01 23:23:06 +00:00",
+        "lost_date": "2026-07-24 18:15:28 +00:00"
+      },
+      {
+        "domain": "shortenurls.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-01-22 22:18:39 +00:00",
+        "lost_date": "2026-11-13 02:10:28 +00:00"
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 9
+    }
+  },
+  "ai_ar": {
+    "job_id": "wd7a8b6s63armjfheqyvcwx18h8n7hyy",
+    "status": "completed",
+    "result": {
+      "job_id": "wd7a8b6s63armjfheqyvcwx18h8n7hyy",
+      "answers": 3,
+      "brands": [
+        {
+          "name": "BRIGHT AI",
+          "role": "own",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0,
+          "sentences": []
+        },
+        {
+          "name": "IBM",
+          "role": "competitor",
+          "named_in": 3,
+          "positions": [
+            2,
+            1,
+            1
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "OneTrust",
+          "role": "competitor",
+          "named_in": 3,
+          "positions": [
+            3,
+            3,
+            3
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Aicura",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "SAIF CHECK",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "مرصاد",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Microsoft",
+          "role": "other",
+          "named_in": 3,
+          "positions": [
+            1,
+            2,
+            2
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Credo AI",
+          "role": "other",
+          "named_in": 3,
+          "positions": [
+            4,
+            4,
+            4
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Holistic AI",
+          "role": "other",
+          "named_in": 3,
+          "positions": [
+            5,
+            6,
+            5
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "ModelOp",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            6,
+            5,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Amazon Bedrock Guardrails",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            7,
+            7,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "AWS",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            11,
+            8,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Palo Alto Networks Prisma AIRS",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            6
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Palo Alto Prisma AIRS",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            7
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Google Vertex AI",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            8,
+            null,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Fiddler AI",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            9,
+            null,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "DataRobot",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            10,
+            null,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        }
+      ],
+      "website": {
+        "domain": "brightai.live",
+        "found_in": 0,
+        "used_in": 0,
+        "only_linked_in": 0
+      },
+      "sources": [
+        {
+          "title": "IBM watsonx.governance",
+          "url": "https://www.ibm.com/products/watsonx-governance",
+          "domain": "ibm.com",
+          "used_in": 3
+        },
+        {
+          "title": "AI Governance Software | Solutions | OneTrust",
+          "url": "https://www.onetrust.com/solutions/ai-governance/",
+          "domain": "onetrust.com",
+          "used_in": 3
+        },
+        {
+          "title": "AI Cybersecurity Guidelines",
+          "url": "https://istitlaa.scbc.gov.sa/en/Security/nca/AICG/Pages/default.aspx",
+          "domain": "istitlaa.scbc.gov.sa",
+          "used_in": 3
+        },
+        {
+          "title": "Microsoft Foundry governance - Microsoft Foundry | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/control-plane/overview?view=foundry",
+          "domain": "learn.microsoft.com",
+          "used_in": 2
+        },
+        {
+          "title": "Credo AI Trust Center",
+          "url": "https://trust.credo.ai/",
+          "domain": "trust.credo.ai",
+          "used_in": 2
+        },
+        {
+          "title": "ModelOp Center - AI Governance Software",
+          "url": "https://www.modelop.com/ai-governance-software",
+          "domain": "modelop.com",
+          "used_in": 2
+        },
+        {
+          "title": "Saudi Arabia Strengthens Framework for Responsible AI Use | National Platform (National Portal)",
+          "url": "https://my.gov.sa/en/news/2850224",
+          "domain": "my.gov.sa",
+          "used_in": 2
+        },
+        {
+          "title": "Assess your organization's AI risk with Microsoft Security Dashboard for AI | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/security/security-for-ai/security-dashboard-for-ai",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Use Microsoft Purview to manage data security & compliance for AI agents | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/Purview/ai-agents",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "OneTrust Introduces AI Governance Solution to Inventory, Assess, and Monitor AI Risk | News | OneTrust",
+          "url": "https://www.onetrust.com/news/onetrust-introduces-ai-governance-solution/",
+          "domain": "onetrust.com",
+          "used_in": 1
+        },
+        {
+          "title": "Credo AI - The Trusted Leader in AI Governance",
+          "url": "https://www.credo.ai/",
+          "domain": "credo.ai",
+          "used_in": 1
+        },
+        {
+          "title": "Holistic AI – The Leading AI Governance Platform",
+          "url": "https://www.holisticai.com/",
+          "domain": "holisticai.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Audits - Mitigate & Monitor AI Risks | Holistic AI",
+          "url": "https://www.holisticai.com/ai-audits",
+          "domain": "holisticai.com",
+          "used_in": 1
+        },
+        {
+          "title": "Evergreen AI Model Inventory | ModelOp",
+          "url": "https://www.modelop.com/ai-governance-software/inventory",
+          "domain": "modelop.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Governance Reporting Engine",
+          "url": "https://www.modelop.com/ai-governance-software/reporting",
+          "domain": "modelop.com",
+          "used_in": 1
+        },
+        {
+          "title": "Generative AI Data Governance – Amazon Bedrock Guardrails – AWS",
+          "url": "https://aws.amazon.com/bedrock/guardrails/",
+          "domain": "aws.amazon.com",
+          "used_in": 1
+        },
+        {
+          "title": "Top 10 AI Risk Management Solutions: A 2026 Shortlist",
+          "url": "https://ones.com/blog/tool-guide/top-10-ai-risk-management-solutions-a-2026-shortlist/?primary_category=tool-guide",
+          "domain": "ones.com",
+          "used_in": 1
+        },
+        {
+          "title": "Artificial Intelligence Regulation | National Platform (National Portal)",
+          "url": "https://my.gov.sa/en/content/109729",
+          "domain": "my.gov.sa",
+          "used_in": 1
+        },
+        {
+          "title": "SDAIA Builds Regulatory Environment for Data, AI to Promote Responsible Use",
+          "url": "https://www.spa.gov.sa/en/N2608636",
+          "domain": "spa.gov.sa",
+          "used_in": 1
+        },
+        {
+          "title": "IBM watsonx.governance",
+          "url": "https://www.ibm.com/sa-ar/products/watsonx-governance",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "Responsible AI for Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/responsible-use-of-ai-overview",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Credo AI - AI Adoption",
+          "url": "https://www.credo.ai/solutions/ai-adoption",
+          "domain": "credo.ai",
+          "used_in": 1
+        },
+        {
+          "title": "An End to End AI Governance Platform - Holistic AI",
+          "url": "https://www.holisticai.com/ai-governance-platform",
+          "domain": "holisticai.com",
+          "used_in": 1
+        },
+        {
+          "title": "How Amazon Bedrock Guardrails works - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/us_en/bedrock/latest/userguide/guardrails-how.html",
+          "domain": "docs.aws.amazon.com",
+          "used_in": 1
+        },
+        {
+          "title": "Amazon Bedrock Guardrails supports cross-account safeguards with centralized control and management | AWS News Blog",
+          "url": "https://aws.amazon.com/blogs/aws/amazon-bedrock-guardrails-supports-cross-account-safeguards-with-centralized-control-and-management/",
+          "domain": "aws.amazon.com",
+          "used_in": 1
+        },
+        {
+          "title": "IBM watsonx.governance on IBM Cloud offering plan options",
+          "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=watsonxgovernance-plans",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "Prisma AIRS - Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/ai-security/prisma-airs",
+          "domain": "paloaltonetworks.com",
+          "used_in": 1
+        }
+      ],
+      "searches": [
+        [
+          "enterprise AI governance risk management platforms comparison IBM watsonx.governance Microsoft Purview OneTrust Credo AI Holistic AI ModelOp 2026",
+          "Saudi Arabia government AI governance regulations NCA ECC CCC SDAIA AI ethics principles PDPL official",
+          "AI security governance platform capabilities OWASP LLM Top 10 NIST AI RMF ISO 42001 enterprise"
+        ],
+        [
+          "enterprise AI governance risk management platforms comparison IBM watsonx.governance Microsoft Purview OneTrust Credo AI ModelOp Holistic AI 2026",
+          "Saudi Arabia AI governance regulations NCA AI cybersecurity controls SDAIA principles official 2025 2026",
+          "IBM watsonx.governance product AI governance risk compliance official",
+          "Microsoft Purview AI governance AI Foundry governance official",
+          "OneTrust AI Governance platform official capabilities",
+          "Credo AI governance platform official capabilities",
+          "ModelOp Center AI governance platform official capabilities",
+          "Holistic AI governance platform official capabilities"
+        ],
+        [
+          "enterprise AI governance risk management platforms comparison IBM watsonx.governance Microsoft Purview AI governance OneTrust AI governance Credo AI Holistic AI 2026",
+          "Saudi Arabia AI governance regulations NCA ECC SDAIA AI principles PDPL official 2026",
+          "AI security platforms enterprise AI security posture management Protect AI HiddenLayer Lakera Palo Alto Prisma AIRS 2026"
+        ]
+      ]
+    }
+  },
+  "ai_en": {
+    "job_id": "wd78rnjkka6ke9qke0dt43zqsd8n6zyg",
+    "status": "completed",
+    "result": {
+      "job_id": "wd78rnjkka6ke9qke0dt43zqsd8n6zyg",
+      "answers": 3,
+      "brands": [
+        {
+          "name": "BRIGHT AI",
+          "role": "own",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0,
+          "sentences": []
+        },
+        {
+          "name": "IBM",
+          "role": "competitor",
+          "named_in": 3,
+          "positions": [
+            1,
+            1,
+            1
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "OneTrust",
+          "role": "competitor",
+          "named_in": 3,
+          "positions": [
+            4,
+            2,
+            3
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Aicura",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "SAIF CHECK",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Marrsad",
+          "role": "competitor",
+          "named_in": 0,
+          "positions": [
+            null,
+            null,
+            null
+          ],
+          "recommended_in": 0,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Palo Alto Networks Prisma AIRS",
+          "role": "other",
+          "named_in": 3,
+          "positions": [
+            6,
+            7,
+            5
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Cisco AI Defense",
+          "role": "other",
+          "named_in": 3,
+          "positions": [
+            7,
+            8,
+            6
+          ],
+          "recommended_in": 3,
+          "advised_against_in": 0
+        },
+        {
+          "name": "ServiceNow AI Control Tower",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            null,
+            5,
+            2
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Microsoft Foundry",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            2,
+            3,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Purview",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            3,
+            4,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Credo AI",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            5,
+            6,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "AWS Bedrock Guardrails",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            null,
+            9,
+            9
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Palo Alto Prisma AIRS",
+          "role": "other",
+          "named_in": 2,
+          "positions": [
+            9,
+            11,
+            null
+          ],
+          "recommended_in": 2,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Microsoft AI governance stack",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            4
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Google Cloud Model Armor",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            7
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Microsoft Azure AI Content Safety / Prompt Shields",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            8
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Check Point AI Guardrails",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            8,
+            null,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "Holistic AI",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            10
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "NVIDIA NeMo Guardrails",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            10,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "ServiceNow AI Risk",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            null,
+            11
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        },
+        {
+          "name": "My first choice for an established Microsoft enterprise",
+          "role": "other",
+          "named_in": 1,
+          "positions": [
+            null,
+            12,
+            null
+          ],
+          "recommended_in": 1,
+          "advised_against_in": 0
+        }
+      ],
+      "website": {
+        "domain": "brightai.live",
+        "found_in": 0,
+        "used_in": 0,
+        "only_linked_in": 0
+      },
+      "sources": [
+        {
+          "title": "AI Cybersecurity Guidelines",
+          "url": "https://istitlaa.scbc.gov.sa/en/Security/nca/AICG/Pages/default.aspx",
+          "domain": "istitlaa.scbc.gov.sa",
+          "used_in": 3
+        },
+        {
+          "title": "IBM watsonx.governance",
+          "url": "https://www.ibm.com/products/watsonx-governance",
+          "domain": "ibm.com",
+          "used_in": 3
+        },
+        {
+          "title": "AI Governance Software | Solutions | OneTrust",
+          "url": "https://www.onetrust.com/solutions/ai-governance/",
+          "domain": "onetrust.com",
+          "used_in": 3
+        },
+        {
+          "title": "Prisma AIRS Platform Architecture",
+          "url": "https://docs.paloaltonetworks.com/prisma-airs/getting-started/prisma-airs-platform-architecture",
+          "domain": "docs.paloaltonetworks.com",
+          "used_in": 3
+        },
+        {
+          "title": "Cloud Cybersecurity Controls | NCA",
+          "url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ccc/",
+          "domain": "nca.gov.sa",
+          "used_in": 3
+        },
+        {
+          "title": "Microsoft Foundry governance - Microsoft Foundry | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/control-plane/overview?view=foundry",
+          "domain": "learn.microsoft.com",
+          "used_in": 2
+        },
+        {
+          "title": "AI Runtime Security Overview",
+          "url": "https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-vm-firewall/ai-runtime-security-overview",
+          "domain": "docs.paloaltonetworks.com",
+          "used_in": 2
+        },
+        {
+          "title": "The best AI governance tools and platforms in 2026",
+          "url": "https://www.techtarget.com/news/The-best-AI-governance-tools-and-platforms-in-2026/834061/",
+          "domain": "techtarget.com",
+          "used_in": 2
+        },
+        {
+          "title": "Essential Cybersecurity Controls | NCA",
+          "url": "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/",
+          "domain": "nca.gov.sa",
+          "used_in": 2
+        },
+        {
+          "title": "Cyber Security Framework | SAMA Rulebook",
+          "url": "https://rulebook.sama.gov.sa/en/cyber-security-framework-2",
+          "domain": "rulebook.sama.gov.sa",
+          "used_in": 2
+        },
+        {
+          "title": "Create your guardrail - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html",
+          "domain": "docs.aws.amazon.com",
+          "used_in": 2
+        },
+        {
+          "title": "Detect prompt attacks with Amazon Bedrock Guardrails - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
+          "domain": "docs.aws.amazon.com",
+          "used_in": 2
+        },
+        {
+          "title": "Governing assets with watsonx.governance",
+          "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=governing-ai-assets",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "IBM watsonx.governance on IBM Cloud offering plan options",
+          "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=watsonxgovernance-plans",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "Managing risk and compliance with Governance console in IBM watsonx.governance",
+          "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=ai-managing-risk-compliance-governance-console",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Governance Overview | OneTrust Documentation",
+          "url": "https://docs.onetrust.com/en/ai-governance/getting-started/ai-governance-overview",
+          "domain": "docs.onetrust.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Agent Governance | OneTrust",
+          "url": "https://www.onetrust.com/solutions/ai-governance/agent-governance/",
+          "domain": "onetrust.com",
+          "used_in": 1
+        },
+        {
+          "title": "Credo AI: Responsible AI Governance Platform - GOV.UK",
+          "url": "https://www.gov.uk/ai-assurance-techniques/credo-ai-responsible-ai-governance-platform",
+          "domain": "gov.uk",
+          "used_in": 1
+        },
+        {
+          "title": "AI risk management for enterprises | Credo AI",
+          "url": "https://www.credo.ai/solutions/risk-management",
+          "domain": "credo.ai",
+          "used_in": 1
+        },
+        {
+          "title": "AI Runtime Security API Intercept",
+          "url": "https://docs.paloaltonetworks.com/prisma-airs/ai-runtime-security/airs-api",
+          "domain": "docs.paloaltonetworks.com",
+          "used_in": 1
+        },
+        {
+          "title": "Cisco AI Defense - Cisco AI Defense Solution Overview",
+          "url": "https://www.cisco.com/c/en/us/products/collateral/security/ai-defense/ai-defense-so.html",
+          "domain": "cisco.com",
+          "used_in": 1
+        },
+        {
+          "title": "Cisco AI Defense - Cisco AI Defense Data Sheet",
+          "url": "https://www.cisco.com/c/en/us/products/collateral/security/ai-defense/ai-defense-ds.html",
+          "domain": "cisco.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Runtime",
+          "url": "https://www.cisco.com/site/us/en/products/security/ai-defense/ai-runtime/index.html",
+          "domain": "cisco.com",
+          "used_in": 1
+        },
+        {
+          "title": "Self-hosting AI Guardrails | Check Point AI Security",
+          "url": "https://docs.lakera.ai/docs/selfhosting",
+          "domain": "docs.lakera.ai",
+          "used_in": 1
+        },
+        {
+          "title": "16 governance tools for securing your AI fleet | CSO Online",
+          "url": "https://www.csoonline.com/article/4223011/16-governance-tools-for-securing-your-ai-fleet.html",
+          "domain": "csoonline.com",
+          "used_in": 1
+        },
+        {
+          "title": "Responsible AI for Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-use-of-ai-overview",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Best AI Governance Platforms Reviews 2026 | Gartner Peer Insights",
+          "url": "https://www.gartner.com/reviews/market/ai-governance-platforms",
+          "domain": "gartner.com",
+          "used_in": 1
+        },
+        {
+          "title": "Prisma AIRS AI Runtime Security - Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/ai-security/ai-runtime-security",
+          "domain": "paloaltonetworks.com",
+          "used_in": 1
+        },
+        {
+          "title": "Super Intelligence Control Tower - ServiceNow",
+          "url": "https://www.servicenow.com/products/super-intelligence-control-tower.html",
+          "domain": "servicenow.com",
+          "used_in": 1
+        },
+        {
+          "title": "Explore",
+          "url": "https://www.servicenow.com/docs/r/zurich/intelligent-experiences/aict-exploring.html",
+          "domain": "servicenow.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI governance life cycle",
+          "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/ai-risk-management/ai-gov-lifecycle.html",
+          "domain": "servicenow.com",
+          "used_in": 1
+        },
+        {
+          "title": "Guardian Agents: Continuous AI Governance for Autonomous Systems | OneTrust",
+          "url": "https://www.onetrust.com/guardian-agents/",
+          "domain": "onetrust.com",
+          "used_in": 1
+        },
+        {
+          "title": "Prompt Shields in Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Learn about data governance with Microsoft Purview | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/azure/purview/overview",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Prisma AIRS - Palo Alto Networks",
+          "url": "https://www.paloaltonetworks.com/ai-security/prisma-airs",
+          "domain": "paloaltonetworks.com",
+          "used_in": 1
+        },
+        {
+          "title": "Model Armor | Google Cloud",
+          "url": "https://cloud.google.com/security/products/model-armor",
+          "domain": "cloud.google.com",
+          "used_in": 1
+        },
+        {
+          "title": "Model Armor overview  |  Google Cloud Documentation",
+          "url": "https://docs.cloud.google.com/model-armor/overview",
+          "domain": "docs.cloud.google.com",
+          "used_in": 1
+        },
+        {
+          "title": "Prompt Shields in Microsoft Foundry - Microsoft Foundry | Microsoft Learn",
+          "domain": "learn.microsoft.com",
+          "used_in": 1
+        },
+        {
+          "title": "Introducing monitoring agentic AI systems in IBM Guardium to close the visibility gap",
+          "url": "https://www.ibm.com/new/announcements/introducing-monitoring-agentic-ai-systems-in-ibm-guardium-to-close-the-visibility-gap",
+          "domain": "ibm.com",
+          "used_in": 1
+        },
+        {
+          "title": "AI Audits - Mitigate & Monitor AI Risks | Holistic AI",
+          "url": "https://www.holisticai.com/ai-audits",
+          "domain": "holisticai.com",
+          "used_in": 1
+        },
+        {
+          "title": "Explore",
+          "url": "https://www.servicenow.com/docs/r/zurich/governance-risk-compliance/ai-risk-management/exploring-ai-risk-and-compliance.html",
+          "domain": "servicenow.com",
+          "used_in": 1
+        },
+        {
+          "title": "Saudi Arabia Strengthens Framework for Responsible AI Use | National Platform (National Portal)",
+          "url": "https://my.gov.sa/en/news/2850224",
+          "domain": "my.gov.sa",
+          "used_in": 1
+        },
+        {
+          "title": "SDAIA Showcases National AI Risk Management Framework with 45 Public and Private Entities | National Platform (National Portal)",
+          "url": "https://my.gov.sa/en/news/2833711",
+          "domain": "my.gov.sa",
+          "used_in": 1
+        },
+        {
+          "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+          "domain": "nist.gov",
+          "used_in": 1
+        },
+        {
+          "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10?trk=public_post_comment-text",
+          "domain": "nist.gov",
+          "used_in": 1
+        }
+      ],
+      "searches": [
+        [
+          "enterprise AI governance runtime security platforms 2026 IBM watsonx.governance Microsoft Purview AI security NVIDIA NeMo Guardrails Palo Alto Prisma AIRS Lakera Protect Protect AI Credo AI independent comparison regulated industries",
+          "Saudi Arabia AI governance regulations NCA ECC cloud cybersecurity controls PDPL SDAIA AI principles official",
+          "AI runtime security platform model firewall prompt injection monitoring enterprise official documentation 2026"
+        ],
+        [
+          "enterprise AI governance platforms IBM watsonx.governance Microsoft Purview Azure AI Foundry AWS Bedrock governance Google Vertex AI governance official documentation independent comparison 2026",
+          "AI runtime security platforms Palo Alto Prisma AIRS Cisco AI Defense NVIDIA NeMo Guardrails Lakera HiddenLayer official documentation 2026",
+          "Saudi Arabia NCA Essential Cybersecurity Controls cloud cybersecurity controls SAMA AI governance framework PDPL official"
+        ],
+        [
+          "enterprise AI governance platforms 2026 IBM watsonx.governance Microsoft Purview Credo AI Holistic AI independent comparison",
+          "LLM runtime security platforms 2026 Palo Alto Prisma AIRS Cisco AI Defense Google Model Armor Microsoft Azure AI Content Safety AWS Bedrock Guardrails independent",
+          "Saudi Arabia NCA ECC AI governance PDPL SAMA cloud cybersecurity regulations official",
+          "Saudi Arabia AI governance framework SDAIA generative AI guidelines official"
+        ]
+      ]
+    }
+  },
+  "domain_overview": {
+    "status": "completed",
+    "job_id": "wd71f8g1dj9ecg5mxdrdbr57c18n6zn1",
+    "message": "No rankings found in Saudi Arabia (Arabic) for: marrsad.com, saifcheck.ai, aicura.app.",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "currency": "USD"
+    },
+    "sites": [
+      {
+        "domain": "brightai.live",
+        "organic_keywords": 4,
+        "organic_traffic": 5,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "marrsad.com",
+        "organic_keywords": 0,
+        "paid_keywords": 0
+      },
+      {
+        "domain": "saifcheck.ai",
+        "organic_keywords": 0,
+        "paid_keywords": 0
+      },
+      {
+        "domain": "aicura.app",
+        "organic_keywords": 0,
+        "paid_keywords": 0
+      },
+      {
+        "domain": "daamtech.sa",
+        "organic_keywords": 1,
+        "organic_traffic": 0,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "dga.gov.sa",
+        "organic_keywords": 15963,
+        "organic_traffic": 378081,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "sdaia.gov.sa",
+        "organic_keywords": 11015,
+        "organic_traffic": 176094,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "holisticai.com",
+        "organic_keywords": 6,
+        "organic_traffic": 7,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "lakera.ai",
+        "organic_keywords": 7,
+        "organic_traffic": 1,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      },
+      {
+        "domain": "onetrust.com",
+        "organic_keywords": 43,
+        "organic_traffic": 79,
+        "paid_keywords": 0,
+        "paid_traffic": 0
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 10
+    }
+  },
+  "rank_saif": {
+    "status": "completed",
+    "job_id": "wd7e0jkzj2d693hd6m4h7k67b98n61en",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "English",
+      "max_keywords": 20,
+      "target": "saifcheck.ai",
+      "currency": "USD"
+    },
+    "total_keywords": 2,
+    "keywords": [
+      {
+        "keyword": "saif",
+        "search_volume": 3600,
+        "keyword_difficulty": 0,
+        "intent": "informational",
+        "secondary_intents": [],
+        "cpc": 0.39,
+        "competition": "LOW",
+        "yearly_trend_percent": 312,
+        "serp_features": [
+          "ai_overview",
+          "organic",
+          "local_pack",
+          "people_also_ask",
+          "images"
+        ],
+        "position": 3,
+        "url": "https://www.saifcheck.ai/",
+        "estimated_traffic": 193.92
+      },
+      {
+        "keyword": "scai saudi",
+        "search_volume": 20,
+        "keyword_difficulty": 5,
+        "intent": "informational",
+        "secondary_intents": [
+          "navigational",
+          "commercial"
+        ],
+        "cpc": null,
+        "competition": "LOW",
+        "yearly_trend_percent": -33,
+        "serp_features": [
+          "organic",
+          "images"
+        ],
+        "position": 40,
+        "url": "https://www.saifcheck.ai/ar",
+        "estimated_traffic": 0.04
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 2,
+      "sortable_by": [
+        "search_volume",
+        "keyword_difficulty",
+        "position",
+        "estimated_traffic"
+      ]
+    }
+  },
+  "rank_marrsad": {
+    "status": "completed",
+    "job_id": "wd75sc1m9gt7c1kdqa86f3jbc18n6t5c",
+    "message": "No rankings found for marrsad.com in Saudi Arabia (Arabic).",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "Arabic",
+      "max_keywords": 20,
+      "target": "marrsad.com",
+      "currency": "USD"
+    },
+    "total_keywords": 0,
+    "keywords": [],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 0,
+      "sortable_by": [
+        "search_volume",
+        "keyword_difficulty",
+        "position",
+        "estimated_traffic"
+      ]
+    }
+  },
+  "rank_ibm": {
+    "status": "completed",
+    "job_id": "wd7a37q6mxsp8ta6msg2vhvwk18n6d9k",
+    "message": "No rankings found for https://www.ibm.com/products/watsonx-governance in Saudi Arabia (English).",
+    "searched": {
+      "country": "Saudi Arabia",
+      "language": "English",
+      "max_keywords": 20,
+      "target": "https://www.ibm.com/products/watsonx-governance",
+      "currency": "USD"
+    },
+    "total_keywords": 0,
+    "keywords": [],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 0,
+      "sortable_by": [
+        "search_volume",
+        "keyword_difficulty",
+        "position",
+        "estimated_traffic"
+      ]
+    }
+  },
+  "saif_referring_domains": {
+    "status": "completed",
+    "job_id": "wd794zhtzhp3xmhghy6q0bfgwn8n6nbm",
+    "searched": {
+      "target": "saifcheck.ai",
+      "include_subdomains": true,
+      "status": "live",
+      "max_domains": 12,
+      "sort_by": "link_value"
+    },
+    "total_referring_domains": 40,
+    "referring_domains": [
+      {
+        "domain": "icaire.org",
+        "link_value": 12,
+        "backlinks": 2,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-09-09 20:26:08 +00:00"
+      },
+      {
+        "domain": "spyvc.com",
+        "link_value": 8,
+        "backlinks": 2,
+        "dofollow_share": 1,
+        "spam_score": 27,
+        "first_seen": "2026-11-26 23:22:21 +00:00"
+      },
+      {
+        "domain": "airframe.ai",
+        "link_value": 6,
+        "backlinks": 4,
+        "dofollow_share": 1,
+        "spam_score": 20,
+        "first_seen": "2026-08-04 21:48:49 +00:00"
+      },
+      {
+        "domain": "gulfstartups.co",
+        "link_value": 2,
+        "backlinks": 3,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-12-20 02:09:40 +00:00"
+      },
+      {
+        "domain": "corporateprestige.com",
+        "link_value": 2,
+        "backlinks": 2,
+        "dofollow_share": 1,
+        "spam_score": 10,
+        "first_seen": "2026-11-27 10:33:56 +00:00"
+      },
+      {
+        "domain": "q.agency",
+        "link_value": 2,
+        "backlinks": 4,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-06-02 18:50:53 +00:00"
+      },
+      {
+        "domain": "antler.co",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 1,
+        "spam_score": 15,
+        "first_seen": "2026-12-29 23:51:18 +00:00"
+      },
+      {
+        "domain": "handshakr.com",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 0,
+        "first_seen": "2026-12-06 11:03:10 +00:00"
+      },
+      {
+        "domain": "startupblink.com",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 1,
+        "spam_score": 0,
+        "first_seen": "2026-12-06 07:37:16 +00:00"
+      },
+      {
+        "domain": "urls-shortener.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-12-06 04:18:03 +00:00"
+      },
+      {
+        "domain": "jake.eu",
+        "link_value": 0,
+        "backlinks": 1,
+        "dofollow_share": 0,
+        "spam_score": 50,
+        "first_seen": "2026-12-04 05:30:56 +00:00"
+      },
+      {
+        "domain": "fundraisingfox.com",
+        "link_value": 0,
+        "backlinks": 2,
+        "dofollow_share": 0,
+        "spam_score": 0,
+        "first_seen": "2026-11-30 22:43:41 +00:00"
+      }
+    ],
+    "paging": {
+      "page": 1,
+      "page_size": 100,
+      "total_pages": 1,
+      "total_rows": 12
+    }
+  }
+}
